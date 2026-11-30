@@ -1,0 +1,94 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-6-1-kvcache/decode-vs-context.csv",
+    "data/lab-6-1-kvcache/decode-kernels.csv"
+  ],
+  "rows": [
+    {
+      "tokens": 16,
+      "kvMiB": 0.4375,
+      "eagerMs": 19.758,
+      "gpuBusyMs": 11.71,
+      "graphMs": 11.679,
+      "ceilingMs": 9.1847
+    },
+    {
+      "tokens": 128,
+      "kvMiB": 3.5,
+      "eagerMs": 20.307,
+      "gpuBusyMs": 11.9,
+      "graphMs": 11.93,
+      "ceilingMs": 9.1942
+    },
+    {
+      "tokens": 512,
+      "kvMiB": 14.0,
+      "eagerMs": 20.228,
+      "gpuBusyMs": 11.96,
+      "graphMs": 12.639,
+      "ceilingMs": 9.227
+    },
+    {
+      "tokens": 1024,
+      "kvMiB": 28.0,
+      "eagerMs": 19.749,
+      "gpuBusyMs": 12.05,
+      "graphMs": 13.594,
+      "ceilingMs": 9.2706
+    },
+    {
+      "tokens": 2048,
+      "kvMiB": 56.0,
+      "eagerMs": 19.728,
+      "gpuBusyMs": 12.48,
+      "graphMs": 15.487,
+      "ceilingMs": 9.358
+    },
+    {
+      "tokens": 4096,
+      "kvMiB": 112.0,
+      "eagerMs": 21.709,
+      "gpuBusyMs": 13.14,
+      "graphMs": 19.266,
+      "ceilingMs": 9.5326
+    },
+    {
+      "tokens": 8192,
+      "kvMiB": 224.0,
+      "eagerMs": 20.321,
+      "gpuBusyMs": 14.32,
+      "graphMs": 26.828,
+      "ceilingMs": 9.8819
+    },
+    {
+      "tokens": 16384,
+      "kvMiB": 448.0,
+      "eagerMs": 19.95,
+      "gpuBusyMs": 16.46,
+      "graphMs": 41.945,
+      "ceilingMs": 10.5806
+    }
+  ],
+  "kernelsPerStep": 1198,
+  "issueMsRange": [
+    18,
+    23
+  ],
+  "growth": {
+    "totalMs": 4.74,
+    "catMs": 2.87,
+    "attnMs": 1.8,
+    "otherMs": 0.07,
+    "catFormulaMs": 2.79,
+    "attnFormulaMs": 1.4,
+    "kvBytes": 469762048
+  },
+  "staticAttnMs": 30.6,
+  "growingAttnMs": 1.8,
+  "graphFromTokens": 4096,
+  "bandwidthGBs": 336.2,
+  "weightsBytes": 3087428608
+}

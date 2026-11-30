@@ -1,0 +1,23 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-6-1-kvcache/kv-bytes.csv"
+  ],
+  "model": {
+    "layers": 28,
+    "qHeads": 12,
+    "kvHeads": 2,
+    "headDim": 128,
+    "kvPerToken": 28672,
+    "kvPerTokenMha": 172032,
+    "kvRatio": 6
+  },
+  "example": {
+    "tokens": 4096,
+    "batch": 1,
+    "bytes": 117440512,
+    "mib": 112,
+    "formulaBytes": 117440512
+  }
+}

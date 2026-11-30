@@ -1,0 +1,17 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-1-kvcache/time-per-token.csv"
+  ],
+  "measured": {
+    "promptTokens": 32,
+    "newTokens": 512,
+    "positionsNoCache": 147200,
+    "positionsCache": 543,
+    "positionsRatio": 271,
+    "totalNoCacheS": 24.98,
+    "totalCacheS": 10.28,
+    "speedup": 2.4,
+    "decodeMedianMs": 20.0
+  }
+}

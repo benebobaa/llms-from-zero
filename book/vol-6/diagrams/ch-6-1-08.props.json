@@ -1,0 +1,58 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-4-1-roofline/specs.csv",
+    "data/lab-6-1-kvcache/oom.csv",
+    "data/lab-6-1-kvcache/kv-bytes.csv"
+  ],
+  "vramBytes": 12488343552,
+  "weightsBytes": 3087428608,
+  "freeBytes": 9003991040,
+  "driverBytes": 396923904,
+  "seqBytes": 117440512,
+  "predictedMaxSequences": 76.7,
+  "arithmeticFitSequences": 64,
+  "measured": [
+    {
+      "batch": 69,
+      "bytes": 8103395328,
+      "fits": true
+    },
+    {
+      "batch": 74,
+      "bytes": 8690597888,
+      "fits": true
+    },
+    {
+      "batch": 78,
+      "bytes": 9160359936,
+      "fits": false
+    },
+    {
+      "batch": 84,
+      "bytes": 9865003008,
+      "fits": false
+    }
+  ],
+  "scoreBytesPerToken": 303872,
+  "scoreFreeBytes": 9014476800,
+  "predictedScoreBreakTokens": 29665,
+  "scoreMeasured": [
+    {
+      "tokens": 8192,
+      "bytes": 2489319424,
+      "fits": true
+    },
+    {
+      "tokens": 16384,
+      "bytes": 4978638848,
+      "fits": true
+    },
+    {
+      "tokens": 32768,
+      "bytes": 9957277696,
+      "fits": false
+    }
+  ]
+}

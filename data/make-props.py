@@ -9,7 +9,8 @@ from __future__ import annotations
 import csv
 import json
 import math
-from decimal import Decimal, ROUND_HALF_EVEN
+import statistics
+from decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1244,6 +1245,386 @@ def build_lab_4_2_01() -> Path:
 
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Vol 6 · Ch 6.1 and Lab 6.1: the serving model (data/models.json) and the Lab 6.1 CSVs (RTX 3060, float16).
+# Nothing below is typed by hand except the schematic prompt of ch-6-1-03 (in the .jsx) and the 7a playground
+# counts, which have no CSV (see lab61_playgrounds). Cross-checks (assert) stop the build if a CSV and the
+# formula in Ch 6.1 ever disagree.
+# ---------------------------------------------------------------------------------------------------------------
+LAB61 = "lab-6-1-kvcache"
+VOL6_DIAGRAMS = BOOK_DIR / "vol-6/diagrams"
+VOL6_EXPLORERS = BOOK_DIR / "vol-6/explorers"
+
+
+def load_models() -> dict:
+    return json.loads((DATA_DIR / "models.json").read_text(encoding="utf-8"))
+
+
+def lab61_facts() -> dict:
+    """The serving model's shape, the KV-cache formula, and the headline measurements the Ch 6.1 diagrams quote."""
+    m = load_models()["serving_model"]
+    a = m["architecture"]
+    layers, q_heads, kv_heads, head_dim = a["layers"], a["q_heads"], a["kv_heads"], a["head_dim"]
+    weights = m["weights_bytes_fp16"]
+    params = m["parameters"]
+    assert weights == params * 2
+    body = params - a["vocab_size"] * a["hidden_size"]  # parameters without the embedding matrix
+    f41 = lab41_facts()
+    bw = f41["bestBandwidthGBs"]
+    per_tok = 2 * layers * kv_heads * head_dim * 2
+    per_tok_mha = 2 * layers * q_heads * head_dim * 2
+
+    kvb = read_csv(f"{LAB61}/kv-bytes.csv")
+    for r in kvb:
+        assert int(r["measured_bytes"]) == int(r["formula_bytes"]) == per_tok * int(r["tokens"]) * int(r["batch"])
+        assert int(r["if_every_head_had_kv_bytes"]) == per_tok_mha * int(r["tokens"]) * int(r["batch"])
+
+    tpt = read_csv(f"{LAB61}/time-per-token.csv")
+    cache_ms = [float(r["ms"]) for r in tpt if r["mode"] == "cache" and r["step"] != "0"]
+    median = statistics.median(cache_ms)
+    ttft = {int(r["prompt_tokens"]): r for r in read_csv(f"{LAB61}/ttft.csv")}
+    t4096 = ttft[4096]
+    ceiling_ms = weights / (bw * 1e9) * 1000
+    coef = 2 * body / weights
+    return {
+        "layers": layers,
+        "dModel": a["hidden_size"],
+        "qHeads": q_heads,
+        "kvHeads": kv_heads,
+        "headDim": head_dim,
+        "vocab": a["vocab_size"],
+        "parameters": params,
+        "weightsBytes": weights,
+        "bodyParameters": body,
+        "kvPerToken": per_tok,
+        "kvPerTokenMha": per_tok_mha,
+        "kvRatio": per_tok_mha // per_tok,
+        "bandwidthGBs": bw,
+        "ridgeFp16": f41["ridgeMeasuredFp16"],
+        "ceilingMs": round(ceiling_ms, 2),
+        "ceilingTokPerS": round(1000 / ceiling_ms, 1),
+        "flopPerBytePerToken": round(coef, 2),
+        "ridgePromptTokens": round(f41["ridgeMeasuredFp16"] / coef),
+        "decodeMedianMs": round(median, 2),
+        "decodeTokPerS": round(1000 / median),
+        "ttft4096Ms": round(float(t4096["ttft_ms"]), 2),
+        "prefillTokPerS4096": int(float(t4096["prefill_tokens_per_s"]) + 0.5),
+        "ttft4096PerDecodeStep": round(float(t4096["ttft_ms"]) / median),
+    }
+
+
+def half_up(x: float, places: int = 2) -> float:
+    """Round half up on the CSV's decimal text (16.455 -> 16.46), the way the chapter prints it."""
+    q = Decimal(1).scaleb(-places)
+    return float(Decimal(repr(x)).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def _lab61_src(*names: str) -> list[str]:
+    return [f"data/{LAB61}/{n}" for n in names]
+
+
+def build_ch_6_1_01() -> Path:
+    f = lab61_facts()
+    keys = ["layers", "kvHeads", "headDim", "weightsBytes", "kvPerToken", "ceilingMs", "ceilingTokPerS",
+            "decodeMedianMs", "decodeTokPerS", "ttft4096Ms"]
+    out = VOL6_DIAGRAMS / "ch-6-1-01.props.json"
+    write_json(out, {"_generated_by": "data/make-props.py",
+                     "_sources": ["data/models.json", f"data/{LAB41}/bandwidth.csv"] + _lab61_src("kv-bytes.csv", "time-per-token.csv", "ttft.csv"),
+                     "facts": {k: f[k] for k in keys}})
+    return out
+
+
+def build_ch_6_1_02() -> Path:
+    f = lab61_facts()
+    keys = ["dModel", "weightsBytes", "bandwidthGBs", "ridgeFp16", "flopPerBytePerToken", "ridgePromptTokens",
+            "ceilingMs", "ceilingTokPerS", "ttft4096Ms", "prefillTokPerS4096"]
+    out = VOL6_DIAGRAMS / "ch-6-1-02.props.json"
+    write_json(out, {"_generated_by": "data/make-props.py",
+                     "_sources": ["data/models.json", f"data/{LAB41}/bandwidth.csv", f"data/{LAB41}/matmul.csv"] + _lab61_src("ttft.csv"),
+                     "facts": {k: f[k] for k in keys}})
+    return out
+
+
+def build_ch_6_1_03() -> Path:
+    f = lab61_facts()
+    tpt = read_csv(f"{LAB61}/time-per-token.csv")
+    nc = [r for r in tpt if r["mode"] == "no_cache"]
+    ca = [r for r in tpt if r["mode"] == "cache"]
+    positions_nc = sum(int(r["context_tokens"]) for r in nc)
+    positions_c = int(ca[0]["context_tokens"]) + (len(ca) - 1)
+    assert positions_c == int(ca[-1]["context_tokens"])
+    tot_nc = sum(float(r["ms"]) for r in nc) / 1000
+    tot_c = sum(float(r["ms"]) for r in ca) / 1000
+    out = VOL6_DIAGRAMS / "ch-6-1-03.props.json"
+    write_json(out, {"_generated_by": "data/make-props.py", "_sources": _lab61_src("time-per-token.csv"),
+                     "measured": {
+                         "promptTokens": int(nc[0]["context_tokens"]),
+                         "newTokens": len(nc),
+                         "positionsNoCache": positions_nc,
+                         "positionsCache": positions_c,
+                         "positionsRatio": round(positions_nc / positions_c),
+                         "totalNoCacheS": round(tot_nc, 2),
+                         "totalCacheS": round(tot_c, 2),
+                         "speedup": round(tot_nc / tot_c, 1),
+                         "decodeMedianMs": f["decodeMedianMs"],
+                     }})
+    return out
+
+
+def build_ch_6_1_04() -> Path:
+    f = lab61_facts()
+    kvb = read_csv(f"{LAB61}/kv-bytes.csv")
+    ex = next(r for r in kvb if r["batch"] == "1" and r["tokens"] == "4096")
+    out = VOL6_DIAGRAMS / "ch-6-1-04.props.json"
+    write_json(out, {"_generated_by": "data/make-props.py", "_sources": ["data/models.json"] + _lab61_src("kv-bytes.csv"),
+                     "model": {k: f[k] for k in ["layers", "qHeads", "kvHeads", "headDim", "kvPerToken", "kvPerTokenMha", "kvRatio"]},
+                     "example": {"tokens": int(ex["tokens"]), "batch": int(ex["batch"]), "bytes": int(ex["measured_bytes"]),
+                                 "mib": int(ex["measured_bytes"]) // 1048576,
+                                 "formulaBytes": int(ex["formula_bytes"])}})
+    return out
+
+
+def build_ch_6_1_05() -> Path:
+    f = lab61_facts()
+    tpt = read_csv(f"{LAB61}/time-per-token.csv")
+    nc = [r for r in tpt if r["mode"] == "no_cache"]
+    ca = [r for r in tpt if r["mode"] == "cache"]
+    nc_at = {int(r["context_tokens"]): float(r["ms"]) for r in nc}
+    ca_at = {int(r["context_tokens"]): float(r["ms"]) for r in ca if r["step"] != "0"}
+    last = int(nc[-1]["context_tokens"])
+    marks = [33, 128, 129, 160, 288, last]
+    tot_nc = sum(float(r["ms"]) for r in nc) / 1000
+    tot_c = sum(float(r["ms"]) for r in ca) / 1000
+    out = VOL6_DIAGRAMS / "ch-6-1-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab61_src("time-per-token.csv"),
+        "noCache": [[int(r["context_tokens"]), round(float(r["ms"]), 3)] for r in nc],
+        "cache": [[int(r["context_tokens"]), round(float(r["ms"]), 3)] for r in ca if r["step"] != "0"],
+        "prefill": {"context": int(ca[0]["context_tokens"]), "ms": round(float(ca[0]["ms"]), 2)},
+        "cacheMedianMs": f["decodeMedianMs"],
+        "noCacheMarks": [{"context": c, "ms": round(nc_at[c], 2)} for c in marks],
+        "lastContext": last,
+        "ratioAtLast": round(nc_at[last] / ca_at[last], 1),
+        "totalNoCacheS": round(tot_nc, 2),
+        "totalCacheS": round(tot_c, 2),
+        "speedup": round(tot_nc / tot_c, 1),
+    })
+    return out
+
+
+def build_ch_6_1_06() -> Path:
+    f = lab61_facts()
+    rows = read_csv(f"{LAB61}/ttft.csv")
+    last = rows[-1]
+    by = {int(r["prompt_tokens"]): r for r in rows}
+    peak = max(rows, key=lambda r: float(r["prefill_tokens_per_s"]))
+    tflops = float(last["flop"]) / (float(last["compute_ms_at_measured_peak"]) / 1000) / 1e12
+    pct = lambda n: round(100 * float(by[n]["compute_ms_at_measured_peak"]) / float(by[n]["ttft_ms"]))
+    out = VOL6_DIAGRAMS / "ch-6-1-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab61_src("ttft.csv", "time-per-token.csv"),
+        "rows": [{"tokens": int(r["prompt_tokens"]), "ttftMs": float(r["ttft_ms"]), "tokPerS": float(r["prefill_tokens_per_s"]),
+                  "computeMs": float(r["compute_ms_at_measured_peak"])} for r in rows],
+        "weightReadMs": float(rows[0]["weight_read_ms"]),
+        "decodeMedianMs": f["decodeMedianMs"],
+        "computeTflops": round(tflops, 2),
+        "bodyParameters": f["bodyParameters"],
+        "bandwidthGBs": f["bandwidthGBs"],
+        "stepsAt4096": f["ttft4096PerDecodeStep"],
+        "pctOfComputeFloor": {"4096": pct(4096), "16384": pct(16384)},
+        "peakTokPerS": {"tokens": int(peak["prompt_tokens"]), "value": int(float(peak["prefill_tokens_per_s"]) + 0.5)},
+    })
+    return out
+
+
+def build_ch_6_1_07() -> Path:
+    f = lab61_facts()
+    bw = f["bandwidthGBs"]
+    w = f["weightsBytes"]
+    rows = read_csv(f"{LAB61}/decode-vs-context.csv")
+    kern = read_csv(f"{LAB61}/decode-kernels.csv")
+    big = rows[-1]
+    small = rows[0]
+    kv_big = int(big["kv_bytes"])
+
+    def kernel_ms(cache: str, ctx: str, needle: str) -> float:
+        return next(float(r["total_ms"]) for r in kern if r["cache"] == cache and r["context_tokens"] == ctx and needle in r["kernel"])
+
+    growth = round(float(big["gpu_busy_ms"]) - float(small["gpu_busy_ms"]), 2)
+    cat = round(kernel_ms("growing", big["context_tokens"], "CatArrayBatchedCopy"), 2)
+    attn = round(kernel_ms("growing", big["context_tokens"], "flash_fwd_splitkv"), 2)
+    issue = [float(r["cpu_issue_ms"]) for r in rows]
+    out = VOL6_DIAGRAMS / "ch-6-1-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": ["data/models.json", f"data/{LAB41}/bandwidth.csv"] + _lab61_src("decode-vs-context.csv", "decode-kernels.csv"),
+        "rows": [{"tokens": int(r["context_tokens"]), "kvMiB": int(r["kv_bytes"]) / 1048576, "eagerMs": float(r["eager_ms"]),
+                  "gpuBusyMs": half_up(float(r["gpu_busy_ms"])), "graphMs": float(r["graph_ms"]),
+                  "ceilingMs": round((w + int(r["kv_bytes"])) / (bw * 1e9) * 1000, 4)} for r in rows],
+        "kernelsPerStep": int(big["kernels_per_step"]),
+        "issueMsRange": [round(min(issue)), round(max(issue))],
+        "growth": {"totalMs": growth, "catMs": cat, "attnMs": attn, "otherMs": round(growth - cat - attn, 2),
+                   "catFormulaMs": round(2 * kv_big / (bw * 1e9) * 1000, 2),
+                   "attnFormulaMs": round(kv_big / (bw * 1e9) * 1000, 2),
+                   "kvBytes": kv_big},
+        "staticAttnMs": round(kernel_ms("static", big["context_tokens"], "fmha_cutlassF"), 1),
+        "growingAttnMs": attn,
+        "graphFromTokens": 4096,
+        "bandwidthGBs": bw,
+        "weightsBytes": w,
+    })
+    return out
+
+
+def build_ch_6_1_08() -> Path:
+    f = lab61_facts()
+    vram = int(lab41_specs()["vram_bytes"])
+    oom = read_csv(f"{LAB61}/oom.csv")
+    kv = [r for r in oom if r["kind"] == "kv_cache_batch"]
+    sc = [r for r in oom if r["kind"] == "all_position_logits"]
+    free = int(kv[0]["free_bytes"])
+    assert all(int(r["free_bytes"]) == free for r in kv)
+    seq = 4096 * f["kvPerToken"]
+    for r in kv:
+        assert int(r["kv_bytes"]) == seq * int(r["batch"])
+    score_per_tok = f["vocab"] * 2
+    for r in sc:
+        assert int(r["kv_bytes"]) == score_per_tok * int(r["tokens_total"])
+    score_free = int(sc[0]["free_bytes"])
+    out = VOL6_DIAGRAMS / "ch-6-1-08.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": ["data/models.json", f"data/{LAB41}/specs.csv"] + _lab61_src("oom.csv", "kv-bytes.csv"),
+        "vramBytes": vram,
+        "weightsBytes": f["weightsBytes"],
+        "freeBytes": free,
+        "driverBytes": vram - f["weightsBytes"] - free,
+        "seqBytes": seq,
+        "predictedMaxSequences": round(free / seq, 1),
+        "arithmeticFitSequences": 64,
+        "measured": [{"batch": int(r["batch"]), "bytes": int(r["kv_bytes"]), "fits": r["fits"] == "True"} for r in kv],
+        "scoreBytesPerToken": score_per_tok,
+        "scoreFreeBytes": score_free,
+        "predictedScoreBreakTokens": int(score_free // score_per_tok),
+        "scoreMeasured": [{"tokens": int(r["tokens_total"]), "bytes": int(r["kv_bytes"]), "fits": r["fits"] == "True"} for r in sc],
+    })
+    return out
+
+
+def lab61_playgrounds() -> dict:
+    """7b and 7c come from CSVs; 7a (a discarded cache copy: 12 distinct tokens in 40) has none, only the lab page."""
+    pb = read_csv(f"{LAB61}/position-bug.csv")[0]
+    oom = read_csv(f"{LAB61}/oom.csv")
+    ok = [int(r["batch"]) for r in oom if r["kind"] == "kv_cache_batch" and r["fits"] == "True"]
+    bad = [int(r["batch"]) for r in oom if r["kind"] == "kv_cache_batch" and r["fits"] != "True"]
+    big = max((r for r in oom if r["kind"] == "all_position_logits"), key=lambda r: int(r["tokens_total"]))
+    return {
+        "a": {"distinctBuggy": 12, "ofTokens": 40, "source": "Lab 6.1 page, failure playground 7a (no CSV)"},
+        "b": {"equalTokens": int(pb["equal_tokens"]), "ofTokens": int(pb["new_tokens"])},
+        "c": {"failBatch": min(bad), "largestFitBatch": max(ok), "scoreTokens": int(big["tokens_total"])},
+    }
+
+
+def build_lab_6_1_01() -> Path:
+    f = lab61_facts()
+    c = build_ch_6_1_03_data()
+    rows = read_csv(f"{LAB61}/decode-vs-context.csv")
+    r16 = rows[0]
+    out = VOL6_DIAGRAMS / "lab-6-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/models.json"] + _lab61_src("kv-bytes.csv", "time-per-token.csv", "ttft.csv", "decode-vs-context.csv", "oom.csv", "position-bug.csv"),
+        "facts": {**{k: f[k] for k in ["layers", "kvHeads", "weightsBytes", "kvPerToken", "ceilingMs", "ceilingTokPerS", "ttft4096Ms"]},
+                  "positionsNoCache": c["positionsNoCache"], "positionsCache": c["positionsCache"],
+                  "loopMs": round(float(r16["eager_ms"])), "gpuBusyMs": round(float(r16["gpu_busy_ms"]), 1),
+                  "graphMs": round(float(r16["graph_ms"]), 1), "kvBytesCheck": "measured = formula",
+                  "maxPromptTokens": 16384},
+        "playgrounds": lab61_playgrounds(),
+    })
+    return out
+
+
+def build_ch_6_1_03_data() -> dict:
+    tpt = read_csv(f"{LAB61}/time-per-token.csv")
+    nc = [r for r in tpt if r["mode"] == "no_cache"]
+    ca = [r for r in tpt if r["mode"] == "cache"]
+    return {"positionsNoCache": sum(int(r["context_tokens"]) for r in nc),
+            "positionsCache": int(ca[0]["context_tokens"]) + len(ca) - 1}
+
+
+# KV-cache explorer: presets are the published configs in data/models.json, in the order of the Ch 6.1 spec.
+KV_PRESET_ORDER = [
+    ("qwen2.5-1.5b-instruct", "Qwen2.5-1.5B-Instruct (this book)", True),
+    ("qwen2.5-0.5b-instruct", "Qwen2.5-0.5B-Instruct", True),
+    ("qwen2.5-7b-instruct", "Qwen2.5-7B-Instruct", True),
+    ("llama-2-7b", "Llama 2 7B", False),
+    ("llama-3-8b", "Llama 3 8B", False),
+    ("llama-2-70b", "Llama 2 70B", False),
+    ("llama-3-70b", "Llama 3 70B", False),
+]
+
+
+def build_kv_cache_explorer() -> Path:
+    models = load_models()["published_configs_for_kv_cache_presets"]
+    vram = int(lab41_specs()["vram_bytes"])
+    presets = []
+    for key, label, qwen in KV_PRESET_ORDER:
+        c = models[key]
+        per_tok = 2 * c["layers"] * c["kv_heads"] * c["head_dim"] * 2
+        assert per_tok == c["kv_bytes_per_token_fp16"], key
+        assert c["parameters"] * 2 == c["weights_bytes_fp16_from_parameters"], key
+        rev = c["rev"][:7]
+        if qwen:
+            src = f"{c['repo']} rev {rev}, config.json"
+            if key == "qwen2.5-1.5b-instruct":
+                src += "; the lab measures the cache of this model"
+        elif key == "llama-2-7b":
+            src = f"config.json of the ungated mirror {c['repo']} rev {rev}; Meta's published configuration. Not run here"
+        else:
+            src = f"config.json of the ungated mirror {c['repo']} rev {rev}. Not run here"
+        presets.append({"id": key, "label": label, "layers": c["layers"], "qHeads": c["q_heads"], "kvHeads": c["kv_heads"],
+                        "headDim": c["head_dim"], "parameters": c["parameters"], "source": src, "url": c["source"],
+                        "runHere": qwen})
+    gpus = [
+        {"id": "rtx3060", "label": "12 GB RTX 3060", "bytes": vram, "note": f"driver: {vram:,} B"},
+        {"id": "t4", "label": "16 GB T4", "bytes": 16 * 10**9, "note": "NVIDIA datasheet: 16 GB; not run here"},
+        {"id": "a100", "label": "80 GB A100/H100", "bytes": 80 * 10**9, "note": "A100/H100 80 GB; not run here"},
+    ]
+    oom = read_csv(f"{LAB61}/oom.csv")
+    kvrows = [r for r in oom if r["kind"] == "kv_cache_batch"]
+    free = int(kvrows[0]["free_bytes"])
+    weights = load_models()["serving_model"]["weights_bytes_fp16"]
+    seq = 4096 * presets[0]["layers"] * 2 * presets[0]["kvHeads"] * presets[0]["headDim"] * 2
+    lab = {
+        "predictedSequences": round(free / seq, 1),
+        "largestFit": max(int(r["batch"]) for r in kvrows if r["fits"] == "True"),
+        "firstFail": min(int(r["batch"]) for r in kvrows if r["fits"] != "True"),
+        "driverBytes": vram - weights - free,
+        "tokensPerSequence": 4096,
+    }
+    out = VOL6_EXPLORERS / "kv-cache.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/models.json", f"data/{LAB41}/specs.csv"],
+        "initialPreset": presets[0]["id"],
+        "initialTokens": 4096,
+        "initialBatch": 1,
+        "initialBytes": 2,
+        "quickTokens": [4096, 8192, 32768, 131072],
+        "tokenRange": [128, 1048576],
+        "batchRange": [1, 256],
+        "byteOptions": [
+            {"value": 4, "label": "4 (float32)"},
+            {"value": 2, "label": "2 (float16/bfloat16)"},
+            {"value": 1, "label": "1 (8-bit)"},
+            {"value": 0.5, "label": "0.5 (4-bit)"},
+        ],
+        "weightBytesPerParameter": 2,
+        "lab": lab,
+        "gpus": gpus,
+        "presets": presets,
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -1279,6 +1660,16 @@ def main() -> None:
         build_lab_3_2_01(),
         build_ch_4_2_06(),
         build_lab_4_2_01(),
+        build_ch_6_1_01(),
+        build_ch_6_1_02(),
+        build_ch_6_1_03(),
+        build_ch_6_1_04(),
+        build_ch_6_1_05(),
+        build_ch_6_1_06(),
+        build_ch_6_1_07(),
+        build_ch_6_1_08(),
+        build_lab_6_1_01(),
+        build_kv_cache_explorer(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

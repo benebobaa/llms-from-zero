@@ -1,0 +1,113 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-1-kvcache/ttft.csv",
+    "data/lab-6-1-kvcache/time-per-token.csv"
+  ],
+  "rows": [
+    {
+      "tokens": 1,
+      "ttftMs": 20.72,
+      "tokPerS": 48.3,
+      "computeMs": 0.099
+    },
+    {
+      "tokens": 2,
+      "ttftMs": 22.291,
+      "tokPerS": 89.7,
+      "computeMs": 0.197
+    },
+    {
+      "tokens": 4,
+      "ttftMs": 21.223,
+      "tokPerS": 188.5,
+      "computeMs": 0.395
+    },
+    {
+      "tokens": 8,
+      "ttftMs": 21.433,
+      "tokPerS": 373.3,
+      "computeMs": 0.789
+    },
+    {
+      "tokens": 16,
+      "ttftMs": 21.551,
+      "tokPerS": 742.4,
+      "computeMs": 1.579
+    },
+    {
+      "tokens": 32,
+      "ttftMs": 21.811,
+      "tokPerS": 1467.2,
+      "computeMs": 3.16
+    },
+    {
+      "tokens": 64,
+      "ttftMs": 21.994,
+      "tokPerS": 2909.9,
+      "computeMs": 6.326
+    },
+    {
+      "tokens": 128,
+      "ttftMs": 22.8,
+      "tokPerS": 5614.0,
+      "computeMs": 12.679
+    },
+    {
+      "tokens": 256,
+      "ttftMs": 41.609,
+      "tokPerS": 6152.5,
+      "computeMs": 25.463
+    },
+    {
+      "tokens": 512,
+      "ttftMs": 72.079,
+      "tokPerS": 7103.3,
+      "computeMs": 51.351
+    },
+    {
+      "tokens": 1024,
+      "ttftMs": 147.031,
+      "tokPerS": 6964.5,
+      "computeMs": 104.4
+    },
+    {
+      "tokens": 2048,
+      "ttftMs": 281.65,
+      "tokPerS": 7271.4,
+      "computeMs": 215.589
+    },
+    {
+      "tokens": 4096,
+      "ttftMs": 607.488,
+      "tokPerS": 6742.5,
+      "computeMs": 458.337
+    },
+    {
+      "tokens": 8192,
+      "ttftMs": 1260.471,
+      "tokPerS": 6499.2,
+      "computeMs": 1025.306
+    },
+    {
+      "tokens": 16384,
+      "ttftMs": 3007.318,
+      "tokPerS": 5448.0,
+      "computeMs": 2485.142
+    }
+  ],
+  "weightReadMs": 9.183,
+  "decodeMedianMs": 20.0,
+  "computeTflops": 26.57,
+  "bodyParameters": 1310340608,
+  "bandwidthGBs": 336.2,
+  "stepsAt4096": 30,
+  "pctOfComputeFloor": {
+    "4096": 75,
+    "16384": 83
+  },
+  "peakTokPerS": {
+    "tokens": 2048,
+    "value": 7271
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-4-1-roofline/matmul.csv",
+    "data/lab-6-1-kvcache/ttft.csv"
+  ],
+  "facts": {
+    "dModel": 1536,
+    "weightsBytes": 3087428608,
+    "bandwidthGBs": 336.2,
+    "ridgeFp16": 80.3,
+    "flopPerBytePerToken": 0.85,
+    "ridgePromptTokens": 95,
+    "ceilingMs": 9.18,
+    "ceilingTokPerS": 108.9,
+    "ttft4096Ms": 607.49,
+    "prefillTokPerS4096": 6743
+  }
+}

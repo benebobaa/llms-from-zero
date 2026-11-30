@@ -1,0 +1,22 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-6-1-kvcache/kv-bytes.csv",
+    "data/lab-6-1-kvcache/time-per-token.csv",
+    "data/lab-6-1-kvcache/ttft.csv"
+  ],
+  "facts": {
+    "layers": 28,
+    "kvHeads": 2,
+    "headDim": 128,
+    "weightsBytes": 3087428608,
+    "kvPerToken": 28672,
+    "ceilingMs": 9.18,
+    "ceilingTokPerS": 108.9,
+    "decodeMedianMs": 20.0,
+    "decodeTokPerS": 50,
+    "ttft4096Ms": 607.49
+  }
+}
