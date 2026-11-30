@@ -19,7 +19,7 @@ decides how fast a piece of GPU code can possibly run?
 **Must teach:**
 - CPU vs GPU design: few strong cores with big caches vs thousands of simple lanes; latency vs throughput.
 - The GPU's organisation: SMs, warps of 32 threads, SIMT; the memory hierarchy (registers, shared
-  memory/L1, L2, global memory) with the RTX 3060's numbers (28 SMs, 128 KB L1/shared per SM, 3 MB L2,
+  memory/L1, L2, global memory) with the RTX 3060's numbers (28 SMs, 128 KB L1/shared per SM, 2.25 MiB L2 (driver-reported; spec sheets often say 3 MB),
   12 GB at 360 GB/s) — same figures as Ch 0.1.
 - Arithmetic intensity = FLOP / bytes moved; compute-bound vs memory-bound; the roofline:
   attainable = min(peak FLOP/s, intensity × bandwidth); the ridge point (compute for the 3060: 12.7 TFLOP/s

@@ -34,7 +34,7 @@ export default function Ch0104MemoryHierarchy() {
       barStroke: cat2,
       barTextFill: bg,
       title: 'L2 cache',
-      lines: ['3 MB (RTX 3060) · 50 MB (H100 SXM)'],
+      lines: ['2.25 MiB (RTX 3060, as its driver reports) · 50 MB (H100 SXM)'],
     },
     {
       y: 176,
@@ -196,7 +196,7 @@ export default function Ch0104MemoryHierarchy() {
 
       {/* Source note */}
       <text x="20" y="380" fontSize="11.5" fill={quiet}>
-        RTX 3060 / H100 SXM figures: NVIDIA specifications; M1: Apple
+        RTX 3060: NVIDIA specifications and its driver; H100 SXM: NVIDIA specifications; M1: Apple
       </text>
     </svg>
   );
