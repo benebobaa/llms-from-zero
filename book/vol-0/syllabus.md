@@ -8,8 +8,8 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | --- | --- | --- | --- |
 | 1 | 0.1 · From Silicon to a Chat Reply | a notebook that measures your processors | laptop, optional free GPU |
 | 2 | 1.1 · A Single Neuron | a neuron that learns, and three ways to break it | laptop |
-| 3 | 1.2 · Gradients and Backpropagation *(coming)* | a tiny automatic-differentiation engine | laptop |
-| 4 | 1.3 · Layers and PyTorch *(coming)* | a network that solves the pattern one neuron cannot | laptop |
+| 3 | 1.2 · Gradients and Backpropagation | a tiny automatic-differentiation engine | laptop |
+| 4 | 1.3 · Layers and PyTorch | a network that solves the pattern one neuron cannot | laptop |
 | 5 | 2.1 · Tokens *(coming)* | a byte-pair tokenizer; why Indonesian costs more tokens | laptop |
 | 6 | 2.2 · Embeddings *(coming)* | word vectors and a map of their meanings | laptop |
 | 7 | 2.3 · Softmax, Cross-Entropy and Sampling *(coming)* | a next-token predictor with temperature | laptop |

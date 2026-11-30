@@ -14,8 +14,8 @@ Every large language model is a very big neural network, trained by one algorith
 | Chapter | The question it answers | Lab |
 | --- | --- | --- |
 | **1.1 · A Single Neuron** | What is the smallest thing that can learn, and what does "learning" mean? | build, train and break a neuron |
-| 1.2 · Gradients and Backpropagation *(coming)* | How do we get the slope for millions of weights at once? | build a tiny autograd engine |
-| 1.3 · Layers and PyTorch *(coming)* | Why do networks need layers, and what does PyTorch automate? | a network that solves the XOR playground |
+| **1.2 · Gradients and Backpropagation** | How do we get the slope for millions of weights at once? | build a tiny autograd engine |
+| **1.3 · Layers and PyTorch** | Why do networks need layers, and what does PyTorch automate? | a network that solves the XOR playground |
 
 ## Prerequisites
 
