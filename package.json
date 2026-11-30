@@ -5,7 +5,8 @@
   "description": "Build the LLMs from Zero book into static HTML pages",
   "scripts": {
     "build": "node build/build.mjs",
-    "build:site": "node build/build.mjs --out ../jobseeker/personal-page/llms-from-zero"
+    "build:site": "node build/build.mjs --out ../jobseeker/personal-page/llms-from-zero",
+    "build:drafts": "node build/build.mjs --drafts"
   },
   "license": "MIT",
   "devDependencies": {

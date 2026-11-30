@@ -25,7 +25,8 @@ const args = process.argv.slice(2);
 const book0 = JSON.parse(await readFile(path.join(ROOT, 'book/book.json'), 'utf8'));
 const SLUG = book0.slug; // site path and repo name, e.g. llms-from-zero
 const OUT = path.resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(ROOT, `dist/${SLUG}`));
-const STANDALONE = !args.includes('--out'); // dist build also gets a copy of the site stylesheet for preview
+const STANDALONE = !args.includes('--out');
+const DRAFTS = args.includes('--drafts'); // include tabs marked "draft": true (local preview only) // dist build also gets a copy of the site stylesheet for preview
 const REPO = `https://github.com/benebobaa/${SLUG}`;
 const REPO_PATH = new URL(REPO).pathname.replace(/^\/|\/$/g, ''); // e.g. benebobaa/llms-from-zero
 const SITE = 'https://benelabs.tech';
@@ -270,7 +271,7 @@ for (const vol of published) {
   if (existsSync(path.join(volDir, 'images'))) await cp(path.join(volDir, 'images'), path.join(outDir, 'images'), { recursive: true });
 
   const isGuide = vol.kind === 'guide';
-  const tabs = meta.tabs;
+  const tabs = meta.tabs.filter((t) => DRAFTS || !t.draft); // "draft": true tabs only in --drafts previews
   const bySlug = new Map(tabs.map((t) => [t.slug, t]));
   const fileOf = (t) => (t.kind === 'overview' ? 'index.html' : `${t.slug}.html`);
   const volLabel = isGuide ? vol.title : `Vol ${vol.number} · ${vol.title}`;
