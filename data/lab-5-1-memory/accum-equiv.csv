@@ -1,0 +1,3 @@
+machine,precision,eff_batch,accum_steps,loss_big,loss_accum,max_abs_diff,max_grad,rel_diff
+NVIDIA GeForce RTX 3060,fp32,16,4,9.11021,9.110211,9.499e-08,7.540e-02,1.260e-06
+NVIDIA GeForce RTX 3060,bf16,16,4,9.110168,9.110168,7.706e-04,7.520e-02,1.025e-02

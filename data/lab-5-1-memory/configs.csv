@@ -1,0 +1,7 @@
+machine,config,eff_batch,micro_batch,accum_steps,seq_len,precision,checkpointing,params,static_mb,peak_alloc_mb,peak_reserved_mb,activations_mb,ms_per_step,tokens_per_s
+NVIDIA GeForce RTX 3060,fp32,16,16,1,512,fp32,False,29676544,488.59,3622.64,3718.25,3134.06,290.24,28224.8
+NVIDIA GeForce RTX 3060,fp32 + ckpt,16,16,1,512,fp32,True,29676544,481.25,1600.98,1832.91,1119.73,348.83,23484.3
+NVIDIA GeForce RTX 3060,bf16,16,16,1,512,bf16,False,29676544,491.73,2472.36,2598.37,1980.62,107.19,76428.5
+NVIDIA GeForce RTX 3060,bf16 + accum (4x4),16,4,4,512,bf16,False,29676544,485.44,1058.78,1088.42,573.34,123.46,66351.9
+NVIDIA GeForce RTX 3060,bf16 + ckpt,16,16,1,512,bf16,True,29676544,481.25,1331.5,1526.73,850.25,127.68,64159.1
+NVIDIA GeForce RTX 3060,bf16 + accum + ckpt,16,4,4,512,bf16,True,29676544,483.87,734.5,855.64,250.63,147.48,55545.1
