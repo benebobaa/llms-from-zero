@@ -7,3 +7,5 @@ __pycache__/
 .agy-worker/
 drafts/
 .work/
+notebooks/*.txt
+notebooks/*.bin
