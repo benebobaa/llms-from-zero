@@ -1,0 +1,6 @@
+layer,where,lens_loss,top1_equals_true_next,top1_equals_final_top1,top1_equals_input_token,mean_rank_of_true_next,tokens
+0,embedding,33.1843,0.0,0.0,0.9022,8485.1,65536
+1,after block 1,6.7927,0.1236,0.1516,0.0647,2278.7,65536
+2,after block 2,6.3902,0.2249,0.2899,0.0133,2296.2,65536
+3,after block 3,4.4889,0.3558,0.4851,0.0022,1173.6,65536
+4,after block 4,2.0392,0.5271,1.0,0.0,37.6,65536
