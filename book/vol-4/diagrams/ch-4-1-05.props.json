@@ -1,0 +1,241 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-4-1-roofline/specs.csv"
+  ],
+  "specGBs": 360.0,
+  "bestGBs": 336.2,
+  "bestLabel": "add, 3 GiB",
+  "bestPct": 93.4,
+  "l2Bytes": 2359296,
+  "floorUs": 3.76,
+  "floorSpan": 32,
+  "floorBytes": 32768,
+  "peakCopy": {
+    "bytes": 2097152,
+    "elements": 262144,
+    "ms": 0.00368,
+    "gbs": 570.5
+  },
+  "series": [
+    {
+      "id": "copy",
+      "label": "copy",
+      "tensors": 2,
+      "points": [
+        {
+          "bytes": 32768,
+          "elements": 4096,
+          "ms": 0.00376,
+          "gbs": 8.7
+        },
+        {
+          "bytes": 65536,
+          "elements": 8192,
+          "ms": 0.00383,
+          "gbs": 17.1
+        },
+        {
+          "bytes": 131072,
+          "elements": 16384,
+          "ms": 0.00378,
+          "gbs": 34.7
+        },
+        {
+          "bytes": 262144,
+          "elements": 32768,
+          "ms": 0.00376,
+          "gbs": 69.7
+        },
+        {
+          "bytes": 524288,
+          "elements": 65536,
+          "ms": 0.00378,
+          "gbs": 138.9
+        },
+        {
+          "bytes": 1048576,
+          "elements": 131072,
+          "ms": 0.00375,
+          "gbs": 279.4
+        },
+        {
+          "bytes": 2097152,
+          "elements": 262144,
+          "ms": 0.00368,
+          "gbs": 570.5
+        },
+        {
+          "bytes": 4194304,
+          "elements": 524288,
+          "ms": 0.01445,
+          "gbs": 290.3
+        },
+        {
+          "bytes": 8388608,
+          "elements": 1048576,
+          "ms": 0.0271,
+          "gbs": 309.6
+        },
+        {
+          "bytes": 16777216,
+          "elements": 2097152,
+          "ms": 0.05222,
+          "gbs": 321.3
+        },
+        {
+          "bytes": 33554432,
+          "elements": 4194304,
+          "ms": 0.10262,
+          "gbs": 327.0
+        },
+        {
+          "bytes": 67108864,
+          "elements": 8388608,
+          "ms": 0.20333,
+          "gbs": 330.0
+        },
+        {
+          "bytes": 134217728,
+          "elements": 16777216,
+          "ms": 0.40458,
+          "gbs": 331.7
+        },
+        {
+          "bytes": 268435456,
+          "elements": 33554432,
+          "ms": 0.80738,
+          "gbs": 332.5
+        },
+        {
+          "bytes": 536870912,
+          "elements": 67108864,
+          "ms": 1.61242,
+          "gbs": 333.0
+        },
+        {
+          "bytes": 1073741824,
+          "elements": 134217728,
+          "ms": 3.22509,
+          "gbs": 332.9
+        },
+        {
+          "bytes": 2147483648,
+          "elements": 268435456,
+          "ms": 6.44666,
+          "gbs": 333.1
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "label": "add",
+      "tensors": 3,
+      "points": [
+        {
+          "bytes": 49152,
+          "elements": 4096,
+          "ms": 0.00368,
+          "gbs": 13.3
+        },
+        {
+          "bytes": 98304,
+          "elements": 8192,
+          "ms": 0.00365,
+          "gbs": 26.9
+        },
+        {
+          "bytes": 196608,
+          "elements": 16384,
+          "ms": 0.00362,
+          "gbs": 54.3
+        },
+        {
+          "bytes": 393216,
+          "elements": 32768,
+          "ms": 0.00363,
+          "gbs": 108.2
+        },
+        {
+          "bytes": 786432,
+          "elements": 65536,
+          "ms": 0.00361,
+          "gbs": 218.0
+        },
+        {
+          "bytes": 1572864,
+          "elements": 131072,
+          "ms": 0.00362,
+          "gbs": 434.9
+        },
+        {
+          "bytes": 3145728,
+          "elements": 262144,
+          "ms": 0.00972,
+          "gbs": 323.6
+        },
+        {
+          "bytes": 6291456,
+          "elements": 524288,
+          "ms": 0.02071,
+          "gbs": 303.8
+        },
+        {
+          "bytes": 12582912,
+          "elements": 1048576,
+          "ms": 0.03946,
+          "gbs": 318.9
+        },
+        {
+          "bytes": 25165824,
+          "elements": 2097152,
+          "ms": 0.07692,
+          "gbs": 327.1
+        },
+        {
+          "bytes": 50331648,
+          "elements": 4194304,
+          "ms": 0.1518,
+          "gbs": 331.6
+        },
+        {
+          "bytes": 100663296,
+          "elements": 8388608,
+          "ms": 0.30144,
+          "gbs": 333.9
+        },
+        {
+          "bytes": 201326592,
+          "elements": 16777216,
+          "ms": 0.60075,
+          "gbs": 335.1
+        },
+        {
+          "bytes": 402653184,
+          "elements": 33554432,
+          "ms": 1.19931,
+          "gbs": 335.7
+        },
+        {
+          "bytes": 805306368,
+          "elements": 67108864,
+          "ms": 2.39649,
+          "gbs": 336.0
+        },
+        {
+          "bytes": 1610612736,
+          "elements": 134217728,
+          "ms": 4.79041,
+          "gbs": 336.2
+        },
+        {
+          "bytes": 3221225472,
+          "elements": 268435456,
+          "ms": 9.58099,
+          "gbs": 336.2
+        }
+      ]
+    }
+  ]
+}

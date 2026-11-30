@@ -70,7 +70,7 @@ Right panel, measured on 2^26 floats from `fusion.csv`: bars "three kernels 4.84
 
 ## ch-4-1-09 · CHART: weights times a batch
 Reads `skinny.csv`. x: batch b (1, 2, 4 ... 512, log), left y: time per multiply in ms (0 to 3) for float16 (solid) and float32 (dashed); a second line (right axis or small panel) GFLOP/s.
-Annotations from the data: float16 "0.3975 ms at b = 1: 337.7 GB/s, 338 GFLOP/s"; "0.4589 ms at b = 64 (15 % more for 64 x the work)"; vertical dashed line at b ≈ 80 "float16 ridge 80.3 FLOP/byte";
+Annotations from the data: float16 "0.3975 ms at b = 1: 337.8 GB/s, 338 GFLOP/s"; "0.4589 ms at b = 64 (15 % more for 64 x the work)"; vertical dashed line at b ≈ 80 "float16 ridge 80.3 FLOP/byte";
 "0.7358 ms at b = 128", "2.867 ms at b = 512". Caption note: "8,192 x 8,192 weights (128 MiB in float16); one read of the weights serves b vectors".
 
 ## lab-4-1-01 · What you will build

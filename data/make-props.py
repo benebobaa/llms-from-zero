@@ -455,6 +455,318 @@ def build_lab_2_2_01() -> Path:
     return out
 
 
+
+# ---------------------------------------------------------------------------------------------
+# Vol 4: Ch 4.1 and Lab 4.1 (RTX 3060, data/lab-4-1-roofline/*.csv). Nothing measured is typed in the
+# JSX; the numbers below are read from the CSVs or computed from them.
+# ---------------------------------------------------------------------------------------------
+LAB41 = "lab-4-1-roofline"
+VOL4_DIAGRAMS = BOOK_DIR / "vol-4/diagrams"
+
+
+def lab41_specs() -> dict[str, float]:
+    return {r["key"]: r["value"] for r in read_csv(f"{LAB41}/specs.csv")}
+
+
+def lab41_facts() -> dict:
+    """Every number the Ch 4.1 diagrams quote, read from the Lab 4.1 CSVs (and Lab 0.1 for the CPU)."""
+    sp = lab41_specs()
+    bw = read_csv(f"{LAB41}/bandwidth.csv")
+    mm = read_csv(f"{LAB41}/matmul.csv")
+    launch = {r["what"]: float(r["us"]) for r in read_csv(f"{LAB41}/launch.csv")}
+    sms = int(sp["sms"])
+    lanes_sm = int(sp["fp32_lanes_per_sm"])
+    thr_sm = int(sp["max_threads_per_sm"])
+    warp = int(sp["warp_size"])
+    regs = int(sp["registers_per_sm"])
+    l2 = int(sp["l2_bytes"])
+    peak32 = float(sp["peak_fp32_gflops"])
+    bw_spec = float(sp["bandwidth_spec_gbs"])
+    clock = float(sp["boost_clock_ghz"])
+    best_bw = max(float(r["gbs"]) for r in bw if int(r["bytes_moved"]) > 8 * l2)
+    best_row = max((r for r in bw if int(r["bytes_moved"]) > 8 * l2), key=lambda r: (float(r["gbs"]), int(r["bytes_moved"])))
+    best32 = max(float(r["gflops"]) for r in mm if r["dtype"] == "float32")
+    best16 = max(float(r["gflops"]) for r in mm if r["dtype"] == "float16")
+    mm4096 = {r["dtype"]: float(r["gflops"]) for r in mm if r["n"] == "4096"}
+    copy_2mib = next(r for r in bw if r["op"] == "copy" and int(r["bytes_moved"]) == 2 * 1024 * 1024)
+    copy_first = next(r for r in bw if r["op"] == "copy")
+    cpu = next(r for r in read_csv("lab-0-1/rtx3060-vm.csv") if r["device"] == "cpu" and r["dtype"] == "float32" and r["n"] == "4096")
+    gpu = next(r for r in read_csv("lab-0-1/rtx3060-vm.csv") if r["device"] == "cuda" and r["dtype"] == "float32" and r["n"] == "4096")
+    fus = read_csv(f"{LAB41}/fusion.csv")
+    chain = {r["variant"]: r for r in fus if r["op"] == "chain_mul_add_gelu" and r["n_elements"] == "67108864"}
+    n_points = len(read_csv(f"{LAB41}/roofline-points.csv"))
+    return {
+        "sms": sms,
+        "lanesPerSm": lanes_sm,
+        "lanes": sms * lanes_sm,
+        "warp": warp,
+        "subpartitions": lanes_sm // warp,
+        "threadsPerSm": thr_sm,
+        "warpsPerSm": thr_sm // warp,
+        "chipThreads": sms * thr_sm,
+        "registersPerSm": regs,
+        "registersKB": regs * 4 // 1024,
+        "sharedPerSmBytes": int(sp["shared_mem_per_sm_bytes"]),
+        "l1SharedKB": 128,  # Ampere design figure quoted in Ch 4.1 part 3 (the driver reports only the 100 KB)
+        "l2Bytes": l2,
+        "l2MiB": l2 / 1048576,
+        "vramGB": round(int(sp["vram_bytes"]) / 1e9),
+        "busBits": int(sp["memory_bus_bits"]),
+        "boostClockGHz": clock,
+        "bandwidthSpecGBs": bw_spec,
+        "peakFp32GFlops": peak32,
+        "peakFp32TFlops": round(peak32 / 1000, 1),
+        "ridgeSpec": round(peak32 / bw_spec, 1),
+        "bestBandwidthGBs": best_bw,
+        "bestBandwidthLabel": f"{best_row['op']}, {int(best_row['bytes_moved']) / 1073741824:g} GiB",
+        "bestBandwidthPct": round(100 * best_bw / bw_spec, 1),
+        "bestFp32GFlops": best32,
+        "bestFp16GFlops": best16,
+        "ridgeMeasuredFp32": round(best32 / best_bw, 1),
+        "ridgeMeasuredFp16": round(best16 / best_bw, 1),
+        # shared memory: 128 bytes per clock per SM x SMs x clock (GHz) = GB/s, a theoretical figure
+        "sharedTheoreticalTBs": round(128 * sms * clock / 1000, 1),
+        "l2CopyGBs": float(copy_2mib["gbs"]),
+        "launchBackToBackUs": launch["back_to_back_per_op"],
+        "launchFloorUs": round(float(copy_first["ms"]) * 1000, 2),
+        "cpuGflops": float(cpu["gflops"]),
+        "gpuGflops": float(gpu["gflops"]),
+        "mm4096Fp32": mm4096["float32"],
+        "mm4096Fp16": mm4096["float16"],
+        "fusionSpeedup": round(float(chain["unfused"]["ms"]) / float(chain["fused (torch.compile)"]["ms"]), 2),
+        "rooflinePoints": n_points,
+    }
+
+
+def lab41_source_note() -> list[str]:
+    return [
+        f"data/{LAB41}/specs.csv",
+        f"data/{LAB41}/bandwidth.csv",
+        f"data/{LAB41}/matmul.csv",
+        f"data/{LAB41}/launch.csv",
+        f"data/{LAB41}/fusion.csv",
+        f"data/{LAB41}/roofline-points.csv",
+        "data/lab-0-1/rtx3060-vm.csv",
+    ]
+
+
+def write_vol4(name: str, payload: dict, sources: list[str]) -> Path:
+    out = VOL4_DIAGRAMS / f"{name}.props.json"
+    write_json(out, {"_generated_by": "data/make-props.py", "_sources": sources, **payload})
+    return out
+
+
+def build_vol4_facts_diagrams() -> list[Path]:
+    """Diagrams that quote the spec sheet and a few headline measurements: one shared fact block."""
+    facts = lab41_facts()
+    src = lab41_source_note()
+    return [write_vol4(n, {"facts": facts}, src) for n in ("ch-4-1-01", "ch-4-1-02", "ch-4-1-03", "ch-4-1-04")]
+
+
+def build_ch_4_1_05() -> Path:
+    """Achieved bandwidth against bytes moved, copy and add (Lab 4.1)."""
+    rows = read_csv(f"{LAB41}/bandwidth.csv")
+    facts = lab41_facts()
+
+    def series(op: str) -> list[dict]:
+        pts = [
+            {"bytes": int(r["bytes_moved"]), "elements": int(r["n_elements"]), "ms": float(r["ms"]), "gbs": float(r["gbs"])}
+            for r in rows if r["op"] == op
+        ]
+        return sorted(pts, key=lambda p: p["bytes"])
+
+    copy, add = series("copy"), series("add")
+    # launch floor: the smallest copy's time, and how many times more bytes still take about that time
+    floor_ms = copy[0]["ms"]
+    same = [p for p in copy if abs(p["ms"] - floor_ms) <= floor_ms * 0.01]
+    floor_span = same[-1]["bytes"] // copy[0]["bytes"]
+    assert floor_span == 32, floor_span  # the chapter's "32 times bigger"
+    peak_copy = max(copy, key=lambda p: p["gbs"])
+    return write_vol4("ch-4-1-05", {
+        "specGBs": facts["bandwidthSpecGBs"],
+        "bestGBs": facts["bestBandwidthGBs"],
+        "bestLabel": facts["bestBandwidthLabel"],
+        "bestPct": facts["bestBandwidthPct"],
+        "l2Bytes": facts["l2Bytes"],
+        "floorUs": round(floor_ms * 1000, 2),
+        "floorSpan": floor_span,
+        "floorBytes": copy[0]["bytes"],
+        "peakCopy": peak_copy,
+        "series": [
+            {"id": "copy", "label": "copy", "tensors": 2, "points": copy},
+            {"id": "add", "label": "add", "tensors": 3, "points": add},
+        ],
+    }, [f"data/{LAB41}/bandwidth.csv", f"data/{LAB41}/specs.csv"])
+
+
+def build_ch_4_1_06() -> Path:
+    """Worked intensities: the ridge and the float32 matmul sizes (Lab 4.1)."""
+    facts = lab41_facts()
+    mm = [r for r in read_csv(f"{LAB41}/matmul.csv") if r["dtype"] == "float32"]
+    sizes = [int(r["n"]) for r in mm]
+    return write_vol4("ch-4-1-06", {
+        "peakGFlops": facts["peakFp32GFlops"],
+        "bandwidthGBs": facts["bandwidthSpecGBs"],
+        "ridge": facts["ridgeSpec"],
+        "matmulSizes": [n for n in sizes if n in (64, 128, 256, 1024, 4096)],
+    }, [f"data/{LAB41}/specs.csv", f"data/{LAB41}/matmul.csv"])
+
+
+def build_ch_4_1_07() -> Path:
+    """The measured roofline: every point, the roofs and the ridges (Lab 4.1)."""
+    facts = lab41_facts()
+    pts = []
+    for r in read_csv(f"{LAB41}/roofline-points.csv"):
+        pts.append({
+            "group": r["group"],
+            "label": r["label"],
+            "dtype": r["dtype"],
+            "intensity": float(r["flop_per_byte"]),
+            "gflops": float(r["gflops"]),
+            "roofGflops": float(r["roof_gflops"]),
+            "pctOfRoof": float(r["pct_of_roof"]),
+        })
+    return write_vol4("ch-4-1-07", {
+        "specPeakGFlops": facts["peakFp32GFlops"],
+        "specBandwidthGBs": facts["bandwidthSpecGBs"],
+        "specRidge": facts["ridgeSpec"],
+        "bandwidthGBs": facts["bestBandwidthGBs"],
+        "bestFp32GFlops": facts["bestFp32GFlops"],
+        "bestFp16GFlops": facts["bestFp16GFlops"],
+        "ridgeMeasuredFp32": facts["ridgeMeasuredFp32"],
+        "ridgeMeasuredFp16": facts["ridgeMeasuredFp16"],
+        "points": pts,
+    }, [f"data/{LAB41}/roofline-points.csv", f"data/{LAB41}/specs.csv", f"data/{LAB41}/matmul.csv", f"data/{LAB41}/bandwidth.csv"])
+
+
+def build_ch_4_1_08() -> Path:
+    """Fusion before and after: the 2^26 chain, the small-size loss and the softmax strip (Lab 4.1)."""
+    rows = read_csv(f"{LAB41}/fusion.csv")
+
+    def pick(op: str, variant: str, n: int) -> dict:
+        r = next(r for r in rows if r["op"].startswith(op) and r["variant"] == variant and int(r["n_elements"]) == n)
+        return {
+            "variant": r["variant"],
+            "n": int(r["n_elements"]),
+            "idealBytes": int(r["ideal_bytes_per_element"]),
+            "ms": float(r["ms"]),
+            "gbs": float(r["gbs"]),
+        }
+
+    big, small = 67108864, 65536
+    softmax = [
+        pick("softmax", "5 separate ops", 16777216),
+        pick("softmax", "5 ops, torch.compile", 16777216),
+        pick("softmax", "torch.softmax (one kernel)", 16777216),
+    ]
+    return write_vol4("ch-4-1-08", {
+        "big": {"unfused": pick("chain", "unfused", big), "fused": pick("chain", "fused (torch.compile)", big)},
+        "small": {"unfused": pick("chain", "unfused", small), "fused": pick("chain", "fused (torch.compile)", small)},
+        "softmax": softmax,
+    }, [f"data/{LAB41}/fusion.csv"])
+
+
+def build_ch_4_1_09() -> Path:
+    """Time and GFLOP/s of weights x a batch of b vectors, float16 and float32 (Lab 4.1)."""
+    rows = read_csv(f"{LAB41}/skinny.csv")
+    facts = lab41_facts()
+
+    def series(dtype: str) -> list[dict]:
+        pts = [
+            {"b": int(r["batch"]), "ms": float(r["ms"]), "gflops": float(r["gflops"]),
+             "intensity": float(r["flop_per_byte"]), "gbs": float(r["gbs_ideal"])}
+            for r in rows if r["dtype"] == dtype
+        ]
+        return sorted(pts, key=lambda p: p["b"])
+
+    f16 = series("float16")
+    # batch at which the float16 intensity (about b FLOP/byte) reaches the measured ridge: log-log interpolation
+    ridge = facts["ridgeMeasuredFp16"]
+    below = [p for p in f16 if p["intensity"] <= ridge][-1]
+    above = [p for p in f16 if p["intensity"] > ridge][0]
+    t = (math.log(ridge) - math.log(below["intensity"])) / (math.log(above["intensity"]) - math.log(below["intensity"]))
+    b_ridge = math.exp(math.log(below["b"]) + t * (math.log(above["b"]) - math.log(below["b"])))
+    n = int(rows[0]["n"])
+    bytes_f16 = n * n * 2
+    return write_vol4("ch-4-1-09", {
+        "n": n,
+        "weightsMiB": bytes_f16 // 1048576,
+        "ridgeFp16": ridge,
+        "ridgeBatch": round(b_ridge, 1),
+        "ridgeBatchRounded": int(round(b_ridge, -1)),
+        "series": [
+            {"id": "float16", "label": "float16", "points": f16},
+            {"id": "float32", "label": "float32", "points": series("float32")},
+        ],
+    }, [f"data/{LAB41}/skinny.csv", f"data/{LAB41}/specs.csv", f"data/{LAB41}/matmul.csv", f"data/{LAB41}/bandwidth.csv"])
+
+
+def lab41_playgrounds() -> dict:
+    """Playground figures that the lab prints but does not save as CSV: quoted from book/vol-4/ch-4-1.md."""
+    return {
+        "expTanhErfMs": 1.614,
+        "firstCallMs": 154,
+        "secondCallMs": 0.107,
+        "source": "book/vol-4/ch-4-1.md, 'In production' (printed by the Lab 4.1 failure playgrounds 7b and 7c; not saved as CSV)",
+    }
+
+
+def build_roofline_explorer() -> Path:
+    """Roofline explorer: presets (measured from the CSVs, spec from the named sources) and quick-set intensities."""
+    facts = lab41_facts()
+    mm = {(r["dtype"], r["n"]): r for r in read_csv(f"{LAB41}/matmul.csv")}
+    skinny = {(r["dtype"], r["batch"]): r for r in read_csv(f"{LAB41}/skinny.csv")}
+    bw = facts["bestBandwidthGBs"]
+    presets = [
+        {"id": "rtx3060-fp32-spec", "label": "RTX 3060 fp32, spec", "precision": "float32", "P": facts["peakFp32GFlops"],
+         "B": facts["bandwidthSpecGBs"], "kind": "computed from the driver",
+         "source": "specs.csv, Lab 4.1: 28 SMs x 128 lanes x 2 FLOP x 1.777 GHz; bus 192 bit x 15 GT/s. Computed from the driver's numbers, not a measurement."},
+        {"id": "rtx3060-fp32-measured", "label": "RTX 3060 fp32, measured", "precision": "float32", "P": facts["bestFp32GFlops"],
+         "B": bw, "kind": "measured",
+         "source": "matmul.csv (n = 8,192) and bandwidth.csv (add, 3 GiB), Lab 4.1: measured on the RTX 3060."},
+        {"id": "rtx3060-fp16-measured", "label": "RTX 3060 fp16, measured", "precision": "float16", "P": facts["bestFp16GFlops"],
+         "B": bw, "kind": "measured",
+         "source": "matmul.csv (n = 8,192, tensor cores) and bandwidth.csv, Lab 4.1: measured on the RTX 3060."},
+        {"id": "t4-fp32-spec", "label": "T4 fp32, spec", "precision": "float32", "P": 8100.0, "B": 320.0, "kind": "spec, not measured",
+         "source": "NVIDIA T4 datasheet (nvidia.com/en-us/data-center/tesla-t4): FP32 8.1 TFLOPS, 320+ GB/s. Spec, not measured: not run here."},
+        {"id": "t4-fp16-spec", "label": "T4 fp16, spec", "precision": "float16", "P": 65000.0, "B": 320.0, "kind": "spec, not measured",
+         "source": "NVIDIA T4 datasheet, same page: 65 FP16 TFLOPS (mixed precision), 320+ GB/s. Spec, not measured: not run here."},
+        {"id": "h100-fp32-spec", "label": "H100 SXM fp32, spec", "precision": "float32", "P": 67000.0, "B": 3350.0, "kind": "spec, not measured",
+         "source": "NVIDIA H100 page (nvidia.com/en-us/data-center/h100): FP32 67 teraFLOPS, 3.35 TB/s. Spec, not measured: not run here."},
+        {"id": "h100-fp16-spec", "label": "H100 SXM fp16 tensor, spec (dense)", "precision": "float16", "P": 989500.0, "B": 3350.0, "kind": "spec, not measured; dense value derived",
+         "source": "NVIDIA H100 page: 1,979 TFLOPS with sparsity; the dense figure used here is half of it, 989.5 TFLOPS (derived: this is not a number printed on the page). 3.35 TB/s. Spec, not measured: not run here."},
+    ]
+    quick = [
+        {"id": "vector-add", "label": "vector add", "I": 1 / 12, "note": "1 FLOP / 12 bytes"},
+        {"id": "gelu-fused", "label": "gelu chain fused", "I": 10 / 8, "note": "10 FLOP / 8 bytes"},
+        {"id": "softmax-fused", "label": "softmax fused", "I": 5 / 8, "note": "5 FLOP / 8 bytes"},
+        {"id": "decode-b1", "label": "decode, batch 1, float16", "I": float(skinny[("float16", "1")]["flop_per_byte"]), "note": "weights x one vector, skinny.csv"},
+        {"id": "matmul-4096", "label": "matmul n = 4096 float32", "I": float(mm[("float32", "4096")]["flop_per_byte"]), "note": "2n^3 / 12n^2, matmul.csv"},
+    ]
+    out = BOOK_DIR / "vol-4/explorers/roofline.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [f"data/{LAB41}/specs.csv", f"data/{LAB41}/matmul.csv", f"data/{LAB41}/bandwidth.csv", f"data/{LAB41}/skinny.csv"],
+        "initialPreset": "rtx3060-fp32-measured",
+        "initialIntensity": quick[0]["I"],
+        "presets": presets,
+        "quick": quick,
+    })
+    return out
+
+
+def build_lab_4_1_01_extra() -> Path:
+    """Lab 4.1 'what you will build': facts plus the playground figures quoted in the chapter."""
+    out = VOL4_DIAGRAMS / "lab-4-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": lab41_source_note() + ["book/vol-4/ch-4-1.md (playground figures only)"],
+        "facts": lab41_facts(),
+        "playgrounds": lab41_playgrounds(),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -471,6 +783,14 @@ def main() -> None:
         build_ch_2_2_07(),
         build_ch_2_2_08(),
         build_lab_2_2_01(),
+    ] + build_vol4_facts_diagrams() + [
+        build_lab_4_1_01_extra(),
+        build_ch_4_1_05(),
+        build_ch_4_1_06(),
+        build_ch_4_1_07(),
+        build_ch_4_1_08(),
+        build_ch_4_1_09(),
+        build_roofline_explorer(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

@@ -1,0 +1,108 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-1-roofline/specs.csv",
+    "data/lab-4-1-roofline/matmul.csv",
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-4-1-roofline/skinny.csv"
+  ],
+  "initialPreset": "rtx3060-fp32-measured",
+  "initialIntensity": 0.08333333333333333,
+  "presets": [
+    {
+      "id": "rtx3060-fp32-spec",
+      "label": "RTX 3060 fp32, spec",
+      "precision": "float32",
+      "P": 12737.5,
+      "B": 360.0,
+      "kind": "computed from the driver",
+      "source": "specs.csv, Lab 4.1: 28 SMs x 128 lanes x 2 FLOP x 1.777 GHz; bus 192 bit x 15 GT/s. Computed from the driver's numbers, not a measurement."
+    },
+    {
+      "id": "rtx3060-fp32-measured",
+      "label": "RTX 3060 fp32, measured",
+      "precision": "float32",
+      "P": 9477.7,
+      "B": 336.2,
+      "kind": "measured",
+      "source": "matmul.csv (n = 8,192) and bandwidth.csv (add, 3 GiB), Lab 4.1: measured on the RTX 3060."
+    },
+    {
+      "id": "rtx3060-fp16-measured",
+      "label": "RTX 3060 fp16, measured",
+      "precision": "float16",
+      "P": 26992.7,
+      "B": 336.2,
+      "kind": "measured",
+      "source": "matmul.csv (n = 8,192, tensor cores) and bandwidth.csv, Lab 4.1: measured on the RTX 3060."
+    },
+    {
+      "id": "t4-fp32-spec",
+      "label": "T4 fp32, spec",
+      "precision": "float32",
+      "P": 8100.0,
+      "B": 320.0,
+      "kind": "spec, not measured",
+      "source": "NVIDIA T4 datasheet (nvidia.com/en-us/data-center/tesla-t4): FP32 8.1 TFLOPS, 320+ GB/s. Spec, not measured: not run here."
+    },
+    {
+      "id": "t4-fp16-spec",
+      "label": "T4 fp16, spec",
+      "precision": "float16",
+      "P": 65000.0,
+      "B": 320.0,
+      "kind": "spec, not measured",
+      "source": "NVIDIA T4 datasheet, same page: 65 FP16 TFLOPS (mixed precision), 320+ GB/s. Spec, not measured: not run here."
+    },
+    {
+      "id": "h100-fp32-spec",
+      "label": "H100 SXM fp32, spec",
+      "precision": "float32",
+      "P": 67000.0,
+      "B": 3350.0,
+      "kind": "spec, not measured",
+      "source": "NVIDIA H100 page (nvidia.com/en-us/data-center/h100): FP32 67 teraFLOPS, 3.35 TB/s. Spec, not measured: not run here."
+    },
+    {
+      "id": "h100-fp16-spec",
+      "label": "H100 SXM fp16 tensor, spec (dense)",
+      "precision": "float16",
+      "P": 989500.0,
+      "B": 3350.0,
+      "kind": "spec, not measured; dense value derived",
+      "source": "NVIDIA H100 page: 1,979 TFLOPS with sparsity; the dense figure used here is half of it, 989.5 TFLOPS (derived: this is not a number printed on the page). 3.35 TB/s. Spec, not measured: not run here."
+    }
+  ],
+  "quick": [
+    {
+      "id": "vector-add",
+      "label": "vector add",
+      "I": 0.08333333333333333,
+      "note": "1 FLOP / 12 bytes"
+    },
+    {
+      "id": "gelu-fused",
+      "label": "gelu chain fused",
+      "I": 1.25,
+      "note": "10 FLOP / 8 bytes"
+    },
+    {
+      "id": "softmax-fused",
+      "label": "softmax fused",
+      "I": 0.625,
+      "note": "5 FLOP / 8 bytes"
+    },
+    {
+      "id": "decode-b1",
+      "label": "decode, batch 1, float16",
+      "I": 1.0,
+      "note": "weights x one vector, skinny.csv"
+    },
+    {
+      "id": "matmul-4096",
+      "label": "matmul n = 4096 float32",
+      "I": 682.67,
+      "note": "2n^3 / 12n^2, matmul.csv"
+    }
+  ]
+}

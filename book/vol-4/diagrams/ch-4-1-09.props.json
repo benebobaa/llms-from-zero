@@ -1,0 +1,168 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-1-roofline/skinny.csv",
+    "data/lab-4-1-roofline/specs.csv",
+    "data/lab-4-1-roofline/matmul.csv",
+    "data/lab-4-1-roofline/bandwidth.csv"
+  ],
+  "n": 8192,
+  "weightsMiB": 128,
+  "ridgeFp16": 80.3,
+  "ridgeBatch": 82.0,
+  "ridgeBatchRounded": 80,
+  "series": [
+    {
+      "id": "float16",
+      "label": "float16",
+      "points": [
+        {
+          "b": 1,
+          "ms": 0.39747,
+          "gflops": 337.7,
+          "intensity": 1.0,
+          "gbs": 337.8
+        },
+        {
+          "b": 2,
+          "ms": 0.40672,
+          "gflops": 660.0,
+          "intensity": 2.0,
+          "gbs": 330.2
+        },
+        {
+          "b": 4,
+          "ms": 0.40741,
+          "gflops": 1317.8,
+          "intensity": 4.0,
+          "gbs": 329.8
+        },
+        {
+          "b": 8,
+          "ms": 0.43367,
+          "gflops": 2476.0,
+          "intensity": 7.98,
+          "gbs": 310.1
+        },
+        {
+          "b": 16,
+          "ms": 0.43718,
+          "gflops": 4912.2,
+          "intensity": 15.94,
+          "gbs": 308.2
+        },
+        {
+          "b": 32,
+          "ms": 0.44256,
+          "gflops": 9704.9,
+          "intensity": 31.75,
+          "gbs": 305.6
+        },
+        {
+          "b": 64,
+          "ms": 0.45894,
+          "gflops": 18717.0,
+          "intensity": 63.02,
+          "gbs": 297.0
+        },
+        {
+          "b": 128,
+          "ms": 0.73581,
+          "gflops": 23348.4,
+          "intensity": 124.12,
+          "gbs": 188.1
+        },
+        {
+          "b": 256,
+          "ms": 1.43961,
+          "gflops": 23867.4,
+          "intensity": 240.94,
+          "gbs": 99.1
+        },
+        {
+          "b": 512,
+          "ms": 2.86691,
+          "gflops": 23969.9,
+          "intensity": 455.11,
+          "gbs": 52.7
+        }
+      ]
+    },
+    {
+      "id": "float32",
+      "label": "float32",
+      "points": [
+        {
+          "b": 1,
+          "ms": 0.7885,
+          "gflops": 170.2,
+          "intensity": 0.5,
+          "gbs": 340.5
+        },
+        {
+          "b": 2,
+          "ms": 0.9435,
+          "gflops": 284.5,
+          "intensity": 1.0,
+          "gbs": 284.7
+        },
+        {
+          "b": 4,
+          "ms": 0.94696,
+          "gflops": 566.9,
+          "intensity": 2.0,
+          "gbs": 283.7
+        },
+        {
+          "b": 8,
+          "ms": 0.95359,
+          "gflops": 1126.0,
+          "intensity": 3.99,
+          "gbs": 282.0
+        },
+        {
+          "b": 16,
+          "ms": 0.97411,
+          "gflops": 2204.6,
+          "intensity": 7.97,
+          "gbs": 276.6
+        },
+        {
+          "b": 32,
+          "ms": 0.99542,
+          "gflops": 4314.7,
+          "intensity": 15.88,
+          "gbs": 271.8
+        },
+        {
+          "b": 64,
+          "ms": 1.89488,
+          "gflops": 4533.2,
+          "intensity": 31.51,
+          "gbs": 143.9
+        },
+        {
+          "b": 128,
+          "ms": 2.57594,
+          "gflops": 6669.3,
+          "intensity": 62.06,
+          "gbs": 107.5
+        },
+        {
+          "b": 256,
+          "ms": 4.87129,
+          "gflops": 7053.5,
+          "intensity": 120.47,
+          "gbs": 58.5
+        },
+        {
+          "b": 512,
+          "ms": 8.12032,
+          "gflops": 8462.7,
+          "intensity": 227.56,
+          "gbs": 37.2
+        }
+      ]
+    }
+  ]
+}
