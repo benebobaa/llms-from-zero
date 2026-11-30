@@ -1,0 +1,17 @@
+key,value
+machine,NVIDIA GeForce RTX 3060
+compute_capability,8.6
+sms,28
+fp32_lanes_per_sm,128
+boost_clock_ghz,1.777
+memory_bus_bits,192
+memory_clock_mhz,7501.0
+bandwidth_spec_gbs,360.0
+peak_fp32_gflops,12737.5
+l2_bytes,2359296
+shared_mem_per_sm_bytes,102400
+shared_mem_per_block_optin_bytes,101376
+registers_per_sm,65536
+warp_size,32
+max_threads_per_sm,1536
+vram_bytes,12488343552
