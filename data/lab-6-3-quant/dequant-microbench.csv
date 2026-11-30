@@ -1,0 +1,4 @@
+method,stored_bytes,ms,effective_GBps,output_error_pct
+16-bit F.linear,27525120,0.0857,321.3,0.0
+"own 4-bit: unpack to 16-bit, then F.linear",7096320,1.0337,6.9,12.218
+bitsandbytes NF4 fused kernel,7741440,0.0435,178.0,9.362

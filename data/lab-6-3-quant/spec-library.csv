@@ -1,0 +1,2 @@
+path,plain_s,assisted_s,speedup,identical_tokens,new_tokens
+"transformers generate(assistant_model=...), k=4, prompt 0, greedy",3.604,5.282,0.682,True,128

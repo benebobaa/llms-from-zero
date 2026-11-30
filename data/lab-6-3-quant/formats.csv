@@ -1,0 +1,5 @@
+format,model,weight_bytes,footprint_bytes,ppl,peak_bytes_eval,ppl_tokens,eager_ms,same_prefix_as_16bit,graph_ms,graph_same_as_eager,tasks_correct,bytes_read_per_token,ceiling_ms,fp16_load_result,compute_dtype,same_tokenizer_as_1p5b
+16-bit float,Qwen/Qwen2.5-1.5B-Instruct,3087429632,3087429120,10.8836,4642046976,65472,20.502546537725095,96,11.9406286128612,True,12,3087429632,9.183,,,
+8-bit (LLM.int8),Qwen/Qwen2.5-1.5B-Instruct,1784401920,1777233408,10.9616,3339290112,65472,89.64370199992705,26,,,12,1784401920,5.308,,,
+4-bit (NF4),Qwen/Qwen2.5-1.5B-Instruct,1214085120,1122135552,11.8555,2768702464,65472,28.87695346241041,3,7.7519320108475895,True,13,1214085120,3.611,,,
+7B 4-bit (NF4),Qwen/Qwen2.5-7B-Instruct,5853116416,5443300864,8.756,7411308544,65472,30.391363462523035,,22.786990623850432,,14,4763121664,14.168,OutOfMemoryError,float16,True

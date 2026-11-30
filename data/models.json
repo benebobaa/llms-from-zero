@@ -69,7 +69,7 @@
       "gated": false,
       "note": "different family and tokenizer: fine for quantization measurements, not a draft or sibling of the serving model"
     },
-    "decision_for_ch_6_3": "open: the Ch 6.3 writer picks between the 7 B sibling (same family) and SmolLM3-3B (3 B, other family)"
+    "decision_for_ch_6_3": "decided by the Ch 6.3 writer 2026-11-30: use Qwen2.5-7B-Instruct (same family, same tokenizer, Apache-2.0) in 4-bit as the 'bigger model' row of Lab 6.3, as one measured row next to the 1.5B serving model; SmolLM3-3B is not used. Measured on the RTX 3060 12 GB with bitsandbytes NF4: it fits (5,853,116,416 bytes of weights, peak 7.4 GB while scoring 1,024-token windows) and it is worth it: the 16-bit load of the same model raises OutOfMemoryError on the card, and the 4-bit model has a lower perplexity than the 1.5B model in 16 bits on the same text. It is a measurement row, not a replacement for the serving model: every other measurement in Vols 6-7 stays on Qwen2.5-1.5B-Instruct. Numbers: data/lab-6-3-quant/formats.csv"
   },
   "published_configs_for_kv_cache_presets": {
     "qwen2.5-1.5b-instruct": {

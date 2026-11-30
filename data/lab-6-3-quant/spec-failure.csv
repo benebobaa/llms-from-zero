@@ -1,0 +1,2 @@
+draft,k,alpha,tokens_per_round,plain_ms_per_token,spec_ms_per_token,speedup
+"GPT-2 124M, ids clamped to its vocabulary",4,0.0317,1.033,29.253,63.042,0.464

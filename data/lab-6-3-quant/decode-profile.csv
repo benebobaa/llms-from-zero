@@ -1,0 +1,4 @@
+format,kernels,gpu_busy_ms,python_issue_ms,top_kernel,top_kernel_ms,top_kernel_launches
+16-bit float,1169,11.98,28.475,"void gemv2T_kernel_val<int, int, __half, __half, __half, flo",6.132,57
+8-bit (LLM.int8),3917,15.785,126.342,"void gemmSN_kernel_int32<256, 32, 4, 8, 8, 1, true, 1, cubla",6.493,196
+4-bit (NF4),1141,7.952,40.572,"void gemm_4bit_simt<__half, 1>(__half const*, unsigned char ",4.808,196

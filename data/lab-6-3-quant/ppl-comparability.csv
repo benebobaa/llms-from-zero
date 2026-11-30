@@ -1,0 +1,5 @@
+comparison,model,window,tokens,bytes,ppl,bits_per_byte
+"different models, same text",GPT-2 124M,1024,65472,290306,31.174,1.1191
+"different models, same text",Qwen2.5-0.5B,1024,65472,278241,16.237,0.9462
+"same model, different window",Qwen2.5-0.5B,256,65280,277380,23.673,1.0744
+"same model, different window",Qwen2.5-0.5B,1024,65472,278241,16.237,0.9462
