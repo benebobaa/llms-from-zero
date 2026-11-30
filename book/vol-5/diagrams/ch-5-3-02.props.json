@@ -1,0 +1,13 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/ddp-equivalence.csv",
+    "data/lab-5-3-parallel/fsdp-check.csv"
+  ],
+  "totalParams": 2372618,
+  "totalParamsLabel": "2,372,618",
+  "float32Procs2": "5.59e-09",
+  "float32Procs4": "7.45e-09",
+  "float64Procs2": "1.04e-17",
+  "float64Procs4": "1.04e-17"
+}

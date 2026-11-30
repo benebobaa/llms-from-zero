@@ -1,0 +1,62 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/zero-memory.csv"
+  ],
+  "bars": [
+    {
+      "stage": "plain data parallel",
+      "formula": "(2+2+12) = 16",
+      "bytesPerParam": 16.0,
+      "weightsGB": 14.0,
+      "gradsGB": 14.0,
+      "optGB": 84.0,
+      "totalGB": 112.0,
+      "weightsLabel": "14",
+      "gradsLabel": "14",
+      "optLabel": "84",
+      "totalLabel": "112"
+    },
+    {
+      "stage": "ZeRO-1",
+      "formula": "(2+2+12/8) = 5.5",
+      "bytesPerParam": 5.5,
+      "weightsGB": 14.0,
+      "gradsGB": 14.0,
+      "optGB": 10.5,
+      "totalGB": 38.5,
+      "weightsLabel": "14",
+      "gradsLabel": "14",
+      "optLabel": "10.5",
+      "totalLabel": "38.5"
+    },
+    {
+      "stage": "ZeRO-2",
+      "formula": "(2+14/8) = 3.75",
+      "bytesPerParam": 3.75,
+      "weightsGB": 14.0,
+      "gradsGB": 1.75,
+      "optGB": 10.5,
+      "totalGB": 26.25,
+      "weightsLabel": "14",
+      "gradsLabel": "1.75",
+      "optLabel": "10.5",
+      "totalLabel": "26.25"
+    },
+    {
+      "stage": "ZeRO-3",
+      "formula": "(16/8) = 2",
+      "bytesPerParam": 2.0,
+      "weightsGB": 1.75,
+      "gradsGB": 1.75,
+      "optGB": 10.5,
+      "totalGB": 14.0,
+      "weightsLabel": "1.75",
+      "gradsLabel": "1.75",
+      "optLabel": "10.5",
+      "totalLabel": "14"
+    }
+  ],
+  "paperCheckOurs": "120 / 31.41 / 16.64 / 1.88",
+  "paperCheckPublished": "120 / 31.4 / 16.6 / 1.9"
+}

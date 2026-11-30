@@ -1,0 +1,175 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/scaling.csv"
+  ],
+  "strong": [
+    {
+      "processes": 1,
+      "globalBatch": 256,
+      "perRankBatch": 256,
+      "computeMs": 5.695,
+      "waitMs": 0.0,
+      "allreduceMs": 0.0,
+      "optMs": 4.393,
+      "stepMs": 9.994,
+      "stepLabel": "10.0 ms",
+      "allreduceShare": 0.0,
+      "allreduceSharePct": "0.0 %",
+      "samplesPerS": 25615.3,
+      "samplesLabel": "25,615",
+      "load": 4.1
+    },
+    {
+      "processes": 2,
+      "globalBatch": 256,
+      "perRankBatch": 128,
+      "computeMs": 4.25,
+      "waitMs": 3.033,
+      "allreduceMs": 8.542,
+      "optMs": 8.557,
+      "stepMs": 24.056,
+      "stepLabel": "24.1 ms",
+      "allreduceShare": 0.3551,
+      "allreduceSharePct": "35.5 %",
+      "samplesPerS": 10641.7,
+      "samplesLabel": "10,642",
+      "load": 4.5
+    },
+    {
+      "processes": 4,
+      "globalBatch": 256,
+      "perRankBatch": 64,
+      "computeMs": 10.921,
+      "waitMs": 0.56,
+      "allreduceMs": 19.304,
+      "optMs": 15.078,
+      "stepMs": 46.186,
+      "stepLabel": "46.2 ms",
+      "allreduceShare": 0.418,
+      "allreduceSharePct": "41.8 %",
+      "samplesPerS": 5542.8,
+      "samplesLabel": "5,543",
+      "load": 4.1
+    }
+  ],
+  "weak": [
+    {
+      "processes": 1,
+      "globalBatch": 64,
+      "perRankBatch": 64,
+      "computeMs": 2.764,
+      "waitMs": 0.0,
+      "allreduceMs": 0.0,
+      "optMs": 4.69,
+      "stepMs": 7.597,
+      "stepLabel": "7.6 ms",
+      "allreduceShare": 0.0,
+      "allreduceSharePct": "0.0 %",
+      "samplesPerS": 8423.8,
+      "samplesLabel": "8,424",
+      "load": 4.3
+    },
+    {
+      "processes": 2,
+      "globalBatch": 128,
+      "perRankBatch": 64,
+      "computeMs": 3.281,
+      "waitMs": 2.677,
+      "allreduceMs": 8.511,
+      "optMs": 7.83,
+      "stepMs": 22.467,
+      "stepLabel": "22.5 ms",
+      "allreduceShare": 0.3788,
+      "allreduceSharePct": "37.9 %",
+      "samplesPerS": 5697.3,
+      "samplesLabel": "5,697",
+      "load": 5.0
+    },
+    {
+      "processes": 4,
+      "globalBatch": 256,
+      "perRankBatch": 64,
+      "computeMs": 10.975,
+      "waitMs": 0.494,
+      "allreduceMs": 19.056,
+      "optMs": 15.061,
+      "stepMs": 45.828,
+      "stepLabel": "45.8 ms",
+      "allreduceShare": 0.4158,
+      "allreduceSharePct": "41.6 %",
+      "samplesPerS": 5586.0,
+      "samplesLabel": "5,586",
+      "load": 4.3
+    }
+  ],
+  "strongDdp": [
+    {
+      "processes": 1,
+      "globalBatch": 256,
+      "perRankBatch": 256,
+      "computeMs": 6.374,
+      "waitMs": 0.0,
+      "allreduceMs": 0.0,
+      "optMs": 4.309,
+      "stepMs": 10.713,
+      "stepLabel": "10.7 ms",
+      "allreduceShare": null,
+      "allreduceSharePct": null,
+      "samplesPerS": 23896.7,
+      "samplesLabel": "23,897",
+      "load": 4.3
+    },
+    {
+      "processes": 2,
+      "globalBatch": 256,
+      "perRankBatch": 128,
+      "computeMs": 12.333,
+      "waitMs": 0.0,
+      "allreduceMs": 0.0,
+      "optMs": 8.61,
+      "stepMs": 21.227,
+      "stepLabel": "21.2 ms",
+      "allreduceShare": null,
+      "allreduceSharePct": null,
+      "samplesPerS": 12060.1,
+      "samplesLabel": "12,060",
+      "load": 4.3
+    },
+    {
+      "processes": 4,
+      "globalBatch": 256,
+      "perRankBatch": 64,
+      "computeMs": 25.149,
+      "waitMs": 0.0,
+      "allreduceMs": 0.0,
+      "optMs": 15.167,
+      "stepMs": 40.165,
+      "stepLabel": "40.2 ms",
+      "allreduceShare": null,
+      "allreduceSharePct": null,
+      "samplesPerS": 6373.8,
+      "samplesLabel": "6,374",
+      "load": 4.1
+    }
+  ],
+  "idealWeak": [
+    {
+      "processes": 1,
+      "samplesPerS": 8423.8,
+      "samplesLabel": "8,424"
+    },
+    {
+      "processes": 2,
+      "samplesPerS": 16847.6,
+      "samplesLabel": "16,848"
+    },
+    {
+      "processes": 4,
+      "samplesPerS": 33695.2,
+      "samplesLabel": "33,695"
+    }
+  ],
+  "loadMin": "4.0",
+  "loadMax": "5.0"
+}

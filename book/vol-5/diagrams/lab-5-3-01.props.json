@@ -1,0 +1,18 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/ring-cost.csv",
+    "data/lab-5-3-parallel/ddp-equivalence.csv",
+    "data/lab-5-3-parallel/zero1-measured.csv",
+    "data/lab-5-3-parallel/fsdp-check.csv",
+    "data/lab-5-3-parallel/tensor-parallel-check.csv",
+    "data/lab-5-3-parallel/pipeline-bubble.csv"
+  ],
+  "ringTraffic4": "1.5",
+  "ddpDiff2": "5.59e-09",
+  "zero1PlainMB": "18.98",
+  "fsdpPerRank2": "1,186,309",
+  "fsdpTotal": "2,372,618",
+  "tpOutputDiff2": "1.19e-06",
+  "bubble44": "0.4286"
+}
