@@ -36,6 +36,17 @@
   (Ch 6.1); 79 vs 111 users (Ch 6.2); several invented/unrun numbers caught before publishing.
 - Tools: build/merge_make_props.py (parallel-branch merges), "draft": true tabs.
 
+## 2026-11-30 night (~23:30 WIB)
+- Vol 4 complete on main (Ch 4.3 illustrated, published; diagram fixes: per-SM 6.4 TB/s claim removed,
+  label overlaps). Glossary: Vol 3, 4, 6 terms added (80 rows).
+- Ch 5.3 illustrated (checked in Chromium; ring all-reduce traced cell by cell). Ch 5.1 merged (Gemini Neon,
+  RTX 3060): director fixed AdamW weight-decay claim + 4 wording issues; logged in routing-log.
+- Colab T4 (operator's Google AI Pro): Lab 0.1 verified end to end (`colab run --gpu T4`, notebook fetched
+  from GitHub main); method in data/README.md + memory. Other GPU labs: one at a time, same way.
+- Running: Ch 5.1 + 5.2 illustrations (agy Neon), Ch 5.4 / 7.1 / 7.3 writers (Claude Sonnet).
+- Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
+  Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
+
 ## Next (Gemini pool, from ~16:15 WIB)
 Resume the stopped workers in their worktrees (they keep their context):
 - Ch 1.3: `AGY_CONVERSATION=f915c804-6372-4541-bdcf-64ac45d06d18 ~/.agents/bin/agy-worker <wt llms-ch-1-3> lfc13- gemini-4-neon-high <brief: finish lab-1-3.md, review-1-3.md, SPECS-ch-1-3.md>`
