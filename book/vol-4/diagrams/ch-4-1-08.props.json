@@ -1,0 +1,61 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-1-roofline/fusion.csv"
+  ],
+  "big": {
+    "unfused": {
+      "variant": "unfused",
+      "n": 67108864,
+      "idealBytes": 24,
+      "ms": 4.84805,
+      "gbs": 332.2
+    },
+    "fused": {
+      "variant": "fused (torch.compile)",
+      "n": 67108864,
+      "idealBytes": 8,
+      "ms": 1.61606,
+      "gbs": 332.2
+    }
+  },
+  "small": {
+    "unfused": {
+      "variant": "unfused",
+      "n": 65536,
+      "idealBytes": 24,
+      "ms": 0.02287,
+      "gbs": 68.8
+    },
+    "fused": {
+      "variant": "fused (torch.compile)",
+      "n": 65536,
+      "idealBytes": 8,
+      "ms": 0.04118,
+      "gbs": 12.7
+    }
+  },
+  "softmax": [
+    {
+      "variant": "5 separate ops",
+      "n": 16777216,
+      "idealBytes": 32,
+      "ms": 1.64403,
+      "gbs": 326.6
+    },
+    {
+      "variant": "5 ops, torch.compile",
+      "n": 16777216,
+      "idealBytes": 8,
+      "ms": 0.40491,
+      "gbs": 331.5
+    },
+    {
+      "variant": "torch.softmax (one kernel)",
+      "n": 16777216,
+      "idealBytes": 8,
+      "ms": 0.4267,
+      "gbs": 314.5
+    }
+  ]
+}

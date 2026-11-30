@@ -1,0 +1,17 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-1-roofline/specs.csv",
+    "data/lab-4-1-roofline/matmul.csv"
+  ],
+  "peakGFlops": 12737.5,
+  "bandwidthGBs": 360.0,
+  "ridge": 35.4,
+  "matmulSizes": [
+    64,
+    128,
+    256,
+    1024,
+    4096
+  ]
+}
