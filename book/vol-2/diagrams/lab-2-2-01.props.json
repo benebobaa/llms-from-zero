@@ -1,0 +1,10 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-2-embeddings/loss-curves.csv"
+  ],
+  "valStart": "9.0234",
+  "valEnd": "3.7812",
+  "frozenEnd": "4.6270",
+  "d1End": "4.9386"
+}

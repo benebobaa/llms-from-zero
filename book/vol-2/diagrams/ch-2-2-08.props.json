@@ -1,0 +1,60 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-2-embeddings/d-sweep.csv"
+  ],
+  "rows": [
+    {
+      "d": 1,
+      "tableParams": 8343,
+      "tableLabel": "8,343",
+      "train": 4.8163,
+      "val": 4.9386
+    },
+    {
+      "d": 2,
+      "tableParams": 16686,
+      "tableLabel": "16,686",
+      "train": 4.4106,
+      "val": 4.5653
+    },
+    {
+      "d": 4,
+      "tableParams": 33372,
+      "tableLabel": "33,372",
+      "train": 4.0639,
+      "val": 4.2795
+    },
+    {
+      "d": 8,
+      "tableParams": 66744,
+      "tableLabel": "66,744",
+      "train": 3.7528,
+      "val": 4.022
+    },
+    {
+      "d": 16,
+      "tableParams": 133488,
+      "tableLabel": "133,488",
+      "train": 3.5528,
+      "val": 3.8684
+    },
+    {
+      "d": 32,
+      "tableParams": 266976,
+      "tableLabel": "266,976",
+      "train": 3.4193,
+      "val": 3.7812
+    },
+    {
+      "d": 64,
+      "tableParams": 533952,
+      "tableLabel": "533,952",
+      "train": 3.3206,
+      "val": 3.7311
+    }
+  ],
+  "firstStep": "\u22120.37",
+  "lastStep": "\u22120.05",
+  "gap64": "0.41"
+}

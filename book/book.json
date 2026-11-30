@@ -21,7 +21,7 @@
     {
       "number": 2,
       "slug": "vol-2",
-      "published": false,
+      "published": true,
       "title": "Language as Numbers",
       "summary": "Tokens, embeddings, next-token prediction, softmax, cross-entropy and sampling."
     },
