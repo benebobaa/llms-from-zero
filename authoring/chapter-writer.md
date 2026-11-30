@@ -47,6 +47,7 @@ Every chapter-writing worker gets this file plus a short chapter spec. Read both
 - Chapter body ~2,500-3,500 words. Maths in ```latex blocks. Tables for worked numbers.
 - Do not edit pages of other chapters, `build/`, or `book.json`. Add your tabs to the volume's
   `volume.json` only if the spec says so.
+- On the shared `ai` VM (user `book`), stop only processes you started, by PID. Never `pkill`/`killall` by pattern: other workers' kernels and servers run as the same user.
 - Never run `npm run build:site`. `npm run build` is fine (check zero warnings for your pages,
   except diagrams that do not exist yet).
 - Commit on your branch with a clear message. No push, no merge.
