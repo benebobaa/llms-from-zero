@@ -1,0 +1,3 @@
+# 2 · Neural nets
+
+A language model is built from the same basic unit repeated millions of times: a weighted sum followed by an activation, scored by a smooth loss, and adjusted downhill by gradients. These six cards walk up from one artificial neuron to cross-entropy loss, gradient descent, backpropagation, multi-layer perceptrons, and PyTorch's five-line training loop. Keep them handy whenever a loss curve stalls, a gradient vanishes, or a shape mismatch stops a run. They draw mainly on [Ch 1.1](../vol-1/ch-1-1.html), [Ch 1.2](../vol-1/ch-1-2.html), [Ch 1.3](../vol-1/ch-1-3.html), and [Ch 2.3](../vol-2/ch-2-3.html).

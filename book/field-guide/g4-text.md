@@ -1,0 +1,3 @@
+# 4 · Text
+
+A language model never reads or writes characters directly: it operates on integer token IDs, learned embedding vectors, and probability distributions over a fixed vocabulary. These five cards cover how byte-pair encoding cuts any UTF-8 string into tokens, how an embedding table turns each ID into a learned vector, how softmax and temperature turn raw logits into probabilities, how top-k and top-p filter the tail before sampling, and how perplexity converts cross-entropy loss into an effective branching factor. They draw on [Ch 2.1](../vol-2/ch-2-1.html), [Ch 2.2](../vol-2/ch-2-2.html), and [Ch 2.3](../vol-2/ch-2-3.html).

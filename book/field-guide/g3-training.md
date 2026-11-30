@@ -1,0 +1,3 @@
+# 3 · Training at scale
+
+Training a language model hits two walls long before the math changes: GPU memory fills up with optimizer state and activations, and a single GPU would take years to finish the arithmetic. These eight cards cover the single-GPU levers that stretch VRAM and speed (16 bytes per parameter, mixed precision, gradient accumulation, activation checkpointing), the scaling laws that decide how to split a compute budget between parameters and tokens, and the multi-GPU strategies that split batches, state, matrices, and layers across a cluster. They draw on [Ch 5.1](../vol-5/ch-5-1.html), [Ch 5.2](../vol-5/ch-5-2.html), and [Ch 5.3](../vol-5/ch-5-3.html).
