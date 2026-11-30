@@ -13,10 +13,10 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | 5 | 2.1 · Tokens | a byte-pair tokenizer; why Indonesian costs more tokens | laptop |
 | 6 | 2.2 · Embeddings | word vectors and a map of their meanings | laptop |
 | 7 | 2.3 · Softmax, Cross-Entropy and Sampling | a next-token predictor with temperature | laptop |
-| 8 | 3.1 · Attention *(coming)* | attention by hand, then as matrices | laptop |
-| 9 | 3.2 · The Transformer Block *(coming)* | a full block with residuals and normalisation | laptop |
-| 10 | 3.3 · A Tiny GPT *(coming)* | a GPT trained on TinyStories | laptop |
-| 11 | 3.4 · What Did the Model Learn? *(coming)* | probes and attention maps of your own model | laptop |
+| 8 | 3.1 · Attention | attention by hand, then as matrices | laptop |
+| 9 | 3.2 · The Transformer Block | a full block with residuals and normalisation | laptop |
+| 10 | 3.3 · A Tiny GPT | a GPT trained on TinyStories | laptop |
+| 11 | 3.4 · What Did the Model Learn? | probes and attention maps of your own model | laptop |
 | 12 | 4.1 · Why GPUs | the roofline of your GPU | free GPU |
 | 13 | 4.2 · CUDA | your first GPU kernel | free GPU |
 | 14 | 4.3 · Triton and FlashAttention *(coming)* | a fused kernel, measured against PyTorch | free GPU |
