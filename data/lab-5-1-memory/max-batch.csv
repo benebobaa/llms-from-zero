@@ -1,0 +1,5 @@
+machine,config,seq_len,max_batch,oom_batch,peak_alloc_mb,peak_reserved_mb,ms_per_step,tokens_per_s
+NVIDIA GeForce RTX 3060,fp32,512,54,55,11355.44,12087.98,902.36,30639.7
+NVIDIA GeForce RTX 3060,bf16,512,82,83,10915.38,12205.42,493.85,85013.6
+NVIDIA GeForce RTX 3060,fp32 + ckpt,512,140,141,11222.14,11624.51,2893.59,24772.0
+NVIDIA GeForce RTX 3060,bf16 + ckpt,512,185,186,11525.21,12301.89,1317.45,71896.4

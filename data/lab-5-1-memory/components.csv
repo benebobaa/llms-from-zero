@@ -1,0 +1,5 @@
+component,formula_bytes,measured_bytes,formula_mb,measured_mb,measured_b_per_param
+weights_fp32,118706176,119754752,118.71,119.75,4.035
+gradients_fp32,118706176,120803328,118.71,120.8,4.071
+adamw_states_fp32,237412352,242655232,237.41,242.66,8.177
+total_static,474824704,483213312,474.82,483.21,16.283
