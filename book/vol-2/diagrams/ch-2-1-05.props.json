@@ -1,0 +1,104 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-1-tokens/tokens-per-word.csv"
+  ],
+  "words": {
+    "English": 302,
+    "Indonesian": 273
+  },
+  "rows": [
+    {
+      "tokenizer": "lab BPE, 500 merges",
+      "language": "English",
+      "tokens": 683,
+      "words": 302,
+      "tokens_per_word": 2.262
+    },
+    {
+      "tokenizer": "lab BPE, 500 merges",
+      "language": "Indonesian",
+      "tokens": 1110,
+      "words": 273,
+      "tokens_per_word": 4.066
+    },
+    {
+      "tokenizer": "lab BPE, 2000 merges",
+      "language": "English",
+      "tokens": 490,
+      "words": 302,
+      "tokens_per_word": 1.623
+    },
+    {
+      "tokenizer": "lab BPE, 2000 merges",
+      "language": "Indonesian",
+      "tokens": 992,
+      "words": 273,
+      "tokens_per_word": 3.634
+    },
+    {
+      "tokenizer": "gpt2",
+      "language": "English",
+      "tokens": 342,
+      "words": 302,
+      "tokens_per_word": 1.132
+    },
+    {
+      "tokenizer": "gpt2",
+      "language": "Indonesian",
+      "tokens": 706,
+      "words": 273,
+      "tokens_per_word": 2.586
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "language": "English",
+      "tokens": 342,
+      "words": 302,
+      "tokens_per_word": 1.132
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "language": "Indonesian",
+      "tokens": 559,
+      "words": 273,
+      "tokens_per_word": 2.048
+    },
+    {
+      "tokenizer": "o200k_base",
+      "language": "English",
+      "tokens": 341,
+      "words": 302,
+      "tokens_per_word": 1.129
+    },
+    {
+      "tokenizer": "o200k_base",
+      "language": "Indonesian",
+      "tokens": 429,
+      "words": 273,
+      "tokens_per_word": 1.571
+    }
+  ],
+  "ratios": [
+    {
+      "tokenizer": "lab BPE, 500 merges",
+      "ratio": 1.6252
+    },
+    {
+      "tokenizer": "lab BPE, 2000 merges",
+      "ratio": 2.0245
+    },
+    {
+      "tokenizer": "gpt2",
+      "ratio": 2.0643
+    },
+    {
+      "tokenizer": "cl100k_base",
+      "ratio": 1.6345
+    },
+    {
+      "tokenizer": "o200k_base",
+      "ratio": 1.2581
+    }
+  ]
+}

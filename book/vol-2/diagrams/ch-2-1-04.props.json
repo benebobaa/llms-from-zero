@@ -1,0 +1,106 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-1-tokens/options.csv",
+    "data/lab-2-1-tokens/merges.csv"
+  ],
+  "heldout_bytes": 797839,
+  "bytes_vs_gpt2": 4.0662,
+  "attention_vs_gpt2": 16.5339,
+  "options": [
+    {
+      "option": "bytes",
+      "vocab_size": 256,
+      "tokens": 797839,
+      "unknown_tokens": 0
+    },
+    {
+      "option": "words and punctuation (training vocabulary)",
+      "vocab_size": 5413,
+      "tokens": 193286,
+      "unknown_tokens": 1226
+    },
+    {
+      "option": "BPE, 500 merges",
+      "vocab_size": 757,
+      "tokens": 277779,
+      "unknown_tokens": 0
+    },
+    {
+      "option": "BPE, 2000 merges",
+      "vocab_size": 2257,
+      "tokens": 215722,
+      "unknown_tokens": 0
+    },
+    {
+      "option": "gpt2",
+      "vocab_size": 50257,
+      "tokens": 196213,
+      "unknown_tokens": 0
+    },
+    {
+      "option": "cl100k_base",
+      "vocab_size": 100277,
+      "tokens": 192424,
+      "unknown_tokens": 0
+    },
+    {
+      "option": "o200k_base",
+      "vocab_size": 200019,
+      "tokens": 191054,
+      "unknown_tokens": 0
+    }
+  ],
+  "merges": [
+    {
+      "merges": 0,
+      "vocab_size": 257,
+      "tokens": 797839
+    },
+    {
+      "merges": 50,
+      "vocab_size": 307,
+      "tokens": 508219
+    },
+    {
+      "merges": 100,
+      "vocab_size": 357,
+      "tokens": 431768
+    },
+    {
+      "merges": 200,
+      "vocab_size": 457,
+      "tokens": 354572
+    },
+    {
+      "merges": 300,
+      "vocab_size": 557,
+      "tokens": 317388
+    },
+    {
+      "merges": 500,
+      "vocab_size": 757,
+      "tokens": 277779
+    },
+    {
+      "merges": 750,
+      "vocab_size": 1007,
+      "tokens": 253555
+    },
+    {
+      "merges": 1000,
+      "vocab_size": 1257,
+      "tokens": 239145
+    },
+    {
+      "merges": 1500,
+      "vocab_size": 1757,
+      "tokens": 223652
+    },
+    {
+      "merges": 2000,
+      "vocab_size": 2257,
+      "tokens": 215722
+    }
+  ]
+}

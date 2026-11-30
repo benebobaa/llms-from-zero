@@ -211,6 +211,128 @@ def build_lab_1_3_01() -> Path:
     return out
 
 
+def read_csv(rel: str) -> list[dict[str, str]]:
+    with (DATA_DIR / rel).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def build_ch_2_1_04() -> Path:
+    """Vocabulary size against tokens for the same 1,000 held-out stories (Lab 2.1)."""
+    options = [
+        {
+            "option": r["option"],
+            "vocab_size": int(r["vocab_size"]),
+            "tokens": int(r["tokens"]),
+            "unknown_tokens": int(r["unknown_tokens"]),
+        }
+        for r in read_csv("lab-2-1-tokens/options.csv")
+    ]
+    merge_rows = read_csv("lab-2-1-tokens/merges.csv")
+    merges = [
+        {"merges": int(r["merges"]), "vocab_size": int(r["vocab_size"]), "tokens": int(r["tokens"])}
+        for r in merge_rows
+    ]
+    byte_counts = {int(r["bytes"]) for r in merge_rows}
+    if len(byte_counts) != 1:
+        raise ValueError(f"merges.csv mixes byte totals: {sorted(byte_counts)}")
+    n_bytes = byte_counts.pop()
+    by_name = {o["option"]: o for o in options}
+    # bytes-as-tokens against GPT-2: the chapter's 4.07x tokens and 16.5x attention comparisons
+    ratio = by_name["bytes"]["tokens"] / by_name["gpt2"]["tokens"]
+    out = BOOK_DIR / "vol-2/diagrams/ch-2-1-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-1-tokens/options.csv", "data/lab-2-1-tokens/merges.csv"],
+        "heldout_bytes": n_bytes,
+        "bytes_vs_gpt2": round(ratio, 4),
+        "attention_vs_gpt2": round(ratio * ratio, 4),
+        "options": options,
+        "merges": merges,
+    })
+    return out
+
+
+def build_ch_2_1_05() -> Path:
+    """Tokens per word, English against Indonesian, five tokenizers (Lab 2.1)."""
+    order = ["lab BPE, 500 merges", "lab BPE, 2000 merges", "gpt2", "cl100k_base", "o200k_base"]
+    all_rows = [r for r in read_csv("lab-2-1-tokens/tokens-per-word.csv") if r["passage"] == "all"]
+    rows = []
+    for tok in order:
+        for lang in ("English", "Indonesian"):
+            hit = [r for r in all_rows if r["tokenizer"] == tok and r["language"] == lang]
+            if len(hit) != 1:
+                raise ValueError(f"tokens-per-word.csv: expected one 'all' row for {tok} / {lang}")
+            r = hit[0]
+            rows.append({
+                "tokenizer": tok,
+                "language": lang,
+                "tokens": int(r["tokens"]),
+                "words": int(r["words"]),
+                "tokens_per_word": float(r["tokens_per_word"]),
+            })
+    ratios = []
+    for tok in order:
+        en = next(r for r in rows if r["tokenizer"] == tok and r["language"] == "English")
+        idn = next(r for r in rows if r["tokenizer"] == tok and r["language"] == "Indonesian")
+        ratios.append({"tokenizer": tok, "ratio": round(idn["tokens"] / en["tokens"], 4)})
+    words = {lang: next(r["words"] for r in rows if r["language"] == lang) for lang in ("English", "Indonesian")}
+    out = BOOK_DIR / "vol-2/diagrams/ch-2-1-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-1-tokens/tokens-per-word.csv"],
+        "words": words,
+        "rows": rows,
+        "ratios": ratios,
+    })
+    return out
+
+
+def build_ch_2_1_06() -> Path:
+    """Compression and tokens per word against the number of merges (Lab 2.1)."""
+    merge_rows = read_csv("lab-2-1-tokens/merges.csv")
+    rows = [
+        {
+            "merges": int(r["merges"]),
+            "vocab_size": int(r["vocab_size"]),
+            "bytes_per_token": float(r["bytes_per_token"]),
+            "en_tokens_per_word": float(r["en_tokens_per_word"]),
+            "id_tokens_per_word": float(r["id_tokens_per_word"]),
+        }
+        for r in merge_rows
+    ]
+    n_bytes = int(merge_rows[0]["bytes"])
+    gpt2 = next(r for r in read_csv("lab-2-1-tokens/options.csv") if r["option"] == "gpt2")
+    out = BOOK_DIR / "vol-2/diagrams/ch-2-1-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-1-tokens/merges.csv", "data/lab-2-1-tokens/options.csv"],
+        "gpt2_bytes_per_token": round(n_bytes / int(gpt2["tokens"]), 4),
+        "rows": rows,
+    })
+    return out
+
+
+def build_tokenizer_explorer() -> Path:
+    """Tokenizer playground: the lab's 500 merges, token bytes and golden strings (Lab 2.1)."""
+    src = json.loads((DATA_DIR / "lab-2-1-tokens/tokenizer-merges.json").read_text(encoding="utf-8"))
+    out = BOOK_DIR / "vol-2/explorers/tokenizer.props.json"
+    payload = {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-1-tokens/tokenizer-merges.json"],
+        "pattern_js": src["pattern_js"],
+        "pattern_js_flags": src["pattern_js_flags"],
+        "n_merges": src["n_merges"],
+        "special": src["special"],
+        "merges": src["merges"],
+        "vocab_hex": src["vocab_hex"],
+        "golden": src["golden"],
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # compact: ~25 KB of numbers; this file is inlined into the page
+    out.write_text(json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -219,6 +341,10 @@ def main() -> None:
         build_ch_1_2_06(),
         build_ch_1_3_07(),
         build_lab_1_3_01(),
+        build_ch_2_1_04(),
+        build_ch_2_1_05(),
+        build_ch_2_1_06(),
+        build_tokenizer_explorer(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

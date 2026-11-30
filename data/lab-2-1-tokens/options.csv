@@ -1,0 +1,8 @@
+option,vocab_size,tokens,unknown_tokens
+bytes,256,797839,0
+words and punctuation (training vocabulary),5413,193286,1226
+"BPE, 500 merges",757,277779,0
+"BPE, 2000 merges",2257,215722,0
+gpt2,50257,196213,0
+cl100k_base,100277,192424,0
+o200k_base,200019,191054,0
