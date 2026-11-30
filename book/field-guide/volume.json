@@ -1,0 +1,330 @@
+{
+  "number": null,
+  "slug": "field-guide",
+  "title": "Field Guide",
+  "kind": "guide",
+  "tabs": [
+    {
+      "slug": "overview",
+      "title": "How to use",
+      "kind": "overview"
+    },
+    {
+      "slug": "g1-numbers-hardware",
+      "title": "1 \u00b7 Numbers and hardware",
+      "kind": "group"
+    },
+    {
+      "slug": "flop-and-flop-s",
+      "title": "FLOP and FLOP/s",
+      "kind": "card",
+      "parent": "g1-numbers-hardware"
+    },
+    {
+      "slug": "the-memory-hierarchy-sram-gddr-hbm",
+      "title": "The memory hierarchy (SRAM, GDDR, HBM)",
+      "kind": "card",
+      "parent": "g1-numbers-hardware"
+    },
+    {
+      "slug": "number-formats-fp32-bf16-fp16-fp8",
+      "title": "Number formats (fp32, bf16, fp16, fp8)",
+      "kind": "card",
+      "parent": "g1-numbers-hardware"
+    },
+    {
+      "slug": "arithmetic-intensity-and-the-roofline",
+      "title": "Arithmetic intensity and the roofline",
+      "kind": "card",
+      "parent": "g1-numbers-hardware"
+    },
+    {
+      "slug": "timing-gpu-code",
+      "title": "Timing GPU code",
+      "kind": "card",
+      "parent": "g1-numbers-hardware"
+    },
+    {
+      "slug": "g2-neural-nets",
+      "title": "2 \u00b7 Neural nets",
+      "kind": "group"
+    },
+    {
+      "slug": "the-neuron",
+      "title": "The neuron",
+      "kind": "card",
+      "parent": "g2-neural-nets"
+    },
+    {
+      "slug": "loss-and-cross-entropy",
+      "title": "Loss and cross-entropy",
+      "kind": "card",
+      "parent": "g2-neural-nets"
+    },
+    {
+      "slug": "gradient-descent-and-the-learning-rate",
+      "title": "Gradient descent and the learning rate",
+      "kind": "card",
+      "parent": "g2-neural-nets"
+    },
+    {
+      "slug": "backpropagation",
+      "title": "Backpropagation",
+      "kind": "card",
+      "parent": "g2-neural-nets"
+    },
+    {
+      "slug": "layers-activations-and-the-mlp",
+      "title": "Layers, activations and the MLP",
+      "kind": "card",
+      "parent": "g2-neural-nets"
+    },
+    {
+      "slug": "pytorch-autograd-and-the-training-loop",
+      "title": "PyTorch autograd and the training loop",
+      "kind": "card",
+      "parent": "g2-neural-nets"
+    },
+    {
+      "slug": "g3-training",
+      "title": "3 \u00b7 Training at scale",
+      "kind": "group"
+    },
+    {
+      "slug": "training-memory-16-bytes-per-parameter",
+      "title": "Training memory (16 bytes per parameter)",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "mixed-precision-and-loss-scaling",
+      "title": "Mixed precision and loss scaling",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "gradient-accumulation",
+      "title": "Gradient accumulation",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "activation-checkpointing",
+      "title": "Activation checkpointing",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "scaling-laws-and-chinchilla",
+      "title": "Scaling laws and Chinchilla",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "data-parallelism-and-all-reduce",
+      "title": "Data parallelism and all-reduce",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "zero-and-fsdp",
+      "title": "ZeRO and FSDP",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "tensor-and-pipeline-parallelism",
+      "title": "Tensor and pipeline parallelism",
+      "kind": "card",
+      "parent": "g3-training"
+    },
+    {
+      "slug": "g4-text",
+      "title": "4 \u00b7 Text",
+      "kind": "group"
+    },
+    {
+      "slug": "tokens-and-bpe",
+      "title": "Tokens and BPE",
+      "kind": "card",
+      "parent": "g4-text"
+    },
+    {
+      "slug": "embeddings",
+      "title": "Embeddings",
+      "kind": "card",
+      "parent": "g4-text"
+    },
+    {
+      "slug": "softmax-and-temperature",
+      "title": "Softmax and temperature",
+      "kind": "card",
+      "parent": "g4-text"
+    },
+    {
+      "slug": "sampling-top-k-and-top-p",
+      "title": "Sampling: top-k and top-p",
+      "kind": "card",
+      "parent": "g4-text"
+    },
+    {
+      "slug": "perplexity",
+      "title": "Perplexity",
+      "kind": "card",
+      "parent": "g4-text"
+    },
+    {
+      "slug": "g5-transformer",
+      "title": "5 \u00b7 Transformer",
+      "kind": "group"
+    },
+    {
+      "slug": "attention-query-key-value",
+      "title": "Attention: query, key, value",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "the-causal-mask",
+      "title": "The causal mask",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "multi-head-attention",
+      "title": "Multi-head attention",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "residual-connections-and-layernorm",
+      "title": "Residual connections and LayerNorm",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "position-learned-embeddings-and-rope",
+      "title": "Position: learned embeddings and RoPE",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "the-transformer-block-and-its-parameters",
+      "title": "The Transformer block and its parameters",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "training-a-tiny-gpt",
+      "title": "Training a tiny GPT",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "looking-inside-attention-maps-probes-logit-lens",
+      "title": "Looking inside: attention maps, probes, logit lens",
+      "kind": "card",
+      "parent": "g5-transformer"
+    },
+    {
+      "slug": "g6-gpu-programming",
+      "title": "6 \u00b7 GPU programming",
+      "kind": "group"
+    },
+    {
+      "slug": "sms-warps-and-simt",
+      "title": "SMs, warps and SIMT",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "cuda-kernels-grid-block-thread",
+      "title": "CUDA kernels: grid, block, thread",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "shared-memory-and-tiling",
+      "title": "Shared memory and tiling",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "coalesced-memory-access",
+      "title": "Coalesced memory access",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "operator-fusion",
+      "title": "Operator fusion",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "triton",
+      "title": "Triton",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "online-softmax-and-flashattention",
+      "title": "Online softmax and FlashAttention",
+      "kind": "card",
+      "parent": "g6-gpu-programming"
+    },
+    {
+      "slug": "g7-inference",
+      "title": "7 \u00b7 Inference",
+      "kind": "group"
+    },
+    {
+      "slug": "prefill-and-decode",
+      "title": "Prefill and decode",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "the-kv-cache",
+      "title": "The KV cache",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "ttft-and-tpot",
+      "title": "TTFT and TPOT",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "batching-and-continuous-batching",
+      "title": "Batching and continuous batching",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "pagedattention-and-prefix-caching",
+      "title": "PagedAttention and prefix caching",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "chunked-prefill",
+      "title": "Chunked prefill",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "quantization",
+      "title": "Quantization",
+      "kind": "card",
+      "parent": "g7-inference"
+    },
+    {
+      "slug": "speculative-decoding",
+      "title": "Speculative decoding",
+      "kind": "card",
+      "parent": "g7-inference"
+    }
+  ]
+}
