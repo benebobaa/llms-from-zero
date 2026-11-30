@@ -1,0 +1,80 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-1-tokens/merges.csv",
+    "data/lab-2-1-tokens/options.csv"
+  ],
+  "gpt2_bytes_per_token": 4.0662,
+  "rows": [
+    {
+      "merges": 0,
+      "vocab_size": 257,
+      "bytes_per_token": 1.0,
+      "en_tokens_per_word": 5.487,
+      "id_tokens_per_word": 6.777
+    },
+    {
+      "merges": 50,
+      "vocab_size": 307,
+      "bytes_per_token": 1.57,
+      "en_tokens_per_word": 3.536,
+      "id_tokens_per_word": 5.07
+    },
+    {
+      "merges": 100,
+      "vocab_size": 357,
+      "bytes_per_token": 1.848,
+      "en_tokens_per_word": 3.159,
+      "id_tokens_per_word": 4.813
+    },
+    {
+      "merges": 200,
+      "vocab_size": 457,
+      "bytes_per_token": 2.25,
+      "en_tokens_per_word": 2.752,
+      "id_tokens_per_word": 4.513
+    },
+    {
+      "merges": 300,
+      "vocab_size": 557,
+      "bytes_per_token": 2.514,
+      "en_tokens_per_word": 2.526,
+      "id_tokens_per_word": 4.286
+    },
+    {
+      "merges": 500,
+      "vocab_size": 757,
+      "bytes_per_token": 2.872,
+      "en_tokens_per_word": 2.262,
+      "id_tokens_per_word": 4.066
+    },
+    {
+      "merges": 750,
+      "vocab_size": 1007,
+      "bytes_per_token": 3.147,
+      "en_tokens_per_word": 2.06,
+      "id_tokens_per_word": 3.93
+    },
+    {
+      "merges": 1000,
+      "vocab_size": 1257,
+      "bytes_per_token": 3.336,
+      "en_tokens_per_word": 1.924,
+      "id_tokens_per_word": 3.857
+    },
+    {
+      "merges": 1500,
+      "vocab_size": 1757,
+      "bytes_per_token": 3.567,
+      "en_tokens_per_word": 1.735,
+      "id_tokens_per_word": 3.758
+    },
+    {
+      "merges": 2000,
+      "vocab_size": 2257,
+      "bytes_per_token": 3.698,
+      "en_tokens_per_word": 1.623,
+      "id_tokens_per_word": 3.634
+    }
+  ]
+}

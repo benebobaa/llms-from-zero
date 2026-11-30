@@ -11,22 +11,19 @@
     {
       "slug": "ch-2-1",
       "title": "Ch 2.1 \u00b7 Tokens",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-2-1",
       "title": "Lab 2.1",
       "kind": "lab",
-      "parent": "ch-2-1",
-      "draft": true
+      "parent": "ch-2-1"
     },
     {
       "slug": "review-2-1",
       "title": "Review 2.1",
       "kind": "review",
-      "parent": "ch-2-1",
-      "draft": true
+      "parent": "ch-2-1"
     },
     {
       "slug": "ch-2-2",
