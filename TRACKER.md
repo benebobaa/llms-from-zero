@@ -16,7 +16,7 @@
 - Ch 1.2 (chapter, lab, review, notebook) and Ch 1.3 (chapter, notebook) written by agy Neon, reviewed:
   every number re-run (Ch 1.2 had 2 numbers not from any run → fixed; Ch 1.3 GPU claim measured on the 3060).
 - Ch 2.3 publishable text merged from the bake-off (Vol 2 unpublished; Lab 2.3 not written).
-- Instructor Companion (private Claude Doc): https://claude.ai/artifact/Cu216dU4tERC4gtc2Bg3dD
+- Instructor Companion: private Claude Doc (link kept outside the repo)
 - 13:26 both agy pools out: Gemini until ~16:15 WIB 2026-11-30, Claude until ~2026-12-03 15:00 WIB.
 
 ## Next (needs the Gemini pool, after ~16:15 WIB)
