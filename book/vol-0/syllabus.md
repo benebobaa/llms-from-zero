@@ -18,7 +18,7 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | 10 | 3.3 · A Tiny GPT *(coming)* | a GPT trained on TinyStories | laptop |
 | 11 | 3.4 · What Did the Model Learn? *(coming)* | probes and attention maps of your own model | laptop |
 | 12 | 4.1 · Why GPUs | the roofline of your GPU | free GPU |
-| 13 | 4.2 · CUDA *(coming)* | your first GPU kernel | free GPU |
+| 13 | 4.2 · CUDA | your first GPU kernel | free GPU |
 | 14 | 4.3 · Triton and FlashAttention *(coming)* | a fused kernel, measured against PyTorch | free GPU |
 | 15 | 5.1 · The Training Loop at Scale *(coming)* | mixed precision, gradient accumulation, checkpointing | free GPU |
 | 16 | 5.2 · Scaling Laws *(coming)* | your own small scaling curve | laptop / free GPU |

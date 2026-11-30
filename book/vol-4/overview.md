@@ -14,7 +14,7 @@ Lab 0.1 showed a GPU multiplying matrices fifty times faster than a CPU and losi
 | Chapter | The question it answers | Lab |
 | --- | --- | --- |
 | **4.1 · Why GPUs: Compute, Memory and the Roofline** | What decides how fast a piece of GPU code can possibly run? | measure bandwidth, FLOP/s, launch cost and fusion; draw your GPU's roofline |
-| 4.2 · Your First CUDA Kernels *(coming)* | What does GPU code look like, and why is a naive matrix multiply so slow? | vector add, naive and tiled matmul kernels against cuBLAS |
+| **4.2 · Your First CUDA Kernels** | What does GPU code look like, and why is a naive matrix multiply so slow? | vector add, naive and tiled matmul kernels against cuBLAS |
 | 4.3 · Triton and FlashAttention *(coming)* | How can attention avoid writing its T×T matrix to memory? | a fused softmax in Triton; naive attention against FlashAttention |
 
 ## Prerequisites
