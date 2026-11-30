@@ -1,0 +1,5 @@
+machine,model,d_in,d_hidden,d_out,batch_size,params,device,ms_per_step
+Apple M1 laptop (macOS arm64),tiny_2_2_1,2,2,1,8,9,cpu,0.077
+Apple M1 laptop (macOS arm64),tiny_2_2_1,2,2,1,8,9,mps,0.642
+Apple M1 laptop (macOS arm64),big_512_2048_512,512,2048,512,256,2099712,cpu,5.918
+Apple M1 laptop (macOS arm64),big_512_2048_512,512,2048,512,256,2099712,mps,3.062

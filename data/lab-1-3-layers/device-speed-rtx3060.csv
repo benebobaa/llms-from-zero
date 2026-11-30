@@ -1,0 +1,5 @@
+machine,model,d_in,d_hidden,d_out,batch_size,params,device,ms_per_step
+NVIDIA GeForce RTX 3060,tiny_2_2_1,2,2,1,8,9,cpu,0.215
+NVIDIA GeForce RTX 3060,tiny_2_2_1,2,2,1,8,9,cuda,0.464
+NVIDIA GeForce RTX 3060,big_512_2048_512,512,2048,512,256,2099712,cpu,8.872
+NVIDIA GeForce RTX 3060,big_512_2048_512,512,2048,512,256,2099712,cuda,0.669
