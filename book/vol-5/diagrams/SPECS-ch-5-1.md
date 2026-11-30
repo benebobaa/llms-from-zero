@@ -122,7 +122,7 @@ Reads `data/lab-5-1-memory/configs.csv` and `data/lab-5-1-memory/max-batch.csv`.
   - Direct callouts: `"bf16: 2.71× faster & −32 % VRAM"`, `"all three: 4.93× less VRAM & 1.97× faster than fp32"`.
 - **Right panel (`Largest single micro-batch on 12 GB`, `T = 512`, from `max-batch.csv`):**
   - Vertical or horizontal bar chart of `max_batch`: `fp32: 54` (`30.6 k tok/s`), `bf16: 82` (`85.0 k tok/s`), `fp32 + ckpt: 140` (`24.8 k tok/s`), `bf16 + ckpt: 185` (`71.9 k tok/s`, `"3.43×"`).
-  - Small note underneath: `"With gradient accumulation, effective batch has no VRAM ceiling"`.
+  - Small note underneath: `"With gradient accumulation, VRAM no longer limits the batch"`.
 - **Footnote:** `"RTX 3060 12 GB (11.63 GiB CUDA), SmallGPT 29.7 M, median of 7 steps (left) / 3 steps (right), CUDA events; Lab 5.1"`.
 
 ---

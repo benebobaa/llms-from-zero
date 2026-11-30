@@ -60,7 +60,7 @@ export default function Ch5107MeasuredConfigsAndMaxBatch({
     <svg
       viewBox="0 0 760 458"
       role="img"
-      aria-label={`Measured peak VRAM, step time, and max batch on RTX 3060: ${title} Left panel at B_eff = 16, T = 512: ${bf16Callout}; ${all3Callout}. Right panel largest single micro-batch on 12 GB at T = 512: fp32 54, bf16 82, fp32 + ckpt 140, bf16 + ckpt 185 (3.43x). With gradient accumulation, effective batch has no VRAM ceiling.`}
+      aria-label={`Measured peak VRAM, step time, and max batch on RTX 3060: ${title} Left panel at B_eff = 16, T = 512: ${bf16Callout}; ${all3Callout}. Right panel largest single micro-batch on 12 GB at T = 512: fp32 54, bf16 82, fp32 + ckpt 140, bf16 + ckpt 185 (3.43x). With gradient accumulation, VRAM no longer limits the effective batch.`}
       fontSize="13"
     >
       <title>{title}</title>
@@ -287,7 +287,7 @@ export default function Ch5107MeasuredConfigsAndMaxBatch({
         With gradient accumulation,
       </text>
       <text x="635" y="404" textAnchor="middle" fontSize="11.5" fill={quiet}>
-        effective batch has no VRAM ceiling
+        VRAM no longer limits the batch
       </text>
 
       {/* Footnote */}
