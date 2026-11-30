@@ -232,7 +232,7 @@
    "Tatsunori Hashimoto",
    "Percy Liang"
   ],
-  "year": 2024,
+  "year": null,
   "url": "https://cs336.stanford.edu/",
   "arxiv": null,
   "verified": true,
@@ -248,12 +248,12 @@
    "Percy Liang",
    "Stanford Online"
   ],
-  "year": 2024,
+  "year": 2026,
   "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
   "arxiv": null,
   "verified": true,
   "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
-  "note": "Official lecture video playlist for Stanford CS336.",
+  "note": "Official lecture video playlist for Stanford CS336. Year from the verified playlist title (Spring 2026).",
   "title_checked": "Stanford CS336: Language Modeling from Scratch | Spring 2026 | Stanford Online"
  },
  {

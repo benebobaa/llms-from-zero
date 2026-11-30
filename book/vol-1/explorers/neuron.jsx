@@ -6,8 +6,9 @@
 //   2. Sigmoid activation (predicted probability of passing):
 //        sigmoid(z) = 1 / (1 + exp(-z))  in (0, 1)
 //   3. Classification rule at threshold 0.5:
-//        predict pass (1)  <=>  sigmoid(z) >= 0.5  <=>  z >= 0
-//        predict fail (0)  <=>  sigmoid(z) <  0.5  <=>  z <  0
+//        predict pass (1)  <=>  sigmoid(z) >  0.5  <=>  z >  0
+//        predict fail (0)  <=>  sigmoid(z) <= 0.5  <=>  z <= 0
+//        (same rule as Lab 1.1's accuracy(): p > 0.5 counts as passed)
 //   4. Decision boundary:
 //        the straight line w1 * x1 + w2 * x2 + b = 0 separating the two half-planes.
 //        - Moving b shifts the line parallel to itself without changing its slope.
@@ -140,7 +141,7 @@ export default function NeuronExplorer({
   const evaluated = students.map((s) => {
     const z = w1 * s.x1 + w2 * s.x2 + b;
     const prob = sigmoid(z);
-    const pred = z >= 0 ? 1 : 0;
+    const pred = z > 0 ? 1 : 0;
     return { ...s, z, prob, pred, ok: pred === s.passed };
   });
 
@@ -237,7 +238,7 @@ export default function NeuronExplorer({
             fill="var(--cds-text-tertiary)"
             style={{ pointerEvents: 'none' }}
           >
-            predict pass (z ≥ 0)
+            predict pass (z &gt; 0)
           </text>
         )}
         {failMetrics.area > 12 && (
@@ -250,7 +251,7 @@ export default function NeuronExplorer({
             fill="var(--cds-text-tertiary)"
             style={{ pointerEvents: 'none' }}
           >
-            predict fail (z &lt; 0)
+            predict fail (z ≤ 0)
           </text>
         )}
 
