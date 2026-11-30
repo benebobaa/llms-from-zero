@@ -1,0 +1,5 @@
+items,draws,share_small_model_not_behind,share_intervals_overlap,share_16bit_nf4_tied
+10,300,0.357,0.973,1.0
+20,300,0.123,0.943,1.0
+40,300,0.007,0.947,1.0
+70,300,0.0,1.0,1.0

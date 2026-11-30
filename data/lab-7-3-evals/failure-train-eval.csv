@@ -1,0 +1,3 @@
+model,bpb_seen,bpb_unseen,stories,acc_seen,acc_seen_ci,items_seen,acc_unseen,acc_unseen_ci,items_unseen
+"GPT trained on 2,000 stories",0.8566,1.1336,2000,0.63,"[0.573, 0.683]",300,0.4667,"[0.410, 0.523]",300
+Vol 3 GPT (all training stories),0.6926,0.7079,2000,0.7667,"[0.720, 0.813]",300,0.7633,"[0.713, 0.810]",300

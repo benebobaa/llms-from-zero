@@ -1,0 +1,8 @@
+users,requests,ttft_p50_ms,ttft_p95_ms,share_ttft_over_1s,tpot_p95_ms,kv_used_at_most,fires_slo_1s,fires_5x_idle
+1,16,38.3,38.7,0.0,10.54,0.0027,False,False
+2,16,64.1,83.6,0.0,11.19,0.0054,False,False
+4,24,133.7,139.9,0.0,11.57,0.0108,False,False
+8,48,233.5,270.6,0.0,12.46,0.0215,False,True
+16,96,385.9,507.9,0.0,13.97,0.043,False,True
+32,192,657.8,993.4,0.0,16.82,0.086,False,True
+64,384,735.9,1769.6,0.208,22.49,0.172,True,True

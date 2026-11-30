@@ -1,0 +1,70 @@
+model,format,block,normalisation,items,correct,accuracy,ci_lo,ci_hi
+Vol 3 GPT,plain,all,sum,30,9,0.3,0.1333,0.4667
+Vol 3 GPT,plain,all,token,30,17,0.5667,0.4,0.7333
+Vol 3 GPT,plain,all,byte,30,18,0.6,0.4333,0.7667
+Vol 3 GPT,plain,S,sum,30,9,0.3,0.1333,0.4667
+Vol 3 GPT,plain,S,token,30,17,0.5667,0.4,0.7333
+Vol 3 GPT,plain,S,byte,30,18,0.6,0.4333,0.7667
+Qwen2.5-0.5B-Instruct fp16,plain,all,sum,70,44,0.6286,0.5143,0.7429
+Qwen2.5-0.5B-Instruct fp16,plain,all,token,70,56,0.8,0.7,0.8857
+Qwen2.5-0.5B-Instruct fp16,plain,all,byte,70,59,0.8429,0.7571,0.9286
+Qwen2.5-0.5B-Instruct fp16,plain,F,sum,40,32,0.8,0.675,0.925
+Qwen2.5-0.5B-Instruct fp16,plain,F,token,40,32,0.8,0.675,0.925
+Qwen2.5-0.5B-Instruct fp16,plain,F,byte,40,34,0.85,0.725,0.95
+Qwen2.5-0.5B-Instruct fp16,plain,S,sum,30,12,0.4,0.2333,0.5667
+Qwen2.5-0.5B-Instruct fp16,plain,S,token,30,24,0.8,0.6333,0.9333
+Qwen2.5-0.5B-Instruct fp16,plain,S,byte,30,25,0.8333,0.7,0.9667
+Qwen2.5-0.5B-Instruct fp16,short,all,sum,40,37,0.925,0.825,1.0
+Qwen2.5-0.5B-Instruct fp16,short,all,token,40,37,0.925,0.825,1.0
+Qwen2.5-0.5B-Instruct fp16,short,all,byte,40,36,0.9,0.8,0.975
+Qwen2.5-0.5B-Instruct fp16,short,F,sum,40,37,0.925,0.825,1.0
+Qwen2.5-0.5B-Instruct fp16,short,F,token,40,37,0.925,0.825,1.0
+Qwen2.5-0.5B-Instruct fp16,short,F,byte,40,36,0.9,0.8,0.975
+Qwen2.5-0.5B-Instruct fp16,chat,all,sum,40,25,0.625,0.475,0.775
+Qwen2.5-0.5B-Instruct fp16,chat,all,token,40,20,0.5,0.35,0.65
+Qwen2.5-0.5B-Instruct fp16,chat,all,byte,40,24,0.6,0.45,0.75
+Qwen2.5-0.5B-Instruct fp16,chat,F,sum,40,25,0.625,0.475,0.775
+Qwen2.5-0.5B-Instruct fp16,chat,F,token,40,20,0.5,0.35,0.65
+Qwen2.5-0.5B-Instruct fp16,chat,F,byte,40,24,0.6,0.45,0.75
+Qwen2.5-1.5B-Instruct fp16,plain,all,sum,70,53,0.7571,0.6571,0.8571
+Qwen2.5-1.5B-Instruct fp16,plain,all,token,70,65,0.9286,0.8714,0.9857
+Qwen2.5-1.5B-Instruct fp16,plain,all,byte,70,66,0.9429,0.8857,0.9857
+Qwen2.5-1.5B-Instruct fp16,plain,F,sum,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct fp16,plain,F,token,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct fp16,plain,F,byte,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct fp16,plain,S,sum,30,15,0.5,0.3333,0.6667
+Qwen2.5-1.5B-Instruct fp16,plain,S,token,30,28,0.9333,0.8333,1.0
+Qwen2.5-1.5B-Instruct fp16,plain,S,byte,30,29,0.9667,0.9,1.0
+Qwen2.5-1.5B-Instruct fp16,short,all,sum,40,39,0.975,0.925,1.0
+Qwen2.5-1.5B-Instruct fp16,short,all,token,40,39,0.975,0.925,1.0
+Qwen2.5-1.5B-Instruct fp16,short,all,byte,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct fp16,short,F,sum,40,39,0.975,0.925,1.0
+Qwen2.5-1.5B-Instruct fp16,short,F,token,40,39,0.975,0.925,1.0
+Qwen2.5-1.5B-Instruct fp16,short,F,byte,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct fp16,chat,all,sum,40,32,0.8,0.675,0.925
+Qwen2.5-1.5B-Instruct fp16,chat,all,token,40,30,0.75,0.6,0.875
+Qwen2.5-1.5B-Instruct fp16,chat,all,byte,40,31,0.775,0.65,0.9
+Qwen2.5-1.5B-Instruct fp16,chat,F,sum,40,32,0.8,0.675,0.925
+Qwen2.5-1.5B-Instruct fp16,chat,F,token,40,30,0.75,0.6,0.875
+Qwen2.5-1.5B-Instruct fp16,chat,F,byte,40,31,0.775,0.65,0.9
+Qwen2.5-1.5B-Instruct NF4,plain,all,sum,70,53,0.7571,0.6571,0.8571
+Qwen2.5-1.5B-Instruct NF4,plain,all,token,70,65,0.9286,0.8571,0.9857
+Qwen2.5-1.5B-Instruct NF4,plain,all,byte,70,66,0.9429,0.8857,0.9857
+Qwen2.5-1.5B-Instruct NF4,plain,F,sum,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct NF4,plain,F,token,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct NF4,plain,F,byte,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct NF4,plain,S,sum,30,16,0.5333,0.3667,0.7
+Qwen2.5-1.5B-Instruct NF4,plain,S,token,30,28,0.9333,0.8333,1.0
+Qwen2.5-1.5B-Instruct NF4,plain,S,byte,30,29,0.9667,0.9,1.0
+Qwen2.5-1.5B-Instruct NF4,short,all,sum,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,short,all,token,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,short,all,byte,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,short,F,sum,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,short,F,token,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,short,F,byte,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,chat,all,sum,40,31,0.775,0.65,0.9
+Qwen2.5-1.5B-Instruct NF4,chat,all,token,40,29,0.725,0.575,0.85
+Qwen2.5-1.5B-Instruct NF4,chat,all,byte,40,30,0.75,0.6,0.875
+Qwen2.5-1.5B-Instruct NF4,chat,F,sum,40,31,0.775,0.65,0.9
+Qwen2.5-1.5B-Instruct NF4,chat,F,token,40,29,0.725,0.575,0.85
+Qwen2.5-1.5B-Instruct NF4,chat,F,byte,40,30,0.75,0.6,0.875

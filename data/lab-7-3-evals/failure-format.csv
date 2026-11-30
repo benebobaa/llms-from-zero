@@ -1,0 +1,7 @@
+model,format,items,correct,accuracy,ci_lo,ci_hi
+Qwen2.5-1.5B-Instruct fp16,plain,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct fp16,short,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct fp16,chat,40,31,0.775,0.65,0.9
+Qwen2.5-1.5B-Instruct NF4,plain,40,37,0.925,0.825,1.0
+Qwen2.5-1.5B-Instruct NF4,short,40,38,0.95,0.875,1.0
+Qwen2.5-1.5B-Instruct NF4,chat,40,30,0.75,0.6,0.875
