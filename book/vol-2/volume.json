@@ -1,0 +1,9 @@
+{
+  "number": 2,
+  "slug": "vol-2",
+  "title": "Language as Numbers",
+  "tabs": [
+    {"slug": "overview", "title": "Overview", "kind": "overview"},
+    {"slug": "ch-2-3", "title": "Ch 2.3 · Softmax, Cross-Entropy and Sampling", "kind": "chapter"}
+  ]
+}

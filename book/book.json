@@ -4,13 +4,61 @@
   "description": "A free, hands-on book that takes you from a single neuron to training a small GPT and serving a real model on a GPU, with every number measured.",
   "guideNote": "One card per concept. Keep it open while you read any volume.",
   "volumes": [
-    {"number": 0, "slug": "vol-0", "published": true,  "title": "The Map", "summary": "What a language model is, from the silicon to the chat reply, and a working lab on your laptop."},
-    {"number": 1, "slug": "vol-1", "published": true,  "title": "Neural Networks from Scratch", "summary": "A neuron, a loss, gradients and backpropagation built by hand, then the same with PyTorch."},
-    {"number": 2, "slug": "vol-2", "published": false, "title": "Language as Numbers", "summary": "Tokens, embeddings, next-token prediction, softmax, cross-entropy and sampling."},
-    {"number": 3, "slug": "vol-3", "published": false, "title": "The Transformer", "summary": "Attention, why context changes meaning, the transformer block, a tiny GPT, and what it learned."},
-    {"number": 4, "slug": "vol-4", "published": false, "title": "Why GPUs", "summary": "Parallel hardware, SRAM, HBM and DRAM, the roofline, CUDA and Triton kernels, FlashAttention."},
-    {"number": 5, "slug": "vol-5", "published": false, "title": "Training at Scale", "summary": "Mixed precision, scaling laws, data, tensor and pipeline parallelism, instruction and preference tuning, LoRA."},
-    {"number": 6, "slug": "vol-6", "published": false, "title": "Inference", "summary": "Prefill and decode, the KV cache, batching, PagedAttention, quantization and speculative decoding."},
-    {"number": 7, "slug": "vol-7", "published": false, "title": "Serving at Scale", "summary": "Capacity, cost per token, multi-GPU serving, scheduling, observability and model evals."}
+    {
+      "number": 0,
+      "slug": "vol-0",
+      "published": true,
+      "title": "The Map",
+      "summary": "What a language model is, from the silicon to the chat reply, and a working lab on your laptop."
+    },
+    {
+      "number": 1,
+      "slug": "vol-1",
+      "published": true,
+      "title": "Neural Networks from Scratch",
+      "summary": "A neuron, a loss, gradients and backpropagation built by hand, then the same with PyTorch."
+    },
+    {
+      "number": 2,
+      "slug": "vol-2",
+      "published": false,
+      "title": "Language as Numbers",
+      "summary": "Tokens, embeddings, next-token prediction, softmax, cross-entropy and sampling."
+    },
+    {
+      "number": 3,
+      "slug": "vol-3",
+      "published": false,
+      "title": "The Transformer",
+      "summary": "Attention, why context changes meaning, the transformer block, a tiny GPT, and what it learned."
+    },
+    {
+      "number": 4,
+      "slug": "vol-4",
+      "published": false,
+      "title": "Why GPUs",
+      "summary": "Parallel hardware, SRAM, HBM and DRAM, the roofline, CUDA and Triton kernels, FlashAttention."
+    },
+    {
+      "number": 5,
+      "slug": "vol-5",
+      "published": false,
+      "title": "Training at Scale",
+      "summary": "Mixed precision, scaling laws, data, tensor and pipeline parallelism, instruction and preference tuning, LoRA."
+    },
+    {
+      "number": 6,
+      "slug": "vol-6",
+      "published": false,
+      "title": "Inference",
+      "summary": "Prefill and decode, the KV cache, batching, PagedAttention, quantization and speculative decoding."
+    },
+    {
+      "number": 7,
+      "slug": "vol-7",
+      "published": false,
+      "title": "Serving at Scale",
+      "summary": "Capacity, cost per token, multi-GPU serving, scheduling, observability and model evals."
+    }
   ]
 }
