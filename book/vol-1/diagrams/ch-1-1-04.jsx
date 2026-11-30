@@ -103,7 +103,7 @@ export default function Ch1104DecisionBoundary({
     <svg
       viewBox="0 0 760 400"
       role="img"
-      aria-label={`Static decision boundary for ${students.length} students plotted by hours studied and hours slept, separating passed circles and failed crosses with ${correctCount} of ${students.length} correct`}
+      aria-label={`Static decision boundary for ${students.length} students plotted by hours studied and hours slept, separating passed circles and failed squares with ${correctCount} of ${students.length} correct`}
       fontSize="13"
     >
       <text x="20" y="30" fontSize="15" fontWeight="600" fill={ink}>
@@ -180,7 +180,7 @@ export default function Ch1104DecisionBoundary({
         strokeWidth="1.15"
       />
 
-      {/* Student markers: filled circle = passed, cross = failed */}
+      {/* Student markers: filled circle = passed, open square = failed (same as the explorer) */}
       {students.map((s) => {
         const cx = toX(s.x1);
         const cy = toY(s.x2);
@@ -198,10 +198,7 @@ export default function Ch1104DecisionBoundary({
           );
         }
         return (
-          <g key={s.id} stroke={accent} strokeWidth="2" strokeLinecap="round">
-            <line x1={cx - 4.3} y1={cy - 4.3} x2={cx + 4.3} y2={cy + 4.3} />
-            <line x1={cx + 4.3} y1={cy - 4.3} x2={cx - 4.3} y2={cy + 4.3} />
-          </g>
+          <rect key={s.id} x={cx - 4.5} y={cy - 4.5} width="9" height="9" fill="var(--cds-bg-primary)" stroke={accent} strokeWidth="1.6" />
         );
       })}
 
@@ -259,10 +256,7 @@ export default function Ch1104DecisionBoundary({
         <text x="596" y="103" fontSize="12" fill={ink}>
           passed ({passedCount})
         </text>
-        <g stroke={accent} strokeWidth="2" strokeLinecap="round">
-          <line x1="576" y1="121" x2="584" y2="129" />
-          <line x1="584" y1="121" x2="576" y2="129" />
-        </g>
+        <rect x="575.5" y="120.5" width="9" height="9" fill="var(--cds-bg-primary)" stroke={accent} strokeWidth="1.6" />
         <text x="596" y="129" fontSize="12" fill={ink}>
           failed ({failedCount})
         </text>
