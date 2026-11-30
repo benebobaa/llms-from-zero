@@ -1,0 +1,153 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/static-vs-continuous.csv"
+  ],
+  "slots": 4,
+  "lengths": [
+    3,
+    5,
+    9,
+    14,
+    4,
+    6,
+    7,
+    10
+  ],
+  "schedule": {
+    "static": [
+      {
+        "req": 0,
+        "slot": 0,
+        "start": 0,
+        "len": 3,
+        "batchEnd": 14
+      },
+      {
+        "req": 1,
+        "slot": 1,
+        "start": 0,
+        "len": 5,
+        "batchEnd": 14
+      },
+      {
+        "req": 2,
+        "slot": 2,
+        "start": 0,
+        "len": 9,
+        "batchEnd": 14
+      },
+      {
+        "req": 3,
+        "slot": 3,
+        "start": 0,
+        "len": 14,
+        "batchEnd": 14
+      },
+      {
+        "req": 4,
+        "slot": 0,
+        "start": 14,
+        "len": 4,
+        "batchEnd": 24
+      },
+      {
+        "req": 5,
+        "slot": 1,
+        "start": 14,
+        "len": 6,
+        "batchEnd": 24
+      },
+      {
+        "req": 6,
+        "slot": 2,
+        "start": 14,
+        "len": 7,
+        "batchEnd": 24
+      },
+      {
+        "req": 7,
+        "slot": 3,
+        "start": 14,
+        "len": 10,
+        "batchEnd": 24
+      }
+    ],
+    "staticSteps": 24,
+    "continuous": [
+      {
+        "req": 0,
+        "slot": 0,
+        "start": 0,
+        "len": 3
+      },
+      {
+        "req": 1,
+        "slot": 1,
+        "start": 0,
+        "len": 5
+      },
+      {
+        "req": 2,
+        "slot": 2,
+        "start": 0,
+        "len": 9
+      },
+      {
+        "req": 3,
+        "slot": 3,
+        "start": 0,
+        "len": 14
+      },
+      {
+        "req": 4,
+        "slot": 0,
+        "start": 3,
+        "len": 4
+      },
+      {
+        "req": 5,
+        "slot": 1,
+        "start": 5,
+        "len": 6
+      },
+      {
+        "req": 6,
+        "slot": 0,
+        "start": 7,
+        "len": 7
+      },
+      {
+        "req": 7,
+        "slot": 2,
+        "start": 9,
+        "len": 10
+      }
+    ],
+    "continuousSteps": 19
+  },
+  "staticPct": 60.4,
+  "continuousPct": 76.3,
+  "usefulSteps": 58,
+  "bars": [
+    {
+      "label": "hand loop, static batches of 8",
+      "tokPerS": 144.6,
+      "engine": "hand loop"
+    },
+    {
+      "label": "vLLM, waves of 8",
+      "tokPerS": 262.4,
+      "engine": "vLLM"
+    },
+    {
+      "label": "vLLM, continuous, 8 in flight",
+      "tokPerS": 462.2,
+      "engine": "vLLM"
+    }
+  ],
+  "ratio": 1.76,
+  "usefulTokens": 3392,
+  "slotSteps": 9216,
+  "slotPct": 36.8
+}

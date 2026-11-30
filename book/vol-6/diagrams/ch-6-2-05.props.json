@@ -1,0 +1,38 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/long-prompt-stall.csv"
+  ],
+  "promptTokens": 8192,
+  "runningStreams": 4,
+  "budgets": [
+    {
+      "budget": 16384,
+      "gapMs": 1175.4,
+      "shortTtftMs": 656.1,
+      "longTtftMs": 1194.6,
+      "baseGapMs": 33.2,
+      "baseShortTtftMs": 40.4
+    },
+    {
+      "budget": 2048,
+      "gapMs": 344.6,
+      "shortTtftMs": 638.6,
+      "longTtftMs": 1292.0,
+      "baseGapMs": 33.3,
+      "baseShortTtftMs": 41.2
+    },
+    {
+      "budget": 512,
+      "gapMs": 106.7,
+      "shortTtftMs": 907.7,
+      "longTtftMs": 1531.3,
+      "baseGapMs": 33.3,
+      "baseShortTtftMs": 41.1
+    }
+  ],
+  "baseShortTtftRange": [
+    37.8,
+    47.8
+  ]
+}

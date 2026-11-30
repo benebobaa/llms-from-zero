@@ -1,0 +1,92 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/hand-loop-batch.csv",
+    "data/models.json"
+  ],
+  "weightsBytes": 3087428608,
+  "parameters": 1543714304,
+  "kvPerToken": 28672,
+  "bandwidthGBs": 336.2,
+  "tflops": 26.65,
+  "cacheTokens": 384,
+  "weightReadMs": 9.18,
+  "userComputeMs": 0.116,
+  "userCacheMB": 11.0,
+  "model": [
+    {
+      "b": 1,
+      "memMs": 9.22,
+      "compMs": 0.12
+    },
+    {
+      "b": 2,
+      "memMs": 9.25,
+      "compMs": 0.23
+    },
+    {
+      "b": 4,
+      "memMs": 9.31,
+      "compMs": 0.46
+    },
+    {
+      "b": 8,
+      "memMs": 9.45,
+      "compMs": 0.93
+    },
+    {
+      "b": 16,
+      "memMs": 9.71,
+      "compMs": 1.85
+    },
+    {
+      "b": 32,
+      "memMs": 10.23,
+      "compMs": 3.71
+    },
+    {
+      "b": 64,
+      "memMs": 11.28,
+      "compMs": 7.41
+    },
+    {
+      "b": 128,
+      "memMs": 13.38,
+      "compMs": 14.83
+    }
+  ],
+  "bAtWeights": 79,
+  "bCross": 111,
+  "measured": [
+    {
+      "b": 1,
+      "stepMs": 18.746
+    },
+    {
+      "b": 2,
+      "stepMs": 19.172
+    },
+    {
+      "b": 4,
+      "stepMs": 20.131
+    },
+    {
+      "b": 8,
+      "stepMs": 19.819
+    },
+    {
+      "b": 16,
+      "stepMs": 19.509
+    },
+    {
+      "b": 32,
+      "stepMs": 20.082
+    },
+    {
+      "b": 64,
+      "stepMs": 22.687
+    }
+  ],
+  "stepRatio64": 1.21,
+  "tokenRatio64": 52.9
+}

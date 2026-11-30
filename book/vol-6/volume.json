@@ -28,22 +28,19 @@
     {
       "slug": "ch-6-2",
       "title": "Ch 6.2 \u00b7 Batching, Scheduling and PagedAttention",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-6-2",
       "title": "Lab 6.2",
       "kind": "lab",
-      "parent": "ch-6-2",
-      "draft": true
+      "parent": "ch-6-2"
     },
     {
       "slug": "review-6-2",
       "title": "Review 6.2",
       "kind": "review",
-      "parent": "ch-6-2",
-      "draft": true
+      "parent": "ch-6-2"
     },
     {
       "slug": "ch-6-3",

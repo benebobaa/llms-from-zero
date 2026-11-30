@@ -91,3 +91,33 @@ export function binBytes(n) {
   if (n >= 1073741824) return `${(n / 1073741824).toFixed(2)} GiB`;
   return `${grp(n / 1048576, n % 1048576 === 0 ? 0 : 1)} MiB`;
 }
+
+// A diagonal hatch <pattern> (black lines on white) for "idle" or "does not fit" areas. The id must be unique on the page.
+export function HatchDef({ id, size = 6, width = 1.5 }) {
+  return (
+    <pattern id={id} patternUnits="userSpaceOnUse" width={size} height={size} patternTransform="rotate(45)">
+      <rect width={size} height={size} fill={C.bg} />
+      <line x1="0" y1="0" x2="0" y2={size} stroke={C.edge} strokeWidth={width} />
+    </pattern>
+  );
+}
+
+// A small box with a bold title and lines of text (each line already short enough for the width).
+export function TextBox({ x, y, w, h, title, lines = [], fill = C.bg, stroke = C.edge, sw = 1.3, dash, titleSize = 13.5, size = 12, rx = 8, align = 'start' }) {
+  const ax = align === 'middle' ? x + w / 2 : x + 12;
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={rx} fill={fill} stroke={stroke} strokeWidth={sw} strokeDasharray={dash} />
+      {title && (
+        <text x={ax} y={y + 20} textAnchor={align} fontSize={titleSize} fontWeight="700" fill={C.ink}>
+          {title}
+        </text>
+      )}
+      {lines.map((t, i) => (
+        <text key={i} x={ax} y={y + (title ? 40 : 20) + i * 15.5} textAnchor={align} fontSize={size} fill={C.ink}>
+          {t}
+        </text>
+      ))}
+    </g>
+  );
+}

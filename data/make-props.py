@@ -1625,6 +1625,253 @@ def build_kv_cache_explorer() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Ch 6.2 / Lab 6.2. Measured numbers come from data/lab-6-2-batching/*.csv; model values are computed here from the
+# fixed numbers of the chapter (weights, cache bytes per token, bandwidth, matrix speed). The only typed constants are
+# the matrix speed measured in Lab 6.2's run (26.65 TFLOP/s, data/README.md row hand-loop-batch.csv) and the
+# schematic lengths of ch-6-2-03; asserts stop the build if a CSV and the chapter's formulas ever disagree.
+# ---------------------------------------------------------------------------------------------------------------
+LAB62 = "lab-6-2-batching"
+LAB62_TFLOPS = 26.65  # float16 matmul speed measured in the Lab 6.2 run (data/README.md, hand-loop-batch.csv)
+LAB62_CACHE_T = 384  # tokens in each user's cache for the model curves: 256 prompt + half of a 256-token answer
+LAB62_MIX_WEIGHTS = ([16, 32, 64, 128, 256, 512], [30, 25, 20, 15, 7, 3])  # notebooks/src/lab-6-2-batching.py
+SCHEMATIC_LENGTHS = [3, 5, 9, 14, 4, 6, 7, 10]  # ch-6-2-03: schematic, not measured
+
+
+def _lab62_src(*names: str) -> list[str]:
+    return [f"data/{LAB62}/{n}" for n in names]
+
+
+def lab62_mix_outputs() -> list[int]:
+    """The 32 output lengths of the lab's mixed workload (random.Random(0), as the notebook draws them)."""
+    import random
+
+    out = random.Random(0).choices(LAB62_MIX_WEIGHTS[0], LAB62_MIX_WEIGHTS[1], k=32)
+    svc = read_csv(f"{LAB62}/static-vs-continuous.csv")
+    assert sum(out) == int(svc[0]["useful_tokens"]) == 3392
+    return out
+
+
+def lab62_model() -> dict:
+    """The roofline model of Ch 6.2 part 1 (a model, not a measurement)."""
+    f = lab61_facts()
+    weights, params, per_tok, bw = f["weightsBytes"], f["parameters"], f["kvPerToken"], f["bandwidthGBs"]
+    t = LAB62_CACHE_T
+    mem = lambda b: (weights + b * t * per_tok) / (bw * 1e9) * 1000
+    comp = lambda b: b * 2 * params / (LAB62_TFLOPS * 1e12) * 1000
+    weight_ms = weights / (bw * 1e9) * 1000
+    user_ms = comp(1)
+    # where the arithmetic alone equals the weight read, and where the two curves themselves cross
+    b_weights = weight_ms / user_ms
+    b_cross = weight_ms / (user_ms - t * per_tok / (bw * 1e9) * 1000)
+    return {"mem": mem, "comp": comp, "weightMs": weight_ms, "userComputeMs": user_ms, "bWeights": b_weights,
+            "bCross": b_cross, "t": t}
+
+
+def build_ch_6_2_01() -> Path:
+    f = lab61_facts()
+    conc = {int(r["concurrency"]): r for r in read_csv(f"{LAB62}/concurrency.csv")}
+    svc = {r["method"]: r for r in read_csv(f"{LAB62}/static-vs-continuous.csv")}
+    cont = float(svc["vLLM, continuous (8 in flight)"]["useful_tokens_per_s"])
+    waves = float(svc["vLLM, waves of 8 (wait for the slowest)"]["useful_tokens_per_s"])
+    out = VOL6_DIAGRAMS / "ch-6-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab62_src("concurrency.csv", "static-vs-continuous.csv") + ["data/models.json"],
+        "weightReadMs": round(f["weightsBytes"] / (f["bandwidthGBs"] * 1e9) * 1000, 2),
+        "oneUserTokPerS": int(float(conc[1]["throughput_tokens_per_s"]) + 0.5),
+        "users64": 64,
+        "users64TokPerS": float(conc[64]["throughput_tokens_per_s"]),
+        "continuousOverWaves": round(cont / waves, 2),
+    })
+    return out
+
+
+def build_ch_6_2_02() -> Path:
+    f = lab61_facts()
+    m = lab62_model()
+    hand = read_csv(f"{LAB62}/hand-loop-batch.csv")
+    for r in hand:  # the CSV's own roofline column is the same model at its own cache length: weights + cache bytes
+        b = int(r["batch"])
+        assert abs(float(r["roofline_step_ms"]) - max((f["weightsBytes"] + int(r["kv_cache_bytes"])) / (f["bandwidthGBs"] * 1e9) * 1000,
+                                                       m["comp"](b))) < 0.002, b
+    bs = [1, 2, 4, 8, 16, 32, 64, 128]
+    first, last = hand[0], hand[-1]
+    out = VOL6_DIAGRAMS / "ch-6-2-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab62_src("hand-loop-batch.csv") + ["data/models.json"],
+        "weightsBytes": f["weightsBytes"], "parameters": f["parameters"], "kvPerToken": f["kvPerToken"],
+        "bandwidthGBs": f["bandwidthGBs"], "tflops": LAB62_TFLOPS, "cacheTokens": m["t"],
+        "weightReadMs": round(m["weightMs"], 2),
+        "userComputeMs": round(m["userComputeMs"], 3),
+        "userCacheMB": round(m["t"] * f["kvPerToken"] / 1e6, 1),
+        "model": [{"b": b, "memMs": round(m["mem"](b), 2), "compMs": round(m["comp"](b), 2)} for b in bs],
+        "bAtWeights": round(m["bWeights"]),
+        "bCross": round(m["bCross"]),
+        "measured": [{"b": int(r["batch"]), "stepMs": float(r["step_ms"])} for r in hand],
+        "stepRatio64": round(float(last["step_ms"]) / float(first["step_ms"]), 2),
+        "tokenRatio64": round(float(last["tokens_per_s"]) / float(first["tokens_per_s"]), 1),
+    })
+    return out
+
+
+def lab62_schedules(lengths: list[int], slots: int = 4) -> dict:
+    """Step-by-step schedules of the schematic requests (arithmetic on the lengths)."""
+    static, t = [], 0
+    for i in range(0, len(lengths), slots):
+        batch = lengths[i:i + slots]
+        for j, n in enumerate(batch):
+            static.append({"req": i + j, "slot": j, "start": t, "len": n, "batchEnd": t + max(batch)})
+        t += max(batch)
+    static_total = t
+    cont, free_at = [], [0] * slots
+    for i, n in enumerate(lengths):
+        slot = min(range(slots), key=lambda k: free_at[k])
+        cont.append({"req": i, "slot": slot, "start": free_at[slot], "len": n})
+        free_at[slot] += n
+    return {"static": static, "staticSteps": static_total, "continuous": cont, "continuousSteps": max(free_at)}
+
+
+def build_ch_6_2_03() -> Path:
+    svc = {r["method"]: r for r in read_csv(f"{LAB62}/static-vs-continuous.csv")}
+    mix = lab62_mix_outputs()
+    slot_steps = sum(8 * max(mix[i:i + 8]) for i in range(0, 32, 8))
+    useful = int(svc["vLLM, continuous (8 in flight)"]["useful_tokens"])
+    assert round(useful / slot_steps, 3) == float(svc["vLLM, waves of 8 (wait for the slowest)"]["slot_utilisation"])
+    sched = lab62_schedules(SCHEMATIC_LENGTHS)
+    useful_s = sum(SCHEMATIC_LENGTHS)
+    cont = float(svc["vLLM, continuous (8 in flight)"]["useful_tokens_per_s"])
+    waves = float(svc["vLLM, waves of 8 (wait for the slowest)"]["useful_tokens_per_s"])
+    out = VOL6_DIAGRAMS / "ch-6-2-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab62_src("static-vs-continuous.csv"),
+        "slots": 4, "lengths": SCHEMATIC_LENGTHS, "schedule": sched,
+        "staticPct": round(100 * useful_s / (4 * sched["staticSteps"]), 1),
+        "continuousPct": round(100 * useful_s / (4 * sched["continuousSteps"]), 1),
+        "usefulSteps": useful_s,
+        "bars": [
+            {"label": "hand loop, static batches of 8", "tokPerS": float(svc["hand loop, static batches of 8"]["useful_tokens_per_s"]), "engine": "hand loop"},
+            {"label": "vLLM, waves of 8", "tokPerS": waves, "engine": "vLLM"},
+            {"label": "vLLM, continuous, 8 in flight", "tokPerS": cont, "engine": "vLLM"},
+        ],
+        "ratio": round(cont / waves, 2),
+        "usefulTokens": useful, "slotSteps": slot_steps, "slotPct": round(100 * useful / slot_steps, 1),
+    })
+    return out
+
+
+def build_ch_6_2_04() -> Path:
+    f = lab61_facts()
+    waste = read_csv(f"{LAB62}/paging-waste.csv")
+    for r in waste:
+        assert abs(float(r["reserved_mib"]) - int(r["token_slots_reserved"]) * f["kvPerToken"] / 1048576) < 0.06, r["layout"]
+    srv = {r["key"]: r["value"] for r in read_csv(f"{LAB62}/server-startup.csv") if r["server"] == "main"}
+    blocks, bsize = int(srv["num_gpu_blocks"]), int(srv["block_size"])
+    tokens = int(srv["kv_cache_size_tokens"])
+    assert blocks * bsize == tokens
+    out = VOL6_DIAGRAMS / "ch-6-2-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab62_src("paging-waste.csv", "server-startup.csv") + ["data/models.json"],
+        "waste": [{"layout": r["layout"], "wastedPct": float(r["wasted_pct"]), "tokensHeld": int(r["tokens_held"]),
+                   "slots": int(r["token_slots_reserved"])} for r in waste],
+        "vllm": {"blockSize": bsize, "blocks": blocks, "tokens": tokens, "kvPerToken": f["kvPerToken"],
+                 "bytes": tokens * f["kvPerToken"], "gib": round(tokens * f["kvPerToken"] / 1073741824, 2)},
+    })
+    return out
+
+
+def build_ch_6_2_05() -> Path:
+    rows = read_csv(f"{LAB62}/long-prompt-stall.csv")
+    budgets = []
+    for budget in (16384, 2048, 512):
+        sel = [r for r in rows if int(r["max_num_batched_tokens"]) == budget]
+        w = [r for r in sel if r["phase"].startswith("with ")]
+        wo = [r for r in sel if r["phase"].startswith("without")]
+        assert len(w) == 3 and len(wo) == 3
+        mean = lambda rs, k: statistics.mean(float(r[k]) for r in rs)
+        budgets.append({
+            "budget": budget,
+            "gapMs": round(mean(w, "stream_max_gap_ms"), 1),
+            "shortTtftMs": round(mean(w, "short_ttft_ms_median"), 1),
+            "longTtftMs": round(mean(w, "long_ttft_ms"), 1),
+            "baseGapMs": round(mean(wo, "stream_max_gap_ms"), 1),
+            "baseShortTtftMs": round(mean(wo, "short_ttft_ms_median"), 1),
+        })
+    allwo = [float(r["short_ttft_ms_median"]) for r in rows if r["phase"].startswith("without")]
+    out = VOL6_DIAGRAMS / "ch-6-2-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab62_src("long-prompt-stall.csv"),
+        "promptTokens": 8192, "runningStreams": 4, "budgets": budgets,
+        "baseShortTtftRange": [min(allwo), max(allwo)],
+    })
+    return out
+
+
+def build_ch_6_2_06() -> Path:
+    rows = read_csv(f"{LAB62}/concurrency.csv")
+    first, last = rows[0], rows[-1]
+    num = lambda r, k: float(r[k])
+    c16 = next(r for r in rows if int(r["concurrency"]) == 16)
+    out = VOL6_DIAGRAMS / "ch-6-2-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _lab62_src("concurrency.csv"),
+        "rows": [{"c": int(r["concurrency"]), "tps": num(r, "throughput_tokens_per_s"), "roofTps": num(r, "roofline_tokens_per_s"),
+                  "tpotMed": num(r, "tpot_ms_median"), "tpotP95": num(r, "tpot_ms_p95"),
+                  "ttftMed": num(r, "ttft_ms_median"), "ttftP95": num(r, "ttft_ms_p95")} for r in rows],
+        "tpsRatio": round(num(last, "throughput_tokens_per_s") / num(first, "throughput_tokens_per_s"), 1),
+        "tpotRatio": round(num(last, "tpot_ms_median") / num(first, "tpot_ms_median"), 1),
+        "guideTokPerS": 75, "guideMs": round(1000 / 75, 2),
+        "at16": {"c": 16, "tps": num(c16, "throughput_tokens_per_s"), "tpotMs": num(c16, "tpot_ms_median")},
+        "promptTokens": int(first["prompt_tokens"]), "outputTokens": int(first["output_tokens"]),
+    })
+    return out
+
+
+def build_lab_6_2_01() -> Path:
+    svc = {r["method"]: r for r in read_csv(f"{LAB62}/static-vs-continuous.csv")}
+    hand = read_csv(f"{LAB62}/hand-loop-batch.csv")
+    mix = lab62_mix_outputs()
+    out = VOL6_DIAGRAMS / "lab-6-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": _lab62_src("hand-loop-batch.csv", "static-vs-continuous.csv", "concurrency.csv"),
+        "batchMin": int(hand[0]["batch"]), "batchMax": int(hand[-1]["batch"]),
+        "slotPct": round(100 * float(svc["hand loop, static batches of 8"]["slot_utilisation"]), 1),
+        "concurrencyMax": int(read_csv(f"{LAB62}/concurrency.csv")[-1]["concurrency"]),
+        "mixRequests": len(mix),
+    })
+    return out
+
+
+def build_prefill_decode_explorer() -> Path:
+    ttft = {int(r["prompt_tokens"]): r for r in read_csv("lab-6-1-kvcache/ttft.csv")}
+    conc = {int(r["concurrency"]): r for r in read_csv(f"{LAB62}/concurrency.csv")}
+    svc = {r["method"]: r for r in read_csv(f"{LAB62}/static-vs-continuous.csv")}
+    ms_tok = float(ttft[4096]["ttft_ms"]) / 4096
+    slope = (float(conc[64]["roofline_step_ms"]) - float(conc[1]["roofline_step_ms"])) / 63
+    base = float(conc[1]["tpot_ms_median"])
+    mix = lab62_mix_outputs()
+    cont = float(svc["vLLM, continuous (8 in flight)"]["useful_tokens_per_s"])
+    waves = float(svc["vLLM, waves of 8 (wait for the slowest)"]["useful_tokens_per_s"])
+    out = VOL6_EXPLORERS / "prefill-decode.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-6-1-kvcache/ttft.csv", f"data/{LAB62}/concurrency.csv", f"data/{LAB62}/static-vs-continuous.csv"],
+        "prefillMsPerToken": round(ms_tok, 3),
+        "prefillTokPerS": int(float(ttft[4096]["prefill_tokens_per_s"]) + 0.5),
+        "prefillRow": {"tokens": 4096, "ms": float(ttft[4096]["ttft_ms"])},
+        "decodeBaseMeasuredMs": base,
+        "rooflineStepMs": {"users1": float(conc[1]["roofline_step_ms"]), "users64": float(conc[64]["roofline_step_ms"])},
+        "decodeBaseMs": round(base, 1),
+        "decodeSlopeMs": round(slope, 3),
+        "labMix": {"prompt": 128, "outputs": mix},
+        "staggered": {"prompt": 256, "outputs": [16, 32, 64, 128, 256, 32, 64, 128], "gapMs": 50},
+        "longPrompt": {"tokens": 8192, "output": 8},
+        "slotsRange": [1, 16], "slotsDefault": 4, "gapRange": [0, 500], "chunkSizes": [512, 2048],
+        "measured": {"continuousTokPerS": cont, "wavesTokPerS": waves, "ratio": round(cont / waves, 2)},
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -1670,6 +1917,14 @@ def main() -> None:
         build_ch_6_1_08(),
         build_lab_6_1_01(),
         build_kv_cache_explorer(),
+        build_ch_6_2_01(),
+        build_ch_6_2_02(),
+        build_ch_6_2_03(),
+        build_ch_6_2_04(),
+        build_ch_6_2_05(),
+        build_ch_6_2_06(),
+        build_lab_6_2_01(),
+        build_prefill_decode_explorer(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

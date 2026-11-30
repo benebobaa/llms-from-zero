@@ -1,0 +1,82 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/concurrency.csv"
+  ],
+  "rows": [
+    {
+      "c": 1,
+      "tps": 93.9,
+      "roofTps": 108.5,
+      "tpotMed": 10.54,
+      "tpotP95": 10.54,
+      "ttftMed": 38.3,
+      "ttftP95": 38.6
+    },
+    {
+      "c": 2,
+      "tps": 176.5,
+      "roofTps": 216.2,
+      "tpotMed": 11.12,
+      "tpotP95": 11.19,
+      "ttftMed": 64.1,
+      "ttftP95": 83.0
+    },
+    {
+      "c": 4,
+      "tps": 341.3,
+      "roofTps": 429.4,
+      "tpotMed": 11.23,
+      "tpotP95": 11.57,
+      "ttftMed": 133.7,
+      "ttftP95": 139.9
+    },
+    {
+      "c": 8,
+      "tps": 633.3,
+      "roofTps": 847.0,
+      "tpotMed": 11.75,
+      "tpotP95": 12.46,
+      "ttftMed": 233.5,
+      "ttftP95": 270.8
+    },
+    {
+      "c": 16,
+      "tps": 1124.3,
+      "roofTps": 1648.2,
+      "tpotMed": 12.76,
+      "tpotP95": 13.97,
+      "ttftMed": 385.9,
+      "ttftP95": 507.9
+    },
+    {
+      "c": 32,
+      "tps": 1800.0,
+      "roofTps": 3127.7,
+      "tpotMed": 15.18,
+      "tpotP95": 16.82,
+      "ttftMed": 657.8,
+      "ttftP95": 993.4
+    },
+    {
+      "c": 64,
+      "tps": 2703.1,
+      "roofTps": 5674.2,
+      "tpotMed": 20.72,
+      "tpotP95": 22.49,
+      "ttftMed": 735.9,
+      "ttftP95": 1769.7
+    }
+  ],
+  "tpsRatio": 28.8,
+  "tpotRatio": 2.0,
+  "guideTokPerS": 75,
+  "guideMs": 13.33,
+  "at16": {
+    "c": 16,
+    "tps": 1124.3,
+    "tpotMs": 12.76
+  },
+  "promptTokens": 256,
+  "outputTokens": 256
+}

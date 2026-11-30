@@ -1,0 +1,13 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/concurrency.csv",
+    "data/lab-6-2-batching/static-vs-continuous.csv",
+    "data/models.json"
+  ],
+  "weightReadMs": 9.18,
+  "oneUserTokPerS": 94,
+  "users64": 64,
+  "users64TokPerS": 2703.1,
+  "continuousOverWaves": 1.76
+}
