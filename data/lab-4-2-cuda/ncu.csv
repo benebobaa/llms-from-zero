@@ -1,0 +1,6 @@
+machine,n,case,kernel,block,grid,ms,dram_read_gb,dram_write_gb,global_ld_sectors_m,dram_pct_peak,l1tex_pct_peak,fma_pct_active,occupancy_pct
+NVIDIA GeForce RTX 3060,2048,naive_strided,"matmul_naive_strided_kernel(const float *, const float *","(16, 16, 1)","(128, 128, 1)",125.906,2.199,0.018,4563.4,5.0,98.2,4.5,99.6
+NVIDIA GeForce RTX 3060,2048,naive_coalesced,"matmul_naive_coalesced_kernel(const float *, const float","(16, 16, 1)","(128, 128, 1)",29.453,2.186,0.018,1073.7,21.4,98.7,19.3,99.5
+NVIDIA GeForce RTX 3060,2048,tiled_16,"void matmul_tiled_kernel<16>(const float *, const float ","(16, 16, 1)","(128, 128, 1)",22.338,2.226,0.018,132.6,28.7,97.6,10.7,99.5
+NVIDIA GeForce RTX 3060,2048,tiled_32,"void matmul_tiled_kernel<32>(const float *, const float ","(32, 32, 1)","(64, 64, 1)",24.474,1.127,0.018,67.1,13.4,81.8,8.0,66.6
+NVIDIA GeForce RTX 3060,2048,cublas,ampere_sgemm_128x64_nn,"(128, 1, 1)","(16, 32, 1)",2.96,0.194,0.017,24.7,20.4,54.5,63.8,31.5

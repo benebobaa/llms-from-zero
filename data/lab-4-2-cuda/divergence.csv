@@ -1,0 +1,3 @@
+machine,mode,n_elements,ms
+NVIDIA GeForce RTX 3060,aligned_by_block,4194304,0.2063
+NVIDIA GeForce RTX 3060,divergent_even_odd_lane,4194304,0.3534

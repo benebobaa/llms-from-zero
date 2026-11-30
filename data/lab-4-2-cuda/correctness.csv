@@ -1,0 +1,9 @@
+n,kernel,max_abs_err
+300,naive_strided,5.341e-05
+300,naive_coalesced,5.341e-05
+300,tiled_16,5.341e-05
+300,tiled_32,5.341e-05
+512,naive_strided,9.918e-05
+512,naive_coalesced,9.918e-05
+512,tiled_16,9.918e-05
+512,tiled_32,9.918e-05
