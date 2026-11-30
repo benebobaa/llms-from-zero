@@ -1,0 +1,26 @@
+BEGIN facts
+key,value
+name,NVIDIA GeForce RTX 3060
+compute_capability,8.6
+sm_count,28
+total_memory_gib,11.63
+l2_cache_mib,2.25
+nvidia_smi,"NVIDIA GeForce RTX 3060, 580.178.04, 12288 MiB, 2100 MHz, 7501 MHz"
+python,3.12.3
+torch,2.15.0+cu132
+END facts
+BEGIN results
+kind,label,n,value,unit,best_ms
+bandwidth,copy_1GiB,,332.8,GB/s,6.452
+matmul,fp32,4096,7.90,TFLOP/s,17.399
+matmul,tf32,4096,13.00,TFLOP/s,10.573
+matmul,fp16,4096,25.92,TFLOP/s,5.302
+matmul,bf16,4096,25.85,TFLOP/s,5.317
+matmul,fp8_e4m3,4096,unsupported,cc 8.6 < 8.9,
+matmul,fp32,8192,9.41,TFLOP/s,116.829
+matmul,tf32,8192,13.35,TFLOP/s,82.385
+matmul,fp16,8192,26.77,TFLOP/s,41.070
+matmul,bf16,8192,26.80,TFLOP/s,41.020
+matmul,fp8_e4m3,8192,unsupported,cc 8.6 < 8.9,
+gemv,fp16_8192x8192,8192,326.9,GB/s,0.4106
+END results

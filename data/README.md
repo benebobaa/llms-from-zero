@@ -148,4 +148,4 @@ or script; nothing here is typed in by hand.
 | `lab-7-3-evals/failure-train-eval.csv` | same notebook (playground 10a: a copy of the Vol 3 GPT trained 1,500 steps of 16 windows on 2,000 training stories, and the Vol 3 GPT, on those stories and on unseen validation stories: bits per byte and accuracy on 300 story-continuation questions built from each pool, 3 opening sentences and the true 4th against the 4th sentences of 3 other stories) | same machine |
 | `lab-7-3-evals/failure-format.csv` | same notebook (playground 10b: the 40 fact questions under three prompt formats, 16-bit and NF4, per-byte rule) | same machine |
 | `lab-7-3-evals/failure-few-items.csv` | same notebook (playground 10c: 300 random subsets of 10, 20, 40 and 70 of the 70 questions; share where the 0.5 B model is not behind the 1.5 B, share where their bootstrap intervals overlap, share where 16-bit and NF4 tie) | same machine |
-
+| `gpu-probe/rtx3060.txt` | `tools/gpu_probe.py` via `agy-gpu run`, 2026-11-30 | `ai` VM RTX 3060 12 GB, driver 580.178.04, Python 3.12.3, PyTorch 2.15.0+cu132; same script for Colab T4/L4/A100/G4 when they are available |
