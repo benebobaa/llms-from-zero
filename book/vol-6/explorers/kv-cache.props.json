@@ -1,0 +1,157 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-4-1-roofline/specs.csv"
+  ],
+  "initialPreset": "qwen2.5-1.5b-instruct",
+  "initialTokens": 4096,
+  "initialBatch": 1,
+  "initialBytes": 2,
+  "quickTokens": [
+    4096,
+    8192,
+    32768,
+    131072
+  ],
+  "tokenRange": [
+    128,
+    1048576
+  ],
+  "batchRange": [
+    1,
+    256
+  ],
+  "byteOptions": [
+    {
+      "value": 4,
+      "label": "4 (float32)"
+    },
+    {
+      "value": 2,
+      "label": "2 (float16/bfloat16)"
+    },
+    {
+      "value": 1,
+      "label": "1 (8-bit)"
+    },
+    {
+      "value": 0.5,
+      "label": "0.5 (4-bit)"
+    }
+  ],
+  "weightBytesPerParameter": 2,
+  "lab": {
+    "predictedSequences": 76.7,
+    "largestFit": 74,
+    "firstFail": 78,
+    "driverBytes": 396923904,
+    "tokensPerSequence": 4096
+  },
+  "gpus": [
+    {
+      "id": "rtx3060",
+      "label": "12 GB RTX 3060",
+      "bytes": 12488343552,
+      "note": "driver: 12,488,343,552 B"
+    },
+    {
+      "id": "t4",
+      "label": "16 GB T4",
+      "bytes": 16000000000,
+      "note": "NVIDIA datasheet: 16 GB; not run here"
+    },
+    {
+      "id": "a100",
+      "label": "80 GB A100/H100",
+      "bytes": 80000000000,
+      "note": "A100/H100 80 GB; not run here"
+    }
+  ],
+  "presets": [
+    {
+      "id": "qwen2.5-1.5b-instruct",
+      "label": "Qwen2.5-1.5B-Instruct (this book)",
+      "layers": 28,
+      "qHeads": 12,
+      "kvHeads": 2,
+      "headDim": 128,
+      "parameters": 1543714304,
+      "source": "Qwen/Qwen2.5-1.5B-Instruct rev 989aa79, config.json; the lab measures the cache of this model",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+      "runHere": true
+    },
+    {
+      "id": "qwen2.5-0.5b-instruct",
+      "label": "Qwen2.5-0.5B-Instruct",
+      "layers": 24,
+      "qHeads": 14,
+      "kvHeads": 2,
+      "headDim": 64,
+      "parameters": 494032768,
+      "source": "Qwen/Qwen2.5-0.5B-Instruct rev 7ae5576, config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/config.json",
+      "runHere": true
+    },
+    {
+      "id": "qwen2.5-7b-instruct",
+      "label": "Qwen2.5-7B-Instruct",
+      "layers": 28,
+      "qHeads": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "parameters": 7615616512,
+      "source": "Qwen/Qwen2.5-7B-Instruct rev a09a354, config.json",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/a09a35458c702b33eeacc393d103063234e8bc28/config.json",
+      "runHere": true
+    },
+    {
+      "id": "llama-2-7b",
+      "label": "Llama 2 7B",
+      "layers": 32,
+      "qHeads": 32,
+      "kvHeads": 32,
+      "headDim": 128,
+      "parameters": 6738415616,
+      "source": "config.json of the ungated mirror NousResearch/Llama-2-7b-hf rev 8efe6c9; Meta's published configuration. Not run here",
+      "url": "https://huggingface.co/NousResearch/Llama-2-7b-hf/blob/8efe6c9b93655b934e27bd9981e3ec13e55aee9d/config.json",
+      "runHere": false
+    },
+    {
+      "id": "llama-3-8b",
+      "label": "Llama 3 8B",
+      "layers": 32,
+      "qHeads": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "parameters": 8030261248,
+      "source": "config.json of the ungated mirror NousResearch/Meta-Llama-3-8B rev 315b200. Not run here",
+      "url": "https://huggingface.co/NousResearch/Meta-Llama-3-8B/blob/315b20096dc791d381d514deb5f8bd9c8d6d3061/config.json",
+      "runHere": false
+    },
+    {
+      "id": "llama-2-70b",
+      "label": "Llama 2 70B",
+      "layers": 80,
+      "qHeads": 64,
+      "kvHeads": 8,
+      "headDim": 128,
+      "parameters": 68976648192,
+      "source": "config.json of the ungated mirror NousResearch/Llama-2-70b-hf rev d955dd8. Not run here",
+      "url": "https://huggingface.co/NousResearch/Llama-2-70b-hf/blob/d955dd853c3a2e520ba165462ae3208e7ddbe1e7/config.json",
+      "runHere": false
+    },
+    {
+      "id": "llama-3-70b",
+      "label": "Llama 3 70B",
+      "layers": 80,
+      "qHeads": 64,
+      "kvHeads": 8,
+      "headDim": 128,
+      "parameters": 70553706496,
+      "source": "config.json of the ungated mirror NousResearch/Meta-Llama-3-70B rev fdbf133. Not run here",
+      "url": "https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/fdbf133d993d2b8157e518bfc8bc4570b2d31c45/config.json",
+      "runHere": false
+    }
+  ]
+}

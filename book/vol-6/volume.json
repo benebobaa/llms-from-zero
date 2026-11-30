@@ -11,22 +11,19 @@
     {
       "slug": "ch-6-1",
       "title": "Ch 6.1 \u00b7 Prefill, Decode and the KV Cache",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-6-1",
       "title": "Lab 6.1",
       "kind": "lab",
-      "parent": "ch-6-1",
-      "draft": true
+      "parent": "ch-6-1"
     },
     {
       "slug": "review-6-1",
       "title": "Review 6.1",
       "kind": "review",
-      "parent": "ch-6-1",
-      "draft": true
+      "parent": "ch-6-1"
     },
     {
       "slug": "ch-6-2",

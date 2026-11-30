@@ -1,0 +1,44 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/models.json",
+    "data/lab-6-1-kvcache/kv-bytes.csv",
+    "data/lab-6-1-kvcache/time-per-token.csv",
+    "data/lab-6-1-kvcache/ttft.csv",
+    "data/lab-6-1-kvcache/decode-vs-context.csv",
+    "data/lab-6-1-kvcache/oom.csv",
+    "data/lab-6-1-kvcache/position-bug.csv"
+  ],
+  "facts": {
+    "layers": 28,
+    "kvHeads": 2,
+    "weightsBytes": 3087428608,
+    "kvPerToken": 28672,
+    "ceilingMs": 9.18,
+    "ceilingTokPerS": 108.9,
+    "ttft4096Ms": 607.49,
+    "positionsNoCache": 147200,
+    "positionsCache": 543,
+    "loopMs": 20,
+    "gpuBusyMs": 11.7,
+    "graphMs": 11.7,
+    "kvBytesCheck": "measured = formula",
+    "maxPromptTokens": 16384
+  },
+  "playgrounds": {
+    "a": {
+      "distinctBuggy": 12,
+      "ofTokens": 40,
+      "source": "Lab 6.1 page, failure playground 7a (no CSV)"
+    },
+    "b": {
+      "equalTokens": 2,
+      "ofTokens": 60
+    },
+    "c": {
+      "failBatch": 78,
+      "largestFitBatch": 74,
+      "scoreTokens": 32768
+    }
+  }
+}
