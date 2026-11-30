@@ -69,7 +69,7 @@ export default function Ch5202WhereTheSixComesFrom({
     <svg
       viewBox="0 0 760 444"
       role="img"
-      aria-label={`Where the 6 comes from: ${title} Panel 1, forward: y equals W x, arrows from x through 3 by 3 grid W to y, each weight does 1 multiply plus 1 add equals 2 FLOP. Panel 2, backward gradient for the input: dx equals W transpose dy, arrows from dy back through W transpose to dx, each weight again 1 multiply plus 1 add equals 2 FLOP. Panel 3, backward gradient for the weight: dW equals dy times x transpose, column dy times row x transpose gives grid dW, one product per weight, 2 FLOP. Panels 2 and 3 together form 4 equals 2 times 2, matching Chapter 1.2 backward roughly 2 times forward. Total: 2 plus 2 plus 2 equals 6 FLOP per weight per token, C roughly 6 N D. Counted by PyTorch FlopCounterMode in the lab: matches 6(N + V d) + 12 L d T to within ${minDiffPct} to ${maxDiffPct} percent; counted over 6N is ${smallRatio} for the ${smallNLabel}-parameter model and ${largeRatio} for the ${largeNLabel} one (measured, RTX 3060, TinyStories GPT).`}
+      aria-label={`Where the 6 comes from: ${title} Panel 1, forward: y equals W x, arrows from x through 3 by 3 grid W to y, each weight does 1 multiply plus 1 add equals 2 FLOP. Panel 2, backward gradient for the input: dx equals W transpose dy, arrows from dy back through W transpose to dx, each weight again 1 multiply plus 1 add equals 2 FLOP. Panel 3, backward gradient for the weight: dW equals dy times x transpose, column dy times row x transpose gives grid dW, one multiply per weight plus one add to sum over tokens, 2 FLOP. Panels 2 and 3 together form 4 equals 2 times 2, matching Chapter 1.2 backward roughly 2 times forward. Total: 2 plus 2 plus 2 equals 6 FLOP per weight per token, C roughly 6 N D. Counted by PyTorch FlopCounterMode in the lab: matches 6(N + V d) + 12 L d T to within ${minDiffPct} to ${maxDiffPct} percent; counted over 6N is ${smallRatio} for the ${smallNLabel}-parameter model and ${largeRatio} for the ${largeNLabel} one (measured, RTX 3060, TinyStories GPT).`}
       fontSize="13"
     >
       <title>{title}</title>
@@ -184,7 +184,7 @@ export default function Ch5202WhereTheSixComesFrom({
           dW = dy xᵀ
         </text>
         <text x={panels[2].x + 12} y="216" fontSize="11.5" fill={quiet}>
-          one product per weight
+          1 mul + 1 add (summed over tokens)
         </text>
         <text x={panels[2].x + 12} y="236" fontSize="12" fontFamily={mono} fontWeight="700" fill={ink}>
           = 2 FLOP

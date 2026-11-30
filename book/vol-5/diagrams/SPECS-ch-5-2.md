@@ -31,7 +31,7 @@ Draw one matrix product `y = W x` as a small grid (W as a 3x3 grid of cells, x a
 
 1. **Forward**: arrows x -> y through W. Label "y = W x: each weight does 1 multiply + 1 add = 2 FLOP".
 2. **Backward, gradient for the input**: arrows from dy back through W^T to dx. Label "dx = W^T dy: each weight again 1 multiply + 1 add = 2 FLOP".
-3. **Backward, gradient for the weight**: a column dy times a row x^T producing a grid dW. Label "dW = dy x^T: one product per weight, 2 FLOP".
+3. **Backward, gradient for the weight**: a column dy times a row x^T producing a grid dW. Label "dW = dy x^T: 1 mul + 1 add (summed over tokens), 2 FLOP".
 
 Under the three panels an equation bar: "2 + 2 + 2 = 6 FLOP per weight per token" and "C ~ 6 N D". A small box at the right, "Ch 1.2: backward ~ 2 x forward", pointing at panels 2 + 3 (a bracket labelled "4 = 2 x 2"). Below, a footnote: "counted by PyTorch FlopCounterMode in the lab: matches 6(N + V d) + 12 L d T to within 0.7-1.1 %; for our small models V d, the output layer, is most of the work (counted / 6N = 13.9 for the 100 k-parameter model, 1.77 for the 9.9 M one; from flop-check.csv)".
 
