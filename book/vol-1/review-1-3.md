@@ -26,7 +26,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **6. Debug (lab).** In 8c, with `lr = 2.0`, every hidden unit ends up outputting `0` on all eight points and the loss freezes at `0.6931`. Look at `model_c.fc1.bias` and `model_c.fc1.weight`, then explain why those units can never recover. Give two changes that prevent it.
 
-> Hint: what is the gradient of `ReLU(z)` for `z < 0`, and what does that make the gradient of every weight feeding that unit? Compare with how the loss behaves for a single neuron that overshoots (Lab 1.1, 7b). One fix changes the optimizer setting; the other changes the activation.
+> Hint: what is the gradient of `ReLU(z)` for `z < 0`, and what does that make the gradient of every weight feeding that unit? Compare with how the loss behaves for a single neuron that overshoots (Lab 1.1, 7b). Two fixes work: a smaller learning rate, or a different optimizer (try Adam). Does swapping ReLU for Leaky ReLU alone rescue `lr = 2.0`? Measure before you claim it.
 
 **7. Debug (lab).** Failure playground 8d prints `mat1 and mat2 shapes cannot be multiplied (8x2 and 3x4)`. Say where `8x2` comes from, where `3x4` comes from even though `bad_layer.weight.shape` is `(4, 3)`, and which single number fixes the layer.
 

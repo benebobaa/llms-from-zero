@@ -484,7 +484,7 @@ for step in range(201):
 
 # %% [markdown]
 # Symptom: the gradient norm keeps climbing even though the loss stops falling, and the loss
-# bounces instead of settling toward zero. Why does PyTorch *add* new gradients into `.grad` by
+# stalls around 0.5 instead of settling toward zero. Why does PyTorch *add* new gradients into `.grad` by
 # default instead of overwriting them? (Hint: Ch 1.2's "gradients add", and Vol 5's gradient
 # accumulation.)
 
