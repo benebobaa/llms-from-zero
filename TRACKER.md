@@ -19,7 +19,15 @@
 - Instructor Companion: private Claude Doc (link kept outside the repo)
 - 13:26 both agy pools out: Gemini until ~16:15 WIB 2026-11-30, Claude until ~2026-12-03 15:00 WIB.
 
-## Next (needs the Gemini pool, after ~16:15 WIB)
+## 2026-11-30 afternoon
+- LIVE: benelabs.tech/llms-from-zero — Vol 0 + Vol 1 complete (Ch 1.1-1.3, 3 labs, 3 reviews, 30 diagrams,
+  2 explorers). Repo public: github.com/benebobaa/llms-from-zero (pushed). Site deployed from personal-page
+  branch publish/llms-from-zero (clean, without the operator's uncommitted index/experience edits).
+- Ch 1.2 diagrams + Ch 1.3 lab/review/diagrams/mlp explorer done by Sonnet subagents (Gemini pool out),
+  reviewed in Chromium. Explorer CSS fix (legend icons).
+- authoring/specs/: specs for every remaining chapter (Vol 2-7, Lab 2.3, Field Guide).
+
+## Next (Gemini pool, from ~16:15 WIB)
 Resume the stopped workers in their worktrees (they keep their context):
 - Ch 1.3: `AGY_CONVERSATION=f915c804-6372-4541-bdcf-64ac45d06d18 ~/.agents/bin/agy-worker <wt llms-ch-1-3> lfc13- gemini-4-neon-high <brief: finish lab-1-3.md, review-1-3.md, SPECS-ch-1-3.md>`
 - Ch 1.2: `AGY_CONVERSATION=cc536409-2a75-4662-b870-270fcaf203b9 … <wt llms-ch-1-2> lfc12- … <brief: write SPECS-ch-1-2.md>`
