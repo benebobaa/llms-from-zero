@@ -1,0 +1,142 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-3-triton/attention-bench.csv",
+    "data/lab-4-1-roofline/matmul.csv"
+  ],
+  "sizes": [
+    512,
+    1024,
+    2048,
+    4096,
+    6144,
+    8192,
+    16384
+  ],
+  "oomT": 8192,
+  "series": [
+    {
+      "id": "naive",
+      "label": "naive",
+      "points": [
+        {
+          "T": 512,
+          "ms": 0.8557,
+          "tflops": 1.88
+        },
+        {
+          "T": 1024,
+          "ms": 3.413,
+          "tflops": 1.89
+        },
+        {
+          "T": 2048,
+          "ms": 13.7404,
+          "tflops": 1.88
+        },
+        {
+          "T": 4096,
+          "ms": 64.0502,
+          "tflops": 1.61
+        },
+        {
+          "T": 6144,
+          "ms": 145.9063,
+          "tflops": 1.59
+        }
+      ]
+    },
+    {
+      "id": "sdpa_flash",
+      "label": "sdpa_flash",
+      "points": [
+        {
+          "T": 512,
+          "ms": 0.1118,
+          "tflops": 14.4
+        },
+        {
+          "T": 1024,
+          "ms": 0.3376,
+          "tflops": 19.08
+        },
+        {
+          "T": 2048,
+          "ms": 1.1748,
+          "tflops": 21.94
+        },
+        {
+          "T": 4096,
+          "ms": 4.3772,
+          "tflops": 23.55
+        },
+        {
+          "T": 6144,
+          "ms": 9.6632,
+          "tflops": 24.0
+        },
+        {
+          "T": 8192,
+          "ms": 16.9569,
+          "tflops": 24.32
+        },
+        {
+          "T": 16384,
+          "ms": 66.8584,
+          "tflops": 24.67
+        }
+      ]
+    },
+    {
+      "id": "triton_flash",
+      "label": "triton_flash",
+      "points": [
+        {
+          "T": 512,
+          "ms": 0.0952,
+          "tflops": 16.92
+        },
+        {
+          "T": 1024,
+          "ms": 0.3198,
+          "tflops": 20.15
+        },
+        {
+          "T": 2048,
+          "ms": 1.167,
+          "tflops": 22.08
+        },
+        {
+          "T": 4096,
+          "ms": 4.4506,
+          "tflops": 23.16
+        },
+        {
+          "T": 6144,
+          "ms": 9.8568,
+          "tflops": 23.53
+        },
+        {
+          "T": 8192,
+          "ms": 17.3956,
+          "tflops": 23.7
+        },
+        {
+          "T": 16384,
+          "ms": 69.9103,
+          "tflops": 23.59
+        }
+      ]
+    }
+  ],
+  "annotations": {
+    "speedup4k": "14.6 \u00d7",
+    "naive4kMs": "64.05",
+    "sdpa4kMs": "4.38",
+    "speedup6k": "15.1 \u00d7",
+    "sdpa16kMs": "66.86",
+    "sdpa16kTflops": "24.67",
+    "sdpa16kPctRoof": "91.4 %",
+    "naiveTflopsRange": "1.59\u20131.89"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-3-triton/softmax.csv",
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-4-1-roofline/specs.csv"
+  ],
+  "bwCeilingGbs": 336.2,
+  "bwCeilingLabel": "336.2",
+  "bars4096": [
+    {
+      "variant": "naive_5op",
+      "label": "naive 5-op",
+      "nCols": 4096,
+      "idealBytes": 32,
+      "ms": 1.64492,
+      "msLabel": "1.6449",
+      "effectiveGbs": 81.6,
+      "effectiveGbsLabel": "81.6",
+      "actualGbs": 326.4,
+      "actualGbsLabel": "326.4"
+    },
+    {
+      "variant": "torch_softmax",
+      "label": "torch.softmax",
+      "nCols": 4096,
+      "idealBytes": 8,
+      "ms": 0.42756,
+      "msLabel": "0.4276",
+      "effectiveGbs": 313.9,
+      "effectiveGbsLabel": "313.9",
+      "actualGbs": 313.9,
+      "actualGbsLabel": "313.9"
+    },
+    {
+      "variant": "triton_fused",
+      "label": "Triton fused",
+      "nCols": 4096,
+      "idealBytes": 8,
+      "ms": 0.40448,
+      "msLabel": "0.4045",
+      "effectiveGbs": 331.8,
+      "effectiveGbsLabel": "331.8",
+      "actualGbs": 331.8,
+      "actualGbsLabel": "331.8"
+    }
+  ],
+  "speedup4kLabel": "4.07 \u00d7",
+  "pctCeiling4kLabel": "98.7 %",
+  "note8192": {
+    "tritonMs": "0.8076",
+    "tritonGbs": "332.4",
+    "speedup": "4.00 \u00d7"
+  },
+  "note3000": {
+    "tritonMs": "0.2968",
+    "tritonGbs": "331.3",
+    "torchMs": "0.3504"
+  }
+}

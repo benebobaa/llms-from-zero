@@ -1,0 +1,148 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-3-triton/attention-bench.csv",
+    "data/lab-4-3-triton/io-model.csv",
+    "data/lab-4-1-roofline/specs.csv"
+  ],
+  "sizes": [
+    512,
+    1024,
+    2048,
+    4096,
+    6144,
+    8192,
+    16384
+  ],
+  "oomT": 8192,
+  "usableVramMib": 11909,
+  "usableVramGibLabel": "11.63 GiB",
+  "oomMatrixGibLabel": "6.00 GiB",
+  "series": [
+    {
+      "id": "naive",
+      "label": "naive",
+      "points": [
+        {
+          "T": 512,
+          "peak_mib": 68.5,
+          "extra_mib": 59.4
+        },
+        {
+          "T": 1024,
+          "peak_mib": 225.2,
+          "extra_mib": 207.1
+        },
+        {
+          "T": 2048,
+          "peak_mib": 828.2,
+          "extra_mib": 792.1
+        },
+        {
+          "T": 4096,
+          "peak_mib": 3192.2,
+          "extra_mib": 3120.1
+        },
+        {
+          "T": 6144,
+          "peak_mib": 7100.2,
+          "extra_mib": 6992.1
+        }
+      ]
+    },
+    {
+      "id": "sdpa_flash",
+      "label": "sdpa_flash",
+      "points": [
+        {
+          "T": 512,
+          "peak_mib": 12.2,
+          "extra_mib": 3.1
+        },
+        {
+          "T": 1024,
+          "peak_mib": 24.3,
+          "extra_mib": 6.2
+        },
+        {
+          "T": 2048,
+          "peak_mib": 48.5,
+          "extra_mib": 12.4
+        },
+        {
+          "T": 4096,
+          "peak_mib": 96.9,
+          "extra_mib": 24.8
+        },
+        {
+          "T": 6144,
+          "peak_mib": 145.3,
+          "extra_mib": 37.1
+        },
+        {
+          "T": 8192,
+          "peak_mib": 193.6,
+          "extra_mib": 49.5
+        },
+        {
+          "T": 16384,
+          "peak_mib": 387.1,
+          "extra_mib": 99.0
+        }
+      ]
+    },
+    {
+      "id": "triton_flash",
+      "label": "triton_flash",
+      "points": [
+        {
+          "T": 512,
+          "peak_mib": 12.1,
+          "extra_mib": 3.0
+        },
+        {
+          "T": 1024,
+          "peak_mib": 24.1,
+          "extra_mib": 6.0
+        },
+        {
+          "T": 2048,
+          "peak_mib": 48.1,
+          "extra_mib": 12.0
+        },
+        {
+          "T": 4096,
+          "peak_mib": 96.1,
+          "extra_mib": 24.0
+        },
+        {
+          "T": 6144,
+          "peak_mib": 144.1,
+          "extra_mib": 36.0
+        },
+        {
+          "T": 8192,
+          "peak_mib": 192.1,
+          "extra_mib": 48.0
+        },
+        {
+          "T": 16384,
+          "peak_mib": 384.1,
+          "extra_mib": 96.0
+        }
+      ]
+    }
+  ],
+  "annotations": {
+    "naive4kMib": "3,192",
+    "sdpa4kMib": "96.9",
+    "ratio4k": "33 \u00d7",
+    "naive6kMib": "7,100",
+    "sdpa6kMib": "145.3",
+    "ratio6k": "48.9 \u00d7",
+    "sdpa16kMib": "387.1",
+    "triton16kMib": "384.1",
+    "qkvo16kMib": "384",
+    "stats16kMib": "3.0"
+  }
+}

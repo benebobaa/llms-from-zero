@@ -1,0 +1,22 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-3-triton/softmax.csv",
+    "data/lab-4-3-triton/attention-bench.csv",
+    "data/lab-4-3-triton/io-model.csv",
+    "book/vol-4/lab-4-3.md (checkpoint max-diff figures)"
+  ],
+  "softmaxMs": "0.4045",
+  "softmaxGbs": "331.8",
+  "softmaxSpeedup": "4.07 \u00d7",
+  "triton4kMs": "4.45",
+  "triton4kTflops": "23.16",
+  "sdpaSpeedup4k": "14.6 \u00d7",
+  "sdpa16kMib": "387.1",
+  "sdpa8kMib": "193.6",
+  "oomT": "8,192",
+  "oomInputsMib": "144",
+  "oomMatrixGib": "6.00",
+  "tiledFp32Diff": "5.36e-07",
+  "tritonSdpaDiff": "4.88e-04"
+}

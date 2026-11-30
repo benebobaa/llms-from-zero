@@ -1,0 +1,18 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-3-triton/softmax.csv",
+    "data/lab-4-3-triton/attention-bench.csv",
+    "data/lab-4-1-roofline/matmul.csv"
+  ],
+  "oomT": "8,192",
+  "naive4kTflops": "1.61",
+  "softmaxSpeedup": "4.07 \u00d7",
+  "softmaxGbs": "331.8",
+  "attnSpeedup4k": "14.6 \u00d7",
+  "sdpa4kMs": "4.38",
+  "vramRatio4k": "33 \u00d7",
+  "sdpa4kMib": "96.9",
+  "sdpa16kTflops": "24.67",
+  "sdpa16kPctRoof": "91 %"
+}

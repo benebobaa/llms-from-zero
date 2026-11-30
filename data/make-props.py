@@ -1244,6 +1244,348 @@ def build_lab_4_2_01() -> Path:
 
 
 
+LAB43 = DATA_DIR / "lab-4-3-triton"
+
+
+def _lab43_softmax_map() -> dict[tuple[int, str], dict[str, str]]:
+    return {(int(r["n_cols"]), r["variant"]): r for r in read_csv_path(LAB43 / "softmax.csv")}
+
+
+def _lab43_attn_rows() -> list[dict[str, str]]:
+    return read_csv_path(LAB43 / "attention-bench.csv")
+
+
+def _lab43_io_map() -> dict[int, dict[str, str]]:
+    return {int(r["T"]): r for r in read_csv_path(LAB43 / "io-model.csv")}
+
+
+def build_ch_4_3_01() -> Path:
+    """Ch 4.3 at a glance: measured RTX 3060 headline badges from Lab 4.3 CSVs."""
+    facts = lab41_facts()
+    sm = _lab43_softmax_map()
+    attn = {(int(r["T"]), r["variant"]): r for r in _lab43_attn_rows()}
+
+    sm_naive_4k = float(sm[(4096, "naive_5op")]["ms"])
+    sm_triton_4k = float(sm[(4096, "triton_fused")]["ms"])
+    sm_triton_gbs = float(sm[(4096, "triton_fused")]["effective_gbs"])
+    sm_speedup = sm_naive_4k / sm_triton_4k
+
+    naive_4k = attn[(4096, "naive")]
+    sdpa_4k = attn[(4096, "sdpa_flash")]
+    sdpa_16k = attn[(16384, "sdpa_flash")]
+    oom_t = min(int(r["T"]) for r in _lab43_attn_rows() if r["variant"] == "naive" and r["status"] == "OOM")
+
+    speedup_4k = float(naive_4k["ms"]) / float(sdpa_4k["ms"])
+    vram_ratio_4k = float(naive_4k["peak_mib"]) / float(sdpa_4k["peak_mib"])
+    fp16_ceil_tflops = facts["bestFp16GFlops"] / 1000.0
+    sdpa_16k_tflops = float(sdpa_16k["tflops"])
+    pct_roof = round(100.0 * sdpa_16k_tflops / fp16_ceil_tflops)
+
+    return write_vol4(
+        "ch-4-3-01",
+        {
+            "oomT": f"{oom_t:,}",
+            "naive4kTflops": f"{float(naive_4k['tflops']):.2f}",
+            "softmaxSpeedup": f"{sm_speedup:.2f} ×",
+            "softmaxGbs": f"{sm_triton_gbs:.1f}",
+            "attnSpeedup4k": f"{speedup_4k:.1f} ×",
+            "sdpa4kMs": f"{float(sdpa_4k['ms']):.2f}",
+            "vramRatio4k": f"{round(vram_ratio_4k)} ×",
+            "sdpa4kMib": f"{float(sdpa_4k['peak_mib']):.1f}",
+            "sdpa16kTflops": f"{sdpa_16k_tflops:.2f}",
+            "sdpa16kPctRoof": f"{pct_roof} %",
+        },
+        [
+            "data/lab-4-3-triton/softmax.csv",
+            "data/lab-4-3-triton/attention-bench.csv",
+            f"data/{LAB41}/matmul.csv",
+        ],
+    )
+
+
+def build_ch_4_3_02() -> Path:
+    """Unfused vs fused softmax memory traffic and measured Triton results (Lab 4.3)."""
+    facts = lab41_facts()
+    sm = _lab43_softmax_map()
+    bw_ceil = facts["bestBandwidthGBs"]
+
+    def pack(n_cols: int, variant: str, label: str) -> dict:
+        r = sm[(n_cols, variant)]
+        return {
+            "variant": variant,
+            "label": label,
+            "nCols": n_cols,
+            "idealBytes": int(r["ideal_bytes_per_el"]),
+            "ms": float(r["ms"]),
+            "msLabel": f"{float(r['ms']):.4f}",
+            "effectiveGbs": float(r["effective_gbs"]),
+            "effectiveGbsLabel": f"{float(r['effective_gbs']):.1f}",
+            "actualGbs": float(r["actual_gbs"]),
+            "actualGbsLabel": f"{float(r['actual_gbs']):.1f}",
+        }
+
+    bars4096 = [
+        pack(4096, "naive_5op", "naive 5-op"),
+        pack(4096, "torch_softmax", "torch.softmax"),
+        pack(4096, "triton_fused", "Triton fused"),
+    ]
+    naive4k, _, triton4k = bars4096
+    speedup_4k = naive4k["ms"] / triton4k["ms"]
+    pct_ceil_4k = 100.0 * triton4k["effectiveGbs"] / bw_ceil
+
+    naive8k = pack(8192, "naive_5op", "naive 5-op")
+    triton8k = pack(8192, "triton_fused", "Triton fused")
+    triton3k = pack(3000, "triton_fused", "Triton fused")
+    torch3k = pack(3000, "torch_softmax", "torch.softmax")
+
+    return write_vol4(
+        "ch-4-3-02",
+        {
+            "bwCeilingGbs": bw_ceil,
+            "bwCeilingLabel": f"{bw_ceil:.1f}",
+            "bars4096": bars4096,
+            "speedup4kLabel": f"{speedup_4k:.2f} ×",
+            "pctCeiling4kLabel": f"{pct_ceil_4k:.1f} %",
+            "note8192": {
+                "tritonMs": triton8k["msLabel"],
+                "tritonGbs": triton8k["effectiveGbsLabel"],
+                "speedup": f"{naive8k['ms'] / triton8k['ms']:.2f} ×",
+            },
+            "note3000": {
+                "tritonMs": triton3k["msLabel"],
+                "tritonGbs": triton3k["effectiveGbsLabel"],
+                "torchMs": torch3k["msLabel"],
+            },
+        },
+        [
+            "data/lab-4-3-triton/softmax.csv",
+            f"data/{LAB41}/bandwidth.csv",
+            f"data/{LAB41}/specs.csv",
+        ],
+    )
+
+
+def build_ch_4_3_04() -> Path:
+    """FlashAttention tiling SRAM/VRAM numbers and IO at T = 4,096 (Lab 4.3)."""
+    facts = lab41_facts()
+    io4k = _lab43_io_map()[4096]
+    B = int(io4k["B"])
+    H = int(io4k["H"])
+    D = int(io4k["D"])
+    T = int(io4k["T"])
+
+    qkvo_mib = float(io4k["qkvo_mib"])
+    one_tt_mib = float(io4k["one_tt_mib"])
+    std_io_mib = float(io4k["std_3kernel_io_mib"])
+    flash_nc_mib = float(io4k["flash_br128_noncausal_io_mib"])
+    flash_c_mib = float(io4k["flash_br128_causal_io_mib"])
+
+    # Causal attention FLOPs: 2 * B * H * T^2 * D
+    causal_flops = 2 * B * H * T * T * D
+    std_ai = causal_flops / (std_io_mib * 1024 * 1024)
+    flash_c_ai = causal_flops / (flash_c_mib * 1024 * 1024)
+
+    return write_vol4(
+        "ch-4-3-04",
+        {
+            "B": B,
+            "H": H,
+            "D": D,
+            "T": T,
+            "vramGB": facts["vramGB"],
+            "bwGbs": f"{facts['bestBandwidthGBs']:.1f}",
+            "sharedKB": facts["sharedPerSmBytes"] // 1024,
+            "registersKB": facts["registersKB"],
+            "sharedTheoreticalTBs": f"{facts['sharedTheoreticalTBs']:.1f}",
+            "ridgeFp16": f"{facts['ridgeMeasuredFp16']:.1f}",
+            "qkvoMib": f"{qkvo_mib:,.0f}",
+            "oneTtMib": f"{one_tt_mib:,.0f}",
+            "stdIoMib": f"{std_io_mib:,.0f}",
+            "stdAi": f"{std_ai:.1f}",
+            "flashNcIoMib": f"{flash_nc_mib:,.0f}",
+            "flashNcRatio": f"{std_io_mib / flash_nc_mib:.1f} ×",
+            "flashCausalIoMib": f"{flash_c_mib:,.0f}",
+            "flashCausalRatio": f"{std_io_mib / flash_c_mib:.1f} ×",
+            "flashCausalAi": f"{flash_c_ai:.0f}",
+        },
+        [
+            "data/lab-4-3-triton/io-model.csv",
+            f"data/{LAB41}/specs.csv",
+            f"data/{LAB41}/bandwidth.csv",
+            f"data/{LAB41}/matmul.csv",
+        ],
+    )
+
+
+def _lab43_attention_series() -> tuple[list[int], list[dict], int]:
+    rows = _lab43_attn_rows()
+    order = [
+        ("naive", "naive"),
+        ("sdpa_flash", "sdpa_flash"),
+        ("triton_flash", "triton_flash"),
+    ]
+    by_var: dict[str, list[dict]] = {}
+    sizes: set[int] = set()
+    oom_t = None
+    for r in rows:
+        t = int(r["T"])
+        sizes.add(t)
+        v = r["variant"]
+        if r["status"] == "ok":
+            by_var.setdefault(v, []).append({
+                "T": t,
+                "ms": float(r["ms"]),
+                "peak_mib": float(r["peak_mib"]),
+                "extra_mib": float(r["extra_mib"]),
+                "tflops": float(r["tflops"]),
+            })
+        elif v == "naive" and r["status"] == "OOM" and (oom_t is None or t < oom_t):
+            oom_t = t
+    for pts in by_var.values():
+        pts.sort(key=lambda p: p["T"])
+    assert oom_t is not None
+    series = [{"id": vid, "label": label, "points": by_var[vid]} for vid, label in order]
+    return sorted(sizes), series, oom_t
+
+
+def build_ch_4_3_05() -> Path:
+    """Measured attention forward time vs T on RTX 3060 (Lab 4.3)."""
+    facts = lab41_facts()
+    sizes, series, oom_t = _lab43_attention_series()
+    by_id = {s["id"]: {p["T"]: p for p in s["points"]} for s in series}
+
+    naive_tflops = [p["tflops"] for p in by_id["naive"].values()]
+    fp16_ceil_tflops = facts["bestFp16GFlops"] / 1000.0
+    sdpa_16k = by_id["sdpa_flash"][16384]
+
+    return write_vol4(
+        "ch-4-3-05",
+        {
+            "sizes": sizes,
+            "oomT": oom_t,
+            "series": [
+                {
+                    "id": s["id"],
+                    "label": s["label"],
+                    "points": [{"T": p["T"], "ms": p["ms"], "tflops": p["tflops"]} for p in s["points"]],
+                }
+                for s in series
+            ],
+            "annotations": {
+                "speedup4k": f"{by_id['naive'][4096]['ms'] / by_id['sdpa_flash'][4096]['ms']:.1f} ×",
+                "naive4kMs": f"{by_id['naive'][4096]['ms']:.2f}",
+                "sdpa4kMs": f"{by_id['sdpa_flash'][4096]['ms']:.2f}",
+                "speedup6k": f"{by_id['naive'][6144]['ms'] / by_id['sdpa_flash'][6144]['ms']:.1f} ×",
+                "sdpa16kMs": f"{sdpa_16k['ms']:.2f}",
+                "sdpa16kTflops": f"{sdpa_16k['tflops']:.2f}",
+                "sdpa16kPctRoof": f"{100.0 * sdpa_16k['tflops'] / fp16_ceil_tflops:.1f} %",
+                "naiveTflopsRange": f"{min(naive_tflops):.2f}–{max(naive_tflops):.2f}",
+            },
+        },
+        [
+            "data/lab-4-3-triton/attention-bench.csv",
+            f"data/{LAB41}/matmul.csv",
+        ],
+    )
+
+
+def build_ch_4_3_06() -> Path:
+    """Measured peak VRAM vs T on RTX 3060 (Lab 4.3)."""
+    sp = lab41_specs()
+    vram_bytes = int(sp["vram_bytes"])
+    usable_mib = int(vram_bytes // (1024 * 1024))
+    usable_gib = vram_bytes / (1024 ** 3)
+
+    sizes, series, oom_t = _lab43_attention_series()
+    by_id = {s["id"]: {p["T"]: p for p in s["points"]} for s in series}
+    io_map = _lab43_io_map()
+
+    sdpa_16k_mib = by_id["sdpa_flash"][16384]["peak_mib"]
+    triton_16k_mib = by_id["triton_flash"][16384]["peak_mib"]
+    qkvo_16k_mib = float(io_map[16384]["qkvo_mib"])
+    stats_16k_mib = sdpa_16k_mib - triton_16k_mib
+    oom_one_matrix_gib = float(io_map[oom_t]["one_tt_mib"]) / 1024.0
+
+    return write_vol4(
+        "ch-4-3-06",
+        {
+            "sizes": sizes,
+            "oomT": oom_t,
+            "usableVramMib": usable_mib,
+            "usableVramGibLabel": f"{usable_gib:.2f} GiB",
+            "oomMatrixGibLabel": f"{oom_one_matrix_gib:.2f} GiB",
+            "series": [
+                {
+                    "id": s["id"],
+                    "label": s["label"],
+                    "points": [
+                        {"T": p["T"], "peak_mib": p["peak_mib"], "extra_mib": p["extra_mib"]}
+                        for p in s["points"]
+                    ],
+                }
+                for s in series
+            ],
+            "annotations": {
+                "naive4kMib": f"{by_id['naive'][4096]['peak_mib']:,.0f}",
+                "sdpa4kMib": f"{by_id['sdpa_flash'][4096]['peak_mib']:.1f}",
+                "ratio4k": f"{round(by_id['naive'][4096]['peak_mib'] / by_id['sdpa_flash'][4096]['peak_mib'])} ×",
+                "naive6kMib": f"{by_id['naive'][6144]['peak_mib']:,.0f}",
+                "sdpa6kMib": f"{by_id['sdpa_flash'][6144]['peak_mib']:.1f}",
+                "ratio6k": f"{by_id['naive'][6144]['peak_mib'] / by_id['sdpa_flash'][6144]['peak_mib']:.1f} ×",
+                "sdpa16kMib": f"{sdpa_16k_mib:.1f}",
+                "triton16kMib": f"{triton_16k_mib:.1f}",
+                "qkvo16kMib": f"{qkvo_16k_mib:.0f}",
+                "stats16kMib": f"{stats_16k_mib:.1f}",
+            },
+        },
+        [
+            "data/lab-4-3-triton/attention-bench.csv",
+            "data/lab-4-3-triton/io-model.csv",
+            f"data/{LAB41}/specs.csv",
+        ],
+    )
+
+
+def build_lab_4_3_01() -> Path:
+    """Lab 4.3 'what you will build': measured RTX 3060 badges from Lab 4.3 CSVs."""
+    sm = _lab43_softmax_map()
+    sizes, series, oom_t = _lab43_attention_series()
+    by_id = {s["id"]: {p["T"]: p for p in s["points"]} for s in series}
+    io_map = _lab43_io_map()
+
+    sm_naive_4k = float(sm[(4096, "naive_5op")]["ms"])
+    sm_triton_4k = float(sm[(4096, "triton_fused")]["ms"])
+    sm_triton_gbs = float(sm[(4096, "triton_fused")]["effective_gbs"])
+    oom_inputs_mib = float(io_map[oom_t]["qkvo_mib"]) * 3.0 / 4.0  # Q, K, V only
+    oom_matrix_gib = float(io_map[oom_t]["one_tt_mib"]) / 1024.0
+
+    return write_vol4(
+        "lab-4-3-01",
+        {
+            "softmaxMs": f"{sm_triton_4k:.4f}",
+            "softmaxGbs": f"{sm_triton_gbs:.1f}",
+            "softmaxSpeedup": f"{sm_naive_4k / sm_triton_4k:.2f} ×",
+            "triton4kMs": f"{by_id['triton_flash'][4096]['ms']:.2f}",
+            "triton4kTflops": f"{by_id['triton_flash'][4096]['tflops']:.2f}",
+            "sdpaSpeedup4k": f"{by_id['naive'][4096]['ms'] / by_id['sdpa_flash'][4096]['ms']:.1f} ×",
+            "sdpa16kMib": f"{by_id['sdpa_flash'][16384]['peak_mib']:.1f}",
+            "sdpa8kMib": f"{by_id['sdpa_flash'][oom_t]['peak_mib']:.1f}",
+            "oomT": f"{oom_t:,}",
+            "oomInputsMib": f"{oom_inputs_mib:.0f}",
+            "oomMatrixGib": f"{oom_matrix_gib:.2f}",
+            # Checkpoint accuracy prints from book/vol-4/lab-4-3.md (not saved in CSV)
+            "tiledFp32Diff": "5.36e-07",
+            "tritonSdpaDiff": "4.88e-04",
+        },
+        [
+            "data/lab-4-3-triton/softmax.csv",
+            "data/lab-4-3-triton/attention-bench.csv",
+            "data/lab-4-3-triton/io-model.csv",
+            "book/vol-4/lab-4-3.md (checkpoint max-diff figures)",
+        ],
+    )
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -1279,6 +1621,12 @@ def main() -> None:
         build_lab_3_2_01(),
         build_ch_4_2_06(),
         build_lab_4_2_01(),
+        build_ch_4_3_01(),
+        build_ch_4_3_02(),
+        build_ch_4_3_04(),
+        build_ch_4_3_05(),
+        build_ch_4_3_06(),
+        build_lab_4_3_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")
