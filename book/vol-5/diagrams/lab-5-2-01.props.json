@@ -1,0 +1,20 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-2-scaling/sweep.csv",
+    "data/lab-5-2-scaling/prediction.csv"
+  ],
+  "fitSizes": [
+    "(64, 2)",
+    "(96, 3)",
+    "(128, 4)",
+    "(192, 5)",
+    "(256, 6)"
+  ],
+  "testSize": "(320, 8)",
+  "tokensMLabel": "24.6 M",
+  "nSeeds": 2,
+  "predictedLabel": "2.0136",
+  "measuredLabel": "2.0727",
+  "errorPctLabel": "\u22122.85 %"
+}

@@ -1,0 +1,12 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-2-scaling/flop-check.csv"
+  ],
+  "minDiffPct": "0.7",
+  "maxDiffPct": "1.1",
+  "smallNLabel": "100 k",
+  "smallRatio": "13.9",
+  "largeNLabel": "9.9 M",
+  "largeRatio": "1.77"
+}
