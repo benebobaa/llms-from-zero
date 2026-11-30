@@ -49,7 +49,7 @@
     {
       "number": 6,
       "slug": "vol-6",
-      "published": false,
+      "published": true,
       "title": "Inference",
       "summary": "Prefill and decode, the KV cache, batching, PagedAttention, quantization and speculative decoding."
     },
