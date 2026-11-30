@@ -1,0 +1,152 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/spec-decode.csv",
+    "data/lab-6-3-quant/acceptance-by-position.csv",
+    "data/lab-6-3-quant/spec-library.csv",
+    "data/lab-6-3-quant/spec-differences.csv"
+  ],
+  "ks": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "graphMeasured": [
+    0.91,
+    1.03,
+    1.05,
+    1.05,
+    1.03,
+    0.93
+  ],
+  "graphFormula": [
+    1.2,
+    1.25,
+    1.21,
+    1.17,
+    1.08,
+    0.95
+  ],
+  "eagerMeasured": [
+    0.68,
+    0.75,
+    0.74,
+    0.73,
+    0.67,
+    0.58
+  ],
+  "eagerFormula": [
+    0.98,
+    0.92,
+    0.84,
+    0.78,
+    0.69,
+    0.6
+  ],
+  "nf4Ks": [
+    2,
+    4
+  ],
+  "nf4Measured": [
+    0.74,
+    0.7
+  ],
+  "graphBand": [
+    {
+      "k": 1,
+      "min": 0.875,
+      "max": 0.949
+    },
+    {
+      "k": 2,
+      "min": 0.939,
+      "max": 1.156
+    },
+    {
+      "k": 3,
+      "min": 0.961,
+      "max": 1.244
+    },
+    {
+      "k": 4,
+      "min": 0.879,
+      "max": 1.294
+    },
+    {
+      "k": 6,
+      "min": 0.73,
+      "max": 1.535
+    },
+    {
+      "k": 8,
+      "min": 0.582,
+      "max": 1.437
+    }
+  ],
+  "best": {
+    "speedup": 1.535,
+    "k": 6,
+    "alpha": 0.97,
+    "prompt": "Python function"
+  },
+  "k3": {
+    "min": 0.96,
+    "max": 1.24,
+    "minPrompt": "story",
+    "maxPrompt": "Python function"
+  },
+  "alphaByPrompt": [
+    {
+      "prompt": "Python function",
+      "alpha": 0.96
+    },
+    {
+      "prompt": "long multiplication",
+      "alpha": 0.87
+    },
+    {
+      "prompt": "explanation",
+      "alpha": 0.77
+    },
+    {
+      "prompt": "list",
+      "alpha": 0.77
+    },
+    {
+      "prompt": "translation",
+      "alpha": 0.75
+    },
+    {
+      "prompt": "story",
+      "alpha": 0.69
+    }
+  ],
+  "stepMs": {
+    "eager": {
+      "draft": 17.66,
+      "target": 20.93
+    },
+    "graph": {
+      "draft": 6.53,
+      "target": 13.53
+    }
+  },
+  "cEager": 0.84,
+  "cGraph": 0.48,
+  "library": {
+    "speedup": 0.68,
+    "assistedS": 5.28,
+    "plainS": 3.6,
+    "range": [
+      0.68,
+      0.73
+    ],
+    "newTokens": 128
+  },
+  "runs": 84,
+  "differing": 6,
+  "gap": 0.016
+}

@@ -1,0 +1,79 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/formats.csv",
+    "data/lab-6-3-quant/decode-profile.csv",
+    "data/lab-4-1-roofline/specs.csv",
+    "data/models.json"
+  ],
+  "formats": [
+    {
+      "label": "16-bit",
+      "gb": 3.09,
+      "ppl": 10.884,
+      "eagerMs": 20.5,
+      "graphMs": 11.94,
+      "ceilingMs": 9.18
+    },
+    {
+      "label": "8-bit",
+      "gb": 1.78,
+      "ppl": 10.962,
+      "eagerMs": 89.64,
+      "graphMs": null,
+      "ceilingMs": 5.31
+    },
+    {
+      "label": "4-bit (NF4)",
+      "gb": 1.21,
+      "ppl": 11.855,
+      "eagerMs": 28.88,
+      "graphMs": 7.75,
+      "ceilingMs": 3.61
+    },
+    {
+      "label": "7 B 4-bit (NF4)",
+      "gb": 5.85,
+      "ppl": 8.756,
+      "eagerMs": 30.39,
+      "graphMs": 22.79,
+      "ceilingMs": 14.17
+    }
+  ],
+  "profile": [
+    {
+      "kernels": 1169,
+      "gpuBusyMs": 11.98,
+      "pythonMs": 28.48
+    },
+    {
+      "kernels": 3917,
+      "gpuBusyMs": 15.79,
+      "pythonMs": 126.34
+    },
+    {
+      "kernels": 1141,
+      "gpuBusyMs": 7.95,
+      "pythonMs": 40.57
+    }
+  ],
+  "vramBytes": 12488343552,
+  "vramGB": 12.49,
+  "gb7b16": 15.2,
+  "params7b": 7.6,
+  "issueRangesMs": [
+    [
+      23.1,
+      28.5
+    ],
+    [
+      97.3,
+      126.3
+    ],
+    [
+      31.0,
+      40.6
+    ]
+  ],
+  "bandwidthGBs": 336.2
+}

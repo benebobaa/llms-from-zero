@@ -1,0 +1,66 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/scheme-perplexity.csv",
+    "data/lab-6-3-quant/formats.csv",
+    "data/models.json"
+  ],
+  "simulated": [
+    {
+      "label": "16-bit original",
+      "ppl": 10.884,
+      "pct": null
+    },
+    {
+      "label": "int8 per tensor",
+      "ppl": 11.233,
+      "pct": 3.21
+    },
+    {
+      "label": "int8 group 128",
+      "ppl": 10.889,
+      "pct": 0.05
+    },
+    {
+      "label": "int4 group 32",
+      "ppl": 12.14,
+      "pct": 11.54
+    },
+    {
+      "label": "int4 group 128",
+      "ppl": 13.052,
+      "pct": 19.93
+    },
+    {
+      "label": "int4 per row",
+      "ppl": 19.605,
+      "pct": 80.14
+    },
+    {
+      "label": "int4 per tensor",
+      "ppl": 8590864.0,
+      "pct": 78933971.9
+    }
+  ],
+  "measured": [
+    {
+      "label": "8-bit (LLM.int8)",
+      "ppl": 10.962,
+      "pct": 0.7
+    },
+    {
+      "label": "4-bit (NF4)",
+      "ppl": 11.855,
+      "pct": 8.9
+    },
+    {
+      "label": "7 B 4-bit (NF4)",
+      "ppl": 8.756,
+      "pct": null
+    }
+  ],
+  "vocab": 151936,
+  "tokens": 65472,
+  "windows": 64,
+  "window": 1024
+}

@@ -1,0 +1,60 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/weight-scan.csv",
+    "data/lab-6-3-quant/quant-error.csv",
+    "data/lab-6-3-quant/formats.csv",
+    "data/lab-6-3-quant/dequant-microbench.csv",
+    "data/lab-6-3-quant/activation-outliers.csv",
+    "data/lab-6-3-quant/w8a8-error.csv",
+    "data/lab-6-3-quant/spec-decode.csv",
+    "data/lab-6-3-quant/ppl-comparability.csv",
+    "data/lab-6-3-quant/spec-failure.csv"
+  ],
+  "matrices": 196,
+  "ratioMin": 5.2,
+  "ratioMax": 102.8,
+  "int4OneScalePct": 97.0,
+  "int4G128Pct": 14.6,
+  "gb": [
+    3.09,
+    1.78,
+    1.21,
+    5.85
+  ],
+  "ppl": [
+    10.884,
+    10.962,
+    11.855,
+    8.756
+  ],
+  "eagerMs": [
+    20.5,
+    89.64,
+    28.88
+  ],
+  "graphMs": [
+    11.94,
+    null,
+    7.75
+  ],
+  "slower": 12,
+  "faster": 1.97,
+  "channelMax": 3646.0,
+  "channelMedian": 0.44,
+  "splitErrorPct": 0.59,
+  "alpha": 0.8,
+  "bestGraphSpeedup": 1.05,
+  "eagerSpeedupMin": 0.58,
+  "eagerSpeedupMax": 0.75,
+  "identical": 78,
+  "runs": 84,
+  "playground7a": {
+    "zeroPct": 98.9,
+    "outputErrorPct": 96.1
+  },
+  "ppl256": 23.7,
+  "ppl1024": 16.2,
+  "gpt2Alpha": 0.03,
+  "gpt2Speedup": 0.46
+}
