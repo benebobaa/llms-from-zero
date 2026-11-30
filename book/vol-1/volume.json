@@ -6,6 +6,7 @@
     {"slug": "overview",   "title": "Overview", "kind": "overview"},
     {"slug": "ch-1-1",     "title": "Ch 1.1 · A Single Neuron", "kind": "chapter"},
     {"slug": "lab-1-1",    "title": "Lab 1.1", "kind": "lab", "parent": "ch-1-1"},
-    {"slug": "review-1-1", "title": "Review 1.1", "kind": "review", "parent": "ch-1-1"}
+    {"slug": "review-1-1",    "title": "Review 1.1", "kind": "review", "parent": "ch-1-1"},
+    {"slug": "explorer-demo", "title": "Explorer demo", "kind": "extra"}
   ]
 }

@@ -7,9 +7,11 @@
    then this file. Everything here stays in the site's black & white language:
    hairlines, whitespace and mono labels do the work. No colour, no motion.
 
-   Do not add a :root block or base element colours here — those live in
-   styles.css. This file only styles the course-specific pieces.
+   Do not add base element colours here — those live in styles.css.
+   The --cds-* palette tokens on :root are injected from build/palette.mjs at build time.
    ========================================================================== */
+
+/* @palette */
 
 .page {
   max-width: var(--measure);
@@ -373,7 +375,7 @@ figure.diagram figcaption {
 
 @media print {
   .page { max-width: none; padding: 0; }
-  .callout, .quiz, .port, .next { break-inside: avoid; }
+  .callout, .quiz, .port, .next, .notebook-box, figure.explorer { break-inside: avoid; }
   h2 { break-after: avoid; }
 }
 
@@ -386,12 +388,216 @@ figure.diagram figcaption {
 .page .chapter-tabs,
 .page .pager { max-width: var(--text); }
 
-/* Wide things (diagrams, tables) may use the full 60rem column. */
+/* Wide things (diagrams, explorers, tables) may use the full 60rem column. */
 .page figure.diagram,
+.page figure.explorer,
 .page .table-wrap,
 .page .table-wrap table { max-width: var(--measure); }
 
 figure.diagram svg { display: block; width: 100%; height: auto; }
+
+/* --- Interactive explorers ---------------------------------------------- */
+
+figure.explorer { margin: 1.4rem 0 1.2rem; max-width: 100%; }
+figure.explorer figcaption {
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  margin-top: 0.6rem;
+}
+figure.explorer [data-explorer] {
+  border: 1px solid var(--cds-border);
+  border-radius: 8px;
+  background: var(--cds-bg-primary);
+  padding: 1rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+figure.explorer svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figure.explorer [role="button"] { cursor: pointer; }
+figure.explorer [role="button"]:focus-visible {
+  outline: 2px solid var(--cds-chart-categorical-1);
+  outline-offset: 2px;
+}
+
+.explorer-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  color: var(--cds-text-primary);
+}
+.explorer-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 1rem;
+}
+.explorer-metric {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cds-text-primary);
+}
+.explorer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cds-text-secondary);
+}
+.explorer-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+}
+.explorer-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.explorer-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.explorer-control label { color: var(--cds-text-secondary); font-weight: 500; }
+.explorer-control output {
+  color: var(--cds-text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.explorer-control input[type="range"] {
+  width: 100%;
+  margin: 0.15rem 0;
+  accent-color: var(--cds-chart-categorical-1);
+  cursor: pointer;
+}
+.explorer-inspector {
+  border-top: 1px solid var(--cds-border);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.explorer-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary);
+}
+.explorer-inspector-head label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.explorer-select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--cds-border);
+  border-radius: 4px;
+  background: var(--cds-bg-primary);
+  color: var(--cds-text-primary);
+  max-width: 100%;
+}
+.explorer-math {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  background: var(--cds-bg-secondary);
+  border: 1px solid var(--cds-border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  color: var(--cds-text-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.explorer-math div + div { margin-top: 0.2rem; }
+.explorer-reset {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--cds-border);
+  border-radius: 999px;
+  background: var(--cds-bg-primary);
+  color: var(--cds-text-secondary);
+  cursor: pointer;
+}
+.explorer-reset:hover {
+  border-color: var(--cds-chart-categorical-1);
+  color: var(--cds-text-primary);
+}
+
+@media (max-width: 480px) {
+  figure.explorer [data-explorer] { padding: 0.7rem; }
+  .explorer-controls { grid-template-columns: 1fr; }
+}
+
+/* --- Notebook launch box ------------------------------------------------ */
+
+.notebook-box {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.notebook-box > :first-child { margin-top: 0; }
+.notebook-box > :last-child { margin-bottom: 0; }
+.notebook-title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0 0 0.55rem;
+}
+.notebook-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+}
+.notebook-links a {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg-strong);
+  text-decoration: none;
+}
+.notebook-links a:hover { border-color: var(--fg-strong); }
+.notebook-local {
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  margin: 0.65rem 0 0;
+}
 
 .table-wrap { overflow-x: auto; margin: 1rem 0; }
 .table-wrap table { margin: 0; }
