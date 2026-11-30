@@ -1,0 +1,5 @@
+machine,what,us
+NVIDIA GeForce RTX 3060,python_issue_per_op,5.8
+NVIDIA GeForce RTX 3060,back_to_back_per_op,5.73
+NVIDIA GeForce RTX 3060,roundtrip_with_sync,13.2
+NVIDIA GeForce RTX 3060,one_op_on_1000_elements,5.68

@@ -1,0 +1,16 @@
+machine,op,variant,n_elements,ideal_bytes_per_element,ms,gbs,gflops,flop_per_byte
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,unfused,65536,24,0.02287,68.8,28.7,0.417
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,fused (torch.compile),65536,8,0.04118,12.7,15.9,1.25
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,unfused,262144,24,0.02458,255.9,106.6,0.417
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,fused (torch.compile),262144,8,0.04192,50.0,62.5,1.25
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,unfused,1048576,24,0.08131,309.5,129.0,0.417
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,fused (torch.compile),1048576,8,0.04157,201.8,252.2,1.25
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,unfused,4194304,24,0.30826,326.6,136.1,0.417
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,fused (torch.compile),4194304,8,0.10308,325.5,406.9,1.25
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,unfused,16777216,24,1.21593,331.1,138.0,0.417
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,fused (torch.compile),16777216,8,0.40637,330.3,412.9,1.25
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,unfused,67108864,24,4.84805,332.2,138.4,0.417
+NVIDIA GeForce RTX 3060,chain_mul_add_gelu,fused (torch.compile),67108864,8,1.61606,332.2,415.3,1.25
+NVIDIA GeForce RTX 3060,softmax_4096x4096,5 separate ops,16777216,32,1.64403,326.6,51.0,0.156
+NVIDIA GeForce RTX 3060,softmax_4096x4096,torch.softmax (one kernel),16777216,8,0.4267,314.5,196.6,0.625
+NVIDIA GeForce RTX 3060,softmax_4096x4096,"5 ops, torch.compile",16777216,8,0.40491,331.5,207.2,0.625

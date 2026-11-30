@@ -1,0 +1,5 @@
+machine,case,kernel,ms,dram_gb_moved,flop_per_dram_byte,dram_gbs,dram_pct_of_peak,sm_pct_of_peak
+NVIDIA GeForce RTX 3060,add,"void vectorized_elementwise_kernel<4, CUDAFunctor_add<float>",4.8797,1.611,0.08,330.0,94.3,4.1
+NVIDIA GeForce RTX 3060,mm32,ampere_sgemm_128x64_nn,22.7685,2.1,65.45,92.2,26.3,74.8
+NVIDIA GeForce RTX 3060,mm16,void Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256,7.6775,0.438,313.62,57.1,16.3,47.3
+NVIDIA GeForce RTX 3060,mv16,"enable_if<!T7, void>::type kernel<int, int, __half, __half, ",0.4023,0.135,1.0,334.6,95.6,58.5

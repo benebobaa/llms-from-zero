@@ -1,0 +1,43 @@
+group,label,dtype,flop_per_byte,gflops,roof_gflops,pct_of_roof,side
+matmul,matmul float32 n=64,float32,10.67,54.8,3587.3,1.5,memory-bound
+matmul,matmul float32 n=128,float32,21.33,446.1,7171.1,6.2,memory-bound
+matmul,matmul float32 n=256,float32,42.67,2959.5,12737.5,23.2,compute-bound
+matmul,matmul float32 n=512,float32,85.33,5634.2,12737.5,44.2,compute-bound
+matmul,matmul float32 n=1024,float32,170.67,6729.3,12737.5,52.8,compute-bound
+matmul,matmul float32 n=2048,float32,341.33,7334.6,12737.5,57.6,compute-bound
+matmul,matmul float32 n=4096,float32,682.67,7416.0,12737.5,58.2,compute-bound
+matmul,matmul float32 n=8192,float32,1365.33,9477.7,12737.5,74.4,compute-bound
+matmul,matmul float16 n=64,float16,21.33,56.3,7171.1,0.8,memory-bound
+matmul,matmul float16 n=128,float16,42.67,446.4,14345.7,3.1,memory-bound
+matmul,matmul float16 n=256,float16,85.33,3901.5,26992.7,14.5,compute-bound
+matmul,matmul float16 n=512,float16,170.67,15880.4,26992.7,58.8,compute-bound
+matmul,matmul float16 n=1024,float16,341.33,19413.4,26992.7,71.9,compute-bound
+matmul,matmul float16 n=2048,float16,682.67,24412.1,26992.7,90.4,compute-bound
+matmul,matmul float16 n=4096,float16,1365.33,26192.0,26992.7,97.0,compute-bound
+matmul,matmul float16 n=8192,float16,2730.67,26992.7,26992.7,100.0,compute-bound
+weights_times_batch,float32 8192x8192 @ b=1,float32,0.5,170.2,168.1,101.2,memory-bound
+weights_times_batch,float32 8192x8192 @ b=2,float32,1.0,284.5,336.2,84.6,memory-bound
+weights_times_batch,float32 8192x8192 @ b=4,float32,2.0,566.9,672.4,84.3,memory-bound
+weights_times_batch,float32 8192x8192 @ b=8,float32,3.99,1126.0,1341.4,83.9,memory-bound
+weights_times_batch,float32 8192x8192 @ b=16,float32,7.97,2204.6,2679.5,82.3,memory-bound
+weights_times_batch,float32 8192x8192 @ b=32,float32,15.88,4314.7,5338.9,80.8,memory-bound
+weights_times_batch,float32 8192x8192 @ b=64,float32,31.51,4533.2,10593.7,42.8,memory-bound
+weights_times_batch,float32 8192x8192 @ b=128,float32,62.06,6669.3,12737.5,52.4,compute-bound
+weights_times_batch,float32 8192x8192 @ b=256,float32,120.47,7053.5,12737.5,55.4,compute-bound
+weights_times_batch,float32 8192x8192 @ b=512,float32,227.56,8462.7,12737.5,66.4,compute-bound
+weights_times_batch,float16 8192x8192 @ b=1,float16,1.0,337.7,336.2,100.4,memory-bound
+weights_times_batch,float16 8192x8192 @ b=2,float16,2.0,660.0,672.4,98.2,memory-bound
+weights_times_batch,float16 8192x8192 @ b=4,float16,4.0,1317.8,1344.8,98.0,memory-bound
+weights_times_batch,float16 8192x8192 @ b=8,float16,7.98,2476.0,2682.9,92.3,memory-bound
+weights_times_batch,float16 8192x8192 @ b=16,float16,15.94,4912.2,5359.0,91.7,memory-bound
+weights_times_batch,float16 8192x8192 @ b=32,float16,31.75,9704.9,10674.4,90.9,memory-bound
+weights_times_batch,float16 8192x8192 @ b=64,float16,63.02,18717.0,21187.3,88.3,memory-bound
+weights_times_batch,float16 8192x8192 @ b=128,float16,124.12,23348.4,26992.7,86.5,compute-bound
+weights_times_batch,float16 8192x8192 @ b=256,float16,240.94,23867.4,26992.7,88.4,compute-bound
+weights_times_batch,float16 8192x8192 @ b=512,float16,455.11,23969.9,26992.7,88.8,compute-bound
+elementwise,vector add 2^28,float32,0.083,28.0,27.9,100.3,memory-bound
+fusion,chain_mul_add_gelu unfused,float32,0.417,138.4,140.2,98.7,memory-bound
+fusion,chain_mul_add_gelu fused (torch.compile),float32,1.25,415.3,420.2,98.8,memory-bound
+fusion,softmax_4096x4096 5 separate ops,float32,0.156,51.0,52.4,97.2,memory-bound
+fusion,softmax_4096x4096 torch.softmax (one kernel),float32,0.625,196.6,210.1,93.6,memory-bound
+fusion,"softmax_4096x4096 5 ops, torch.compile",float32,0.625,207.2,210.1,98.6,memory-bound
