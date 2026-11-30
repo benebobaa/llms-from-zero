@@ -1,0 +1,22 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/formats.csv",
+    "data/lab-6-3-quant/spec-decode.csv",
+    "data/lab-4-1-roofline/bandwidth.csv"
+  ],
+  "bandwidthGBs": 336.2,
+  "weightsGB16": 3.09,
+  "ceilingMs": 9.18,
+  "weightsGB4": 1.21,
+  "ppl16": 10.884,
+  "ppl4": 11.855,
+  "graph16": 11.94,
+  "graph4": 7.75,
+  "eager16": 20.5,
+  "eager4": 28.88,
+  "alpha": 0.8,
+  "bestGraphSpeedup": 1.05,
+  "eagerSpeedupMin": 0.58,
+  "eagerSpeedupMax": 0.75
+}

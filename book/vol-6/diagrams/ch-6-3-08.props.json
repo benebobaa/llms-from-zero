@@ -1,0 +1,29 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/dequant-microbench.csv"
+  ],
+  "us": [
+    85.7,
+    1033.7,
+    43.5
+  ],
+  "storedMB": [
+    27.53,
+    7.1,
+    7.74
+  ],
+  "errorPct": [
+    0.0,
+    12.22,
+    9.36
+  ],
+  "gbps": [
+    321.0,
+    7.0,
+    178.0
+  ],
+  "slower": 12,
+  "faster": 1.97,
+  "fewerBytes": 3.56
+}

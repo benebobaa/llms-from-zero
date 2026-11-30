@@ -45,22 +45,19 @@
     {
       "slug": "ch-6-3",
       "title": "Ch 6.3 \u00b7 Quantization and Speculative Decoding",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-6-3",
       "title": "Lab 6.3",
       "kind": "lab",
-      "parent": "ch-6-3",
-      "draft": true
+      "parent": "ch-6-3"
     },
     {
       "slug": "review-6-3",
       "title": "Review 6.3",
       "kind": "review",
-      "parent": "ch-6-3",
-      "draft": true
+      "parent": "ch-6-3"
     }
   ]
 }

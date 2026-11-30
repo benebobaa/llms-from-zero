@@ -2398,6 +2398,354 @@ def build_lab_3_4_01() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Ch 6.3 / Lab 6.3 (quantization and speculative decoding). Every measured number comes from
+# data/lab-6-3-quant/*.csv and data/models.json. Rounding: the chapter prints Python's round() of the float read from
+# the CSV (so 11.8555 -> 11.855 and 13.0525 -> 13.052, 1.055 -> 1.05, 0.905 -> 0.91); l63() does the same, and asserts
+# below pin the values the chapter and the diagram specs quote. The only typed constants are numbers that the notebook
+# printed but did not save to a CSV (listed in L63_PRINTED, with the chapter section that quotes them).
+# ---------------------------------------------------------------------------------------------------------------
+LAB63 = "lab-6-3-quant"
+L63_PROMPTS = ["explanation", "Python function", "list", "story", "translation", "long multiplication"]  # notebooks/src/lab-6-3-quant.py PROMPTS
+L63_PRINTED = {
+    # Ch 6.3 part 8: step costs the notebook printed ("one target step ... one draft step ... c = ..."), not saved to a CSV
+    "stepMs": {"eager": {"draft": 17.66, "target": 20.93}, "graph": {"draft": 6.53, "target": 13.53}},
+    # Ch 6.3 part 5 and part 8: ranges over four executions of the notebook (CPU load moves them), not saved to a CSV
+    "issueRangesMs": {"16-bit": [23.1, 28.5], "8-bit": [97.3, 126.3], "4-bit": [31.0, 40.6]},
+    "libraryRange": [0.68, 0.73],
+    # Lab 6.3 failure playground 7a (outlier of 40 sigma in a typical matrix, int4 one scale): printed, not saved
+    "playground7a": {"zeroPct": 98.9, "outputErrorPct": 96.1},
+}
+
+
+def l63(x, d: int):
+    """Python round() of the float, as the chapter prints perplexities and means (ties follow the float: 11.8555 -> 11.855)."""
+    return round(float(x), d)
+
+
+# The CSV keeps 4 decimals of each perplexity; 13.0525 is a tie there, and the chapter (printed from the unrounded run
+# value) shows 13.052 where round() gives 13.053. Pinned here so the diagram says what the chapter table says.
+L63_PPL_TIES = {"13.0525": 13.052}
+
+
+def l63ppl(x, d: int = 3):
+    return L63_PPL_TIES.get(str(x), l63(x, d))
+
+
+def l63h(x, d: int):
+    """Round half up on the CSV's own decimal text (11.995 -> 12.00), as the chapter prints single CSV values."""
+    return half_up(float(x), d)
+
+
+def _l63_src(*names: str) -> list[str]:
+    return [f"data/{LAB63}/{n}" for n in names]
+
+
+def _l63_csv(name: str) -> list[dict[str, str]]:
+    return read_csv(f"{LAB63}/{name}")
+
+
+def _l63_short(name: str) -> str:
+    return name.removeprefix("model.").removesuffix(".weight")
+
+
+def l63_formats() -> dict:
+    """formats.csv rows keyed 16, 8, 4, 7b, with the numbers the diagrams quote."""
+    keys = {"16-bit float": "16", "8-bit (LLM.int8)": "8", "4-bit (NF4)": "4", "7B 4-bit (NF4)": "7b"}
+    out = {}
+    for r in _l63_csv("formats.csv"):
+        k = keys[r["format"]]
+        out[k] = {
+            "bytes": int(r["weight_bytes"]),
+            "gb": l63h(int(r["weight_bytes"]) / 1e9, 2),
+            "ppl": l63ppl(r["ppl"]),
+            "eagerMs": l63h(r["eager_ms"], 2),
+            "graphMs": l63h(r["graph_ms"], 2) if r["graph_ms"] else None,
+            "ceilingMs": l63h(r["ceiling_ms"], 2),
+            "tasks": int(r["tasks_correct"]),
+        }
+    assert [out[k]["gb"] for k in ("16", "8", "4", "7b")] == [3.09, 1.78, 1.21, 5.85]
+    assert [out[k]["ppl"] for k in ("16", "8", "4", "7b")] == [10.884, 10.962, 11.855, 8.756]
+    assert [out[k]["eagerMs"] for k in ("16", "8", "4", "7b")] == [20.5, 89.64, 28.88, 30.39]
+    assert [out[k]["graphMs"] for k in ("16", "8", "4", "7b")] == [11.94, None, 7.75, 22.79]
+    assert [out[k]["ceilingMs"] for k in ("16", "8", "4", "7b")] == [9.18, 5.31, 3.61, 14.17]
+    return out
+
+
+def l63_spec_groups() -> dict:
+    """spec-decode.csv grouped by (target, mode, k): means over the six prompts, the spread and the runs."""
+    rows = _l63_csv("spec-decode.csv")
+    assert len(rows) == 84
+    g: dict = {}
+    for r in rows:
+        g.setdefault((r["target"], r["mode"], int(r["k"])), []).append(r)
+    return g
+
+
+def _l63_mean(rows, col: str) -> float:
+    return statistics.mean(float(r[col]) for r in rows)
+
+
+def build_ch_6_3_01() -> Path:
+    f = l63_formats()
+    bw = lab61_facts()["bandwidthGBs"]
+    g = l63_spec_groups()
+    ks = [1, 2, 3, 4, 6, 8]
+    graph = [l63(_l63_mean(g[("1.5B 16-bit", "graph", k)], "speedup"), 2) for k in ks]
+    eager = [l63(_l63_mean(g[("1.5B 16-bit", "eager", k)], "speedup"), 2) for k in ks]
+    alpha = l63(statistics.mean(float(r["alpha"]) for k in ks for r in g[("1.5B 16-bit", "graph", k)] + g[("1.5B 16-bit", "eager", k)]), 2)
+    assert (max(graph), min(eager), max(eager), alpha) == (1.05, 0.58, 0.75, 0.8)
+    out = VOL6_DIAGRAMS / "ch-6-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": _l63_src("formats.csv", "spec-decode.csv") + ["data/lab-4-1-roofline/bandwidth.csv"],
+        "bandwidthGBs": bw,
+        "weightsGB16": f["16"]["gb"], "ceilingMs": f["16"]["ceilingMs"],
+        "weightsGB4": f["4"]["gb"], "ppl16": f["16"]["ppl"], "ppl4": f["4"]["ppl"],
+        "graph16": f["16"]["graphMs"], "graph4": f["4"]["graphMs"],
+        "eager16": f["16"]["eagerMs"], "eager4": f["4"]["eagerMs"],
+        "alpha": alpha, "bestGraphSpeedup": max(graph), "eagerSpeedupMin": min(eager), "eagerSpeedupMax": max(eager),
+    })
+    return out
+
+
+def build_ch_6_3_04() -> Path:
+    scan = _l63_csv("weight-scan.csv")
+    assert len(scan) == 196
+    ratios = sorted(float(r["max_over_std"]) for r in scan)
+    median = statistics.median(ratios)
+    above = sum(1 for v in ratios if v > 30)
+    big = max(scan, key=lambda r: float(r["max_over_std"]))
+    qe = _l63_csv("quant-error.csv")
+    typ = next(r for r in qe if r["matrix"] == "typical")
+    assert (median, ratios[0], ratios[-1], above) == (15.4, 5.2, 102.8, 16)
+    schemes = [("tensor", "one scale"), ("row", "per row"), ("128", "group 128"), ("32", "group 32")]
+    def errs(matrix: str) -> list[float]:
+        return [l63h(next(r for r in qe if r["matrix"] == matrix and r["bits"] == "4" and r["group"] == g)["output_error_pct"], 2) for g, _ in schemes]
+    typical, largest = errs("typical"), errs("largest max/std")
+    assert typical == [60.27, 18.64, 12.0, 9.83] and largest == [97.42, 24.09, 14.6, 10.73]
+    out = VOL6_DIAGRAMS / "ch-6-3-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("weight-scan.csv", "quant-error.csv"),
+        "ratios": ratios, "median": median, "min": ratios[0], "max": ratios[-1], "above30": above,
+        "typical": {"name": _l63_short(typ["name"]), "ratio": float(typ["max_over_std"]), "errors": typical},
+        "largest": {"name": _l63_short(big["name"]), "ratio": float(big["max_over_std"]), "maxAbs": l63(big["max_abs"], 2),
+                    "std": l63(big["std"], 3), "errors": largest},
+        "schemes": [s for _, s in schemes],
+    })
+    return out
+
+
+def build_ch_6_3_05() -> Path:
+    sp = _l63_csv("scheme-perplexity.csv")
+    f = l63_formats()
+    base = l63(f["16"]["ppl"], 3)
+    names = {"16-bit (original)": "16-bit original", "int8 per-tensor": "int8 per tensor", "int8 group 128": "int8 group 128",
+             "int4 group 32": "int4 group 32", "int4 group 128": "int4 group 128", "int4 per-row": "int4 per row",
+             "int4 per-tensor": "int4 per tensor"}
+    order = ["16-bit (original)", "int8 per-tensor", "int8 group 128", "int4 group 32", "int4 group 128", "int4 per-row", "int4 per-tensor"]
+    by = {r["scheme"]: r for r in sp}
+    simulated = []
+    for s in order:
+        r = by[s]
+        simulated.append({"label": names[s], "ppl": l63ppl(r["ppl"]) if float(r["ppl"]) < 1e6 else l63(r["ppl"], 0),
+                          "pct": None if s == "16-bit (original)" else l63(r["ppl_vs_16bit_pct"], 2)})
+    assert [x["ppl"] for x in simulated] == [10.884, 11.233, 10.889, 12.14, 13.052, 19.605, 8590864.0]
+    assert [x["pct"] for x in simulated[1:-1]] == [3.21, 0.05, 11.54, 19.93, 80.14]
+    measured = [
+        {"label": "8-bit (LLM.int8)", "ppl": f["8"]["ppl"], "pct": l63((float(f["8"]["ppl"]) / base - 1) * 100, 1)},
+        {"label": "4-bit (NF4)", "ppl": f["4"]["ppl"], "pct": l63((float(f["4"]["ppl"]) / base - 1) * 100, 1)},
+        {"label": "7 B 4-bit (NF4)", "ppl": f["7b"]["ppl"], "pct": None},
+    ]
+    assert [m["pct"] for m in measured[:2]] == [0.7, 8.9]
+    tokens = int(sp[0]["tokens"])
+    assert tokens == 65472
+    out = VOL6_DIAGRAMS / "ch-6-3-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("scheme-perplexity.csv", "formats.csv") + ["data/models.json"],
+        "simulated": simulated, "measured": measured, "vocab": load_models()["serving_model"]["architecture"]["vocab_size"],
+        "tokens": tokens, "windows": 64, "window": 1024,
+    })
+    return out
+
+
+def build_ch_6_3_06() -> Path:
+    act = _l63_csv("activation-outliers.csv")
+    assert len(act) == 196
+    ratios = [float(r["max_over_median"]) for r in act]
+    med = statistics.median(ratios)
+    ranked = sorted(range(len(act)), key=lambda i: -ratios[i])[:3]
+    top = [{"index": i, "layer": _l63_short(act[i]["layer"]), "ratio": l63(ratios[i], 0), "channelMax": l63(act[i]["max_channel_absmax"], 0),
+            "channelMedian": l63(act[i]["median_channel_absmax"], 2)} for i in ranked]
+    assert [t["ratio"] for t in top] == [8315.0, 5477.0, 1008.0] and top[0]["channelMax"] == 3646.0 and top[0]["channelMedian"] == 0.44
+    medlayer = next(i for i, r in enumerate(act) if float(r["max_over_median"]) == med and r["layer"].endswith("k_proj"))
+    w = _l63_csv("w8a8-error.csv")
+    import re
+    split = next(r for r in w if r["method"].startswith("LLM.int8"))
+    outlier_channels = int(re.search(r"(\d+) outlier channels", split["method"]).group(1))
+    errs = [l63h(r["output_error_pct"], 2) for r in w]
+    assert errs == [1.16, 5.47, 2.37, 0.59] and outlier_channels == 115 and med == 16.0
+    out = VOL6_DIAGRAMS / "ch-6-3-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("activation-outliers.csv", "w8a8-error.csv"),
+        "ratios": ratios, "median": med, "medianLayer": _l63_short(act[medlayer]["layer"]), "medianLayerIndex": medlayer, "top": top,
+        "errorLayer": _l63_short(w[0]["layer"]), "errors": errs, "outlierChannels": outlier_channels,
+    })
+    return out
+
+
+def build_ch_6_3_07() -> Path:
+    f = l63_formats()
+    prof = _l63_csv("decode-profile.csv")
+    vram = int(next(r for r in read_csv("lab-4-1-roofline/specs.csv") if r["key"] == "vram_bytes")["value"])
+    b7 = load_models()["published_configs_for_kv_cache_presets"]["qwen2.5-7b-instruct"]
+    params7 = load_models()["quantization_sibling_note"]["same_family_permissive_alternatives"][0]["parameters"]
+    assert vram == 12488343552 and b7["weights_bytes_fp16_from_parameters"] == params7 * 2
+    fmts = []
+    for key, label in (("16", "16-bit"), ("8", "8-bit"), ("4", "4-bit (NF4)"), ("7b", "7 B 4-bit (NF4)")):
+        d = f[key]
+        fmts.append({"label": label, "gb": d["gb"], "ppl": d["ppl"], "eagerMs": d["eagerMs"], "graphMs": d["graphMs"], "ceilingMs": d["ceilingMs"]})
+    rows = [{"kernels": int(r["kernels"]), "gpuBusyMs": l63h(r["gpu_busy_ms"], 2), "pythonMs": l63h(r["python_issue_ms"], 2)} for r in prof]
+    assert [r["kernels"] for r in rows] == [1169, 3917, 1141] and [r["gpuBusyMs"] for r in rows] == [11.98, 15.79, 7.95]
+    assert [r["pythonMs"] for r in rows] == [28.48, 126.34, 40.57]
+    out = VOL6_DIAGRAMS / "ch-6-3-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("formats.csv", "decode-profile.csv") + ["data/lab-4-1-roofline/specs.csv", "data/models.json"],
+        "formats": fmts, "profile": rows, "vramBytes": vram, "vramGB": l63(vram / 1e9, 2),
+        "gb7b16": l63(b7["weights_bytes_fp16_from_parameters"] / 1e9, 1), "params7b": l63(params7 / 1e9, 1),
+        "issueRangesMs": [L63_PRINTED["issueRangesMs"][k] for k in ("16-bit", "8-bit", "4-bit")],
+        "bandwidthGBs": lab61_facts()["bandwidthGBs"],
+    })
+    return out
+
+
+def build_ch_6_3_08() -> Path:
+    mb = _l63_csv("dequant-microbench.csv")
+    us = [l63(float(r["ms"]) * 1000, 1) for r in mb]
+    stored = [int(r["stored_bytes"]) for r in mb]
+    err = [l63(r["output_error_pct"], 2) for r in mb]
+    slower = l63(us[1] / us[0], 0)
+    faster = l63(us[0] / us[2], 2)
+    fewer = l63(stored[0] / stored[2], 2)
+    assert us == [85.7, 1033.7, 43.5] and err == [0.0, 12.22, 9.36] and (slower, faster, fewer) == (12.0, 1.97, 3.56)
+    out = VOL6_DIAGRAMS / "ch-6-3-08.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("dequant-microbench.csv"),
+        "us": us, "storedMB": [l63(b / 1e6, 2) for b in stored], "errorPct": err, "gbps": [l63(r["effective_GBps"], 0) for r in mb],
+        "slower": int(slower), "faster": faster, "fewerBytes": fewer,
+    })
+    return out
+
+
+def build_ch_6_3_10() -> Path:
+    vc = _l63_csv("verify-cost.csv")
+    series = {}
+    for r in vc:
+        series.setdefault(r["model"], []).append({"tokens": int(r["tokens_in_pass"]), "ms": l63h(r["ms"], 2), "raw": float(r["ms"])})
+    a, b = series["1.5B 16-bit"], series["1.5B 4-bit (NF4)"]
+    at = lambda s, n: next(p["raw"] for p in s if p["tokens"] == n)
+    r16, r4 = l63(at(a, 9) / at(a, 1), 2), l63(at(b, 5) / at(b, 1), 2)
+    assert [p["ms"] for p in a] == [12.49, 13.68, 13.75, 13.85, 13.96, 15.14, 15.63, 22.47, 35.47]
+    assert [p["ms"] for p in b] == [8.33, 11.1, 12.28, 15.53, 15.85, 16.22, 21.94, 30.9, 46.15] and (r16, r4) == (1.12, 1.86)
+    out = VOL6_DIAGRAMS / "ch-6-3-10.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("verify-cost.csv"),
+        "bit16": [{"tokens": p["tokens"], "ms": p["raw"]} for p in a], "nf4": [{"tokens": p["tokens"], "ms": p["raw"]} for p in b],
+        "ratio16At9": r16, "ratio4At5": r4, "k": 4,
+    })
+    return out
+
+
+def build_ch_6_3_11() -> Path:
+    g = l63_spec_groups()
+    rows = _l63_csv("spec-decode.csv")
+    ks = [1, 2, 3, 4, 6, 8]
+    def series(target: str, mode: str, col: str, kk=ks):
+        return [l63(_l63_mean(g[(target, mode, k)], col), 2) for k in kk]
+    graph_m, graph_f = series("1.5B 16-bit", "graph", "speedup"), series("1.5B 16-bit", "graph", "predicted_speedup")
+    eager_m, eager_f = series("1.5B 16-bit", "eager", "speedup"), series("1.5B 16-bit", "eager", "predicted_speedup")
+    nf4 = series("1.5B 4-bit (NF4)", "graph", "speedup", [2, 4])
+    assert graph_m == [0.91, 1.03, 1.05, 1.05, 1.03, 0.93] and graph_f == [1.2, 1.25, 1.21, 1.17, 1.08, 0.95]
+    assert eager_m == [0.68, 0.75, 0.74, 0.73, 0.67, 0.58] and eager_f == [0.98, 0.92, 0.84, 0.78, 0.69, 0.6] and nf4 == [0.74, 0.7]
+    band = [{"k": k, "min": min(float(r["speedup"]) for r in g[("1.5B 16-bit", "graph", k)]),
+             "max": max(float(r["speedup"]) for r in g[("1.5B 16-bit", "graph", k)])} for k in ks]
+    k3 = band[2]
+    assert (l63(k3["min"], 2), l63(k3["max"], 2)) == (0.96, 1.24)
+    best = max(rows, key=lambda r: float(r["speedup"]))
+    alpha_by_prompt = []
+    for p in range(6):
+        v = [float(r["alpha"]) for r in rows if r["target"] == "1.5B 16-bit" and r["mode"] == "eager" and int(r["prompt"]) == p]
+        alpha_by_prompt.append({"prompt": L63_PROMPTS[p], "alpha": l63(statistics.mean(v), 2)})
+    alpha_by_prompt.sort(key=lambda a: -a["alpha"])
+    assert [a["alpha"] for a in alpha_by_prompt] == [0.96, 0.87, 0.77, 0.77, 0.75, 0.69]
+    st = L63_PRINTED["stepMs"]
+    c_eager, c_graph = l63(st["eager"]["draft"] / st["eager"]["target"], 2), l63(st["graph"]["draft"] / st["graph"]["target"], 2)
+    assert (c_eager, c_graph) == (0.84, 0.48)
+    lib = _l63_csv("spec-library.csv")[0]
+    diff = _l63_csv("spec-differences.csv")
+    differing = sum(1 for r in rows if r["identical_to_plain"] != "True")
+    assert differing == len(diff) == 6 and {r["top1_minus_top2"] for r in diff} == {"0.016"}
+    out = VOL6_DIAGRAMS / "ch-6-3-11.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py", "_sources": _l63_src("spec-decode.csv", "acceptance-by-position.csv", "spec-library.csv", "spec-differences.csv"),
+        "ks": ks, "graphMeasured": graph_m, "graphFormula": graph_f, "eagerMeasured": eager_m, "eagerFormula": eager_f,
+        "nf4Ks": [2, 4], "nf4Measured": nf4, "graphBand": band,
+        "best": {"speedup": l63(best["speedup"], 3), "k": int(best["k"]), "alpha": l63(best["alpha"], 2), "prompt": L63_PROMPTS[int(best["prompt"])]},
+        "k3": {"min": l63(k3["min"], 2), "max": l63(k3["max"], 2), "minPrompt": L63_PROMPTS[int(next(r for r in g[("1.5B 16-bit", "graph", 3)] if float(r["speedup"]) == k3["min"])["prompt"])],
+               "maxPrompt": L63_PROMPTS[int(next(r for r in g[("1.5B 16-bit", "graph", 3)] if float(r["speedup"]) == k3["max"])["prompt"])]},
+        "alphaByPrompt": alpha_by_prompt,
+        "stepMs": st, "cEager": c_eager, "cGraph": c_graph,
+        "library": {"speedup": l63(lib["speedup"], 2), "assistedS": l63(lib["assisted_s"], 2), "plainS": l63(lib["plain_s"], 2),
+                    "range": L63_PRINTED["libraryRange"], "newTokens": int(lib["new_tokens"])},
+        "runs": len(rows), "differing": differing, "gap": l63(diff[0]["top1_minus_top2"], 3),
+    })
+    return out
+
+
+def build_lab_6_3_01() -> Path:
+    f = l63_formats()
+    scan = [float(r["max_over_std"]) for r in _l63_csv("weight-scan.csv")]
+    qe = _l63_csv("quant-error.csv")
+    big = lambda g: next(r for r in qe if r["matrix"] == "largest max/std" and r["bits"] == "4" and r["group"] == g)["output_error_pct"]
+    mb = _l63_csv("dequant-microbench.csv")
+    act = _l63_csv("activation-outliers.csv")
+    top = max(act, key=lambda r: float(r["max_over_median"]))
+    w = _l63_csv("w8a8-error.csv")
+    rows = _l63_csv("spec-decode.csv")
+    g = l63_spec_groups()
+    ks = [1, 2, 3, 4, 6, 8]
+    graph = [l63(_l63_mean(g[("1.5B 16-bit", "graph", k)], "speedup"), 2) for k in ks]
+    eager = [l63(_l63_mean(g[("1.5B 16-bit", "eager", k)], "speedup"), 2) for k in ks]
+    alpha = l63(statistics.mean(float(r["alpha"]) for r in rows if r["target"] == "1.5B 16-bit"), 2)
+    ident = sum(1 for r in rows if r["identical_to_plain"] == "True")
+    pc = {r["model"] + r["window"]: r for r in _l63_csv("ppl-comparability.csv")}
+    q = next(r for r in _l63_csv("ppl-comparability.csv") if r["model"] == "Qwen2.5-0.5B" and r["window"] == "256")
+    q1 = next(r for r in _l63_csv("ppl-comparability.csv") if r["model"] == "Qwen2.5-0.5B" and r["window"] == "1024")
+    fail = _l63_csv("spec-failure.csv")[0]
+    us = [float(r["ms"]) * 1000 for r in mb]
+    a = L63_PRINTED["playground7a"]
+    assert (l63(q["ppl"], 1), l63(q1["ppl"], 1), l63(fail["alpha"], 2), l63(fail["speedup"], 2), ident) == (23.7, 16.2, 0.03, 0.46, 78)
+    out = VOL6_DIAGRAMS / "lab-6-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": _l63_src("weight-scan.csv", "quant-error.csv", "formats.csv", "dequant-microbench.csv", "activation-outliers.csv",
+                             "w8a8-error.csv", "spec-decode.csv", "ppl-comparability.csv", "spec-failure.csv"),
+        "matrices": len(scan), "ratioMin": min(scan), "ratioMax": max(scan),
+        "int4OneScalePct": l63(big("tensor"), 0), "int4G128Pct": l63(big("128"), 1),
+        "gb": [f[k]["gb"] for k in ("16", "8", "4", "7b")], "ppl": [f[k]["ppl"] for k in ("16", "8", "4", "7b")],
+        "eagerMs": [f[k]["eagerMs"] for k in ("16", "8", "4")], "graphMs": [f["16"]["graphMs"], None, f["4"]["graphMs"]],
+        "slower": int(l63(us[1] / us[0], 0)), "faster": l63(us[0] / us[2], 2),
+        "channelMax": l63(top["max_channel_absmax"], 0), "channelMedian": l63(top["median_channel_absmax"], 2),
+        "splitErrorPct": l63(next(r for r in w if r["method"].startswith("LLM.int8"))["output_error_pct"], 2),
+        "alpha": alpha, "bestGraphSpeedup": max(graph), "eagerSpeedupMin": min(eager), "eagerSpeedupMax": max(eager),
+        "identical": ident, "runs": len(rows),
+        "playground7a": a, "ppl256": l63(q["ppl"], 1), "ppl1024": l63(q1["ppl"], 1),
+        "gpt2Alpha": l63(fail["alpha"], 2), "gpt2Speedup": l63(fail["speedup"], 2),
+    })
+    return out
+
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -2465,6 +2813,15 @@ def main() -> None:
         build_ch_3_4_06(),
         build_ch_3_4_07(),
         build_lab_3_4_01(),
+        build_ch_6_3_01(),
+        build_ch_6_3_04(),
+        build_ch_6_3_05(),
+        build_ch_6_3_06(),
+        build_ch_6_3_07(),
+        build_ch_6_3_08(),
+        build_ch_6_3_10(),
+        build_ch_6_3_11(),
+        build_lab_6_3_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

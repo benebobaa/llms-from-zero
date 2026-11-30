@@ -1,0 +1,85 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-3-quant/verify-cost.csv"
+  ],
+  "bit16": [
+    {
+      "tokens": 1,
+      "ms": 12.488
+    },
+    {
+      "tokens": 2,
+      "ms": 13.684
+    },
+    {
+      "tokens": 3,
+      "ms": 13.747
+    },
+    {
+      "tokens": 5,
+      "ms": 13.845
+    },
+    {
+      "tokens": 9,
+      "ms": 13.958
+    },
+    {
+      "tokens": 17,
+      "ms": 15.14
+    },
+    {
+      "tokens": 33,
+      "ms": 15.632
+    },
+    {
+      "tokens": 65,
+      "ms": 22.466
+    },
+    {
+      "tokens": 129,
+      "ms": 35.474
+    }
+  ],
+  "nf4": [
+    {
+      "tokens": 1,
+      "ms": 8.33
+    },
+    {
+      "tokens": 2,
+      "ms": 11.096
+    },
+    {
+      "tokens": 3,
+      "ms": 12.281
+    },
+    {
+      "tokens": 5,
+      "ms": 15.53
+    },
+    {
+      "tokens": 9,
+      "ms": 15.854
+    },
+    {
+      "tokens": 17,
+      "ms": 16.224
+    },
+    {
+      "tokens": 33,
+      "ms": 21.938
+    },
+    {
+      "tokens": 65,
+      "ms": 30.898
+    },
+    {
+      "tokens": 129,
+      "ms": 46.15
+    }
+  ],
+  "ratio16At9": 1.12,
+  "ratio4At5": 1.86,
+  "k": 4
+}
