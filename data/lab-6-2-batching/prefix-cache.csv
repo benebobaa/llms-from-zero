@@ -1,0 +1,3 @@
+machine,case,prompt_tokens,requests,first_request_ttft_ms,later_requests_ttft_ms_median,prompt_tokens_queried,prompt_tokens_served_from_cache,cache_hit_pct
+NVIDIA GeForce RTX 3060,cold: different prefix every time,2080,8,269.8,269.5,16640,0,0.0
+NVIDIA GeForce RTX 3060,"warm: same 2,048-token prefix",2080,8,270.4,19.8,16640,14336,86.2

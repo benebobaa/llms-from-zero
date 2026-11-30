@@ -1,0 +1,19 @@
+machine,server,max_num_batched_tokens,phase,repeat,short_ttft_ms_median,short_ttft_ms_max,stream_max_gap_ms,long_ttft_ms
+NVIDIA GeForce RTX 3060,budget 16384,16384,without long prompt,0,45.7,50.3,33.3,
+NVIDIA GeForce RTX 3060,budget 16384,16384,without long prompt,1,37.8,42.0,33.2,
+NVIDIA GeForce RTX 3060,budget 16384,16384,without long prompt,2,37.8,42.1,33.2,
+NVIDIA GeForce RTX 3060,budget 16384,16384,"with 8,192-token prompt",0,654.4,1208.2,1173.9,1192.1
+NVIDIA GeForce RTX 3060,budget 16384,16384,"with 8,192-token prompt",1,655.2,1210.0,1176.4,1195.3
+NVIDIA GeForce RTX 3060,budget 16384,16384,"with 8,192-token prompt",2,658.8,1211.6,1176.0,1196.5
+NVIDIA GeForce RTX 3060,default budget,2048,without long prompt,0,47.8,52.6,33.3,
+NVIDIA GeForce RTX 3060,default budget,2048,without long prompt,1,37.9,41.9,33.2,
+NVIDIA GeForce RTX 3060,default budget,2048,without long prompt,2,37.9,41.4,33.3,
+NVIDIA GeForce RTX 3060,default budget,2048,"with 8,192-token prompt",0,639.6,1193.1,344.8,1293.5
+NVIDIA GeForce RTX 3060,default budget,2048,"with 8,192-token prompt",1,638.9,1191.0,344.7,1291.4
+NVIDIA GeForce RTX 3060,default budget,2048,"with 8,192-token prompt",2,637.3,1190.9,344.4,1291.1
+NVIDIA GeForce RTX 3060,budget 512,512,without long prompt,0,47.4,53.0,33.3,
+NVIDIA GeForce RTX 3060,budget 512,512,without long prompt,1,37.8,41.3,33.5,
+NVIDIA GeForce RTX 3060,budget 512,512,without long prompt,2,38.0,42.1,33.1,
+NVIDIA GeForce RTX 3060,budget 512,512,"with 8,192-token prompt",0,909.7,1431.8,106.7,1532.2
+NVIDIA GeForce RTX 3060,budget 512,512,"with 8,192-token prompt",1,906.8,1429.7,106.7,1530.6
+NVIDIA GeForce RTX 3060,budget 512,512,"with 8,192-token prompt",2,906.7,1430.2,106.6,1531.1

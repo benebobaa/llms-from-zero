@@ -1,0 +1,5 @@
+layout,requests,tokens_held,token_slots_reserved,reserved_mib,wasted_pct,requests_per_8_gib_if_all_held_at_once
+reserve 2048 tokens per request,32,7488,65536,1792.0,88.6,146
+reserve prompt + 512 per request,32,7488,20480,560.0,63.4,468
+"paged, 16-token blocks",32,7488,7488,204.8,0.0,1280
+"paged, 64-token blocks",32,7488,8000,218.8,6.4,1198

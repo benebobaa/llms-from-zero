@@ -1,0 +1,26 @@
+server,key,value
+main,kv_cache_tokens,"190,464"
+main,max_concurrency_line,"Maximum concurrency for 16,384 tokens per request: 11.62x"
+main,model_loading,Model loading took 2.98 GiB memory and 3.595753 seconds
+main,kv_memory_gib,5.59
+main,chunked_prefill,True
+main,block_size,64
+main,num_gpu_blocks,2976
+main,kv_cache_size_tokens,190464
+main,kv_cache_max_concurrency,11.625
+main,enable_prefix_caching,True
+stall-budget-16384,kv_cache_tokens,"161,792"
+stall-budget-16384,max_concurrency_line,"Maximum concurrency for 16,384 tokens per request: 9.88x"
+stall-budget-16384,model_loading,Model loading took 2.98 GiB memory and 4.116734 seconds
+stall-budget-16384,kv_memory_gib,5.13
+stall-budget-16384,chunked_prefill,True
+stall-default-budget,kv_cache_tokens,"190,464"
+stall-default-budget,max_concurrency_line,"Maximum concurrency for 16,384 tokens per request: 11.62x"
+stall-default-budget,model_loading,Model loading took 2.98 GiB memory and 3.496386 seconds
+stall-default-budget,kv_memory_gib,5.59
+stall-default-budget,chunked_prefill,True
+stall-budget-512,kv_cache_tokens,"190,464"
+stall-budget-512,max_concurrency_line,"Maximum concurrency for 16,384 tokens per request: 11.62x"
+stall-budget-512,model_loading,Model loading took 2.98 GiB memory and 3.569196 seconds
+stall-budget-512,kv_memory_gib,5.59
+stall-budget-512,chunked_prefill,True
