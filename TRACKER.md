@@ -27,6 +27,15 @@
   reviewed in Chromium. Explorer CSS fix (legend icons).
 - authoring/specs/: specs for every remaining chapter (Vol 2-7, Lab 2.3, Field Guide).
 
+## 2026-11-30 evening (~20:45 WIB)
+- LIVE: Vol 0, 1, 2, 3 (complete), Vol 4 (4.1, 4.2), Vol 6 (6.1, 6.2) = 15 chapters, 11 explorers.
+- On main as draft (reviewed): Ch 4.3, 5.3 (need illustrations).
+- In progress: Ch 6.3, 5.2, 7.1 (Claude Sonnet); 21:20 Gemini batch: Ch 4.3 + 5.3 illustrations, Ch 5.1 resume.
+- Still to write: Ch 5.4, 7.2, 7.3, Field Guide; then the Instructor Companion for Reviews 2.1 onward.
+- Review findings fixed today: L2 is 2.25 MiB on this card; 31.0 % not 31.1 %; staircase not straight line
+  (Ch 6.1); 79 vs 111 users (Ch 6.2); several invented/unrun numbers caught before publishing.
+- Tools: build/merge_make_props.py (parallel-branch merges), "draft": true tabs.
+
 ## Next (Gemini pool, from ~16:15 WIB)
 Resume the stopped workers in their worktrees (they keep their context):
 - Ch 1.3: `AGY_CONVERSATION=f915c804-6372-4541-bdcf-64ac45d06d18 ~/.agents/bin/agy-worker <wt llms-ch-1-3> lfc13- gemini-4-neon-high <brief: finish lab-1-3.md, review-1-3.md, SPECS-ch-1-3.md>`
