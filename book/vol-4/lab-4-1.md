@@ -4,7 +4,7 @@
 
 **Time:** about 2.5 hours. **Runs on:** a free Kaggle or Colab GPU (T4) or any NVIDIA GPU. Without a GPU every cell still runs on CPU or the Apple GPU with smaller sizes, but the roofline is a GPU story: use a GPU for the real lab.
 
-**Versions tested:** the book's numbers come from the `ai` machine: NVIDIA GeForce RTX 3060 12 GB (compute capability 8.6, driver 580.178.04), Python 3.12.3, PyTorch 2.15.0+cu132 (CUDA runtime 13.2), Triton 3.9.0, Nsight Compute 2025.3.1, Linux, executed headless on 2026-11-30. The CPU path (GPU-only cells skipped) was also executed on an Apple M1 laptop, Python 3.12.10, PyTorch 2.15.0. Not run here: a T4, so no T4 numbers appear anywhere in this book; yours will differ, and the difference is part of the exercise.
+**Versions tested:** the book's numbers come from the `ai` machine: NVIDIA GeForce RTX 3060 12 GB (compute capability 8.6, driver 580.178.04), Python 3.12.3, PyTorch 2.15.0+cu132 (CUDA runtime 13.2), Triton 3.9.0, Nsight Compute 2025.3.1, Linux, executed headless on 2026-11-30. The CPU path (GPU-only cells skipped) was also executed on an Apple M1 laptop, Python 3.12.10, PyTorch 2.15.0. Also run end to end on Google Colab (Tesla T4, PyTorch 2.14.1+cu130) on 2026-11-30: every cell ran, and the best matmuls reached 3,904.5 GFLOP/s in float32 (48.0 % of the T4's 8,140.8 GFLOP/s spec) and 22,503.8 GFLOP/s in float16. The chapter's numbers stay the 3060's; yours will differ, and the difference is part of the exercise.
 
 {{diagram lab-4-1-01.jsx | What you will build}}
 

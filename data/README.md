@@ -24,6 +24,7 @@ or script; nothing here is typed in by hand.
 | `lab-2-2-embeddings/neighbours.csv` | same notebook (top-5 cosine neighbours of 12 words, random table vs trained table, tokens seen at least 20 times) | same machine |
 | `lab-2-2-embeddings/analogies.csv` | same notebook (8 analogy pairs written in advance, top-3 by cosine, the three input tokens excluded) | same machine |
 | `lab-4-1-roofline/specs.csv` | `notebooks/lab-4-1-roofline.ipynb`, executed headless 2026-11-30 (`torch.cuda.get_device_properties`; bandwidth = bus bits / 8 x 2 x memory clock; peak fp32 = SMs x 128 lanes x 2 x boost clock) | `ai` VM: NVIDIA GeForce RTX 3060 12 GB (driver 580.178.04), Python 3.12.3, PyTorch 2.15.0+cu132 |
+| `lab-4-1-roofline/colab-t4-run.txt` | `notebooks/lab-4-1-roofline.ipynb` from GitHub main, `colab run --gpu T4`, 2026-11-30 | Google Colab Tesla T4 15 GB, PyTorch 2.14.1+cu130; printed cell outputs (each output cut at 1,200 characters) |
 | `lab-4-1-roofline/bandwidth.csv` | same notebook (copy and add, 2^12 ... 2^28 float32 elements; median of 7 loops of at least 30 ms timed with CUDA events) | same machine |
 | `lab-4-1-roofline/matmul.csv` | same notebook (float32 and float16, `n = 64 ... 8192`, same timer; `flop_per_byte` = 2n^3 / ideal bytes 3n^2 x element size) | same machine |
 | `lab-4-1-roofline/skinny.csv` | same notebook (8,192 x 8,192 weights times a [8192, b] matrix, `b = 1 ... 512`, float32 and float16) | same machine |

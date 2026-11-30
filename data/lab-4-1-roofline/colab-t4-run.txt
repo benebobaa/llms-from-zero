@@ -1,0 +1,144 @@
+RC 0 re being used, which may
+[NbConvertApp] Writing 158984 bytes to run.ipynb
+
+PyTorch 2.14.1+cu130 | device: cuda
+---
+machine                            Tesla T4
+compute_capability                 7.5
+sms                                40
+fp32_lanes_per_sm                  64
+boost_clock_ghz                    1.59
+memory_bus_bits                    256
+memory_clock_mhz                   5001.0
+bandwidth_spec_gbs                 320.1
+peak_fp32_gflops                   8140.8
+l2_bytes                           4194304
+shared_mem_per_sm_bytes            65536
+shared_mem_per_block_optin_bytes   65536
+registers_per_sm                   65536
+warp_size                          32
+max_threads_per_sm                 1024
+vram_bytes                         15637086208
+
+ridge point (spec): 8,141 GFLOP/s / 320 GB/s = 25.4 FLOP/byte
+saved specs.csv
+---
+operation                                                   FLOP/el  bytes/el  FLOP/byte  roof @spec GFLOP/s
+copy        z = x                                                 0         8      0.000                 0.0
+vector add  z = x + y                                             1        12      0.083                26.7
+scale       z = x * 2                                             1         8      0.125                40.0
+chain unfused: mul, add, gelu as 3 kernels (10 FLOP)             10        24      0.417               133.4
+chain fused:   one kernel (10 FLOP)                              10         8      1.250               400.1
+softmax, 5 separate ops (5 FLOP)                                  5        32      0.156                50.0
+softmax, one kernel (5 FLOP)                                      5         8      0.625               200.0
+
+upper bound: 30 FLOP on 8 bytes = 3.75 FLOP/byte, ridge = 25.4
+
+     n      FLOP 2n^3     bytes fp32  FLOP/byte fp32  FLOP/byte fp16  side of the ridge (fp32)
+    32         65,536         12,288             5.3            10.7  memory-bound
+    64        524,288         49,152            10.7            21.3  memory-bound
+  
+---
+sanity: x + x on 2^24 floats takes 0.563 ms on cuda
+---
+op        elements  MiB moved        ms     GB/s  % of spec 320
+copy         4,096        0.0    0.0104      3.2     1.0 %
+add          4,096        0.0    0.0087      5.7     1.8 %
+copy         8,192        0.1    0.0098      6.7     2.1 %
+add          8,192        0.1    0.0091     10.8     3.4 %
+copy        16,384        0.1    0.0097     13.5     4.2 %
+add         16,384        0.2    0.0088     22.4     7.0 %
+copy        32,768        0.2    0.0104     25.2     7.9 %
+add         32,768        0.4    0.0104     37.9    11.8 %
+copy        65,536        0.5    0.0103     51.0    15.9 %
+add         65,536        0.8    0.0097     81.0    25.3 %
+copy       131,072        1.0    0.0104    100.7    31.5 %
+add        131,072        1.5    0.0092    170.0    53.1 %
+copy       262,144        2.0    0.0112    187.6    58.6 %
+add        262,144        3.0    0.0102    308.4    96.4 %
+copy       524,288        4.0    0.0100    417.6   130.5 %
+add        524,288        6.0    0.0262    240.2    75.0 %
+copy     1,048,576        8.0    0.0380    220.6    68.9 %
+add      1,048,576       12.0    0.0539    233.4    72.9 %
+copy     2,097,152       16.0    0.0731    229.5    71.7 %
+add      2,097,
+---
+float32 matmul precision setting: highest | allow_tf32: False
+---
+dtype         n        ms    GFLOP/s  FLOP/byte
+float32      64    0.0150       34.9       10.7
+float32     128    0.0138      304.5       21.3
+float32     256    0.0227     1477.6       42.7
+float32     512    0.0694     3869.4       85.3
+float32    1024    0.6130     3503.0      170.7
+float32    2048    4.5348     3788.5      341.3
+float32    4096   35.2005     3904.5      682.7
+float32    8192  295.7329     3717.9     1365.3
+float16      64    0.0146       35.8       21.3
+float16     128    0.0152      275.8       42.7
+float16     256    0.0161     2085.6       85.3
+float16     512    0.0178    15086.9      170.7
+float16    1024    0.0982    21874.2      341.3
+float16    2048    0.8542    20113.2      682.7
+float16    4096    6.2780    21892.1     1365.3
+float16    8192   48.8590    22503.8     2730.7
+saved matmul.csv
+best measured float32: 3,904.5 GFLOP/s = 48.0 % of the fp32 spec peak
+best measured float16: 22,503.8 GFLOP/s
+nvidia-smi right after the matmul sweep (sm clock, max sm clock, power, temp): 1065 MHz, 1590 MHz, 67.59 W, 68
+---
+float32 n=2048: volta_sgemm_128x64_nn
+float32 n=4096: volta_sgemm_128x64_nn
+---
+float32 n=8192: volta_sgemm_128x64_nn
+---
+n = 8192: weights 8192x8192, times a [8192, b] activation matrix
+dtype       b        ms    GFLOP/s  FLOP/byte     GB/s
+float32     1    1.0022      133.9       0.50    267.9
+float32     2    1.9875      135.1       1.00    135.1
+float32     4    2.0295      264.5       2.00    132.4
+float32     8    2.1025      510.7       3.99    127.9
+float32    16    2.2274      964.1       7.97    121.0
+float32    32    2.4186     1775.8      15.88    111.9
+float32    64    3.8135     2252.5      31.51     71.5
+float32   128    5.9455     2889.5      62.06     46.6
+float32   256    9.9498     3453.3     120.47     28.7
+float32   512   18.2314     3769.3     227.56     16.6
+float16     1    0.5237      256.3       1.00    256.4
+float16     2    0.7609      352.8       2.00    176.5
+float16     4    0.7498      716.1       4.00    179.2
+float16     8    0.7007     1532.3       7.98    191.9
+float16    16    0.7106     3022.1      15.94    189.6
+float16    32    0.7264     5913.0      31.75    186.2
+float16    64    0.8234    10431.9      63.02    165.5
+float16   128    1.1614    14793.0     124.12    119.2
+float16   256    1.8382    18692.2     240.94     77.6
+float16   512    3.3018    20812.5 
+---
+python_issue_per_op            17.17 us
+back_to_back_per_op            15.46 us
+roundtrip_with_sync            32.17 us
+one_op_on_1000_elements        17.40 us
+1000 tiny ops back to back would take about 15.46 ms; one 1000-element op takes 0.0174 ms
+saved launch.csv
+---
+torch.compile available for this lab: True
+---
+op                     variant                         elements        ms  ideal GB/s
+chain_mul_add_gelu     unfused                           65,536    0.0644        24.4
+chain_mul_add_gelu     fused (torch.compile)             65,536    0.1538         3.4
+chain_mul_add_gelu     unfused                          262,144    0.0606       103.7
+chain_mul_add_gelu     fused (torch.compile)            262,144    0.0993        21.1
+chain_mul_add_gelu     unfused                        1,048,576    0.1121       224.6
+chain_mul_add_gelu     fused (torch.compile)          1,048,576    0.1575        53.2
+chain_mul_add_gelu     unfused                        4,194,304    0.4297       234.3
+chain_mul_add_gelu     fused (torch.compile)          4,194,304    0.1369       245.2
+chain_mul_add_gelu     unfused                       16,777,216    1.7253       233.4
+chain_mul_add_gelu     fused (torch.compile)         16,777,216    0.5413       248.0
+chain_mul_add_gelu     unfused                       67,108,864    6.8930       233.7
+chain_mul_add_gelu     fused (torch.compile)         67,108,864    2.1485       249.9
+softmax_4096x4096      5 separate ops                16,777,216    2.2205       24
+---
+saved roofline-points.csv
+
+[exited with code 0]
