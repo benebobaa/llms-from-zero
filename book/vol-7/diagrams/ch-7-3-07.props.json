@@ -1,0 +1,58 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-3-evals/items.csv",
+    "data/lab-7-3-evals/contamination.csv",
+    "book/vol-7/lab-7-3.md (index sizes the notebook printed)"
+  ],
+  "text": "Tom had a red ball. He threw it high into the sky. The ball came down and got stuck in a tree. Tom asked his dad to help him get it back.",
+  "groups": [
+    {
+      "label": "F: your facts",
+      "items": 40,
+      "flagged": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "S: your story items",
+      "items": 30,
+      "flagged": [
+        28,
+        5,
+        0
+      ]
+    },
+    {
+      "label": "planted: 30 passages copied from the corpus",
+      "items": 30,
+      "flagged": [
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "label": "planted, every 10th word replaced",
+      "items": 30,
+      "flagged": [
+        30,
+        30,
+        0
+      ]
+    }
+  ],
+  "stories": 20000,
+  "distinct": [
+    2720647,
+    3205886,
+    3214546
+  ],
+  "ns": [
+    5,
+    8,
+    13
+  ]
+}

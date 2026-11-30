@@ -3982,6 +3982,220 @@ def build_lab_5_2_01() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Ch 7.3 / Lab 7.3 (Vol 7): evaluation harness and serving alerts. Every number comes from data/lab-7-3-evals/*.csv
+# (and data/lab-6-2-batching/server-startup.csv for the cache size), except the values in L73_PRINTED, which the notebook
+# printed and the chapter quotes but no CSV holds, and the policy thresholds, which are policy and not measurements.
+# ---------------------------------------------------------------------------------------------------------------------
+VOL7_DIAGRAMS = BOOK_DIR / "vol-7/diagrams"
+LAB73 = DATA_DIR / "lab-7-3-evals"
+
+
+def l73_src(*names: str) -> list[str]:
+    return [f"data/lab-7-3-evals/{n}" for n in names]
+
+
+L73_PRINTED = {
+    # lab-7-3.md Checkpoint: "indexed 20,000 training stories in 9 s: ..."
+    "indexedStories": 20000,
+    "distinct5": 2720647,
+    "distinct8": 3205886,
+    "distinct13": 3214546,
+    # notebook constants (data/README.md): bootstrap resamples; tokens per request in the Lab 6.2 load test (256 + 256)
+    "resamples": 10000,
+    "tokensPerRequest": 512,
+}
+# Policy, not measurement: thresholds the chapter applies to the measured numbers.
+L73_POLICY = {"ttftSloMs": 1000, "idleMultiple": 5, "cacheAlertPct": 90}
+
+
+def l73(path: str) -> list[dict[str, str]]:
+    return read_csv_path(LAB73 / path)
+
+
+def l73_mc(model: str, block: str, fmt: str = "plain", norm: str = "byte") -> dict:
+    r = next(x for x in l73("mc-accuracy.csv") if x["model"] == model and x["format"] == fmt and x["block"] == block and x["normalisation"] == norm)
+    return {"items": int(r["items"]), "correct": int(r["correct"]), "accuracy": float(r["accuracy"]), "lo": float(r["ci_lo"]), "hi": float(r["ci_hi"])}
+
+
+def l73_compare() -> tuple[dict, dict]:
+    rows = l73("compare-fp16-nf4.csv")
+    acc = next(r for r in rows if r["metric"].startswith("multiple-choice"))
+    bpb = next(r for r in rows if r["metric"].startswith("bits per byte"))
+    return acc, bpb
+
+
+def l73_pairs(acc: dict) -> tuple[int, int]:
+    n = int(acc["both_right"]) + int(acc["both_wrong"]) + int(acc["only_baseline_right"]) + int(acc["only_candidate_right"])
+    return n, int(acc["only_baseline_right"]) + int(acc["only_candidate_right"])
+
+
+def l73_item(item_id: str) -> dict:
+    r = next(x for x in l73("items.csv") if x["id"] == item_id)
+    return {"context": r["context"], "options": [r[f"option_{i}"] for i in range(4)], "answer": int(r["answer"])}
+
+
+def l73_serving() -> list[dict]:
+    return [
+        {
+            "users": int(r["users"]), "requests": int(r["requests"]), "p50": float(r["ttft_p50_ms"]), "p95": float(r["ttft_p95_ms"]),
+            "shareOver1s": float(r["share_ttft_over_1s"]), "tpot95": float(r["tpot_p95_ms"]), "kvUsed": float(r["kv_used_at_most"]),
+            "firesSlo": r["fires_slo_1s"] == "True", "fires5x": r["fires_5x_idle"] == "True",
+        }
+        for r in l73("serving-alerts.csv")
+    ]
+
+
+def l73_kv() -> dict:
+    rows = read_csv("lab-6-2-batching/server-startup.csv")
+    tokens = int(next(r for r in rows if r["key"] == "kv_cache_tokens")["value"].replace(",", ""))
+    line = next(r for r in rows if r["key"] == "max_concurrency_line")["value"]
+    ratio = float(line.rsplit(":", 1)[1].strip().rstrip("x"))
+    ctx = int(line.split("for ")[1].split(" tokens")[0].replace(",", ""))
+    return {"tokens": tokens, "ratio": ratio, "ctx": ctx}
+
+
+def build_ch_7_3_01() -> Path:
+    acc, bpb = l73_compare()
+    srv = {r["users"]: r for r in l73_serving()}
+    n, differ = l73_pairs(acc)
+    out = VOL7_DIAGRAMS / "ch-7-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("compare-fp16-nf4.csv", "serving-alerts.csv"),
+        "bpbDelta": float(bpb["delta"]), "bpbLo": float(bpb["delta_ci_lo"]), "bpbHi": float(bpb["delta_ci_hi"]),
+        "bothRight": int(acc["both_right"]), "items": n, "differ": differ,
+        "users64": 64, "ttft64": srv[64]["p95"], "kv64": srv[64]["kvUsed"], "users32": 32, "ttft32": srv[32]["p95"],
+    })
+    return out
+
+
+def build_ch_7_3_02() -> Path:
+    ppl = next(r for r in l73("perplexity.csv") if r["model"].startswith("Vol 3 GPT") and r["text"] == "held-out stories")
+    out = VOL7_DIAGRAMS / "ch-7-3-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("perplexity.csv"),
+        "stories": int(ppl["stories"]), "bytes": int(ppl["bytes"]), "resamples": L73_PRINTED["resamples"],
+    })
+    return out
+
+
+def build_ch_7_3_03() -> Path:
+    it = l73_item("F19")
+    g = "Qwen2.5-1.5B-Instruct fp16"
+    rules = {n: l73_mc(g, "all", norm=n) for n in ("sum", "token", "byte")}
+    out = VOL7_DIAGRAMS / "ch-7-3-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("items.csv", "mc-accuracy.csv"),
+        "itemId": "F19", "question": it["context"], "options": it["options"], "answer": it["answer"],
+        "rules": rules, "items": rules["sum"]["items"],
+    })
+    return out
+
+
+def build_ch_7_3_04() -> Path:
+    import random
+    rows = [r for r in l73("mc-per-item.csv") if r["model"] == "Qwen2.5-1.5B-Instruct fp16" and r["format"] == "plain"]
+    right = [r["pick_byte"] == r["answer"] for r in rows]
+    m = l73_mc("Qwen2.5-1.5B-Instruct fp16", "all")
+    assert sum(right) == m["correct"] and len(right) == m["items"]
+    rng = random.Random(0)  # three illustrative resamples (not the lab's 10,000)
+    resamples = [[right[rng.randrange(len(right))] for _ in right] for _ in range(3)]
+    p, n = m["accuracy"], m["items"]
+    out = VOL7_DIAGRAMS / "ch-7-3-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("mc-per-item.csv", "mc-accuracy.csv"),
+        "right": right, "resamples": resamples, "items": n, "correct": m["correct"], "accuracy": p, "lo": m["lo"], "hi": m["hi"],
+        "formulaHalf": 1.96 * math.sqrt(p * (1 - p) / n), "draws": L73_PRINTED["resamples"],
+    })
+    return out
+
+
+def build_ch_7_3_05() -> Path:
+    specs = [
+        ("gpt", "Vol 3 GPT", "S", "Vol 3 GPT", "30 story questions"),
+        ("q05", "Qwen2.5-0.5B-Instruct fp16", "all", "Qwen2.5-0.5B-Instruct", "16-bit"),
+        ("q15", "Qwen2.5-1.5B-Instruct fp16", "all", "Qwen2.5-1.5B-Instruct", "16-bit"),
+        ("q15n", "Qwen2.5-1.5B-Instruct NF4", "all", "Qwen2.5-1.5B-Instruct", "4-bit NF4"),
+    ]
+    rows = [dict(id=i, name=a, variant=b, **l73_mc(model, blk)) for i, model, blk, a, b in specs]
+    out = VOL7_DIAGRAMS / "ch-7-3-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("mc-accuracy.csv"),
+        "rows": rows, "chance": 1 / 4, "draws": L73_PRINTED["resamples"],
+    })
+    return out
+
+
+def build_ch_7_3_06() -> Path:
+    acc, bpb = l73_compare()
+    n, differ = l73_pairs(acc)
+    assert int(acc["only_baseline_right"]) == 0
+    upper = 1 - 0.025 ** (1 / n)  # exact 95 % upper bound on the share of items lost when 0 of n are lost
+    perp = next(r for r in l73("perplexity.csv") if r["model"] == "Vol 3 GPT (3.3 M)" and r["text"] == "held-out stories")
+    out = VOL7_DIAGRAMS / "ch-7-3-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("compare-fp16-nf4.csv", "perplexity.csv"),
+        "bpbDelta": float(bpb["delta"]), "bpbLo": float(bpb["delta_ci_lo"]), "bpbHi": float(bpb["delta_ci_hi"]), "bpbMargin": float(bpb["margin"]),
+        "stories": int(perp["stories"]),
+        "items": n, "differ": differ, "accLo": float(acc["delta_ci_lo"]), "accHi": float(acc["delta_ci_hi"]),
+        "accMargin": float(acc["margin"]), "upperLost": upper,
+    })
+    return out
+
+
+def build_ch_7_3_07() -> Path:
+    it = l73_item("S01")
+    groups = [
+        {"label": r["group"], "items": int(r["items"]), "flagged": [int(r["flagged_5gram"]), int(r["flagged_8gram"]), int(r["flagged_13gram"])]}
+        for r in l73("contamination.csv")
+    ]
+    out = VOL7_DIAGRAMS / "ch-7-3-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("items.csv", "contamination.csv") + ["book/vol-7/lab-7-3.md (index sizes the notebook printed)"],
+        "text": it["context"] + " " + it["options"][it["answer"]],
+        "groups": groups,
+        "stories": L73_PRINTED["indexedStories"], "distinct": [L73_PRINTED["distinct5"], L73_PRINTED["distinct8"], L73_PRINTED["distinct13"]],
+        "ns": [5, 8, 13],
+    })
+    return out
+
+
+def build_ch_7_3_08() -> Path:
+    srv = l73_serving()
+    kv = l73_kv()
+    idle = srv[0]["p95"]
+    tpr = L73_PRINTED["tokensPerRequest"]
+    out = VOL7_DIAGRAMS / "ch-7-3-08.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("serving-alerts.csv") + ["data/lab-6-2-batching/server-startup.csv"],
+        "rows": srv,
+        "sloMs": L73_POLICY["ttftSloMs"], "idleMs": idle, "idleMultiple": L73_POLICY["idleMultiple"], "idleLimitMs": round(idle * L73_POLICY["idleMultiple"], 1),
+        "cacheAlertPct": L73_POLICY["cacheAlertPct"],
+        "kvTokens": kv["tokens"], "cacheContext": kv["ctx"], "cacheHolds": kv["ratio"], "tokensPerRequest": tpr,
+        "tokensAtMax": srv[-1]["users"] * tpr,
+    })
+    return out
+
+
+def build_lab_7_3_01() -> Path:
+    perp = next(r for r in l73("perplexity.csv") if r["model"] == "Vol 3 GPT (3.3 M)" and r["text"] == "held-out stories")
+    out = VOL7_DIAGRAMS / "lab-7-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": l73_src("perplexity.csv", "items.csv"),
+        "stories": int(perp["stories"]), "questions": len(l73("items.csv")),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -4084,6 +4298,15 @@ def main() -> None:
         build_ch_5_2_04(),
         build_ch_5_2_06(),
         build_lab_5_2_01(),
+        build_ch_7_3_01(),
+        build_ch_7_3_02(),
+        build_ch_7_3_03(),
+        build_ch_7_3_04(),
+        build_ch_7_3_05(),
+        build_ch_7_3_06(),
+        build_ch_7_3_07(),
+        build_ch_7_3_08(),
+        build_lab_7_3_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

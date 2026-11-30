@@ -1,0 +1,18 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-3-evals/compare-fp16-nf4.csv",
+    "data/lab-7-3-evals/serving-alerts.csv"
+  ],
+  "bpbDelta": 0.0212,
+  "bpbLo": 0.0207,
+  "bpbHi": 0.0217,
+  "bothRight": 66,
+  "items": 70,
+  "differ": 0,
+  "users64": 64,
+  "ttft64": 1769.6,
+  "kv64": 0.172,
+  "users32": 32,
+  "ttft32": 993.4
+}
