@@ -1,0 +1,4 @@
+label,offered,duration_s,requests_measured,throughput_req_per_s,ttft_ms_p50,ttft_ms_p95,ttft_ms_p99,ttft_ms_max,server_waiting_max,drain_s
+duration-15s,24.1,15.0,236,18.71,234.5,355.5,387.0,402.2,0.0,3.8
+duration-30s,24.1,30.0,581,19.9,192.0,521.6,926.5,1113.1,12.0,5.0
+duration-60s,24.1,60.0,1312,20.51,232.8,5071.5,5565.9,5714.0,125.0,9.6
