@@ -9,3 +9,5 @@ drafts/
 .work/
 notebooks/*.txt
 notebooks/*.bin
+notebooks/*.pt
+notebooks/tinystories-*.json

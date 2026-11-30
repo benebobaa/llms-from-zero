@@ -1,0 +1,6 @@
+machine,device,dtype,batch,ms_per_step,tokens_per_s,gflops,load_1min
+NVIDIA GeForce RTX 3060,cpu,float32,16,536.1,7640,160,1.1
+NVIDIA GeForce RTX 3060,cuda,float32,16,25.4,161113,3370,1.1
+NVIDIA GeForce RTX 3060,cuda,float32,64,94.2,173937,3638,1.1
+NVIDIA GeForce RTX 3060,cuda,bfloat16,16,14.4,284296,5946,1.1
+NVIDIA GeForce RTX 3060,cuda,bfloat16,64,49.0,334406,6994,1.1
