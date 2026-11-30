@@ -4,7 +4,7 @@
 
 **Time:** about 1.5 hours. **Runs on:** your laptop (CPU, and the Apple GPU on an Apple-silicon Mac), and once more on Kaggle or Colab if you can, to see an NVIDIA GPU.
 
-**Versions tested:** Python 3.12.10 and PyTorch 2.15.0 on an Apple M1 (cpu + mps); Python 3.12.3 and PyTorch 2.15.0+cu132 on an NVIDIA RTX 3060 12 GB (driver 580.178.04); both executed headless on 2026-11-30. Raw results: `data/lab-0-1/`.
+**Versions tested:** Python 3.12.10 and PyTorch 2.15.0 on an Apple M1 (cpu + mps); Python 3.12.3 and PyTorch 2.15.0+cu132 on an NVIDIA RTX 3060 12 GB (driver 580.178.04); both executed headless on 2026-11-30. Also run end to end on Google Colab (Tesla T4 15 GB, Python 3.13.16, PyTorch 2.14.1+cu130) on 2026-11-30: every cell ran; the T4 reached 3,085 GFLOP/s in float32 and 47,154 GFLOP/s in float16 at n = 4,096. Raw results: `data/lab-0-1/`.
 
 {{diagram lab-0-1-01.jsx | What you will build}}
 

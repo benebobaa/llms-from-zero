@@ -1,0 +1,58 @@
+RC 0 oceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[W1130 15:38:23.796826715 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 17179869184 bytes (free: 15164309504, total: 15637086208).
+[W1130 15:38:23.803729737 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 17179869184 bytes (free: 15290138624, total: 15637086208).
+[NbConvertApp] Writing 65335 bytes to run.ipynb
+Python  3.13.16 | Linux x86_64
+PyTorch 2.14.1+cu130
+CPU threads PyTorch will use: 1
+NVIDIA GPU (cuda): True → Tesla T4
+Apple GPU (mps):   False
+This lab will measure: ['cpu', 'cuda']
+---
+1024 × 1024 on cpu: 15.5 ms → 138 GFLOP/s
+---
+cpu  float32  n=  128       0.03 ms      122.0 GFLOP/s
+cpu  float32  n=  256       0.26 ms      127.3 GFLOP/s
+cpu  float32  n=  512       2.02 ms      132.7 GFLOP/s
+---
+cpu  float32  n= 1024      16.21 ms      132.5 GFLOP/s
+---
+cpu  float32  n= 2048     130.52 ms      131.6 GFLOP/s
+---
+cpu  float32  n= 4096    1333.70 ms      103.1 GFLOP/s
+---
+cuda float32  n=  128       0.04 ms      117.8 GFLOP/s
+cuda float32  n=  256       0.07 ms      471.4 GFLOP/s
+cuda float32  n=  512       0.15 ms     1769.6 GFLOP/s
+cuda float32  n= 1024       0.87 ms     2474.6 GFLOP/s
+cuda float32  n= 2048       6.11 ms     2812.5 GFLOP/s
+---
+cuda float32  n= 4096      44.55 ms     3084.8 GFLOP/s
+cuda float16  n=  128       0.04 ms      114.1 GFLOP/s
+cuda float16  n=  256       0.06 ms      538.2 GFLOP/s
+cuda float16  n=  512       0.04 ms     6795.5 GFLOP/s
+cuda float16  n= 1024       0.08 ms    25339.0 GFLOP/s
+cuda float16  n= 2048       0.45 ms    38587.4 GFLOP/s
+cuda float16  n= 4096       2.91 ms    47153.6 GFLOP/s
+---
+saved lab-0-1-results.csv, 18 rows
+---
+<Figure size 700x400 with 1 Axes>
+---
+GPT-2 small   float32     0.5 GB   float16     0.2 GB   4-bit    0.1 GB
+a 1B model    float32     4.0 GB   float16     2.0 GB   4-bit    0.5 GB
+a 7B model    float32    28.0 GB   float16    14.0 GB   4-bit    3.5 GB
+a 70B model   float32   280.0 GB   float16   140.0 GB   4-bit   35.0 GB
+your GPU has 15.6 GB of memory
+---
+cuda: 'measured' 2127.4 TFLOP/s
+---
+n = 65536: needs about 52 GB
+OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 14.24 GiB is free. Including non-PyTorch memory, this process
+---
+Versions tested: Python 3.13.16 PyTorch 2.14.1+cu130 on Tesla T4 (cpu, cuda)
+---
