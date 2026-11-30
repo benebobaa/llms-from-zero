@@ -28,7 +28,7 @@
     {
       "number": 3,
       "slug": "vol-3",
-      "published": false,
+      "published": true,
       "title": "The Transformer",
       "summary": "Attention, why context changes meaning, the transformer block, a tiny GPT, and what it learned."
     },
