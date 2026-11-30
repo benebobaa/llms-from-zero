@@ -1,0 +1,3 @@
+# 7 · Inference
+
+These eight cards explain what happens once a model is trained and starts answering prompts on a GPU. They split generation into compute-bound prefill and memory-bound decode, size the KV cache that prevents recomputing the past, define TTFT and TPOT, and then cover the five levers serving engines use to turn one card into a multi-user service: continuous batching, PagedAttention with prefix caching, chunked prefill, weight quantization, and speculative decoding. The group draws on Volume 6 (Ch 6.1 through Ch 6.3), measured on Qwen2.5-1.5B-Instruct on the RTX 3060 with both hand-written loops and vLLM. Keep it open when sizing GPU memory, tuning serving flags, or predicting latency and throughput.
