@@ -1,0 +1,41 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/config.json",
+    "data/lab-3-3-tinygpt/final-eval-reference.csv",
+    "data/lab-3-4-inside/heads.csv",
+    "data/lab-3-4-inside/induction-variants.csv",
+    "data/lab-3-4-inside/probe-by-layer.csv",
+    "data/lab-3-4-inside/logit-lens-by-layer.csv"
+  ],
+  "model": {
+    "layers": 4,
+    "heads": 4,
+    "d": 128,
+    "params": "3,263,232",
+    "valLoss": "2.0653"
+  },
+  "attention": {
+    "prevOver": 5,
+    "nHeads": 16
+  },
+  "repeat": {
+    "first": "12.598",
+    "second": "12.156",
+    "controlFirst": "12.570",
+    "controlSecond": "12.270"
+  },
+  "probe": {
+    "embedding": "0.753",
+    "block4": "0.969",
+    "shuffled": "0.5"
+  },
+  "lens": {
+    "block1": "6.793",
+    "block4": "2.039"
+  },
+  "ablation": {
+    "head": "L0H2",
+    "delta": "+0.940"
+  }
+}

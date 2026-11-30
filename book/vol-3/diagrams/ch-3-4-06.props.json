@@ -1,0 +1,94 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-4-inside/probe-by-layer.csv"
+  ],
+  "properties": [
+    {
+      "property": "inside a quote",
+      "tokenOnly": 0.7261,
+      "tokenOnlyLabel": "0.726",
+      "splits": 5,
+      "points": [
+        {
+          "where": "embedding",
+          "acc": 0.7532,
+          "std": 0.0044,
+          "accLabel": "0.753",
+          "shuffled": 0.4974
+        },
+        {
+          "where": "after block 1",
+          "acc": 0.8439,
+          "std": 0.0104,
+          "accLabel": "0.844",
+          "shuffled": 0.4997
+        },
+        {
+          "where": "after block 2",
+          "acc": 0.9377,
+          "std": 0.0078,
+          "accLabel": "0.938",
+          "shuffled": 0.4995
+        },
+        {
+          "where": "after block 3",
+          "acc": 0.9682,
+          "std": 0.0059,
+          "accLabel": "0.968",
+          "shuffled": 0.499
+        },
+        {
+          "where": "after block 4",
+          "acc": 0.9685,
+          "std": 0.0057,
+          "accLabel": "0.969",
+          "shuffled": 0.498
+        }
+      ]
+    },
+    {
+      "property": "next token is a name",
+      "tokenOnly": 0.7919,
+      "tokenOnlyLabel": "0.792",
+      "splits": 5,
+      "points": [
+        {
+          "where": "embedding",
+          "acc": 0.8006,
+          "std": 0.0104,
+          "accLabel": "0.801",
+          "shuffled": 0.4942
+        },
+        {
+          "where": "after block 1",
+          "acc": 0.807,
+          "std": 0.0116,
+          "accLabel": "0.807",
+          "shuffled": 0.5019
+        },
+        {
+          "where": "after block 2",
+          "acc": 0.8462,
+          "std": 0.0077,
+          "accLabel": "0.846",
+          "shuffled": 0.5017
+        },
+        {
+          "where": "after block 3",
+          "acc": 0.8714,
+          "std": 0.0084,
+          "accLabel": "0.871",
+          "shuffled": 0.5014
+        },
+        {
+          "where": "after block 4",
+          "acc": 0.8741,
+          "std": 0.0066,
+          "accLabel": "0.874",
+          "shuffled": 0.5008
+        }
+      ]
+    }
+  ]
+}

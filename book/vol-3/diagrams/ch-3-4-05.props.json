@@ -1,0 +1,161 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-4-inside/heads.csv",
+    "data/lab-3-4-inside/induction-ablation.csv"
+  ],
+  "baseline": "2.0392",
+  "rows": [
+    {
+      "id": "L0H2",
+      "deltaZero": 0.9396,
+      "deltaMean": 1.0142,
+      "deltaZeroLabel": "+0.940",
+      "sharp": 0.028900000000000037,
+      "sharpLabel": "0.029",
+      "nameLabel": "0.73"
+    },
+    {
+      "id": "L1H3",
+      "deltaZero": 0.2015,
+      "deltaMean": 0.1996,
+      "deltaZeroLabel": "+0.202",
+      "sharp": 0.6783,
+      "sharpLabel": "0.678",
+      "nameLabel": "0.10"
+    },
+    {
+      "id": "L1H1",
+      "deltaZero": 0.1694,
+      "deltaMean": 0.1692,
+      "deltaZeroLabel": "+0.169",
+      "sharp": 0.5254,
+      "sharpLabel": "0.525",
+      "nameLabel": "0.59"
+    },
+    {
+      "id": "L1H2",
+      "deltaZero": 0.1469,
+      "deltaMean": 0.1464,
+      "deltaZeroLabel": "+0.147",
+      "sharp": 0.7072,
+      "sharpLabel": "0.707",
+      "nameLabel": "0.43"
+    },
+    {
+      "id": "L3H1",
+      "deltaZero": 0.1306,
+      "deltaMean": 0.1284,
+      "deltaZeroLabel": "+0.131",
+      "sharp": 0.4214,
+      "sharpLabel": "0.421",
+      "nameLabel": "1.06"
+    },
+    {
+      "id": "L2H1",
+      "deltaZero": 0.101,
+      "deltaMean": 0.1012,
+      "deltaZeroLabel": "+0.101",
+      "sharp": 0.6023000000000001,
+      "sharpLabel": "0.602",
+      "nameLabel": "1.25"
+    },
+    {
+      "id": "L3H0",
+      "deltaZero": 0.0949,
+      "deltaMean": 0.096,
+      "deltaZeroLabel": "+0.095",
+      "sharp": 0.3781,
+      "sharpLabel": "0.378",
+      "nameLabel": "0.54"
+    },
+    {
+      "id": "L2H2",
+      "deltaZero": 0.08,
+      "deltaMean": 0.0793,
+      "deltaZeroLabel": "+0.080",
+      "sharp": 0.44189999999999996,
+      "sharpLabel": "0.442",
+      "nameLabel": "0.24"
+    },
+    {
+      "id": "L3H2",
+      "deltaZero": 0.0759,
+      "deltaMean": 0.0785,
+      "deltaZeroLabel": "+0.076",
+      "sharp": 0.3869,
+      "sharpLabel": "0.387",
+      "nameLabel": "0.53"
+    },
+    {
+      "id": "L2H3",
+      "deltaZero": 0.073,
+      "deltaMean": 0.0729,
+      "deltaZeroLabel": "+0.073",
+      "sharp": 0.6135999999999999,
+      "sharpLabel": "0.614",
+      "nameLabel": "0.17"
+    },
+    {
+      "id": "L1H0",
+      "deltaZero": 0.0661,
+      "deltaMean": 0.0677,
+      "deltaZeroLabel": "+0.066",
+      "sharp": 0.32520000000000004,
+      "sharpLabel": "0.325",
+      "nameLabel": "1.48"
+    },
+    {
+      "id": "L0H1",
+      "deltaZero": 0.0614,
+      "deltaMean": 0.0635,
+      "deltaZeroLabel": "+0.061",
+      "sharp": 0.14939999999999998,
+      "sharpLabel": "0.149",
+      "nameLabel": "0.71"
+    },
+    {
+      "id": "L2H0",
+      "deltaZero": 0.0574,
+      "deltaMean": 0.0574,
+      "deltaZeroLabel": "+0.057",
+      "sharp": 0.5469999999999999,
+      "sharpLabel": "0.547",
+      "nameLabel": "1.43"
+    },
+    {
+      "id": "L0H0",
+      "deltaZero": 0.0554,
+      "deltaMean": 0.0555,
+      "deltaZeroLabel": "+0.055",
+      "sharp": 0.352,
+      "sharpLabel": "0.352",
+      "nameLabel": "0.69"
+    },
+    {
+      "id": "L3H3",
+      "deltaZero": 0.0458,
+      "deltaMean": 0.0446,
+      "deltaZeroLabel": "+0.046",
+      "sharp": 0.4365,
+      "sharpLabel": "0.437",
+      "nameLabel": "0.29"
+    },
+    {
+      "id": "L0H3",
+      "deltaZero": 0.0186,
+      "deltaMean": 0.0188,
+      "deltaZeroLabel": "+0.019",
+      "sharp": 0.2649,
+      "sharpLabel": "0.265",
+      "nameLabel": "0.53"
+    }
+  ],
+  "rankCorrelations": {
+    "prev": "+0.25",
+    "name": "\u22120.05",
+    "induction": "\u22120.22",
+    "sharpness": "+0.32"
+  },
+  "nHeads": 16
+}
