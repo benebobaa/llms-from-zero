@@ -1244,6 +1244,256 @@ def build_lab_4_2_01() -> Path:
 
 
 
+LAB53 = DATA_DIR / "lab-5-3-parallel"
+VOL5_DIAGRAMS = BOOK_DIR / "vol-5/diagrams"
+
+
+def _fmt_gb(v: float) -> str:
+    if abs(v - round(v)) < 1e-6:
+        return f"{int(round(v))}"
+    return f"{v:.2f}".rstrip("0").rstrip(".")
+
+
+def build_ch_5_3_02() -> Path:
+    """Data parallelism equivalence check and parameter count (Lab 5.3)."""
+    ddp = {(r["dtype"], int(r["processes"])): r for r in read_csv_path(LAB53 / "ddp-equivalence.csv")}
+    fsdp = read_csv_path(LAB53 / "fsdp-check.csv")
+    total_params = int(fsdp[0]["total_params"])
+    out = VOL5_DIAGRAMS / "ch-5-3-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-3-parallel/ddp-equivalence.csv",
+            "data/lab-5-3-parallel/fsdp-check.csv",
+        ],
+        "totalParams": total_params,
+        "totalParamsLabel": f"{total_params:,}",
+        "float32Procs2": f"{float(ddp[('float32', 2)]['grad_max_abs_diff']):.2e}",
+        "float32Procs4": f"{float(ddp[('float32', 4)]['grad_max_abs_diff']):.2e}",
+        "float64Procs2": f"{float(ddp[('float64', 2)]['grad_max_abs_diff']):.2e}",
+        "float64Procs4": f"{float(ddp[('float64', 4)]['grad_max_abs_diff']):.2e}",
+    })
+    return out
+
+
+def build_ch_5_3_03() -> Path:
+    """Ring all-reduce per-worker traffic table from ring-cost.csv (Lab 5.3)."""
+    rows = [
+        {
+            "n": int(r["workers_N"]),
+            "traffic": float(r["per_worker_traffic_in_units_of_S"]),
+            "label": f"{float(r['per_worker_traffic_in_units_of_S']):.4f}",
+        }
+        for r in read_csv_path(LAB53 / "ring-cost.csv")
+    ]
+    rows.sort(key=lambda r: r["n"])
+    out = VOL5_DIAGRAMS / "ch-5-3-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-3-parallel/ring-cost.csv"],
+        "ringCost": rows,
+    })
+    return out
+
+
+def build_ch_5_3_04() -> Path:
+    """ZeRO stages memory per GPU for 7 B on 8 GPUs and 7.5 B on 64 GPUs (Lab 5.3)."""
+    rows = read_csv_path(LAB53 / "zero-memory.csv")
+    case_7b = [r for r in rows if r["case"] == "7 B on 8 GPUs"]
+    case_paper = [r for r in rows if r["case"].startswith("7.5 B on 64 GPUs")]
+
+    # Breakdown from the 16 B/param formula: weights 2, gradients 2, optimizer state K = 12 (sharded by N = 8)
+    stage_meta = {
+        "plain data parallel": ("(2+2+12) = 16", 1, 1, 1),
+        "ZeRO-1": ("(2+2+12/8) = 5.5", 1, 1, 8),
+        "ZeRO-2": ("(2+14/8) = 3.75", 1, 8, 8),
+        "ZeRO-3": ("(16/8) = 2", 8, 8, 8),
+    }
+    bars = []
+    for r in case_7b:
+        stage = r["stage"]
+        params = float(r["parameters"])
+        total_gb = float(r["GB_per_gpu"])
+        formula, dw, dg, do = stage_meta[stage]
+        w_gb = (2.0 / dw) * params / 1e9
+        g_gb = (2.0 / dg) * params / 1e9
+        o_gb = (12.0 / do) * params / 1e9
+        assert abs((w_gb + g_gb + o_gb) - total_gb) < 1e-6, (stage, w_gb + g_gb + o_gb, total_gb)
+        bars.append({
+            "stage": stage,
+            "formula": formula,
+            "bytesPerParam": float(r["bytes_per_param"]),
+            "weightsGB": w_gb,
+            "gradsGB": g_gb,
+            "optGB": o_gb,
+            "totalGB": total_gb,
+            "weightsLabel": _fmt_gb(w_gb),
+            "gradsLabel": _fmt_gb(g_gb),
+            "optLabel": _fmt_gb(o_gb),
+            "totalLabel": _fmt_gb(total_gb),
+        })
+
+    paper_ours = [_fmt_gb(round(float(r["GB_per_gpu"]), 2)) for r in case_paper]
+    out = VOL5_DIAGRAMS / "ch-5-3-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-3-parallel/zero-memory.csv"],
+        "bars": bars,
+        "paperCheckOurs": " / ".join(paper_ours),
+        # Published figures from Rajbhandari et al. (2019), ZeRO paper Figure 1 (not run here)
+        "paperCheckPublished": "120 / 31.4 / 16.6 / 1.9",
+    })
+    return out
+
+
+def build_ch_5_3_05() -> Path:
+    """Tensor parallelism MLP 2-way split checks (Lab 5.3)."""
+    rows = {int(r["ways"]): r for r in read_csv_path(LAB53 / "tensor-parallel-check.csv")}
+    r2 = rows[2]
+    out = VOL5_DIAGRAMS / "ch-5-3-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-3-parallel/tensor-parallel-check.csv",
+            "book/vol-5/ch-5-3.md (printed gradient checks not in CSV)",
+        ],
+        "ways": 2,
+        "paramsPerRank": int(r2["params_per_rank"]),
+        "paramsPerRankLabel": f"{int(r2['params_per_rank']):,}",
+        "paramsUnsplit": int(r2["params_unsplit"]),
+        "paramsUnsplitLabel": f"{int(r2['params_unsplit']):,}",
+        "bytesForward": int(r2["bytes_per_forward_allreduce"]),
+        "bytesForwardLabel": f"{int(r2['bytes_per_forward_allreduce']):,}",
+        "outputDiff": f"{float(r2['worst_max_abs_diff']):.2e}",
+        # Printed by the Lab 5.3 notebook and quoted in book/vol-5/ch-5-3.md (not in CSV)
+        "inputGradDiff": "1.40e-09",
+        "noBackwardAllReduceDiff": "1.89e-03",
+    })
+    return out
+
+
+def build_ch_5_3_06() -> Path:
+    """Pipeline schedule bubble fractions from pipeline-bubble.csv (Lab 5.3)."""
+    rows = read_csv_path(LAB53 / "pipeline-bubble.csv")
+    p4 = [
+        {
+            "p": int(r["stages_p"]),
+            "m": int(r["micro_batches_m"]),
+            "bubble": float(r["idle_fraction_counted"]),
+            "label": f"{float(r['idle_fraction_counted']):.4f}",
+        }
+        for r in rows
+        if int(r["stages_p"]) == 4
+    ]
+    p4.sort(key=lambda r: r["m"])
+    p8_32 = next(r for r in rows if int(r["stages_p"]) == 8 and int(r["micro_batches_m"]) == 32)
+    p4_4 = next(r for r in p4 if r["m"] == 4)
+    out = VOL5_DIAGRAMS / "ch-5-3-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-3-parallel/pipeline-bubble.csv"],
+        "p4Rows": p4,
+        "p4m4Label": p4_4["label"],
+        "p8m32": {
+            "p": 8,
+            "m": 32,
+            "bubble": float(p8_32["idle_fraction_counted"]),
+            "label": f"{float(p8_32['idle_fraction_counted']):.4f}",
+        },
+        "totalCases": len(rows),
+    })
+    return out
+
+
+def build_ch_5_3_07() -> Path:
+    """Measured CPU process step time and throughput from scaling.csv (Lab 5.3)."""
+    rows = read_csv_path(LAB53 / "scaling.csv")
+    best: dict[tuple[str, int], dict[str, str]] = {}
+    loads = [float(r["machine_load_avg_1min"]) for r in rows]
+    for r in rows:
+        key = (r["scenario"], int(r["processes"]))
+        if key not in best or float(r["step_ms"]) < float(best[key]["step_ms"]):
+            best[key] = r
+
+    def pack(scenario: str) -> list[dict]:
+        items = []
+        for procs in (1, 2, 4):
+            r = best[(scenario, procs)]
+            share_raw = r["allreduce_share_of_step"].strip()
+            share = float(share_raw) if share_raw else None
+            items.append({
+                "processes": procs,
+                "globalBatch": int(r["global_batch"]),
+                "perRankBatch": int(r["per_rank_batch"]),
+                "computeMs": float(r["compute_ms"]),
+                "waitMs": float(r["wait_ms"]),
+                "allreduceMs": float(r["allreduce_ms"]),
+                "optMs": float(r["opt_ms"]),
+                "stepMs": float(r["step_ms"]),
+                "stepLabel": f"{float(r['step_ms']):.1f} ms",
+                "allreduceShare": share,
+                "allreduceSharePct": f"{share * 100:.1f} %" if share is not None else None,
+                "samplesPerS": float(r["samples_per_s"]),
+                "samplesLabel": f"{round(float(r['samples_per_s'])):,}",
+                "load": float(r["machine_load_avg_1min"]),
+            })
+        return items
+
+    strong = pack("strong")
+    weak = pack("weak")
+    strong_ddp = pack("strong-ddp")
+    weak_base = weak[0]["samplesPerS"]
+    ideal_weak = [
+        {"processes": p, "samplesPerS": round(weak_base * p, 1), "samplesLabel": f"{round(weak_base * p):,}"}
+        for p in (1, 2, 4)
+    ]
+
+    out = VOL5_DIAGRAMS / "ch-5-3-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-3-parallel/scaling.csv"],
+        "strong": strong,
+        "weak": weak,
+        "strongDdp": strong_ddp,
+        "idealWeak": ideal_weak,
+        "loadMin": f"{min(loads):.1f}",
+        "loadMax": f"{max(loads):.1f}",
+    })
+    return out
+
+
+def build_lab_5_3_01() -> Path:
+    """Lab 5.3 'what you will build': summary numbers read from Lab 5.3 CSVs."""
+    ring = {int(r["workers_N"]): float(r["per_worker_traffic_in_units_of_S"]) for r in read_csv_path(LAB53 / "ring-cost.csv")}
+    ddp = {(r["dtype"], int(r["processes"])): r for r in read_csv_path(LAB53 / "ddp-equivalence.csv")}
+    zero1 = read_csv_path(LAB53 / "zero1-measured.csv")
+    fsdp = {int(r["processes"]): r for r in read_csv_path(LAB53 / "fsdp-check.csv")}
+    tp = {int(r["ways"]): r for r in read_csv_path(LAB53 / "tensor-parallel-check.csv")}
+    pipe = {(int(r["stages_p"]), int(r["micro_batches_m"])): r for r in read_csv_path(LAB53 / "pipeline-bubble.csv")}
+
+    plain_adam_mb = int(zero1[0]["plain_adam_state_bytes"]) / 1e6
+    out = VOL5_DIAGRAMS / "lab-5-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-3-parallel/ring-cost.csv",
+            "data/lab-5-3-parallel/ddp-equivalence.csv",
+            "data/lab-5-3-parallel/zero1-measured.csv",
+            "data/lab-5-3-parallel/fsdp-check.csv",
+            "data/lab-5-3-parallel/tensor-parallel-check.csv",
+            "data/lab-5-3-parallel/pipeline-bubble.csv",
+        ],
+        "ringTraffic4": f"{ring[4]:g}",
+        "ddpDiff2": f"{float(ddp[('float32', 2)]['grad_max_abs_diff']):.2e}",
+        "zero1PlainMB": f"{plain_adam_mb:.2f}",
+        "fsdpPerRank2": f"{int(fsdp[2]['max_params_stored_on_one_rank']):,}",
+        "fsdpTotal": f"{int(fsdp[2]['total_params']):,}",
+        "tpOutputDiff2": f"{float(tp[2]['worst_max_abs_diff']):.2e}",
+        "bubble44": f"{float(pipe[(4, 4)]['idle_fraction_counted']):.4f}",
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -1279,6 +1529,13 @@ def main() -> None:
         build_lab_3_2_01(),
         build_ch_4_2_06(),
         build_lab_4_2_01(),
+        build_ch_5_3_02(),
+        build_ch_5_3_03(),
+        build_ch_5_3_04(),
+        build_ch_5_3_05(),
+        build_ch_5_3_06(),
+        build_ch_5_3_07(),
+        build_lab_5_3_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

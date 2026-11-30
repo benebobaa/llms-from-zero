@@ -1,0 +1,17 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/tensor-parallel-check.csv",
+    "book/vol-5/ch-5-3.md (printed gradient checks not in CSV)"
+  ],
+  "ways": 2,
+  "paramsPerRank": 16576,
+  "paramsPerRankLabel": "16,576",
+  "paramsUnsplit": 33088,
+  "paramsUnsplitLabel": "33,088",
+  "bytesForward": 8192,
+  "bytesForwardLabel": "8,192",
+  "outputDiff": "1.19e-06",
+  "inputGradDiff": "1.40e-09",
+  "noBackwardAllReduceDiff": "1.89e-03"
+}

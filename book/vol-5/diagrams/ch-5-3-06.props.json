@@ -1,0 +1,52 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/pipeline-bubble.csv"
+  ],
+  "p4Rows": [
+    {
+      "p": 4,
+      "m": 1,
+      "bubble": 0.75,
+      "label": "0.7500"
+    },
+    {
+      "p": 4,
+      "m": 4,
+      "bubble": 0.428571,
+      "label": "0.4286"
+    },
+    {
+      "p": 4,
+      "m": 8,
+      "bubble": 0.272727,
+      "label": "0.2727"
+    },
+    {
+      "p": 4,
+      "m": 16,
+      "bubble": 0.157895,
+      "label": "0.1579"
+    },
+    {
+      "p": 4,
+      "m": 32,
+      "bubble": 0.085714,
+      "label": "0.0857"
+    },
+    {
+      "p": 4,
+      "m": 64,
+      "bubble": 0.044776,
+      "label": "0.0448"
+    }
+  ],
+  "p4m4Label": "0.4286",
+  "p8m32": {
+    "p": 8,
+    "m": 32,
+    "bubble": 0.179487,
+    "label": "0.1795"
+  },
+  "totalCases": 18
+}

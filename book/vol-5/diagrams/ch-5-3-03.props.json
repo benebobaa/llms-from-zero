@@ -1,0 +1,33 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-3-parallel/ring-cost.csv"
+  ],
+  "ringCost": [
+    {
+      "n": 2,
+      "traffic": 1.0,
+      "label": "1.0000"
+    },
+    {
+      "n": 4,
+      "traffic": 1.5,
+      "label": "1.5000"
+    },
+    {
+      "n": 8,
+      "traffic": 1.75,
+      "label": "1.7500"
+    },
+    {
+      "n": 64,
+      "traffic": 1.96875,
+      "label": "1.9688"
+    },
+    {
+      "n": 1024,
+      "traffic": 1.998047,
+      "label": "1.9980"
+    }
+  ]
+}
