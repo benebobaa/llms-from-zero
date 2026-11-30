@@ -222,8 +222,11 @@ export default function Ch4305AttentionTime({
             strokeWidth="1.25"
             strokeDasharray="3 2"
           />
-          <text x={toX(6144) + 7} y={(toY(naive6k.ms) + toY(sdpa6k.ms)) / 2 + 4} fontSize="11.5" fontFamily={mono} fontWeight="700" fill={ink} {...halo}>
-            {annotations.speedup6k} faster
+          <text x={toX(6144) - 5} y={(toY(naive6k.ms) + toY(sdpa6k.ms)) / 2 - 4} textAnchor="end" fontSize="11.5" fontFamily={mono} fontWeight="700" fill={ink} {...halo}>
+            {annotations.speedup6k}
+          </text>
+          <text x={toX(6144) - 5} y={(toY(naive6k.ms) + toY(sdpa6k.ms)) / 2 + 11} textAnchor="end" fontSize="11.5" fontFamily={mono} fontWeight="700" fill={ink} {...halo}>
+            faster
           </text>
         </g>
       )}

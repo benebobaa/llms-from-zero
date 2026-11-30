@@ -57,7 +57,7 @@ Split horizontally into two clear zones separated by a bold boundary line labell
   - `K` and `V` split into stripes of height `B_c`, one pair highlighted (`K_j, V_j [B_c, d]`) with a looped arrow right labelled "stream `j = 0 …` (causal stops at `c_0 < r_1`: skips upper triangle)".
   - `O` split into horizontal stripes of height `B_r`, matching stripe `O_i [B_r, d]` with a single arrow left labelled "write once".
   - Below them, a crossed-out / ghosted dashed square "`[T, T]` score & prob matrices (`1,536 MiB` each at `T = 4,096`) — NEVER ALLOCATED IN VRAM".
-- **Right zone — On-chip SRAM + registers (1 SM: up to 100 KB shared + 256 KB regs, ~6.4 TB/s theoretical):**
+- **Right zone — On-chip SRAM + registers (per SM: up to 100 KB shared + 256 KB regs; the ~6.4 TB/s of Ch 4.1 is all 28 SMs together, so it is not shown per SM):**
   - Top: `Q_i [B_r, d]` box (stays resident).
   - Middle: `K_jᵀ [d, B_c]` meets `Q_i` → small tensor-core box `S_ij = Q_i K_jᵀ / √d` (`[B_r, B_c]`, fp32) → optional causal mask on diagonal tile → online softmax box updating `m_i [B_r]`, `l_i [B_r]`, `P_ij [B_r, B_c]` → second tensor-core box `acc ← α·acc + P_ij V_j` (`[B_r, d]`, fp32) taking `V_j [B_c, d]`.
   - Bottom: after last `j`, `O_i = (acc / l_i).to(fp16)` exits left to VRAM.

@@ -57,7 +57,7 @@ export default function Ch4304FlashTiling({
   };
 
   const tFmt = Number(T).toLocaleString('en-US');
-  const point = `FlashAttention tiling of Q, K, V through on-chip SRAM: global VRAM (${vramGB} GB, ${bwGbs} GB/s measured) stores Q, K, V, O of shape [T, d] per head (${qkvoMib} MiB across B=${B}, H=${H} at T=${tFmt}) and never allocates the [T, T] score and probability matrices (${oneTtMib} MiB each). Each SM (${sharedKB} KB shared memory + ${registersKB} KB registers, ~${sharedTheoreticalTBs} TB/s theoretical) reads one Q_i [B_r, d] block once, streams K_j and V_j [B_c, d] blocks past it (causal stops at c_0 < r_1), computes S_ij = Q_i K_j^T / sqrt(d) and online softmax (m_i, l_i, P_ij) plus acc = alpha * acc + P_ij V_j in float32 on chip, and writes O_i [B_r, d] once. At T=${tFmt}, 3-kernel standard IO is ${stdIoMib} MiB (${stdAi} FLOP/B, memory-bound), FlashAttention (B_r=128) non-causal is ${flashNcIoMib} MiB (${flashNcRatio} less), and causal is ${flashCausalIoMib} MiB (${flashCausalRatio} less, ${flashCausalAi} FLOP/B > ridge ${ridgeFp16}, compute-bound).`;
+  const point = `FlashAttention tiling of Q, K, V through on-chip SRAM: global VRAM (${vramGB} GB, ${bwGbs} GB/s measured) stores Q, K, V, O of shape [T, d] per head (${qkvoMib} MiB across B=${B}, H=${H} at T=${tFmt}) and never allocates the [T, T] score and probability matrices (${oneTtMib} MiB each). Each SM (${sharedKB} KB shared memory + ${registersKB} KB registers) reads one Q_i [B_r, d] block once, streams K_j and V_j [B_c, d] blocks past it (causal stops at c_0 < r_1), computes S_ij = Q_i K_j^T / sqrt(d) and online softmax (m_i, l_i, P_ij) plus acc = alpha * acc + P_ij V_j in float32 on chip, and writes O_i [B_r, d] once. At T=${tFmt}, 3-kernel standard IO is ${stdIoMib} MiB (${stdAi} FLOP/B, memory-bound), FlashAttention (B_r=128) non-causal is ${flashNcIoMib} MiB (${flashNcRatio} less), and causal is ${flashCausalIoMib} MiB (${flashCausalRatio} less, ${flashCausalAi} FLOP/B > ridge ${ridgeFp16}, compute-bound).`;
 
   return (
     <svg viewBox="0 0 760 634" role="img" aria-label={point} fontSize="13">
@@ -150,15 +150,15 @@ export default function Ch4304FlashTiling({
       <line x1="312" y1="48" x2="312" y2="524" stroke={accent} strokeWidth="3" strokeDasharray="7 4" />
       <text
         x="312"
-        y="344"
+        y="360"
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
         fill={ink}
-        transform="rotate(-90 312 344)"
+        transform="rotate(-90 312 360)"
         {...halo}
       >
-        Memory bus (GDDR6, {bwGbs} GB/s) — minimise crossings
+        GDDR6 bus · {bwGbs} GB/s
       </text>
 
       {/* Crossing 1: Q_i read once */}
@@ -186,7 +186,7 @@ export default function Ch4304FlashTiling({
         On-chip SRAM + registers (1 SM)
       </text>
       <text x="372" y="87" fontSize="11.5" fontFamily={mono} fill={quiet}>
-        ≤{sharedKB} KB shared + {registersKB} KB regs · ~{sharedTheoreticalTBs} TB/s theor.
+        per SM: ≤{sharedKB} KB shared + {registersKB} KB registers
       </text>
 
       {/* Resident Q_i box */}
