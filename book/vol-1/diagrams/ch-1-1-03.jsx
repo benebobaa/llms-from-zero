@@ -38,7 +38,7 @@ export default function Ch1103SigmoidCurve() {
     <svg
       viewBox="0 0 760 342"
       role="img"
-      aria-label="Sigmoid curve sigma of z equals 1 over 1 plus e to the minus z for z from minus 8 to 8, marking z equals 0 at 0.5, z equals 2.1 at 0.891, the 0.5 decision threshold, and the flat tails where learning stalls"
+      aria-label="Sigmoid curve sigma of z equals 1 over 1 plus e to the minus z for z from minus 8 to 8, marking z equals 0 at 0.5, z equals 2.1 at 0.891, the 0.5 decision threshold, and the flat tails where the slope is tiny"
       fontSize="13"
     >
       <text x="20" y="30" fontSize="15" fontWeight="600" fill={ink}>
@@ -194,10 +194,10 @@ export default function Ch1103SigmoidCurve() {
         flat: tiny slope,
       </text>
       <text x={toX(6.25)} y={toY(0.76) + 16} textAnchor="middle" fontSize="11.5" fill={quiet}>
-        learning stalls
+        a problem for units
       </text>
       <text x={toX(6.25)} y={toY(0.76) + 32} textAnchor="middle" fontSize="11.5" fill={quiet}>
-        (Lab 7b)
+        inside a network (Ch 1.3)
       </text>
 
       {/* Tick labels */}
