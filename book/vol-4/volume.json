@@ -1,0 +1,72 @@
+{
+  "number": 4,
+  "slug": "vol-4",
+  "title": "Why GPUs",
+  "tabs": [
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "kind": "overview"
+    },
+    {
+      "slug": "ch-4-1",
+      "title": "Ch 4.1 \u00b7 Why GPUs: Compute, Memory and the Roofline",
+      "kind": "chapter",
+      "draft": true
+    },
+    {
+      "slug": "lab-4-1",
+      "title": "Lab 4.1",
+      "kind": "lab",
+      "parent": "ch-4-1",
+      "draft": true
+    },
+    {
+      "slug": "review-4-1",
+      "title": "Review 4.1",
+      "kind": "review",
+      "parent": "ch-4-1",
+      "draft": true
+    },
+    {
+      "slug": "ch-4-2",
+      "title": "Ch 4.2 \u00b7 Your First CUDA Kernels",
+      "kind": "chapter",
+      "draft": true
+    },
+    {
+      "slug": "lab-4-2",
+      "title": "Lab 4.2",
+      "kind": "lab",
+      "parent": "ch-4-2",
+      "draft": true
+    },
+    {
+      "slug": "review-4-2",
+      "title": "Review 4.2",
+      "kind": "review",
+      "parent": "ch-4-2",
+      "draft": true
+    },
+    {
+      "slug": "ch-4-3",
+      "title": "Ch 4.3 \u00b7 Triton and FlashAttention",
+      "kind": "chapter",
+      "draft": true
+    },
+    {
+      "slug": "lab-4-3",
+      "title": "Lab 4.3",
+      "kind": "lab",
+      "parent": "ch-4-3",
+      "draft": true
+    },
+    {
+      "slug": "review-4-3",
+      "title": "Review 4.3",
+      "kind": "review",
+      "parent": "ch-4-3",
+      "draft": true
+    }
+  ]
+}
