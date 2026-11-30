@@ -1,0 +1,5 @@
+case,result,message
+"0.99, empty card",started,"KV cache 229,376 tokens"
+"0.80, 3 GiB already taken",started,"KV cache 116,736 tokens"
+"0.80, 3 GiB already taken, extensible KV cache off",failed,"    raise ValueError( | ValueError: Free memory on device cuda:0 (8.31/11.63 GiB) on startup is less than desired GPU memory utilization (0.8, 9.3 GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes."
+max_model_len 32768 with a 300 MiB KV cache,failed," the model's max seq len (32768), (0.88 GiB KV cache is needed, which is larger than the available KV cache memory (0.29 GiB). Based on the available memory, the estimated maximum model length is 10880. Try increasing `gpu_memory_utilization` when initializing the engine (this flag also controls CPU memory reservation on the CPU backend, despite its name). Decreasing `max_model_len` also reduces what is needed. See https://docs.vllm.ai/en/latest/configuration/conserving_memory/ for more details."

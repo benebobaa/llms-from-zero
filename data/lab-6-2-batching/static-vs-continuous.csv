@@ -1,0 +1,4 @@
+machine,method,requests,useful_tokens,wall_s,useful_tokens_per_s,slot_utilisation
+NVIDIA GeForce RTX 3060,"hand loop, static batches of 8",32,3392,23.46,144.6,0.368
+NVIDIA GeForce RTX 3060,"vLLM, continuous (8 in flight)",32,3392,7.34,462.2,
+NVIDIA GeForce RTX 3060,"vLLM, waves of 8 (wait for the slowest)",32,3392,12.92,262.4,0.368
