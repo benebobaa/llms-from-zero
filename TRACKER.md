@@ -9,7 +9,23 @@
 - Lab 0.1 + Lab 1.1 notebooks executed (M1, RTX 3060); data/ with provenance.
 - References: 67 verified (reference/refs.json); Library page generated.
 - Pilot prose: Vol 0 (all pages) + Vol 1 overview/Ch 1.1/Lab 1.1/Review 1.1.
-- In progress: 15 pilot diagrams (agy worker), Ch 2.3 prose bake-off (3 writers, blind judges).
+- Pilot diagrams (15) merged and checked in Chromium; 3 pilot text errors found by checking and fixed
+  (19/20 vs measured 20/20; lr 0.7 'fastest'; flat-tail claim; Lab 1.1 7b clip vs stable form).
+- Bake-off Ch 2.3 (blind, 2 judges): Sonnet 31 · Opus 30.5 · Neon 30 (each judge favoured its own
+  family) → default prose writer = agy Neon + director fact-check (routing file). Drafts: drafts/ (git-ignored).
+- Ch 1.2 (chapter, lab, review, notebook) and Ch 1.3 (chapter, notebook) written by agy Neon, reviewed:
+  every number re-run (Ch 1.2 had 2 numbers not from any run → fixed; Ch 1.3 GPU claim measured on the 3060).
+- Ch 2.3 publishable text merged from the bake-off (Vol 2 unpublished; Lab 2.3 not written).
+- Instructor Companion (private Claude Doc): https://claude.ai/artifact/Cu216dU4tERC4gtc2Bg3dD
+- 13:26 both agy pools out: Gemini until ~16:15 WIB 2026-11-30, Claude until ~2026-12-03 15:00 WIB.
+
+## Next (needs the Gemini pool, after ~16:15 WIB)
+Resume the stopped workers in their worktrees (they keep their context):
+- Ch 1.3: `AGY_CONVERSATION=f915c804-6372-4541-bdcf-64ac45d06d18 ~/.agents/bin/agy-worker <wt llms-ch-1-3> lfc13- gemini-4-neon-high <brief: finish lab-1-3.md, review-1-3.md, SPECS-ch-1-3.md>`
+- Ch 1.2: `AGY_CONVERSATION=cc536409-2a75-4662-b870-270fcaf203b9 … <wt llms-ch-1-2> lfc12- … <brief: write SPECS-ch-1-2.md>`
+- Then one diagram worker per chapter from SPECS (Ch 1.2: 7, Ch 1.3: 7 + mlp explorer, Ch 2.3: 8 + softmax explorer).
+- Lab 2.3 notebook (fills the [MEASURE] in Ch 2.3; needs GPT-2 small on the 3060 for the repetition measurement).
+- Instructor Companion: add Review 1.2 / 1.3 answers.
 
 ## Open
 - Operator reads the pilot (published locally only; nothing pushed).
