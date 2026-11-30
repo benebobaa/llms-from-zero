@@ -45,22 +45,19 @@
     {
       "slug": "ch-2-3",
       "title": "Ch 2.3 \u00b7 Softmax, Cross-Entropy and Sampling",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-2-3",
       "title": "Lab 2.3",
       "kind": "lab",
-      "parent": "ch-2-3",
-      "draft": true
+      "parent": "ch-2-3"
     },
     {
       "slug": "review-2-3",
       "title": "Review 2.3",
       "kind": "review",
-      "parent": "ch-2-3",
-      "draft": true
+      "parent": "ch-2-3"
     }
   ]
 }

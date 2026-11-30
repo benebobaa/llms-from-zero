@@ -767,6 +767,79 @@ def build_lab_4_1_01_extra() -> Path:
     return out
 
 
+
+LAB23 = DATA_DIR / "lab-2-3-softmax"
+
+
+def _lab23_repetition_summary() -> tuple[list[dict], int, int, str]:
+    rows = read_csv_path(LAB23 / "repetition.csv")
+    order = [
+        ("greedy", "greedy (T = 0)"),
+        ("T=1.0", "sampling (T = 1.0)"),
+        ("T=0.7, top-p=0.9", "T = 0.7, top-p = 0.9"),
+    ]
+    prompts = sorted({r["prompt_id"] for r in rows})
+    n_tokens = int(rows[0]["n_tokens"])
+    machine = rows[0]["machine"]
+    strategies = []
+    for key, label in order:
+        sub = [r for r in rows if r["strategy"] == key]
+        if not sub:
+            raise ValueError(f"repetition.csv missing strategy {key!r}")
+        pcts = [round(float(r["repeated_4gram_share"]) * 100, 2) for r in sub]
+        strategies.append({
+            "strategy": key,
+            "label": label,
+            "runs": len(sub),
+            "meanPct": round(sum(pcts) / len(pcts), 2),
+            "minPct": round(min(pcts), 2),
+            "maxPct": round(max(pcts), 2),
+            "runsPct": pcts,
+        })
+    return strategies, len(prompts), n_tokens, machine
+
+
+def build_lab_2_3_01() -> Path:
+    """Lab 2.3 'what you will build': summary metrics read from saved CSVs."""
+    strategies, n_prompts, _, _ = _lab23_repetition_summary()
+    by_strat = {s["strategy"]: s for s in strategies}
+    samp_rows = read_csv_path(LAB23 / "sampling-10k.csv")
+    max_err = max(
+        abs(float(r["empirical_freq"]) - float(r["exact_prob"]))
+        for r in samp_rows
+        if r["config"] == "T=1.0"
+    )
+    out = BOOK_DIR / "vol-2/diagrams/lab-2-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-2-3-softmax/repetition.csv",
+            "data/lab-2-3-softmax/sampling-10k.csv",
+        ],
+        "nPrompts": n_prompts,
+        "maxErr10k": f"{max_err:.4f}",
+        "greedyPct": f"{by_strat['greedy']['meanPct']:.1f}%",
+        "t1Pct": f"{by_strat['T=1.0']['meanPct']:.1f}%",
+        "t07Pct": f"{by_strat['T=0.7, top-p=0.9']['meanPct']:.1f}%",
+    })
+    return out
+
+
+def build_lab_2_3_02() -> Path:
+    """Lab 2.3 measured repetition chart from data/lab-2-3-softmax/repetition.csv."""
+    strategies, n_prompts, n_tokens, machine = _lab23_repetition_summary()
+    out = BOOK_DIR / "vol-2/diagrams/lab-2-3-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-3-softmax/repetition.csv"],
+        "nPrompts": n_prompts,
+        "nTokens": n_tokens,
+        "machine": machine,
+        "strategies": strategies,
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -791,6 +864,8 @@ def main() -> None:
         build_ch_4_1_08(),
         build_ch_4_1_09(),
         build_roofline_explorer(),
+        build_lab_2_3_01(),
+        build_lab_2_3_02(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")
