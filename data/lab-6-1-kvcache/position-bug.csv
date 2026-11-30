@@ -1,0 +1,2 @@
+machine,model,new_tokens,first_difference_at,equal_tokens,prompt_tokens
+NVIDIA GeForce RTX 3060,Qwen/Qwen2.5-1.5B-Instruct,60,1,2,109

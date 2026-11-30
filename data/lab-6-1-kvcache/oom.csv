@@ -1,0 +1,8 @@
+kind,tokens_per_sequence,batch,tokens_total,kv_bytes,free_bytes,fits
+kv_cache_batch,4096,69,282624,8103395328,9003991040,True
+kv_cache_batch,4096,74,303104,8690597888,9003991040,True
+kv_cache_batch,4096,78,319488,9160359936,9003991040,False
+kv_cache_batch,4096,84,344064,9865003008,9003991040,False
+all_position_logits,8192,1,8192,2489319424,9014476800,True
+all_position_logits,16384,1,16384,4978638848,9014476800,True
+all_position_logits,32768,1,32768,9957277696,9014476800,False
