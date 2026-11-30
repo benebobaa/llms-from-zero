@@ -1,0 +1,88 @@
+{
+ "torch": {
+  "value": "2.15.0",
+  "source_url": "https://pypi.org/pypi/torch/json",
+  "checked": "2026-11-30"
+ },
+ "numpy": {
+  "value": "2.5.5",
+  "source_url": "https://pypi.org/pypi/numpy/json",
+  "checked": "2026-11-30"
+ },
+ "matplotlib": {
+  "value": "3.11.2",
+  "source_url": "https://pypi.org/pypi/matplotlib/json",
+  "checked": "2026-11-30"
+ },
+ "jupyterlab": {
+  "value": "4.6.6",
+  "source_url": "https://pypi.org/pypi/jupyterlab/json",
+  "checked": "2026-11-30"
+ },
+ "tiktoken": {
+  "value": "0.14.0",
+  "source_url": "https://pypi.org/pypi/tiktoken/json",
+  "checked": "2026-11-30"
+ },
+ "transformers": {
+  "value": "5.24.1",
+  "source_url": "https://pypi.org/pypi/transformers/json",
+  "checked": "2026-11-30"
+ },
+ "datasets": {
+  "value": "5.2.0",
+  "source_url": "https://pypi.org/pypi/datasets/json",
+  "checked": "2026-11-30"
+ },
+ "vllm": {
+  "value": "0.34.0",
+  "source_url": "https://pypi.org/pypi/vllm/json",
+  "checked": "2026-11-30"
+ },
+ "triton": {
+  "value": "3.9.0",
+  "source_url": "https://pypi.org/pypi/triton/json",
+  "checked": "2026-11-30"
+ },
+ "uv": {
+  "value": "0.13.10",
+  "source_url": "https://github.com/astral-sh/uv/releases/latest",
+  "checked": "2026-11-30"
+ },
+ "pytorch_latest_python_support": {
+  "value": "Python 3.15 (wheels available for cp311, cp312, cp313, cp314, cp314t, cp315, cp315t)",
+  "source_url": "https://pypi.org/pypi/torch/json",
+  "checked": "2026-11-30"
+ },
+ "pytorch_cuda130_wheel_index": {
+  "value": "https://download.pytorch.org/whl/cu130 exists and contains torch versions up to 2.14.1+cu130 (and 2.14.0, 2.13.0, 2.12.1, etc.). Note: PyTorch's latest stable 2.15.0 wheels are available in cu132 (https://download.pytorch.org/whl/cu132/torch/).",
+  "source_url": "https://download.pytorch.org/whl/cu130/torch/",
+  "checked": "2026-11-30"
+ },
+ "pytorch_macos_arm64_mps": {
+  "value": "Supported natively in official macOS arm64 PyTorch wheels via Metal Performance Shaders (torch.backends.mps.is_available() is True).",
+  "source_url": "https://docs.pytorch.org/docs/2.15/notes/mps.html",
+  "checked": "2026-11-30"
+ },
+ "kaggle_free_gpu": {
+  "value": "Dual NVIDIA Tesla T4 (2x T4 16GB VRAM, 32GB total); weekly quota is 30 hours (resets weekly). Single sessions run up to 12 hours max.",
+  "source_url": "https://www.kaggle.com/docs/efficient-gpu-usage",
+  "checked": "2026-11-30"
+ },
+ "google_colab_free_gpu": {
+  "value": "Allocates NVIDIA Tesla T4 (15-16GB VRAM, subject to availability). Quotas are dynamic and not fixed/published; runtimes capped at 12 hours maximum lifetime with idle timeout (~90 minutes), and access is dynamically throttled based on demand and recent usage.",
+  "source_url": "https://research.google.com/colaboratory/faq.html#resource-limits",
+  "checked": "2026-11-30"
+ },
+ "tinystories_dataset": {
+  "value": {
+   "repo_id": "roneneldan/TinyStories",
+   "size_repo_bytes": 6621202798,
+   "size_repo_human": "6.17 GB (6,621,202,798 bytes)",
+   "license": "cdla-sharing-1.0",
+   "size_category": "1M<n<10M stories"
+  },
+  "source_url": "https://huggingface.co/api/datasets/roneneldan/TinyStories",
+  "checked": "2026-11-30"
+ }
+}

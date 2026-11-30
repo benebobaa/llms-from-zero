@@ -1,0 +1,1219 @@
+[
+ {
+  "group": "video",
+  "key": "karpathy-zero-to-hero-playlist",
+  "title": "Neural Networks: Zero to Hero",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "Full introductory series covering neural nets, micrograd, makemore (parts 1-5), GPT, tokenizer, and GPT-2 reproduction.",
+  "title_checked": "Neural Networks: Zero to Hero | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-micrograd",
+  "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "2h 25m video walking through scalar-valued autograd engine micrograd and training an MLP.",
+  "title_checked": "The spelled-out intro to neural networks and backpropagation: building micrograd | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-makemore-part1",
+  "title": "The spelled-out intro to language modeling: building makemore",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "1h 57m video introducing bigram character-level language modeling, torch.Tensor, and negative log likelihood loss.",
+  "title_checked": "The spelled-out intro to language modeling: building makemore | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-makemore-part2",
+  "title": "Building makemore Part 2: MLP",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=TCH_1BHY58I",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "1h 15m video implementing Bengio et al. 2003 neural language model (MLP), embeddings, learning rate tuning, train/val/test splits.",
+  "title_checked": "Building makemore Part 2: MLP | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-makemore-part3",
+  "title": "Building makemore Part 3: Activations & Gradients, BatchNorm",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "1h 55m video analyzing activation and gradient statistics, initialization (Kaiming init), and Batch Normalization.",
+  "title_checked": "Building makemore Part 3: Activations & Gradients, BatchNorm | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-makemore-part4",
+  "title": "Building makemore Part 4: Becoming a Backprop Ninja",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "1h 55m video deriving manual analytic backprop on tensors through cross-entropy, linear layers, tanh, and batchnorm.",
+  "title_checked": "Building makemore Part 4: Becoming a Backprop Ninja | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-makemore-part5",
+  "title": "Building makemore Part 5: Building a WaveNet",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2022,
+  "url": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "56m video refactoring makemore into PyTorch-like layers and implementing a hierarchical WaveNet (dilated convolutions).",
+  "title_checked": "Building makemore Part 5: Building a WaveNet | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-build-gpt",
+  "title": "Let's build GPT: from scratch, in code, spelled out.",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2023,
+  "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "1h 56m video building a Transformer decoder language model (nanoGPT-style) from scratch in PyTorch following Attention Is All You Need.",
+  "title_checked": "Let's build GPT: from scratch, in code, spelled out. | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-build-tokenizer",
+  "title": "Let's build the GPT Tokenizer",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2024,
+  "url": "https://www.youtube.com/watch?v=zduSFxRajkE",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "2h 13m video implementing Byte Pair Encoding (BPE), train, encode, decode, regex splitting, and special tokens (minbpe).",
+  "title_checked": "Let's build the GPT Tokenizer | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-reproduce-gpt2",
+  "title": "Let's reproduce GPT-2 (124M)",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2024,
+  "url": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "4h 01m video reproducing OpenAI GPT-2 124M from scratch to training on Fineweb-Edu with speed optimizations (FlashAttention, torch.compile, DDP).",
+  "title_checked": "Let's reproduce GPT-2 (124M) | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-intro-llms",
+  "title": "[1hr Talk] Intro to Large Language Models",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2023,
+  "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "1-hour high-level talk explaining LLMs: pretraining, finetuning, RLHF, tool use, multimodality, and security/jailbreaks.",
+  "title_checked": "[1hr Talk] Intro to Large Language Models | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "karpathy-deep-dive-llms",
+  "title": "Deep Dive into LLMs like ChatGPT",
+  "authors": [
+   "Andrej Karpathy"
+  ],
+  "year": 2025,
+  "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "3h 30m comprehensive deep-dive lecture exploring tokenization, pretraining, post-training (SFT, RLHF, reasoning models).",
+  "title_checked": "Deep Dive into LLMs like ChatGPT | Andrej Karpathy"
+ },
+ {
+  "group": "video",
+  "key": "3blue1brown-neural-networks-playlist",
+  "title": "Neural Networks",
+  "authors": [
+   "Grant Sanderson (3Blue1Brown)"
+  ],
+  "year": 2017,
+  "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "Foundational visual mathematics series on deep learning, backpropagation, and transformer architectures.",
+  "title_checked": "Neural networks | 3Blue1Brown"
+ },
+ {
+  "group": "video",
+  "key": "3blue1brown-transformer-ch5",
+  "title": "Transformers, the tech behind LLMs | Chapter 5, Deep Learning",
+  "authors": [
+   "Grant Sanderson (3Blue1Brown)"
+  ],
+  "year": 2024,
+  "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "Visual introduction to transformer architectures, embeddings, unembeddings, and next-token prediction.",
+  "title_checked": "Transformers, the tech behind LLMs | Deep Learning Chapter 5 | 3Blue1Brown"
+ },
+ {
+  "group": "video",
+  "key": "3blue1brown-attention-ch6",
+  "title": "Attention in transformers, step-by-step | Chapter 6, Deep Learning",
+  "authors": [
+   "Grant Sanderson (3Blue1Brown)"
+  ],
+  "year": 2024,
+  "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "Visual walkthrough of self-attention, query-key-value mechanisms, attention patterns, masking, and multi-head attention.",
+  "title_checked": "Attention in transformers, step-by-step | Deep Learning Chapter 6 | 3Blue1Brown"
+ },
+ {
+  "group": "video",
+  "key": "stanford-cs336-course",
+  "title": "Stanford CS336 | Language Modeling from Scratch",
+  "authors": [
+   "Tatsunori Hashimoto",
+   "Percy Liang"
+  ],
+  "year": 2024,
+  "url": "https://cs336.stanford.edu/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://cs336.stanford.edu/ via curl (HTTP 200). Title verified: 'Stanford CS336 | Language Modeling from Scratch'.",
+  "note": "Stanford advanced course on building LLMs end-to-end: tokenization, architecture, distributed training, alignment, inference."
+ },
+ {
+  "group": "video",
+  "key": "stanford-cs336-playlist",
+  "title": "Stanford CS336: Language Modeling from Scratch",
+  "authors": [
+   "Tatsunori Hashimoto",
+   "Percy Liang",
+   "Stanford Online"
+  ],
+  "year": 2024,
+  "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "YouTube oEmbed from the ai VM (director, 2026-11-30)",
+  "note": "Official lecture video playlist for Stanford CS336.",
+  "title_checked": "Stanford CS336: Language Modeling from Scratch | Spring 2026 | Stanford Online"
+ },
+ {
+  "group": "video",
+  "key": "gpu-mode-lectures-repo",
+  "title": "GPU MODE Lectures",
+  "authors": [
+   "GPU MODE Community"
+  ],
+  "year": 2024,
+  "url": "https://github.com/gpu-mode/lectures",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://github.com/gpu-mode/lectures via curl (HTTP 200).",
+  "note": "Open-source lectures repository containing slides, code notebooks, and exercises for GPU MODE community lectures."
+ },
+ {
+  "group": "video",
+  "key": "gpu-mode-youtube-channel",
+  "title": "GPU MODE",
+  "authors": [
+   "GPU MODE Community"
+  ],
+  "year": 2024,
+  "url": "https://www.youtube.com/@GPUMODE",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "channel page title \"GPU MODE - YouTube\" from the ai VM (director, 2026-11-30)",
+  "note": "YouTube channel hosting community lecture recordings, reading groups, and guest talks on CUDA, Triton, and high-performance computing."
+ },
+ {
+  "group": "reading",
+  "key": "jay-alammar-illustrated-transformer",
+  "title": "The Illustrated Transformer",
+  "authors": [
+   "Jay Alammar"
+  ],
+  "year": 2018,
+  "url": "https://jalammar.github.io/illustrated-transformer/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://jalammar.github.io/illustrated-transformer/ via curl (HTTP 200). Title verified: 'The Illustrated Transformer – Jay Alammar – Visualizing machine learning one concept at a time.'",
+  "note": "Seminal visual guide to the Transformer model from Attention Is All You Need."
+ },
+ {
+  "group": "reading",
+  "key": "horace-he-making-deep-learning-go-brrrr",
+  "title": "Making Deep Learning Go Brrrr From First Principles",
+  "authors": [
+   "Horace He"
+  ],
+  "year": 2020,
+  "url": "https://horace.io/brrr_intro.html",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://horace.io/brrr_intro.html via curl (HTTP 200).",
+  "note": "Foundational post explaining GPU hardware execution model, compute vs memory bound regimes, FLOPs, and latency."
+ },
+ {
+  "group": "reading",
+  "key": "hf-ultrascale-playbook",
+  "title": "The Ultra-Scale Playbook: Training LLMs on GPU Clusters",
+  "authors": [
+   "Leandro von Werra",
+   "Thomas Wang",
+   "Nanotron Team",
+   "Hugging Face"
+  ],
+  "year": 2024,
+  "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://huggingface.co/spaces/nanotron/ultrascale-playbook via curl (HTTP 200).",
+  "note": "Comprehensive guide on distributed training parallelism: Data Parallelism (DDP/FSDP/ZeRO), Tensor Parallelism, Pipeline Parallelism, and 3D parallelism."
+ },
+ {
+  "group": "reading",
+  "key": "google-deepmind-scaling-book",
+  "title": "How to Scale Your Model",
+  "authors": [
+   "Google DeepMind"
+  ],
+  "year": 2024,
+  "url": "https://jax-ml.github.io/scaling-book/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://jax-ml.github.io/scaling-book/ via curl (HTTP 200).",
+  "note": "Online textbook on large-scale model training and parallelism using JAX."
+ },
+ {
+  "group": "reading",
+  "key": "simon-boehm-cuda-matmul",
+  "title": "How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance: a Worklog",
+  "authors": [
+   "Simon Boehm"
+  ],
+  "year": 2022,
+  "url": "https://siboehm.com/articles/22/CUDA-MMM",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://siboehm.com/articles/22/CUDA-MMM via curl (HTTP 200).",
+  "note": "Detailed engineering worklog iteratively optimizing an SGEMM kernel in CUDA through memory coalescing, shared memory caching, 2D tiling, vector loads, and autotuning."
+ },
+ {
+  "group": "reading",
+  "key": "lilian-weng-attention",
+  "title": "Attention? Attention!",
+  "authors": [
+   "Lilian Weng"
+  ],
+  "year": 2018,
+  "url": "https://lilianweng.github.io/posts/2018-06-24-attention/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://lilianweng.github.io/posts/2018-06-24-attention/ via curl (HTTP 200). Title verified: 'Attention? Attention! | Lil'Log'.",
+  "note": "Overview of attention mechanisms in deep learning from seq2seq alignment to Transformer self-attention."
+ },
+ {
+  "group": "reading",
+  "key": "lilian-weng-inference-optimization",
+  "title": "Large Transformer Model Inference Optimization",
+  "authors": [
+   "Lilian Weng"
+  ],
+  "year": 2023,
+  "url": "https://lilianweng.github.io/posts/2023-01-10-inference-optimization/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://lilianweng.github.io/posts/2023-01-10-inference-optimization/ via curl (HTTP 200). Title verified: 'Large Transformer Model Inference Optimization | Lil'Log'.",
+  "note": "In-depth survey of inference optimization techniques: quantization, pruning, distillation, speculative decoding, FlashAttention, and KV cache management."
+ },
+ {
+  "group": "reading",
+  "key": "anthropic-mathematical-framework-circuits",
+  "title": "A Mathematical Framework for Transformer Circuits",
+  "authors": [
+   "Nelson Elhage",
+   "Neel Nanda",
+   "Catherine Olsson",
+   "Tom Henighan",
+   "Nicholas Joseph",
+   "Ben Mann",
+   "Amanda Askell",
+   "Yuntao Bai",
+   "Anna Chen",
+   "Tom Conerly",
+   "Nova DasSarma",
+   "Dawn Drain",
+   "Deep Ganguli",
+   "Zac Hatfield-Dodds",
+   "Danny Hernandez",
+   "Scott Johnston",
+   "Andy Jones",
+   "Jackson Kernion",
+   "Liane Lovitt",
+   "Kamal Ndousse",
+   "Dario Amodei",
+   "Tom Brown",
+   "Jack Clark",
+   "Jared Kaplan",
+   "Sam McCandlish",
+   "Chris Olah"
+  ],
+  "year": 2021,
+  "url": "https://transformer-circuits.pub/2021/framework/index.html",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://transformer-circuits.pub/2021/framework/index.html via curl (HTTP 200).",
+  "note": "Mechanistic interpretability foundation analyzing zero-layer, one-layer, and two-layer transformers via QK and OV circuit decomposition."
+ },
+ {
+  "group": "reading",
+  "key": "anthropic-induction-heads",
+  "title": "In-context Learning and Induction Heads",
+  "authors": [
+   "Catherine Olsson",
+   "Nelson Elhage",
+   "Neel Nanda",
+   "Nicholas Joseph",
+   "Nova DasSarma",
+   "Tom Henighan",
+   "Ben Mann",
+   "Amanda Askell",
+   "Yuntao Bai",
+   "Anna Chen",
+   "Tom Conerly",
+   "Dawn Drain",
+   "Deep Ganguli",
+   "Zac Hatfield-Dodds",
+   "Danny Hernandez",
+   "Scott Johnston",
+   "Andy Jones",
+   "Jackson Kernion",
+   "Liane Lovitt",
+   "Kamal Ndousse",
+   "Dario Amodei",
+   "Tom Brown",
+   "Jack Clark",
+   "Jared Kaplan",
+   "Sam McCandlish",
+   "Chris Olah"
+  ],
+  "year": 2022,
+  "url": "https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html via curl (HTTP 200).",
+  "note": "Discovery and analysis of induction heads as the primary mechanism enabling in-context learning in transformer models."
+ },
+ {
+  "group": "reading",
+  "key": "chris-olah-backprop",
+  "title": "Calculus on Computational Graphs: Backpropagation",
+  "authors": [
+   "Christopher Olah"
+  ],
+  "year": 2015,
+  "url": "https://colah.github.io/posts/2015-08-Backprop/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://colah.github.io/posts/2015-08-Backprop/ via curl (HTTP 200). Title verified: 'Calculus on Computational Graphs: Backpropagation -- colah's blog'.",
+  "note": "Intuitive visual and mathematical breakdown of computational graphs, forward differentiation, reverse differentiation, and backpropagation."
+ },
+ {
+  "group": "reading",
+  "key": "stanford-cs231n-backprop",
+  "title": "CS231n: Optimization: Stochastic Gradient Descent (Backpropagation)",
+  "authors": [
+   "Andrej Karpathy",
+   "Fei-Fei Li",
+   "Justin Johnson"
+  ],
+  "year": 2016,
+  "url": "https://cs231n.github.io/optimization-2/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://cs231n.github.io/optimization-2/ via curl (HTTP 200). Title verified: 'CS231n Deep Learning for Computer Vision'.",
+  "note": "Classic Stanford lecture notes on modular backpropagation, intuition for gates (add, multiply, max), and staged computation."
+ },
+ {
+  "group": "reading",
+  "key": "textbook-pmpp",
+  "title": "Programming Massively Parallel Processors: A Hands-on Approach",
+  "authors": [
+   "Wen-mei W. Hwu",
+   "David B. Kirk",
+   "Izzat El Hajj"
+  ],
+  "year": 2022,
+  "url": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0 via curl (HTTP 200).",
+  "note": "4th Edition published 2022 by Morgan Kaufmann / Elsevier (ISBN 978-0-323-91231-0); 5th Edition published 2026 (ISBN 978-0-443-43900-1). The canonical textbook for CUDA and GPU architecture."
+ },
+ {
+  "group": "reading",
+  "key": "michael-nielsen-nndl",
+  "title": "Neural Networks and Deep Learning",
+  "authors": [
+   "Michael A. Nielsen"
+  ],
+  "year": 2015,
+  "url": "http://neuralnetworksanddeeplearning.com/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched http://neuralnetworksanddeeplearning.com/ via curl (HTTP 200). Title verified: 'Neural Networks and Deep Learning'.",
+  "note": "Free online textbook covering the core concepts of neural networks, backpropagation equations, and training techniques."
+ },
+ {
+  "group": "reading",
+  "key": "goodfellow-deep-learning-book",
+  "title": "Deep Learning",
+  "authors": [
+   "Ian Goodfellow",
+   "Yoshua Bengio",
+   "Aaron Courville"
+  ],
+  "year": 2016,
+  "url": "https://www.deeplearningbook.org/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://www.deeplearningbook.org/ via curl (HTTP 200). Title verified: 'Deep Learning'.",
+  "note": "MIT Press textbook website providing free online chapters covering linear algebra, probability, deep networks, optimization, and generative models."
+ },
+ {
+  "group": "reading",
+  "key": "vllm-docs",
+  "title": "vLLM Documentation",
+  "authors": [
+   "vLLM Team"
+  ],
+  "year": 2023,
+  "url": "https://docs.vllm.ai/",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://docs.vllm.ai/ via curl (HTTP 200, redirects to https://docs.vllm.ai/en/latest/). Title verified: 'vLLM'.",
+  "note": "Official documentation for the vLLM high-throughput and memory-efficient LLM serving engine."
+ },
+ {
+  "group": "reading",
+  "key": "pytorch-learn-the-basics",
+  "title": "Learn the Basics — PyTorch Tutorials",
+  "authors": [
+   "PyTorch Team"
+  ],
+  "year": 2024,
+  "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://pytorch.org/tutorials/beginner/basics/intro.html via curl (HTTP 200). Title verified: 'Learn the Basics — PyTorch Tutorials 2.15.0+cu132 documentation'.",
+  "note": "Official beginner tutorial series covering Tensors, Datasets & DataLoaders, Transforms, Neural Networks, Autograd, and Optimization."
+ },
+ {
+  "group": "reading",
+  "key": "nvidia-cuda-c-programming-guide",
+  "title": "CUDA Programming Guide",
+  "authors": [
+   "NVIDIA Corporation"
+  ],
+  "year": 2024,
+  "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched https://docs.nvidia.com/cuda/cuda-programming-guide/index.html via curl (HTTP 200). Title verified: 'CUDA Programming Guide — CUDA Programming Guide'.",
+  "note": "Official NVIDIA primary reference manual for CUDA C++ programming model, memory hierarchy, streams, and performance optimization."
+ },
+ {
+  "group": "paper",
+  "key": "word2vec-1",
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "authors": [
+   "Tomas Mikolov",
+   "Kai Chen",
+   "Greg Corrado",
+   "Jeffrey Dean"
+  ],
+  "year": 2013,
+  "url": "https://arxiv.org/abs/1301.3781",
+  "arxiv": "1301.3781",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Introduced the Continuous Bag-of-Words (CBOW) and Continuous Skip-gram models for learning distributed vector representations of words."
+ },
+ {
+  "group": "paper",
+  "key": "word2vec-2",
+  "title": "Distributed Representations of Words and Phrases and their Compositionality",
+  "authors": [
+   "Tomas Mikolov",
+   "Ilya Sutskever",
+   "Kai Chen",
+   "Greg Corrado",
+   "Jeffrey Dean"
+  ],
+  "year": 2013,
+  "url": "https://arxiv.org/abs/1310.4546",
+  "arxiv": "1310.4546",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published in NeurIPS 2013.",
+  "note": "Introduced negative sampling and subsampling of frequent words, demonstrating phrase representations and vector arithmetic compositionality."
+ },
+ {
+  "group": "paper",
+  "key": "bpe-nmt",
+  "title": "Neural Machine Translation of Rare Words with Subword Units",
+  "authors": [
+   "Rico Sennrich",
+   "Barry Haddow",
+   "Alexandra Birch"
+  ],
+  "year": 2015,
+  "url": "https://arxiv.org/abs/1508.07909",
+  "arxiv": "1508.07909",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ACL 2016.",
+  "note": "Pioneered the adaptation of Byte Pair Encoding (BPE) compression algorithm for open-vocabulary subword tokenization in neural language models."
+ },
+ {
+  "group": "paper",
+  "key": "adam",
+  "title": "Adam: A Method for Stochastic Optimization",
+  "authors": [
+   "Diederik P. Kingma",
+   "Jimmy Ba"
+  ],
+  "year": 2014,
+  "url": "https://arxiv.org/abs/1412.6980",
+  "arxiv": "1412.6980",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ICLR 2015.",
+  "note": "First-order gradient-based optimization algorithm computing adaptive learning rates from estimates of first and second moments."
+ },
+ {
+  "group": "paper",
+  "key": "resnet",
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+   "Kaiming He",
+   "Xiangyu Zhang",
+   "Shaoqing Ren",
+   "Jian Sun"
+  ],
+  "year": 2015,
+  "url": "https://arxiv.org/abs/1512.03385",
+  "arxiv": "1512.03385",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at CVPR 2016.",
+  "note": "Introduced residual skip connections enabling effective gradient flow and training of very deep networks (100+ layers)."
+ },
+ {
+  "group": "paper",
+  "key": "layer-norm",
+  "title": "Layer Normalization",
+  "authors": [
+   "Jimmy Lei Ba",
+   "Jamie Ryan Kiros",
+   "Geoffrey E. Hinton"
+  ],
+  "year": 2016,
+  "url": "https://arxiv.org/abs/1607.06450",
+  "arxiv": "1607.06450",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Introduced normalization across features for each individual training case, overcoming batch-dependency limitations of BatchNorm in sequence models."
+ },
+ {
+  "group": "paper",
+  "key": "attention-is-all-you-need",
+  "title": "Attention Is All You Need",
+  "authors": [
+   "Ashish Vaswani",
+   "Noam Shazeer",
+   "Niki Parmar",
+   "Jakob Uszkoreit",
+   "Llion Jones",
+   "Aidan N. Gomez",
+   "Lukasz Kaiser",
+   "Illia Polosukhin"
+  ],
+  "year": 2017,
+  "url": "https://arxiv.org/abs/1706.03762",
+  "arxiv": "1706.03762",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2017.",
+  "note": "Proposed the Transformer architecture based entirely on multi-head self-attention mechanisms, replacing recurrence and convolutions."
+ },
+ {
+  "group": "paper",
+  "key": "gpt-2",
+  "title": "Language Models are Unsupervised Multitask Learners",
+  "authors": [
+   "Alec Radford",
+   "Jeffrey Wu",
+   "Rewon Child",
+   "David Luan",
+   "Dario Amodei",
+   "Ilya Sutskever"
+  ],
+  "year": 2019,
+  "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched PDF directly from OpenAI CDN via curl (HTTP 200).",
+  "note": "OpenAI technical report presenting GPT-2 (1.5B parameters), demonstrating zero-shot task transfer across NLP benchmarks."
+ },
+ {
+  "group": "paper",
+  "key": "gpt-3",
+  "title": "Language Models are Few-Shot Learners",
+  "authors": [
+   "Tom B. Brown",
+   "Benjamin Mann",
+   "Nick Ryder",
+   "Melanie Subbiah",
+   "Jared Kaplan",
+   "Prafulla Dhariwal",
+   "Arvind Neelakantan",
+   "Pranav Shyam",
+   "Girish Sastry",
+   "Amanda Askell",
+   "Sandhini Agarwal",
+   "Ariel Herbert-Voss",
+   "Gretchen Krueger",
+   "Tom Henighan",
+   "Rewon Child",
+   "Aditya Ramesh",
+   "Daniel M. Ziegler",
+   "Jeffrey Wu",
+   "Clemens Winter",
+   "Christopher Hesse",
+   "Mark Chen",
+   "Eric Sigler",
+   "Mateusz Litwin",
+   "Scott Gray",
+   "Benjamin Chess",
+   "Jack Clark",
+   "Christopher Berner",
+   "Sam McCandlish",
+   "Alec Radford",
+   "Ilya Sutskever",
+   "Dario Amodei"
+  ],
+  "year": 2020,
+  "url": "https://arxiv.org/abs/2005.14165",
+  "arxiv": "2005.14165",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2020.",
+  "note": "Introduced GPT-3 (175B parameters) demonstrating in-context learning capabilities without gradient updates or fine-tuning."
+ },
+ {
+  "group": "paper",
+  "key": "kaplan-scaling-laws",
+  "title": "Scaling Laws for Neural Language Models",
+  "authors": [
+   "Jared Kaplan",
+   "Sam McCandlish",
+   "Tom Henighan",
+   "Tom B. Brown",
+   "Benjamin Chess",
+   "Rewon Child",
+   "Scott Gray",
+   "Alec Radford",
+   "Jeffrey Wu",
+   "Dario Amodei"
+  ],
+  "year": 2020,
+  "url": "https://arxiv.org/abs/2001.08361",
+  "arxiv": "2001.08361",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Empirically demonstrated power-law scaling of cross-entropy loss with model parameter count, dataset size, and compute budget."
+ },
+ {
+  "group": "paper",
+  "key": "chinchilla",
+  "title": "Training Compute-Optimal Large Language Models",
+  "authors": [
+   "Jordan Hoffmann",
+   "Sebastian Borgeaud",
+   "Arthur Mensch",
+   "Elena Buchatskaya",
+   "Trevor Cai",
+   "Eliza Rutherford",
+   "Diego de Las Casas",
+   "Lisa Anne Hendricks",
+   "Johannes Welbl",
+   "Aidan Clark",
+   "Tom Hennigan",
+   "Eric Noland",
+   "Katie Millican",
+   "George van den Driessche",
+   "Bogdan Damoc",
+   "Aurelia Guy",
+   "Simon Osindero",
+   "Karen Simonyan",
+   "Erich Elsen",
+   "Jack W. Rae",
+   "Oriol Vinyals",
+   "Laurent Sifre"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2203.15556",
+  "arxiv": "2203.15556",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2022.",
+  "note": "Established compute-optimal scaling (Chinchilla scaling laws) showing that model parameters and training tokens should scale in equal proportions (1:1)."
+ },
+ {
+  "group": "paper",
+  "key": "megatron-lm",
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "authors": [
+   "Mohammad Shoeybi",
+   "Mostofa Patwary",
+   "Raul Puri",
+   "Patrick LeGresley",
+   "Jared Casper",
+   "Bryan Catanzaro"
+  ],
+  "year": 2019,
+  "url": "https://arxiv.org/abs/1909.08053",
+  "arxiv": "1909.08053",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Introduced intra-layer model parallelism (Tensor Parallelism) splitting multi-head attention and feed-forward MLP layers across GPUs."
+ },
+ {
+  "group": "paper",
+  "key": "zero",
+  "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+  "authors": [
+   "Samyam Rajbhandari",
+   "Jeff Rasley",
+   "Olatunji Ruwase",
+   "Yuxiong He"
+  ],
+  "year": 2019,
+  "url": "https://arxiv.org/abs/1910.02054",
+  "arxiv": "1910.02054",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at SC20.",
+  "note": "Zero Redundancy Optimizer partitioning optimizer states (ZeRO-1), gradients (ZeRO-2), and model parameters (ZeRO-3) across data-parallel processes."
+ },
+ {
+  "group": "paper",
+  "key": "roformer-rope",
+  "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+  "authors": [
+   "Jianlin Su",
+   "Yu Lu",
+   "Shengfeng Pan",
+   "Ahmed Murtadha",
+   "Bo Wen",
+   "Yunfeng Liu"
+  ],
+  "year": 2021,
+  "url": "https://arxiv.org/abs/2104.09864",
+  "arxiv": "2104.09864",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Proposed Rotary Position Embedding (RoPE) encoding relative position via rotation matrices applied to Query and Key representations."
+ },
+ {
+  "group": "paper",
+  "key": "lora",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "authors": [
+   "Edward J. Hu",
+   "Yelong Shen",
+   "Phillip Wallis",
+   "Zeyuan Allen-Zhu",
+   "Yuanzhi Li",
+   "Shean Wang",
+   "Lu Wang",
+   "Weizhu Chen"
+  ],
+  "year": 2021,
+  "url": "https://arxiv.org/abs/2106.09685",
+  "arxiv": "2106.09685",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ICLR 2022.",
+  "note": "Parameter-efficient fine-tuning freezing pretrained weights and injecting trainable low-rank rank-decomposition matrices into linear layers."
+ },
+ {
+  "group": "paper",
+  "key": "instructgpt",
+  "title": "Training language models to follow instructions with human feedback",
+  "authors": [
+   "Long Ouyang",
+   "Jeff Wu",
+   "Xu Jiang",
+   "Diogo Almeida",
+   "Carroll L. Wainwright",
+   "Pamela Mishkin",
+   "Chong Zhang",
+   "Sandhini Agarwal",
+   "Katarina Slama",
+   "Alex Ray",
+   "John Schulman",
+   "Jacob Hilton",
+   "Fraser Kelton",
+   "Luke Miller",
+   "Maddie Simens",
+   "Amanda Askell",
+   "Peter Welinder",
+   "Paul Christiano",
+   "Jan Leike",
+   "Ryan Lowe"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2203.02155",
+  "arxiv": "2203.02155",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2022.",
+  "note": "Alignment of language models using Reinforcement Learning from Human Feedback (RLHF) with PPO, forming the foundation for ChatGPT."
+ },
+ {
+  "group": "paper",
+  "key": "dpo",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "authors": [
+   "Rafael Rafailov",
+   "Archit Sharma",
+   "Eric Mitchell",
+   "Stefano Ermon",
+   "Christopher D. Manning",
+   "Chelsea Finn"
+  ],
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2305.18290",
+  "arxiv": "2305.18290",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2023.",
+  "note": "Closed-form alignment algorithm optimizing policy directly on preference data without training a separate reward model or reinforcement learning."
+ },
+ {
+  "group": "paper",
+  "key": "flashattention-1",
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "authors": [
+   "Tri Dao",
+   "Daniel Y. Fu",
+   "Stefano Ermon",
+   "Atri Rudra",
+   "Christopher Ré"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2205.14135",
+  "arxiv": "2205.14135",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2022.",
+  "note": "IO-aware exact attention algorithm tiling computation in SRAM and utilizing online softmax to avoid materializing the full N x N attention matrix in HBM."
+ },
+ {
+  "group": "paper",
+  "key": "flashattention-2",
+  "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+  "authors": [
+   "Tri Dao"
+  ],
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2307.08691",
+  "arxiv": "2307.08691",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ICLR 2024.",
+  "note": "Optimized FlashAttention reducing non-matmul FLOPs, parallelizing over sequence length, and partitioning work across warps in thread blocks."
+ },
+ {
+  "group": "paper",
+  "key": "pagedattention-vllm",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "authors": [
+   "Woosuk Kwon",
+   "Zhuohan Li",
+   "Siyuan Zhuang",
+   "Ying Sheng",
+   "Lianmin Zheng",
+   "Cody Hao Yu",
+   "Joseph E. Gonzalez",
+   "Hao Zhang",
+   "Ion Stoica"
+  ],
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2309.06180",
+  "arxiv": "2309.06180",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at SOSP 2023.",
+  "note": "Introduced PagedAttention and vLLM serving engine, managing KV cache memory in non-contiguous physical pages inspired by OS virtual memory."
+ },
+ {
+  "group": "paper",
+  "key": "speculative-decoding",
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "authors": [
+   "Yaniv Leviathan",
+   "Matan Kalman",
+   "Yossi Matias"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2211.17192",
+  "arxiv": "2211.17192",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ICML 2023.",
+  "note": "Lossless acceleration of autoregressive generation using a smaller draft model to generate candidate tokens verified in parallel by the target model."
+ },
+ {
+  "group": "paper",
+  "key": "tinystories",
+  "title": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+  "authors": [
+   "Ronen Eldan",
+   "Yuanzhi Li"
+  ],
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2305.07759",
+  "arxiv": "2305.07759",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Synthetic dataset of short stories demonstrating sub-10M parameter models can generate fluent, grammatically correct English."
+ },
+ {
+  "group": "paper",
+  "key": "mixed-precision-training",
+  "title": "Mixed Precision Training",
+  "authors": [
+   "Paulius Micikevicius",
+   "Sharan Narang",
+   "Jonah Alben",
+   "Gregory Diamos",
+   "Erich Elsen",
+   "David Garcia",
+   "Boris Ginsburg",
+   "Michael Houston",
+   "Oleksii Kuchaiev",
+   "Ganesh Venkatesh",
+   "Hao Wu"
+  ],
+  "year": 2017,
+  "url": "https://arxiv.org/abs/1710.03740",
+  "arxiv": "1710.03740",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ICLR 2018.",
+  "note": "Techniques for training deep neural networks with half-precision floating-point (FP16): FP32 master weights, loss scaling, and arithmetic accumulation."
+ },
+ {
+  "group": "paper",
+  "key": "gpipe",
+  "title": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism",
+  "authors": [
+   "Yanping Huang",
+   "Youlong Cheng",
+   "Ankur Bapna",
+   "Orhan Firat",
+   "Dehao Chen",
+   "Mia Chen",
+   "HyoukJoong Lee",
+   "Jiquan Ngiam",
+   "Quoc V. Le",
+   "Yonghui Wu",
+   "Zhifeng Chen"
+  ],
+  "year": 2018,
+  "url": "https://arxiv.org/abs/1811.06965",
+  "arxiv": "1811.06965",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2019.",
+  "note": "Pipeline parallelism library partitioning models across accelerators and splitting mini-batches into micro-batches with activation recomputation."
+ },
+ {
+  "group": "paper",
+  "key": "roofline-model",
+  "title": "Roofline: An Insightful Visual Performance Model for Floating-Point Programs and Multicore Architectures",
+  "authors": [
+   "Samuel Williams",
+   "Andrew Waterman",
+   "David Patterson"
+  ],
+  "year": 2009,
+  "url": "http://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched UC Berkeley EECS tech report page via curl (HTTP 200). Also published in Communications of the ACM, Vol. 52, No. 4 (2009), DOI: 10.1145/1498765.1498785.",
+  "note": "Visual performance model tying operational intensity (FLOPs/byte) to peak compute performance and memory bandwidth bounds."
+ },
+ {
+  "group": "paper",
+  "key": "llm-int8",
+  "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+  "authors": [
+   "Tim Dettmers",
+   "Mike Lewis",
+   "Younes Belkada",
+   "Luke Zettlemoyer"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2208.07339",
+  "arxiv": "2208.07339",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at NeurIPS 2022.",
+  "note": "Zero-degradation 8-bit quantization separating emergent outlier feature dimensions into 16-bit precision while quantizing 99.9% of weights to 8-bit."
+ },
+ {
+  "group": "paper",
+  "key": "gptq",
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+  "authors": [
+   "Elias Frantar",
+   "Saleh Ashkboos",
+   "Torsten Hoefler",
+   "Dan Alistarh"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2210.17323",
+  "arxiv": "2210.17323",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at ICLR 2023.",
+  "note": "Second-order post-training quantization method based on Approximate Second-Order Information (OBC) quantizing 175B models to 3-bit/4-bit in hours."
+ },
+ {
+  "group": "paper",
+  "key": "awq",
+  "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+  "authors": [
+   "Ji Lin",
+   "Jiaming Tang",
+   "Haotian Tang",
+   "Shang Yang",
+   "Xingyu Chen",
+   "Wei-Chen Wang",
+   "Wei-Ming Chen",
+   "Kevin Li",
+   "Yujun Lin",
+   "Song Han"
+  ],
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2306.00978",
+  "arxiv": "2306.00978",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at MLSys 2024.",
+  "note": "Hardware-friendly 4-bit weight-only quantization observing that protecting top 1% salient weights based on activation magnitude preserves model performance."
+ },
+ {
+  "group": "paper",
+  "key": "orca",
+  "title": "Orca: A Distributed Serving System for {Transformer-Based} Generative Models",
+  "authors": [
+   "Gyeong-In Yu",
+   "Joo Seong Jeong",
+   "Geon-Woo Kim",
+   "Soojeong Kim",
+   "Byung-Gon Chun"
+  ],
+  "year": 2022,
+  "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+  "arxiv": null,
+  "verified": true,
+  "how_verified": "Fetched USENIX conference presentation page via curl (HTTP 200). Published at USENIX OSDI 2022.",
+  "note": "Introduced iteration-level scheduling (continuous batching) for LLM serving, eliminating head-of-line blocking and dramatically increasing throughput."
+ },
+ {
+  "group": "paper",
+  "key": "sarathi",
+  "title": "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills",
+  "authors": [
+   "Amey Agrawal",
+   "Nitin Kedia",
+   "Ashish Panwar",
+   "Jayashree Mohan",
+   "Nipun Kwatra",
+   "Bhimsen Shivamurthi",
+   "Ramachandran Ramjee",
+   "Alexey Tumanov"
+  ],
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2308.16369",
+  "arxiv": "2308.16369",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200).",
+  "note": "Chunked-prefills technique splitting long prompts into chunks and co-scheduling decode tokens to sustain high GPU compute utilization."
+ },
+ {
+  "group": "paper",
+  "key": "distserve",
+  "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+  "authors": [
+   "Yinmin Zhong",
+   "Shengyu Liu",
+   "Junda Chen",
+   "Jianbo Hu",
+   "Yibo Zhu",
+   "Xuanzhe Liu",
+   "Xin Jin",
+   "Hao Zhang"
+  ],
+  "year": 2024,
+  "url": "https://arxiv.org/abs/2401.09670",
+  "arxiv": "2401.09670",
+  "verified": true,
+  "how_verified": "Verified via official arXiv API query (HTTP 200). Published at USENIX OSDI 2024.",
+  "note": "Disaggregates prefill (TTFT-oriented, compute-bound) and decoding (TPOT-oriented, memory-bound) phases onto separate GPU clusters."
+ }
+]
