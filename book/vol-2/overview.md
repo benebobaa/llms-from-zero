@@ -13,9 +13,9 @@ Neural networks only multiply and add numbers, so every language model begins an
 
 | Chapter | The question it answers | Lab |
 | --- | --- | --- |
-| 2.1 · Tokens *(coming)* | How does raw text become integers, and why does vocabulary size matter? | build a byte-pair tokenizer; measure Indonesian vs English token counts |
-| 2.2 · Embeddings *(coming)* | How does a token ID become a vector that carries meaning? | train word vectors and map their neighbours |
-| **2.3 · Softmax, Cross-Entropy and Sampling** | How do 50,257 raw scores become a training loss and a chosen next token? | build stable softmax, cross-entropy and sampling *(coming)* |
+| **2.1 · Tokens** | How does raw text become integers, and why does vocabulary size matter? | build a byte-pair tokenizer; measure Indonesian vs English token counts |
+| **2.2 · Embeddings** | How does a token ID become a vector that carries meaning? | train word vectors and map their neighbours |
+| **2.3 · Softmax, Cross-Entropy and Sampling** | How do 50,257 raw scores become a training loss and a chosen next token? | build stable softmax, cross-entropy and sampling |
 
 ## Prerequisites
 
@@ -25,4 +25,4 @@ Neural networks only multiply and add numbers, so every language model begins an
 
 ## Versions
 
-Labs in this volume target Python 3.12 and PyTorch 2.15 on a laptop CPU (or Apple MPS). Each lab states its exact "Versions tested" line once executed.
+Labs in this volume run on a laptop (CPU or Apple GPU) with Python 3.12, PyTorch 2.15 and `tiktoken`; Lab 2.3 also loads GPT-2 small. Each lab states its exact "Versions tested" line.
