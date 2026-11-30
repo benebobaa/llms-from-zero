@@ -1,0 +1,187 @@
+{
+  "_about": "Models used by Vols 6-7 of LLMs from Zero. Facts checked on 2026-11-30 from the Hugging Face API (license, gated flag, revision sha, safetensors parameter total) and each repo's config.json. Use the revision in every lab so everybody loads the same weights.",
+  "serving_model": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "license": "apache-2.0",
+    "gated": false,
+    "parameters": 1543714304,
+    "parameters_note": "safetensors total on the Hugging Face API; tied embeddings counted once; torch.numel() over model.parameters() in Lab 6.1 gives the same number",
+    "dtype_published": "bfloat16",
+    "dtype_used_in_labs": "float16",
+    "weights_bytes_fp16": 3087428608,
+    "architecture": {
+      "layers": 28,
+      "hidden_size": 1536,
+      "q_heads": 12,
+      "kv_heads": 2,
+      "head_dim": 128,
+      "vocab_size": 151936,
+      "tie_word_embeddings": true,
+      "max_position_embeddings": 32768
+    },
+    "why": "Apache-2.0, no login, 3.1 GB in fp16 (fits the 3060 with 8+ GB for cache and batches, fits a free 16 GB T4), grouped-query attention with 2 KV heads, an instruct variant for later chapters, and a 0.5 B sibling with the same tokenizer for speculative decoding and CPU checks."
+  },
+  "cpu_and_draft_model": {
+    "name": "Qwen2.5-0.5B-Instruct",
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "license": "apache-2.0",
+    "gated": false,
+    "parameters": 494032768,
+    "architecture": {
+      "layers": 24,
+      "hidden_size": 896,
+      "q_heads": 14,
+      "kv_heads": 2,
+      "head_dim": 64,
+      "vocab_size": 151936,
+      "tie_word_embeddings": true,
+      "max_position_embeddings": 32768
+    },
+    "use": "Lab 6.1 on a machine without a GPU; draft model for speculative decoding in Ch 6.3 (same tokenizer as the serving model)."
+  },
+  "quantization_sibling_note": {
+    "wanted": "a ~3 B model of the same family for 4-bit work in Ch 6.3, not downloaded yet",
+    "same_family_3b": {
+      "repo": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "parameters": 3085938688,
+      "license": "other (qwen-research)",
+      "usable": false,
+      "why_not": "not a permissive licence: the Hugging Face card says license: other, license_name: qwen-research"
+    },
+    "same_family_permissive_alternatives": [
+      {
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "parameters": 7615616512,
+        "license": "apache-2.0",
+        "note": "Apache-2.0 and ungated; about 4-5 GB in 4-bit, so it fits the 3060, but it is 7 B, not 3 B"
+      }
+    ],
+    "other_family_3b": {
+      "repo": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "parameters": 3075098624,
+      "license": "apache-2.0",
+      "gated": false,
+      "note": "different family and tokenizer: fine for quantization measurements, not a draft or sibling of the serving model"
+    },
+    "decision_for_ch_6_3": "open: the Ch 6.3 writer picks between the 7 B sibling (same family) and SmolLM3-3B (3 B, other family)"
+  },
+  "published_configs_for_kv_cache_presets": {
+    "qwen2.5-1.5b-instruct": {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "rev": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "layers": 28,
+      "hidden": 1536,
+      "q_heads": 12,
+      "kv_heads": 2,
+      "head_dim": 128,
+      "vocab": 151936,
+      "max_pos": 32768,
+      "kv_bytes_per_token_fp16": 28672,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+      "parameters": 1543714304,
+      "weights_bytes_fp16_from_parameters": 3087428608
+    },
+    "qwen2.5-0.5b-instruct": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "rev": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "layers": 24,
+      "hidden": 896,
+      "q_heads": 14,
+      "kv_heads": 2,
+      "head_dim": 64,
+      "vocab": 151936,
+      "max_pos": 32768,
+      "kv_bytes_per_token_fp16": 12288,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/config.json",
+      "parameters": 494032768,
+      "weights_bytes_fp16_from_parameters": 988065536
+    },
+    "qwen2.5-7b-instruct": {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "rev": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "layers": 28,
+      "hidden": 3584,
+      "q_heads": 28,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "vocab": 152064,
+      "max_pos": 32768,
+      "kv_bytes_per_token_fp16": 57344,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/a09a35458c702b33eeacc393d103063234e8bc28/config.json",
+      "parameters": 7615616512,
+      "weights_bytes_fp16_from_parameters": 15231233024
+    },
+    "llama-2-7b": {
+      "repo": "NousResearch/Llama-2-7b-hf",
+      "rev": "8efe6c9b93655b934e27bd9981e3ec13e55aee9d",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 32,
+      "head_dim": 128,
+      "vocab": 32000,
+      "max_pos": 4096,
+      "note": "ungated mirror of Meta's config.json",
+      "kv_bytes_per_token_fp16": 524288,
+      "source": "https://huggingface.co/NousResearch/Llama-2-7b-hf/blob/8efe6c9b93655b934e27bd9981e3ec13e55aee9d/config.json",
+      "parameters": 6738415616,
+      "weights_bytes_fp16_from_parameters": 13476831232,
+      "parameters_note": "F16 tensors of the mirror repo (safetensors total on the Hugging Face API, 2,048 F32 values not counted)"
+    },
+    "llama-3-8b": {
+      "repo": "NousResearch/Meta-Llama-3-8B",
+      "rev": "315b20096dc791d381d514deb5f8bd9c8d6d3061",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "vocab": 128256,
+      "max_pos": 8192,
+      "note": "ungated mirror of Meta's config.json",
+      "kv_bytes_per_token_fp16": 131072,
+      "source": "https://huggingface.co/NousResearch/Meta-Llama-3-8B/blob/315b20096dc791d381d514deb5f8bd9c8d6d3061/config.json",
+      "parameters": 8030261248,
+      "weights_bytes_fp16_from_parameters": 16060522496
+    },
+    "llama-2-70b": {
+      "repo": "NousResearch/Llama-2-70b-hf",
+      "rev": "d955dd853c3a2e520ba165462ae3208e7ddbe1e7",
+      "layers": 80,
+      "hidden": 8192,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "vocab": 32000,
+      "max_pos": 4096,
+      "note": "ungated mirror of Meta's config.json",
+      "kv_bytes_per_token_fp16": 327680,
+      "source": "https://huggingface.co/NousResearch/Llama-2-70b-hf/blob/d955dd853c3a2e520ba165462ae3208e7ddbe1e7/config.json",
+      "parameters": 68976648192,
+      "weights_bytes_fp16_from_parameters": 137953296384
+    },
+    "llama-3-70b": {
+      "repo": "NousResearch/Meta-Llama-3-70B",
+      "rev": "fdbf133d993d2b8157e518bfc8bc4570b2d31c45",
+      "layers": 80,
+      "hidden": 8192,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "vocab": 128256,
+      "max_pos": 8192,
+      "note": "ungated mirror of Meta's config.json",
+      "kv_bytes_per_token_fp16": 327680,
+      "source": "https://huggingface.co/NousResearch/Meta-Llama-3-70B/blob/fdbf133d993d2b8157e518bfc8bc4570b2d31c45/config.json",
+      "parameters": 70553706496,
+      "weights_bytes_fp16_from_parameters": 141107412992
+    },
+    "_note": "Hugging Face API safetensors totals, 2026-11-30. weights_bytes_fp16_from_parameters = parameters x 2 (bfloat16 and float16 are both 2 bytes). For the serving model the lab measures 3,087,428,608 bytes with torch."
+  }
+}
