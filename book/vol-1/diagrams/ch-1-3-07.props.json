@@ -1,0 +1,49 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-1-3-layers/hidden-size.csv"
+  ],
+  "coinFlipLoss": 0.6931,
+  "rows": [
+    {
+      "hidden": 1,
+      "params": 5,
+      "accuracy": 0.59,
+      "accuracyPct": "59.0 %",
+      "loss": 0.5829,
+      "lossLabel": "0.5829"
+    },
+    {
+      "hidden": 2,
+      "params": 9,
+      "accuracy": 0.76,
+      "accuracyPct": "76.0 %",
+      "loss": 0.4106,
+      "lossLabel": "0.4106"
+    },
+    {
+      "hidden": 4,
+      "params": 17,
+      "accuracy": 0.9625,
+      "accuracyPct": "96.2 %",
+      "loss": 0.0855,
+      "lossLabel": "0.0855"
+    },
+    {
+      "hidden": 8,
+      "params": 33,
+      "accuracy": 0.9875,
+      "accuracyPct": "98.8 %",
+      "loss": 0.0246,
+      "lossLabel": "0.0246"
+    },
+    {
+      "hidden": 32,
+      "params": 129,
+      "accuracy": 1.0,
+      "accuracyPct": "100.0 %",
+      "loss": 0.0005,
+      "lossLabel": "0.0005"
+    }
+  ]
+}

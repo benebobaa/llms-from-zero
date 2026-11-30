@@ -48,22 +48,19 @@
     {
       "slug": "ch-1-3",
       "title": "Ch 1.3 \u00b7 Layers and PyTorch",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-1-3",
       "title": "Lab 1.3",
       "kind": "lab",
-      "parent": "ch-1-3",
-      "draft": true
+      "parent": "ch-1-3"
     },
     {
       "slug": "review-1-3",
       "title": "Review 1.3",
       "kind": "review",
-      "parent": "ch-1-3",
-      "draft": true
+      "parent": "ch-1-3"
     }
   ]
 }
