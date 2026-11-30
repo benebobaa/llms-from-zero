@@ -840,6 +840,136 @@ def build_lab_2_3_02() -> Path:
     return out
 
 
+
+LAB31 = DATA_DIR / "lab-3-1-attention"
+
+
+def build_ch_3_1_07() -> Path:
+    """Measured naive attention time and memory vs sequence length T (Lab 3.1)."""
+    rows = read_csv_path(LAB31 / "attention-scaling.csv")
+    by_dev: dict[str, list[dict]] = {}
+    for r in rows:
+        dev = r["device"].strip()
+        by_dev.setdefault(dev, []).append({
+            "T": int(r["T"]),
+            "B": int(r["B"]),
+            "n_head": int(r["n_head"]),
+            "d_head": int(r["d_head"]),
+            "ms": float(r["ms"]),
+            "one_matrix_mb": float(r["one_matrix_mb"]),
+            "two_matrices_mb": float(r["two_matrices_mb"]),
+            "gpu_alloc_mb": float(r["gpu_alloc_mb"]) if r["gpu_alloc_mb"].strip() else None,
+        })
+    for pts in by_dev.values():
+        pts.sort(key=lambda p: p["T"])
+
+    cpu_pts = by_dev["cpu"]
+    mps_pts = by_dev["mps"]
+    sizes = [p["T"] for p in mps_pts]
+    by_t_cpu = {p["T"]: p for p in cpu_pts}
+    by_t_mps = {p["T"]: p for p in mps_pts}
+
+    r_1024_2048 = round(by_t_mps[2048]["ms"] / by_t_mps[1024]["ms"], 1)
+    r_2048_4096 = round(by_t_mps[4096]["ms"] / by_t_mps[2048]["ms"], 1)
+    speedup_4096 = round(by_t_cpu[4096]["ms"] / by_t_mps[4096]["ms"], 1)
+
+    meta = mps_pts[0]
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-1-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-1-attention/attention-scaling.csv"],
+        "sizes": sizes,
+        "meta": {
+            "machine": rows[0]["machine"].strip(),
+            "B": meta["B"],
+            "n_head": meta["n_head"],
+            "d_head": meta["d_head"],
+        },
+        "timeSeries": [
+            {
+                "id": "cpu",
+                "label": "CPU",
+                "points": [{"T": p["T"], "ms": p["ms"]} for p in cpu_pts],
+            },
+            {
+                "id": "mps",
+                "label": "MPS (M1 GPU)",
+                "points": [{"T": p["T"], "ms": p["ms"]} for p in mps_pts],
+            },
+        ],
+        "memSeries": [
+            {
+                "id": "two_matrices_mb",
+                "label": "exact: scores + weights (2×)",
+                "points": [{"T": p["T"], "mb": p["two_matrices_mb"]} for p in mps_pts],
+            },
+            {
+                "id": "gpu_alloc_mb",
+                "label": "measured MPS alloc delta",
+                "points": [
+                    {"T": p["T"], "mb": p["gpu_alloc_mb"]}
+                    for p in mps_pts
+                    if p["gpu_alloc_mb"] is not None
+                ],
+            },
+            {
+                "id": "one_matrix_mb",
+                "label": "exact: 1 matrix [1,4,T,T]",
+                "points": [{"T": p["T"], "mb": p["one_matrix_mb"]} for p in mps_pts],
+            },
+        ],
+        "annotations": {
+            "mpsJump1024To2048": f"{r_1024_2048:.1f}\u00d7",
+            "mpsJump2048To4096": f"{r_2048_4096:.1f}\u00d7",
+            "mpsSpeedup4096": f"{speedup_4096:.1f}\u00d7",
+            "memMeasured4096": f"{by_t_mps[4096]['gpu_alloc_mb']:.1f}",
+            "memExact4096": f"{by_t_mps[4096]['two_matrices_mb']:.1f}",
+        },
+    })
+    return out
+
+
+def build_lab_3_1_01() -> Path:
+    """Lab 3.1 'what you will build': measured badges read from the saved CSVs."""
+    var_rows = sorted(read_csv_path(LAB31 / "scaling-variance.csv"), key=lambda r: int(r["d_k"]))
+    scale_rows = [
+        r for r in read_csv_path(LAB31 / "attention-scaling.csv")
+        if r["device"].strip() == "mps"
+    ]
+    mps_4096 = next(r for r in scale_rows if int(r["T"]) == 4096)
+
+    out = BOOK_DIR / "vol-3/diagrams/lab-3-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-3-1-attention/scaling-variance.csv",
+            "data/lab-3-1-attention/attention-scaling.csv",
+        ],
+        "stdRawMin": f"{float(var_rows[0]['std_raw']):.2f}",
+        "stdRawMax": f"{float(var_rows[-1]['std_raw']):.2f}",
+        "stdScaledLast": f"{float(var_rows[-1]['std_scaled']):.2f}",
+        "mps4096Ms": f"{float(mps_4096['ms']):.2f}",
+        "mps4096Mb": f"{float(mps_4096['gpu_alloc_mb']):.1f}",
+    })
+    return out
+
+
+def build_attention_explorer() -> Path:
+    """Interactive 8-token attention head explorer props (Lab 3.1)."""
+    src = json.loads((LAB31 / "attention-weights.json").read_text(encoding="utf-8"))
+    out = BOOK_DIR / "vol-3/explorers/attention.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-1-attention/attention-weights.json"],
+        "tokens": src["tokens"],
+        "d_k": src["d_k"],
+        "default_scale": src["default_scale"],
+        "dimensions": src["dimensions"],
+        "scores_raw": src["scores_raw"],
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -866,6 +996,9 @@ def main() -> None:
         build_roofline_explorer(),
         build_lab_2_3_01(),
         build_lab_2_3_02(),
+        build_ch_3_1_07(),
+        build_lab_3_1_01(),
+        build_attention_explorer(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

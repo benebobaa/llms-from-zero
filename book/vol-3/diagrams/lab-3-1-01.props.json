@@ -1,0 +1,12 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-1-attention/scaling-variance.csv",
+    "data/lab-3-1-attention/attention-scaling.csv"
+  ],
+  "stdRawMin": "1.35",
+  "stdRawMax": "22.71",
+  "stdScaledLast": "1.00",
+  "mps4096Ms": "54.96",
+  "mps4096Mb": "541.1"
+}
