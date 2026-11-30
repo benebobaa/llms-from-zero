@@ -1,0 +1,214 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-2-cuda/matmul-kernels.csv",
+    "data/lab-4-2-cuda/ncu.csv"
+  ],
+  "sizes": [
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "coalescingSpeedup": "4.07\u00d7",
+  "cublasVsTiled16": "6.8\u00d7",
+  "series": [
+    {
+      "id": "cublas",
+      "label": "cuBLAS",
+      "finalGflops": 7504.1,
+      "finalLabel": "7,504.1",
+      "speedupLabel": "37.1\u00d7",
+      "points": [
+        {
+          "n": 256,
+          "ms": 0.0113,
+          "gflops": 2964.8,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 512,
+          "ms": 0.0471,
+          "gflops": 5699.2,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 1024,
+          "ms": 0.3161,
+          "gflops": 6793.8,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 2048,
+          "ms": 2.3071,
+          "gflops": 7446.4,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 4096,
+          "ms": 18.3151,
+          "gflops": 7504.1,
+          "max_abs_err": 0.0
+        }
+      ]
+    },
+    {
+      "id": "tiled_16",
+      "label": "tiled_16",
+      "finalGflops": 1099.6,
+      "finalLabel": "1,099.6",
+      "speedupLabel": "5.43\u00d7",
+      "points": [
+        {
+          "n": 256,
+          "ms": 0.0368,
+          "gflops": 912.5,
+          "max_abs_err": 4.196e-05
+        },
+        {
+          "n": 512,
+          "ms": 0.2506,
+          "gflops": 1071.3,
+          "max_abs_err": 9.918e-05
+        },
+        {
+          "n": 1024,
+          "ms": 1.95,
+          "gflops": 1101.3,
+          "max_abs_err": 0.0002136
+        },
+        {
+          "n": 2048,
+          "ms": 15.504,
+          "gflops": 1108.1,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 4096,
+          "ms": 124.9852,
+          "gflops": 1099.6,
+          "max_abs_err": 0.0009766
+        }
+      ]
+    },
+    {
+      "id": "tiled_32",
+      "label": "tiled_32",
+      "finalGflops": 993.3,
+      "finalLabel": "993.3",
+      "speedupLabel": "4.91\u00d7",
+      "points": [
+        {
+          "n": 256,
+          "ms": 0.0427,
+          "gflops": 786.3,
+          "max_abs_err": 4.196e-05
+        },
+        {
+          "n": 512,
+          "ms": 0.2763,
+          "gflops": 971.6,
+          "max_abs_err": 9.918e-05
+        },
+        {
+          "n": 1024,
+          "ms": 2.2035,
+          "gflops": 974.6,
+          "max_abs_err": 0.0002136
+        },
+        {
+          "n": 2048,
+          "ms": 17.3387,
+          "gflops": 990.8,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 4096,
+          "ms": 138.3699,
+          "gflops": 993.3,
+          "max_abs_err": 0.0009766
+        }
+      ],
+      "note": "66.6 % occ."
+    },
+    {
+      "id": "naive_coalesced",
+      "label": "naive_coalesced",
+      "finalGflops": 823.3,
+      "finalLabel": "823.3",
+      "speedupLabel": "4.07\u00d7",
+      "points": [
+        {
+          "n": 256,
+          "ms": 0.0463,
+          "gflops": 724.7,
+          "max_abs_err": 4.196e-05
+        },
+        {
+          "n": 512,
+          "ms": 0.3271,
+          "gflops": 820.7,
+          "max_abs_err": 9.918e-05
+        },
+        {
+          "n": 1024,
+          "ms": 2.5889,
+          "gflops": 829.5,
+          "max_abs_err": 0.0002136
+        },
+        {
+          "n": 2048,
+          "ms": 20.5869,
+          "gflops": 834.5,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 4096,
+          "ms": 166.9265,
+          "gflops": 823.3,
+          "max_abs_err": 0.0009766
+        }
+      ]
+    },
+    {
+      "id": "naive_strided",
+      "label": "naive_strided",
+      "finalGflops": 202.4,
+      "finalLabel": "202.4",
+      "speedupLabel": "1.00\u00d7",
+      "points": [
+        {
+          "n": 256,
+          "ms": 0.2012,
+          "gflops": 166.8,
+          "max_abs_err": 4.196e-05
+        },
+        {
+          "n": 512,
+          "ms": 1.3704,
+          "gflops": 195.9,
+          "max_abs_err": 9.918e-05
+        },
+        {
+          "n": 1024,
+          "ms": 10.8815,
+          "gflops": 197.4,
+          "max_abs_err": 0.0002136
+        },
+        {
+          "n": 2048,
+          "ms": 86.6109,
+          "gflops": 198.4,
+          "max_abs_err": 0.0
+        },
+        {
+          "n": 4096,
+          "ms": 679.1956,
+          "gflops": 202.4,
+          "max_abs_err": 0.0009766
+        }
+      ]
+    }
+  ]
+}

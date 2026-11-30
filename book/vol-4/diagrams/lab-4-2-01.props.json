@@ -1,0 +1,30 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-2-cuda/transfers.csv",
+    "data/lab-4-2-cuda/vector-add.csv",
+    "data/lab-4-2-cuda/matmul-kernels.csv",
+    "data/lab-4-2-cuda/correctness.csv",
+    "data/lab-4-2-cuda/divergence.csv",
+    "data/lab-4-2-cuda/ncu.csv"
+  ],
+  "h2dPageable": "15.6",
+  "h2dPinned": "26.0",
+  "d2dCopy": "322.8",
+  "vaddGbs": "336.0",
+  "torchAddGbs": "336.0",
+  "vaddErr": "0.0",
+  "strided4096": "202.4",
+  "coalesced4096": "823.3",
+  "coalescedSpeedup": "4.07\u00d7",
+  "tiled16_4096": "1,099.6",
+  "tiled32_4096": "993.3",
+  "cublas4096": "7,504.1",
+  "err300": "5.3e-5",
+  "divSlowdown": "1.71\u00d7",
+  "sectorsStart": "4,563 M",
+  "sectorsEnd": "24.7 M",
+  "occTiled16": "99.5",
+  "occTiled32": "66.6",
+  "occCublas": "31.5"
+}
