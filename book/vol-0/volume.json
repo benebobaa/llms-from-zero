@@ -9,6 +9,7 @@
     {"slug": "review-0-1", "title": "Review 0.1", "kind": "review", "parent": "ch-0-1"},
     {"slug": "syllabus",   "title": "Syllabus", "kind": "extra"},
     {"slug": "library",    "title": "Library: Watch, Read, Papers", "kind": "extra"},
-    {"slug": "glossary",   "title": "Glossary and References", "kind": "glossary"}
+    {"slug": "glossary",   "title": "Glossary and References", "kind": "glossary"},
+    {"slug": "gallery",    "title": "Gallery", "kind": "extra"}
   ]
 }
