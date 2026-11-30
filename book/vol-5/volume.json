@@ -11,62 +11,53 @@
     {
       "slug": "ch-5-1",
       "title": "Ch 5.1 \u00b7 The Training Loop at Scale",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-5-1",
       "title": "Lab 5.1",
       "kind": "lab",
-      "parent": "ch-5-1",
-      "draft": true
+      "parent": "ch-5-1"
     },
     {
       "slug": "review-5-1",
       "title": "Review 5.1",
       "kind": "review",
-      "parent": "ch-5-1",
-      "draft": true
+      "parent": "ch-5-1"
     },
     {
       "slug": "ch-5-2",
       "title": "Ch 5.2 \u00b7 Scaling Laws",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-5-2",
       "title": "Lab 5.2",
       "kind": "lab",
-      "parent": "ch-5-2",
-      "draft": true
+      "parent": "ch-5-2"
     },
     {
       "slug": "review-5-2",
       "title": "Review 5.2",
       "kind": "review",
-      "parent": "ch-5-2",
-      "draft": true
+      "parent": "ch-5-2"
     },
     {
       "slug": "ch-5-3",
       "title": "Ch 5.3 \u00b7 Many GPUs",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-5-3",
       "title": "Lab 5.3",
       "kind": "lab",
-      "parent": "ch-5-3",
-      "draft": true
+      "parent": "ch-5-3"
     },
     {
       "slug": "review-5-3",
       "title": "Review 5.3",
       "kind": "review",
-      "parent": "ch-5-3",
-      "draft": true
+      "parent": "ch-5-3"
     },
     {
       "slug": "ch-5-4",

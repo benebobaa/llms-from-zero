@@ -19,10 +19,10 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | 11 | 3.4 · What Did the Model Learn? | probes and attention maps of your own model | laptop |
 | 12 | 4.1 · Why GPUs | the roofline of your GPU | free GPU |
 | 13 | 4.2 · CUDA | your first GPU kernel | free GPU |
-| 14 | 4.3 · Triton and FlashAttention *(coming)* | a fused kernel, measured against PyTorch | free GPU |
-| 15 | 5.1 · The Training Loop at Scale *(coming)* | mixed precision, gradient accumulation, checkpointing | free GPU |
-| 16 | 5.2 · Scaling Laws *(coming)* | your own small scaling curve | laptop / free GPU |
-| 17 | 5.3 · Many GPUs *(coming)* | data parallel training as several processes | laptop |
+| 14 | 4.3 · Triton and FlashAttention | a fused kernel, measured against PyTorch | free GPU |
+| 15 | 5.1 · The Training Loop at Scale | mixed precision, gradient accumulation, checkpointing | free GPU |
+| 16 | 5.2 · Scaling Laws | your own small scaling curve | laptop / free GPU |
+| 17 | 5.3 · Many GPUs | data parallel training as several processes | laptop |
 | 18 | 5.4 · From Predictor to Assistant *(coming)* | instruction tuning and LoRA on a small model | free GPU |
 | 19 | 6.1 · Prefill, Decode and the KV Cache | a KV cache, and its memory measured | free GPU |
 | 20 | 6.2 · Batching and PagedAttention | throughput versus batch size | free GPU |

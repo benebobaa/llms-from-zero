@@ -1,15 +1,19 @@
 # Glossary and References
 
-Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one. The Field Guide will give every concept its own card.
+Terms used in Vol 0 to Vol 6, with the chapter that explains each one. The Field Guide will give every concept its own card.
 
 | Term | Meaning | Where |
 | --- | --- | --- |
 | ablation | switching part of a trained model off to see what it was doing | Ch 3.4 |
+| activation checkpointing | keeping only each block's input in the forward pass and recomputing the rest during backward | Ch 5.1 |
 | activation function | the function applied to a neuron's weighted sum, such as the sigmoid | Ch 1.1 |
+| AdamW | the optimizer most LLMs use: per-weight step sizes from running gradient averages, plus decoupled weight decay | Ch 5.1 |
+| all-reduce | a collective operation that leaves the sum (or mean) of every worker's tensor on every worker | Ch 5.3 |
 | arithmetic intensity | FLOP done per byte moved to or from memory; decides which roof limits a kernel | Ch 4.1 |
 | attention | each token builds its output as a weighted average of earlier tokens' values, weighted by query-key match | Ch 3.1 |
 | attention head | one of the parallel attention computations inside a multi-head attention layer | Ch 3.1, Ch 3.4 |
 | backpropagation | the algorithm that computes every weight's gradient in one backward pass | Ch 1.2 |
+| bfloat16 (bf16) | a 16-bit float with float32's 8-bit exponent: the same range, less precision | Ch 5.1 |
 | bias | the number added to a neuron's weighted sum, independent of the inputs | Ch 1.1 |
 | binary cross-entropy | the loss for yes/no predictions: −[y·log p + (1−y)·log(1−p)], averaged | Ch 1.1 |
 | BPE (byte-pair encoding) | builds a tokenizer by repeatedly merging the most frequent pair of neighbouring tokens | Ch 2.1 |
@@ -17,10 +21,12 @@ Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one.
 | causal mask | sets scores for future positions to −∞ before softmax, so a token cannot see what comes after it | Ch 3.1 |
 | chunked prefill | splitting a long prompt's prefill into pieces mixed with other users' decode steps | Ch 6.2 |
 | coalescing | neighbouring threads reading neighbouring addresses, so one memory transaction serves a whole warp | Ch 4.2 |
+| compute-optimal (Chinchilla) | the split of a fixed compute budget between model size and tokens that gives the lowest loss | Ch 5.2 |
 | context window | the maximum number of tokens the model reads at once (T) | Ch 3.3 |
 | continuous batching | adding and removing requests from the running batch at every decode step | Ch 6.2 |
 | cosine similarity | the dot product of two vectors divided by both lengths: +1 same direction, 0 unrelated | Ch 2.2 |
 | cross-entropy | the loss −log p of the true next token, averaged over predictions | Ch 2.3 |
+| data parallelism (DDP) | every GPU holds the whole model and a slice of the batch; gradients are averaged with an all-reduce | Ch 5.3 |
 | decision boundary | where a classifier is exactly undecided; a straight line for one neuron | Ch 1.1 |
 | decode | the inference phase that produces the reply one token per step | Ch 0.1, Vol 6 |
 | distributional hypothesis | words used in similar contexts get similar meanings (and similar embeddings) | Ch 2.2 |
@@ -31,6 +37,7 @@ Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one.
 | fusion | doing several operations in one kernel so intermediate results never go back to GPU memory | Ch 4.1, Ch 4.3 |
 | GDDR, HBM | two kinds of GPU memory; HBM (stacked, on data-centre GPUs) has far more bandwidth | Ch 0.1 |
 | gradient | how fast the loss changes when one weight changes, and in which direction | Ch 1.1 |
+| gradient accumulation | summing gradients over several micro-batches before one optimizer step, to fit a large batch | Ch 5.1 |
 | hyperparameter | a setting you choose rather than one the model learns, such as the learning rate | Ch 1.1 |
 | induction head | an attention head that finds an earlier copy of the current token and predicts what followed it | Ch 3.4 |
 | inference | using a trained model to produce output; no weights change | Ch 0.1 |
@@ -41,8 +48,11 @@ Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one.
 | logit | the raw score a model gives each possible next token, before softmax | Ch 0.1, Ch 2.3 |
 | logit lens | applying the output layer to an intermediate layer to read the prediction as it forms | Ch 3.4 |
 | loss | one number measuring how wrong the model's predictions are | Ch 1.1 |
+| loss scaling | multiplying the loss before backward so small float16 gradients do not round to zero | Ch 5.1 |
+| master weights | a float32 copy of the weights that the optimizer updates, so tiny steps are not lost | Ch 5.1 |
 | matrix multiplication | the core operation of neural networks; 2n³ FLOP for two n × n matrices | Ch 0.1 |
 | merge | one BPE step: a frequent pair of tokens becomes a new token | Ch 2.1 |
+| mixed precision | matrix multiplies and activations in 16 bits, master weights and sensitive sums in 32 bits | Ch 5.1 |
 | MLP (feed-forward) | the two-layer network applied to each token separately inside every Transformer block | Ch 3.2 |
 | multi-head attention | several attention computations side by side, each in a smaller space, outputs concatenated | Ch 3.1 |
 | neuron | a weighted sum of inputs plus a bias, passed through an activation function | Ch 1.1 |
@@ -52,6 +62,7 @@ Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one.
 | parameters, weights | the learned numbers of a model, saved as its weights file | Ch 0.1, Ch 1.1 |
 | PCA | projects many-dimensional points onto the directions where they spread most, to draw them | Ch 2.2 |
 | perplexity | e raised to the loss: how many tokens the model is effectively choosing between | Ch 2.3 |
+| pipeline parallelism | putting different layers on different GPUs and passing activations along; idle time is the bubble | Ch 5.3 |
 | positional embedding, RoPE | how the model knows token order: a learned vector per position, or rotating query and key by position | Ch 3.2 |
 | prefill | the inference phase that processes the whole prompt in one pass | Ch 0.1, Vol 6 |
 | prefix caching | reusing the KV cache of a prompt prefix that an earlier request already computed | Ch 6.2 |
@@ -61,6 +72,7 @@ Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one.
 | residual connection | adds a sublayer's input to its output, giving gradients a direct path through deep stacks | Ch 3.2 |
 | roofline | attainable FLOP/s = min(peak FLOP/s, intensity × bandwidth); the ridge point is where the two roofs meet | Ch 4.1 |
 | sampling | choosing the next token at random according to the model's probabilities | Ch 0.1, Ch 2.3 |
+| scaling law | a power law that predicts a model's loss from its size, its data and the compute spent | Ch 5.2 |
 | shared memory | on-chip memory per SM that a kernel manages itself; fast, small (up to 100 KB per SM on the 3060) | Ch 4.1, Ch 4.2 |
 | sigmoid | σ(z) = 1/(1 + e^−z); squashes any number into 0 … 1 | Ch 1.1 |
 | SIMT | single instruction, multiple threads: the GPU runs one instruction across a warp's 32 threads | Ch 4.1 |
@@ -72,17 +84,19 @@ Terms used in Vol 0 to Vol 4 and Vol 6, with the chapter that explains each one.
 | synchronize | waiting until a GPU has finished the work queued for it | Lab 0.1 |
 | temperature | divides the logits before softmax: below 1 sharpens, above 1 flattens | Ch 2.3 |
 | tensor core | GPU hardware specialised for small matrix multiplies in low precision | Ch 0.1, Vol 4 |
+| tensor parallelism | splitting each layer's weight matrices across GPUs, with an all-reduce inside every layer | Ch 5.3 |
 | token | a piece of text (word, part of a word, punctuation) with an ID in the vocabulary | Ch 0.1, Vol 2 |
 | top-k, top-p | sampling filters that keep the k most likely tokens, or the smallest set reaching probability p | Ch 2.3 |
+| TPOT | time per output token: the average gap between tokens after the first | Ch 6.1 |
 | training | adjusting a model's weights to lower its loss on example data | Ch 0.1, Vol 1, Vol 5 |
 | transformer | the neural-network architecture behind today's language models | Ch 0.1, Vol 3 |
 | Transformer block | LayerNorm → attention → residual add, then LayerNorm → MLP → residual add | Ch 3.2 |
 | Triton | a Python language for writing GPU kernels one block of data at a time | Ch 4.3 |
-| TPOT | time per output token: the average gap between tokens after the first | Ch 6.1 |
 | TTFT | time to first token: from the request arriving until the first token is ready; mostly the prefill | Ch 6.1 |
 | UTF-8 | the standard encoding that turns each character into 1 to 4 bytes | Ch 2.1 |
 | vocabulary | the fixed list of tokens a model knows; its size is set when the tokenizer is trained | Ch 2.1 |
 | warp | a group of 32 GPU threads that execute the same instruction together | Ch 4.1, Ch 4.2 |
+| ZeRO, FSDP | sharding optimizer state, gradients and finally the weights across data-parallel GPUs | Ch 5.3 |
 
 ## References
 

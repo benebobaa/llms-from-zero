@@ -42,7 +42,7 @@
     {
       "number": 5,
       "slug": "vol-5",
-      "published": false,
+      "published": true,
       "title": "Training at Scale",
       "summary": "Mixed precision, scaling laws, data, tensor and pipeline parallelism, instruction and preference tuning, LoRA."
     },
