@@ -71,22 +71,19 @@
     {
       "slug": "ch-3-4",
       "title": "Ch 3.4 \u00b7 What Did the Model Learn?",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-3-4",
       "title": "Lab 3.4",
       "kind": "lab",
-      "parent": "ch-3-4",
-      "draft": true
+      "parent": "ch-3-4"
     },
     {
       "slug": "review-3-4",
       "title": "Review 3.4",
       "kind": "review",
-      "parent": "ch-3-4",
-      "draft": true
+      "parent": "ch-3-4"
     }
   ]
 }

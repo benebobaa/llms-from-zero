@@ -1,0 +1,194 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-4-inside/logit-lens-sentences.json",
+    "data/lab-3-4-inside/logit-lens-by-layer.csv"
+  ],
+  "sentence": "Once upon a time, there was a little girl named Lily.",
+  "places": [
+    "embedding",
+    "after block 1",
+    "after block 2",
+    "after block 3",
+    "after block 4"
+  ],
+  "rows": [
+    {
+      "position": 8,
+      "input": " a",
+      "next": " little",
+      "cells": [
+        {
+          "tok": " a",
+          "hit": false
+        },
+        {
+          "tok": " ninety",
+          "hit": false
+        },
+        {
+          "tok": " savior",
+          "hit": false
+        },
+        {
+          "tok": " little",
+          "hit": true
+        },
+        {
+          "tok": " little",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "input": " little",
+      "next": " girl",
+      "cells": [
+        {
+          "tok": " little",
+          "hit": false
+        },
+        {
+          "tok": "uh",
+          "hit": false
+        },
+        {
+          "tok": " Wings",
+          "hit": false
+        },
+        {
+          "tok": " girl",
+          "hit": true
+        },
+        {
+          "tok": " girl",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "input": " girl",
+      "next": " named",
+      "cells": [
+        {
+          "tok": " girl",
+          "hit": false
+        },
+        {
+          "tok": "ie",
+          "hit": false
+        },
+        {
+          "tok": " named",
+          "hit": true
+        },
+        {
+          "tok": " named",
+          "hit": true
+        },
+        {
+          "tok": " named",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "input": " named",
+      "next": " Lily",
+      "cells": [
+        {
+          "tok": " named",
+          "hit": false
+        },
+        {
+          "tok": " named",
+          "hit": false
+        },
+        {
+          "tok": " named",
+          "hit": false
+        },
+        {
+          "tok": " Lily",
+          "hit": true
+        },
+        {
+          "tok": " Lily",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "input": " Lily",
+      "next": ".",
+      "cells": [
+        {
+          "tok": " Lily",
+          "hit": false
+        },
+        {
+          "tok": "my",
+          "hit": false
+        },
+        {
+          "tok": "y",
+          "hit": false
+        },
+        {
+          "tok": ".",
+          "hit": true
+        },
+        {
+          "tok": ".",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "input": ".",
+      "next": null,
+      "cells": [
+        {
+          "tok": ".",
+          "hit": false
+        },
+        {
+          "tok": " The",
+          "hit": false
+        },
+        {
+          "tok": " They",
+          "hit": false
+        },
+        {
+          "tok": " She",
+          "hit": false
+        },
+        {
+          "tok": " She",
+          "hit": false
+        }
+      ]
+    }
+  ],
+  "lensLoss": [
+    "33.184",
+    "6.793",
+    "6.390",
+    "4.489",
+    "2.039"
+  ],
+  "top1True": [
+    "0.0 %",
+    "12.4 %",
+    "22.5 %",
+    "35.6 %",
+    "52.7 %"
+  ],
+  "embeddingIsInput": "90.2 %"
+}

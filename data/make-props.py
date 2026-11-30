@@ -10,7 +10,7 @@ import csv
 import json
 import math
 import statistics
-from decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1872,6 +1872,311 @@ def build_prefill_decode_explorer() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# Ch 3.4 / Lab 3.4: What did the model learn? (data/lab-3-4-inside/, data/lab-3-3-tinygpt/)
+# ---------------------------------------------------------------------------------------------
+L34_DIR = DATA_DIR / "lab-3-4-inside"
+
+
+def _l34_csv(name: str) -> list[dict[str, str]]:
+    with (L34_DIR / name).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _l34_fmt(x, places: int, rounding=ROUND_HALF_UP, plus: bool = False) -> str:
+    """Decimal string, `places` decimals, with a real minus sign; plus=True adds + to positives."""
+    d = Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-places), rounding=rounding)
+    s = f"{abs(d):.{places}f}"
+    if d < 0:
+        return "−" + s
+    return ("+" + s) if plus else s
+
+
+def _l34_score(x, places: int = 3) -> str:
+    """A head score. The CSV keeps 4 decimals of the notebook's value; the chapter was written from the
+    unrounded value, so an exact tie at the 4th decimal resolves downwards (0.0755 -> 0.075)."""
+    return _l34_fmt(x, places, ROUND_HALF_DOWN)
+
+
+def _l34_ranks(xs: list[float]) -> list[float]:
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    ranks = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return ranks
+
+
+def _l34_spearman(a: list[float], b: list[float]) -> float:
+    ra, rb = _l34_ranks(a), _l34_ranks(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    den = math.sqrt(sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb))
+    return num / den
+
+
+def _l34_ref() -> dict:
+    return json.loads((DATA_DIR / "lab-3-3-tinygpt/config.json").read_text(encoding="utf-8"))["reference"]
+
+
+def _l34_head_id(r: dict) -> str:
+    return f"L{r['layer']}H{r['head']}"
+
+
+def build_ch_3_4_01() -> Path:
+    """Ch 3.4 at a glance: the number each instrument reports."""
+    ref = _l34_ref()
+    heads = _l34_csv("heads.csv")
+    variants = {r["tokens"]: r for r in _l34_csv("induction-variants.csv")}
+    probes = [r for r in _l34_csv("probe-by-layer.csv") if r["property"] == "inside a quote"]
+    probes.sort(key=lambda r: int(r["layer"]))
+    lens = sorted(_l34_csv("logit-lens-by-layer.csv"), key=lambda r: int(r["layer"]))
+    final = next(r for r in csv.DictReader((DATA_DIR / "lab-3-3-tinygpt/final-eval-reference.csv").open(encoding="utf-8"))
+                 if r["set"].startswith("validation, all"))
+    uni, ctl = variants["uniform"], variants["uniform (control: 2nd half NOT a copy)"]
+    worst = max(heads, key=lambda r: float(r["val_delta_zero"]))
+    shuffled = [float(r["shuffled_labels_test_acc"]) for r in probes]
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-4-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-3-3-tinygpt/config.json", "data/lab-3-3-tinygpt/final-eval-reference.csv",
+            "data/lab-3-4-inside/heads.csv", "data/lab-3-4-inside/induction-variants.csv",
+            "data/lab-3-4-inside/probe-by-layer.csv", "data/lab-3-4-inside/logit-lens-by-layer.csv",
+        ],
+        "model": {
+            "layers": ref["model"]["n_layer"],
+            "heads": ref["model"]["n_head"],
+            "d": ref["model"]["d_model"],
+            "params": f"{ref['parameters']:,}",
+            "valLoss": _l34_fmt(final["mean_loss"], 4),
+        },
+        "attention": {
+            "prevOver": sum(1 for r in heads if float(r["prev_score"]) > 0.2),
+            "nHeads": len(heads),
+        },
+        "repeat": {
+            "first": _l34_fmt(uni["first_copy_loss"], 3),
+            "second": _l34_fmt(uni["second_copy_loss"], 3),
+            "controlFirst": _l34_fmt(ctl["first_copy_loss"], 3),
+            "controlSecond": _l34_fmt(ctl["second_copy_loss"], 3),
+        },
+        "probe": {
+            "embedding": _l34_fmt(probes[0]["test_acc"], 3),
+            "block4": _l34_fmt(probes[-1]["test_acc"], 3),
+            "shuffled": _l34_fmt(sum(shuffled) / len(shuffled), 1),
+        },
+        "lens": {
+            "block1": _l34_fmt(lens[1]["lens_loss"], 3),
+            "block4": _l34_fmt(lens[4]["lens_loss"], 3),
+        },
+        "ablation": {"head": _l34_head_id(worst), "delta": _l34_fmt(worst["val_delta_zero"], 3, plus=True)},
+    })
+    return out
+
+
+def build_ch_3_4_02() -> Path:
+    """Attention of four heads on the same 80-token story (lower-triangular matrices, 3 decimals)."""
+    d = json.loads((L34_DIR / "attention-fixed-story.json").read_text(encoding="utf-8"))
+    heads_csv = {_l34_head_id(r): r for r in _l34_csv("heads.csv")}
+    sc = d["scores_over_256_windows"]
+    order = ["L1H2", "L1H0", "L0H2", "L3H1"]
+    panels = []
+    for hid in order:
+        s = sc[hid]
+        panels.append({
+            "id": hid,
+            "matrix": d["heads"][hid],
+            "prev": _l34_score(s["prev"]),
+            "entropy": _l34_score(s["entropy_ratio"]),
+            "name": _l34_fmt(s["name_x_uniform"], 2),
+            "inductionNatural": _l34_score(heads_csv[hid]["induction_score_natural"]),
+        })
+    name_row = 13  # the full stop after "Lily"
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-4-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-4-inside/attention-fixed-story.json", "data/lab-3-4-inside/heads.csv"],
+        "tokens": d["tokens"],
+        "panels": panels,
+        "nameKey": d["tokens"].index(" Lily"),
+        "nameRow": name_row,
+        "windows": int(next(k for k in d if k.startswith("scores_over_")).split("_")[2]),
+        "nameWeight": _l34_fmt(d["heads"]["L1H0"][name_row][d["tokens"].index(" Lily")], 2),
+    })
+    return out
+
+
+def build_ch_3_4_04() -> Path:
+    """Loss per position on 64 random tokens written twice, with the variant table."""
+    rows = _l34_csv("induction-loss-by-position.csv")
+    first = [[int(r["position"]), float(r["mean_loss"])] for r in rows if r["copy"] == "first"]
+    second = [[int(r["position"]), float(r["mean_loss"])] for r in rows if r["copy"] == "second"]
+    boundary = [int(r["position"]) for r in rows if r["copy"] not in ("first", "second")]
+    stds = [float(r["std_across_sequences"]) for r in rows if r["copy"] in ("first", "second")]
+    variants = {r["tokens"]: r for r in _l34_csv("induction-variants.csv")}
+    uni, ctl = variants["uniform"], variants["uniform (control: 2nd half NOT a copy)"]
+    ref = _l34_ref()
+    table_rows = [
+        ("uniform", "uniform"),
+        ("uniform control", "uniform (control: 2nd half NOT a copy)"),
+        ("frequency", "frequency"),
+        ("frequency control", "frequency (control: 2nd half NOT a copy)"),
+        ("natural", "natural"),
+        ("natural control", "natural (control: 2nd half NOT a copy)"),
+    ]
+    table = []
+    for label, key in table_rows:
+        r = variants[key]
+        table.append({
+            "label": label,
+            "first": _l34_fmt(r["first_copy_loss"], 3),
+            "second": _l34_fmt(r["second_copy_loss"], 3),
+            "drop": _l34_fmt(r["drop"], 3),
+            "se": _l34_fmt(r["drop_standard_error"], 3),
+        })
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-4-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-3-4-inside/induction-loss-by-position.csv",
+            "data/lab-3-4-inside/induction-variants.csv",
+            "data/lab-3-3-tinygpt/config.json",
+        ],
+        "first": first,
+        "second": second,
+        "boundary": boundary,
+        "firstMean": float(uni["first_copy_loss"]),
+        "secondMean": float(uni["second_copy_loss"]),
+        "firstMeanLabel": _l34_fmt(uni["first_copy_loss"], 3),
+        "secondMeanLabel": _l34_fmt(uni["second_copy_loss"], 3),
+        "logV": math.log(ref["model"]["vocab_size"] - 1),
+        "logVLabel": _l34_fmt(math.log(ref["model"]["vocab_size"] - 1), 3),
+        "drop": _l34_fmt(uni["drop"], 3),
+        "controlDrop": _l34_fmt(ctl["drop"], 3),
+        "stdAbout": int(round(sum(stds) / len(stds))),
+        "table": table,
+    })
+    return out
+
+
+def build_ch_3_4_05() -> Path:
+    """Damage from zeroing each head next to how striking its pattern is, with rank correlations."""
+    heads = _l34_csv("heads.csv")
+    base = float(next(r for r in _l34_csv("induction-ablation.csv") if r["ablation"] == "none")["val_loss"])
+    rows = []
+    for r in sorted(heads, key=lambda r: -float(r["val_delta_zero"])):
+        rows.append({
+            "id": _l34_head_id(r),
+            "deltaZero": float(r["val_delta_zero"]),
+            "deltaMean": float(r["val_delta_mean"]),
+            "deltaZeroLabel": _l34_fmt(r["val_delta_zero"], 3, plus=True),
+            "sharp": 1 - float(r["entropy_ratio"]),
+            "sharpLabel": _l34_fmt(1 - float(r["entropy_ratio"]), 3),
+            "nameLabel": _l34_fmt(r["name_x_uniform"], 2),
+        })
+    delta = [float(r["val_delta_zero"]) for r in heads]
+    corr = {
+        "prev": _l34_spearman([float(r["prev_score"]) for r in heads], delta),
+        "name": _l34_spearman([float(r["name_x_uniform"]) for r in heads], delta),
+        "induction": _l34_spearman([float(r["induction_score"]) for r in heads], delta),
+        "sharpness": _l34_spearman([1 - float(r["entropy_ratio"]) for r in heads], delta),
+    }
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-4-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-4-inside/heads.csv", "data/lab-3-4-inside/induction-ablation.csv"],
+        "baseline": _l34_fmt(base, 4),
+        "rows": rows,
+        "rankCorrelations": {k: _l34_fmt(v, 2, plus=True) for k, v in corr.items()},
+        "nHeads": len(heads),
+    })
+    return out
+
+
+def build_ch_3_4_06() -> Path:
+    """Linear probe accuracy by layer, two properties, with shuffled-label control and token-only baseline."""
+    rows = _l34_csv("probe-by-layer.csv")
+    props = []
+    for name in ("inside a quote", "next token is a name"):
+        rs = sorted((r for r in rows if r["property"] == name), key=lambda r: int(r["layer"]))
+        props.append({
+            "property": name,
+            "tokenOnly": float(rs[0]["token_only_test_acc"]),
+            "tokenOnlyLabel": _l34_fmt(rs[0]["token_only_test_acc"], 3),
+            "splits": int(rs[0]["splits"]),
+            "points": [{
+                "where": r["where"],
+                "acc": float(r["test_acc"]),
+                "std": float(r["test_acc_std"]),
+                "accLabel": _l34_fmt(r["test_acc"], 3),
+                "shuffled": float(r["shuffled_labels_test_acc"]),
+            } for r in rs],
+        })
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-4-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-4-inside/probe-by-layer.csv"],
+        "properties": props,
+    })
+    return out
+
+
+def build_ch_3_4_07() -> Path:
+    """Logit lens on one sentence (positions 8..13) with the per-place lens loss and top-1 accuracy."""
+    d = json.loads((L34_DIR / "logit-lens-sentences.json").read_text(encoding="utf-8"))
+    s = d["sentences"][0]
+    toks = s["tokens"]
+    by_layer = sorted(_l34_csv("logit-lens-by-layer.csv"), key=lambda r: int(r["layer"]))
+    rows = []
+    for pos in range(8, 14):
+        nxt = toks[pos + 1] if pos + 1 < len(toks) else None
+        rows.append({
+            "position": pos,
+            "input": toks[pos],
+            "next": nxt,
+            "cells": [{"tok": s["layers"][k][pos], "hit": nxt is not None and s["layers"][k][pos] == nxt}
+                      for k in range(5)],
+        })
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-4-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-4-inside/logit-lens-sentences.json", "data/lab-3-4-inside/logit-lens-by-layer.csv"],
+        "sentence": s["sentence"],
+        "places": [r["where"] for r in by_layer],
+        "rows": rows,
+        "lensLoss": [_l34_fmt(r["lens_loss"], 3) for r in by_layer],
+        "top1True": [_l34_fmt(float(r["top1_equals_true_next"]) * 100, 1) + " %" for r in by_layer],
+        "embeddingIsInput": _l34_fmt(float(by_layer[0]["top1_equals_input_token"]) * 100, 1) + " %",
+    })
+    return out
+
+
+def build_lab_3_4_01() -> Path:
+    """Lab 3.4 'what you will build': shapes from the model config, checkpoint size from the file."""
+    ref = _l34_ref()
+    ckpt = DATA_DIR / "lab-3-3-tinygpt/tinygpt-reference.pt"
+    out = BOOK_DIR / "vol-3/diagrams/lab-3-4-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/config.json", "data/lab-3-3-tinygpt/tinygpt-reference.pt (file size)"],
+        "nHead": ref["model"]["n_head"],
+        "dModel": ref["model"]["d_model"],
+        "dHead": ref["model"]["d_model"] // ref["model"]["n_head"],
+        "checkpointMB": int(round(ckpt.stat().st_size / 1_000_000)),
+        # Quoted from the book text, not from a data file: the validation split of Lab 3.3 (ch-3-3.md)
+        # and the notebook's run time on an M1 (lab-3-4.md).
+        "valStories": 2659,
+        "runSeconds": 280,
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -1925,6 +2230,13 @@ def main() -> None:
         build_ch_6_2_06(),
         build_lab_6_2_01(),
         build_prefill_decode_explorer(),
+        build_ch_3_4_01(),
+        build_ch_3_4_02(),
+        build_ch_3_4_04(),
+        build_ch_3_4_05(),
+        build_ch_3_4_06(),
+        build_ch_3_4_07(),
+        build_lab_3_4_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

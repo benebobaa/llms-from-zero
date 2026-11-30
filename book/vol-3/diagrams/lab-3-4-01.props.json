@@ -1,0 +1,13 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/config.json",
+    "data/lab-3-3-tinygpt/tinygpt-reference.pt (file size)"
+  ],
+  "nHead": 4,
+  "dModel": 128,
+  "dHead": 32,
+  "checkpointMB": 13,
+  "valStories": 2659,
+  "runSeconds": 280
+}
