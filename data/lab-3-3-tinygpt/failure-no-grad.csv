@@ -1,0 +1,3 @@
+case,ms_per_forward,mb_kept_for_backward
+autograd on,1.7,22.1
+no_grad,1.2,0.0

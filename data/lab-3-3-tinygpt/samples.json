@@ -1,0 +1,142 @@
+{
+  "quick": {
+    "machine": "Apple M1 laptop (macOS arm64)",
+    "device": "cpu",
+    "temperature": 0.8,
+    "top_k": 40,
+    "new_tokens": 60,
+    "sample_seeds": [
+      0,
+      1,
+      2
+    ],
+    "checkpoints": {
+      "0": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily.EsEs thinner spoiler Oliverudud becomingLableg troubles 6 RileyTaxrumld Its Cage betweenB amusement««Elizabeth fortunatelycledEr messing messing Fran 8 abruptlyther grabs chimpan balancedfat snagodaoda stands partners glove goodbye anx Hawk sentence providerocket sixtyRobinTh upperRot Yearsano Painter charmsosh strain"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park.roughElsalow smooth differanic LadyMadeOak grittysed runaway saddle saddleheit wiser strugg sinks crush bulldoucks youthwww differ panc extravag fighters lovely seeds repairsOcc ge gerots SofCAN boilingileen« putria Ev Ev Wedulu praised specoccupied shamesed lingering vibroyd nap Dragons tim funeral Kenny ponder Rats"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little birdadsorter axe dealtThisicer greedyrocket currents cooper recal aboard brothers dreadful dreadfulacy paws whe Froxy & salv cling audience suitsworkerworker replacing replacing Freddy flora Wilson Wilsonicken poems Firstlyholes crash Aster clenchedSc emerging Nothing bound clubs removes convinced runBetweenBetweenform funeralusting overturned holds ErShow yields harvesting upper"
+        }
+      ],
+      "100": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily. You saw a friend. It felt a little girl, he't go to\nBut a time.<|endoftext|>Once upon a time, \"ily started to her mom. She got a so a big friend. She can be playing in her mom said, \"IDon to have to play.<|endoftext|>Once"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park.\nBen was a big things of a little girl was a big little girl's mom and he wanted to the park, Lily's mom said, it was very excited. \nLily, and hugged you want to play.\nLily named I have back.\nMily was sad,"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little bird had a there was an toys. He is a special.\nThey ran.\nBut the other.\n\"\"\"That. She ran to the big time said, \"What's little boy wanted to the park. He didn't not want to the toy. He was so a little girl"
+        }
+      ],
+      "400": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily. One day, Lily told Lily felt sorry.\nBut Lily said, \"We have a tree. You should only a little girl. She started to her mom. I love you so sorry.\nLily and Lily's mom. But you for a while. \"I'm sorry, mom.\""
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park.\nBen smiled. She saw that he could not want to make his car and looked for him. He said, \"I am okay.\"\n\"I will be careful. You have fun. And you.\"\nSam was sad. He was happy to get back from the ball. He was very"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little bird who loved to go home. \nShe took her mom for help her. \nOne day, she had a little boy. She ran around the park. Lily gave her mom what she was time to the park. She didn't know what she said, \"Okay, mom, I love"
+        }
+      ],
+      "1000": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily. She loved to play outside. One day, she went to play with her mommy a big car with her mommy. Lily went to play outside and went down with her toy car together.\nLily's mommy asked her mommy to have a ball to have to play with her toys"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park. He saw the dog and saw a big bird on his ball and saw a tree. He found a bad boy, but it was broken boat on it. He did not want to touch the ball and it.\nSam was sad and saw the bear. He wanted to see the bird. He asked"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little bird had to see a shiny blanket. It was a bird who liked it. It asked Lily to play with it, but she got. She ran around and found a lot of books.\nLily wanted to see what was. She asked Lila about the toy, \"We are a new friend"
+        }
+      ]
+    }
+  },
+  "reference": {
+    "machine": "NVIDIA GeForce RTX 3060",
+    "device": "cuda",
+    "temperature": 0.8,
+    "top_k": 40,
+    "new_tokens": 60,
+    "sample_seeds": [
+      0,
+      1,
+      2
+    ],
+    "checkpoints": {
+      "0": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily.EsEs thinner spoiler Oliverud soaked tunes Natalie driveway quickly Grant Leaves ParkPenn Monicafree escortyerworker performances dot c border requires Teresa roasted favorites Fuel Fuelincent fed preserve br solariosity mounted bounce Ramgee Open limitless slipped licensedelle ling absence Summer sixtyRobinTh unic goodies goodiesano pirates putting two Floyd"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park.roughElsalow smooth differanic LadyMadeOak grittysed runaway saddle saddleheit wiser strugg sinks crush bulldoucks youthwww differ panc extravag fighters lovely seeds repairsOcc ge gerots SofCAN boilingileen« putria Ev Ev Wedulu praised specoccupied shamesed lingering vibroyd nap Dragons tim funeral Kenny ponder Rats"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little birdadsorter axe dealtThisicer greedyrocket currents cooper recal aboard brothers dreadful dreadfulacy paws Ed swordologistife lic witty equal furniture separated speakerFar Jungle detached maintain maintainwdusting Doingbirds business shirtomet reallyentioniaiaia monkeys darkness defense availablefork needsusting funeralusting astonished Isaacaroundpoolespecially youngster youngster"
+        }
+      ],
+      "500": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily. She saw a pretty butterfly. She was excited and wanted to play something to go home. \nShe got closer and saw a big bird. She knew it was not so pretty. From that day on, Lily would play with her friends and watch the bird would be safe with her mom.<|endoftext|>"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park.\n\"Mom, is a dog. I don't have a dog. I just want to be safe. I have some friend. I can be nice and strong. Can I touch the ball too?\" he asked.\n\"No, I'm sorry. I am sorry, Tom. You can"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little bird had to eat it all of the sky. \nThe bird wanted to make it happy to get the bird, but she remembered. She ran around the bird and said, \"What's little bird that is my bird!\" The bird said, \"Thank you, let's home, but it's"
+        }
+      ],
+      "2000": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily. She loved to play outside in the mud. One day, she noticed that the mud was wet. She got wet and her mommy and started to run over. \nAs they were walking, the rain started to rain. Her mommy and dad told her that it was not a toy to"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park. He saw the dog and the dog bark. He ran after him and chased them. He was angry. He screamed, \"Hey! I caught it!\" He ran after them and hugged them.\nTom and Tom ran into the park. They played on the swings and the swings. They saw the"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little bird had to eat. The bird said, “Let's play hide and watch out for the other birds, so you will keep.”\nThe bird flapped its wings and said, “I can help you. That sounds like a bird. I can watch your bird, like that"
+        }
+      ],
+      "8000": [
+        {
+          "prompt": "Once upon a time, there was a little girl named Lily.",
+          "text": "Once upon a time, there was a little girl named Lily. She loved to play outside in the sun. One day, she noticed that the sun was very hot and the sun was shining at her. She ran inside and picked up some flowers. Suddenly, she felt a bit miserable. \nHer mom came outside and asked her what was wrong. Lily told"
+        },
+        {
+          "prompt": "Tom and his dog went to the park.",
+          "text": "Tom and his dog went to the park. They saw a big gate. Tom wanted to see his dog and his dog.\n\"Look, he can run, run!\" Tom said.\nTom ran to the gate and tried to walk. But he tripped on his back. It fell on his back.\n\"Ow, ow"
+        },
+        {
+          "prompt": "The sun was hot, so the little bird",
+          "text": "The sun was hot, so the little bird had to go to the park. He brought his favorite toy, a stuffed bear and a stuffed bunny for him. The little bird was so happy. \nThe little bird ate all the toys by little bird's nest. He felt so strong and strong. He had a great day, and when"
+        }
+      ]
+    }
+  }
+}

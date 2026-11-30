@@ -1,0 +1,88 @@
+{
+  "quick": {
+    "model": {
+      "vocab_size": 19040,
+      "block_size": 256,
+      "n_layer": 4,
+      "n_head": 4,
+      "d_model": 128,
+      "dropout": 0.0
+    },
+    "parameters": 3263232,
+    "tied_output": true,
+    "seed": 1337,
+    "data": {
+      "source": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt",
+      "bytes": 120000000,
+      "split": "random 98 % / 2 % of the stories (numpy seed 0)",
+      "train_tokens": 28302567,
+      "val_tokens": 573450,
+      "tokenizer": "tiktoken gpt2, remapped to the tokens that occur"
+    },
+    "training": {
+      "steps": 1000,
+      "batch": 16,
+      "max_lr": 0.002,
+      "warmup": 30,
+      "eval_every": 50,
+      "optimizer": "AdamW",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "min_lr_ratio": 0.1,
+      "context": 256,
+      "tokens_per_step": 4096,
+      "eval_windows": 256,
+      "precision": "float32"
+    },
+    "machine": "Apple M1 laptop (macOS arm64)",
+    "device": "cpu",
+    "torch": "2.15.0"
+  },
+  "reference": {
+    "model": {
+      "vocab_size": 19040,
+      "block_size": 256,
+      "n_layer": 4,
+      "n_head": 4,
+      "d_model": 128,
+      "dropout": 0.0
+    },
+    "parameters": 3263232,
+    "tied_output": true,
+    "seed": 1337,
+    "data": {
+      "source": "https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories-train.txt",
+      "bytes": 120000000,
+      "split": "random 98 % / 2 % of the stories (numpy seed 0)",
+      "train_tokens": 28302567,
+      "val_tokens": 573450,
+      "tokenizer": "tiktoken gpt2, remapped to the tokens that occur"
+    },
+    "training": {
+      "steps": 8000,
+      "batch": 64,
+      "max_lr": 0.002,
+      "warmup": 200,
+      "eval_every": 250,
+      "optimizer": "AdamW",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "min_lr_ratio": 0.1,
+      "context": 256,
+      "tokens_per_step": 16384,
+      "eval_windows": 256,
+      "precision": "bfloat16 autocast"
+    },
+    "machine": "NVIDIA GeForce RTX 3060",
+    "device": "cuda",
+    "torch": "2.15.0+cu132"
+  }
+}
