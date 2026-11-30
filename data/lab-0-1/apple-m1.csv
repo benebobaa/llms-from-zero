@@ -1,0 +1,19 @@
+machine,device,dtype,n,ms,gflops
+Apple M1 laptop (macOS arm64),cpu,float32,128,0.006,684.8
+Apple M1 laptop (macOS arm64),cpu,float32,256,0.03,1113.8
+Apple M1 laptop (macOS arm64),cpu,float32,512,0.219,1226.0
+Apple M1 laptop (macOS arm64),cpu,float32,1024,2.178,985.9
+Apple M1 laptop (macOS arm64),cpu,float32,2048,20.002,858.9
+Apple M1 laptop (macOS arm64),cpu,float32,4096,164.096,837.6
+Apple M1 laptop (macOS arm64),mps,float32,128,0.239,17.6
+Apple M1 laptop (macOS arm64),mps,float32,256,0.277,121.2
+Apple M1 laptop (macOS arm64),mps,float32,512,0.749,358.2
+Apple M1 laptop (macOS arm64),mps,float32,1024,1.856,1157.2
+Apple M1 laptop (macOS arm64),mps,float32,2048,13.39,1283.1
+Apple M1 laptop (macOS arm64),mps,float32,4096,89.111,1542.3
+Apple M1 laptop (macOS arm64),mps,float16,128,0.245,17.1
+Apple M1 laptop (macOS arm64),mps,float16,256,0.255,131.7
+Apple M1 laptop (macOS arm64),mps,float16,512,0.579,463.7
+Apple M1 laptop (macOS arm64),mps,float16,1024,2.914,737.0
+Apple M1 laptop (macOS arm64),mps,float16,2048,8.994,1910.0
+Apple M1 laptop (macOS arm64),mps,float16,4096,69.834,1968.1
