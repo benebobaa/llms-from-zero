@@ -1,0 +1,6 @@
+model,text,stories,tokens,bytes,bytes_per_token,ppl_per_token,bits_per_byte,bpb_ci_lo,bpb_ci_hi
+Vol 3 GPT (3.3 M),held-out stories,2188,387742,1622879,4.185,7.76,0.7063,0.7001,0.7124
+Vol 3 GPT (3.3 M),its own training stories,2188,390932,1632872,4.177,7.435,0.6929,0.6869,0.699
+Qwen2.5-0.5B-Instruct fp16,held-out stories,2188,378585,1622879,4.287,6.888,0.6495,0.6456,0.6531
+Qwen2.5-1.5B-Instruct fp16,held-out stories,2188,378585,1622879,4.287,5.48,0.5725,0.5685,0.5764
+Qwen2.5-1.5B-Instruct NF4,held-out stories,2188,378585,1622879,4.287,5.837,0.5937,0.5897,0.5976

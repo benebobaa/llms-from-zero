@@ -1,0 +1,71 @@
+id,block,context,option_0,option_1,option_2,option_3,answer
+F01,F,What color do you get when you mix blue and yellow paint?,orange,green,purple,grey,1
+F02,F,Which animal gives us wool?,a sheep,a cow,a horse,a hen,0
+F03,F,What do bees make?,honey,bread,milk,silk,0
+F04,F,Which planet do we live on?,Mars,Earth,Jupiter,Venus,1
+F05,F,What is frozen water called?,fog,ice,dew,steam,1
+F06,F,Which of these is a fruit?,an onion,a carrot,a potato,a banana,3
+F07,F,What is the opposite of hot?,tall,cold,loud,wet,1
+F08,F,Which season comes right after winter?,rain,summer,autumn,spring,3
+F09,F,What is the capital of France?,Rome,Paris,Madrid,Berlin,1
+F10,F,How many legs does a spider have?,eight,ten,six,four,0
+F11,F,Which gas do humans need to breathe?,oxygen,chlorine,neon,helium,0
+F12,F,Which is the largest ocean on Earth?,the Pacific Ocean,the Atlantic Ocean,the Indian Ocean,the Arctic Ocean,0
+F13,F,What is 7 plus 5?,11,10,13,12,3
+F14,F,"At sea level, water boils at what temperature?",200 degrees Celsius,50 degrees Celsius,10 degrees Celsius,100 degrees Celsius,3
+F15,F,Which organ pumps blood around the body?,the liver,the lungs,the stomach,the heart,3
+F16,F,What is the chemical formula of water?,O2,CO2,H2O,NaCl,2
+F17,F,Who wrote the play Romeo and Juliet?,Charles Dickens,Mark Twain,Jane Austen,William Shakespeare,3
+F18,F,What is the largest planet in our solar system?,Earth,Neptune,Jupiter,Saturn,2
+F19,F,Which of these animals is not a mammal?,a bat,a whale,a dolphin,a shark,3
+F20,F,Which of these animals is a reptile?,a dolphin,a frog,a snake,a rabbit,2
+F21,F,What does a caterpillar turn into?,a beetle,a butterfly,a spider,a worm,1
+F22,F,What is the largest organ of the human body?,the liver,the skin,the brain,the heart,1
+F23,F,How many minutes are in one hour?,24,60,30,100,1
+F24,F,Which metal is liquid at room temperature?,copper,mercury,iron,gold,1
+F25,F,Which land animal is the tallest?,the elephant,the bear,the giraffe,the horse,2
+F26,F,What is the main language spoken in Brazil?,French,English,Portuguese,Spanish,2
+F27,F,What is the longest bone in the human body?,the skull,a rib,the thigh bone,the arm bone,2
+F28,F,Which part of a plant takes in water from the soil?,the seeds,the flowers,the roots,the leaves,2
+F29,F,What is the square root of 81?,18,8,7,9,3
+F30,F,In which country is the city of Tokyo?,China,Japan,Thailand,Korea,1
+F31,F,What do we call animals that eat only plants?,herbivores,scavengers,predators,carnivores,0
+F32,F,Which gas do plants take in from the air to make food?,carbon dioxide,helium,oxygen,nitrogen,0
+F33,F,Who painted the Mona Lisa?,Claude Monet,Vincent van Gogh,Leonardo da Vinci,Pablo Picasso,2
+F34,F,"Which river flows through Cairo, the capital of Egypt?",the Thames,the Danube,the Amazon,the Nile,3
+F35,F,What is the smallest prime number?,5,3,2,1,2
+F36,F,Which element has the chemical symbol Fe?,fluorine,silver,iron,lead,2
+F37,F,In what year did humans first land on the Moon?,1989,1959,1969,1979,2
+F38,F,"If you have 3 apples and eat 1, how many are left?",1,3,2,4,2
+F39,F,"Which is longer, one kilometer or one mile?",neither has a length,one mile,they are the same length,one kilometer,1
+F40,F,What is the freezing point of water in degrees Celsius?,32 degrees,minus 10 degrees,100 degrees,0 degrees,3
+S01,S,Tom had a red ball. He threw it high into the sky. The ball came down and got stuck in a tree.,Tom put on his hat and baked a cake.,The ball began to sing a song to the moon.,Tom was glad because it was snowing in the kitchen.,Tom asked his dad to help him get it back.,3
+S02,S,Mia was very hungry. She went to the kitchen and opened the fridge.,She gave the fridge a big hug and said goodbye to it for the whole day.,She flew up to the roof to count the stars.,She put on her shoes and fell asleep in the bath.,She found an apple and ate it.,3
+S03,S,It was raining outside. Ben did not want to get wet.,He jumped into the biggest puddle he could find and laughed.,He painted the sun on the wall.,He took an umbrella before he went out.,He took off all his clothes.,2
+S04,S,Anna found a small bird in the garden. Its wing was hurt.,Anna threw the bird into the pond.,Anna said that she did not see anything at all.,Anna drove the bird to the airport in a big car.,Anna gently picked it up and took it home to help it.,3
+S05,S,The dog was barking loudly at the door. Sam opened it and saw his friend Lily standing there.,Lily said that she was not Lily.,Sam shut the door and never opened it again for a hundred years.,The dog turned into a tiny frog.,The dog stopped barking and wagged its tail.,3
+S06,S,"Lily wanted to bake a cake for her mom. She mixed the flour, the eggs and the sugar in a big bowl.",Then she threw the bowl out of the window.,Then she said the cake was a bird.,Then she put the bowl on her head and went to the zoo.,Then she poured it into a pan and put it in the oven.,3
+S07,S,"Max was playing with his toy car. Suddenly, a wheel fell off.",Max was happy and clapped his hands.,"Max felt sad, but his sister said she could fix it.",Max ate the wheel.,The wheel was the sun.,1
+S08,S,Sara and her grandma went to the park. They sat on a bench and watched the ducks swim in the pond.,Sara swam with the ducks to the other side of the sea in her shoes.,The ducks drove a bus home.,Sara threw some bread to the ducks.,Grandma climbed up the tree and fell asleep on a cloud.,2
+S09,S,Jack was afraid of the dark. At night he always asked his mom to leave the light on.,One night the dark asked Jack to leave the light on.,One night Jack turned off all the lights and was not afraid at all of anything.,One night Jack built a house on the moon.,One night his mom gave him a small lamp to keep by his bed.,3
+S10,S,Emma planted a seed in a pot and gave it water every day.,"After a few days, the seed said hello and went to school.","After a few days, a small green leaf came out of the soil.","After a few days, the pot turned into a big red car.","She forgot the pot and never looked at it again, and it grew very tall.",1
+S11,S,The boys were building a sand castle on the beach. A big wave came and washed over it.,The waves went to sleep.,The castle got bigger and bigger and the boys cheered.,The boys jumped on the wave and flew away like birds.,"The castle was gone, so they started to build a new one farther from the water.",3
+S12,S,Grandpa told Lucy a story every night before bed. Tonight she was very tired.,"She jumped up and ran around the house ten times, shouting loudly.",She turned the story into a sandwich.,She told Grandpa to go outside.,She closed her eyes and fell asleep before the story ended.,3
+S13,S,A little fox was lost in the forest. It was getting dark and it was cold.,The fox bought a new car.,The fox took a swim in the hot desert.,The fox saw a light far away and walked toward it.,"The fox was warm, so it took off its coat and walked away from the light.",2
+S14,S,Ella got a new bike for her birthday. She wanted to ride it right away.,She put on her helmet and rode down the street.,She put the bike in the bath and washed her hair.,She ate the bike.,She said she did not like birthdays and gave the bike back.,0
+S15,S,Peter's cat would not come down from the roof. It meowed and meowed.,"Peter closed his eyes and counted to a hundred, and the cat did not mind.",Peter got a ladder and slowly climbed up to help.,Peter laughed and said the cat was a bird.,Peter went to the zoo to see a lion.,1
+S16,S,It was Zoe's first day at school. She felt a little nervous.,Her teacher was a big green dragon who breathed fire.,Zoe went to the park.,Zoe ate her lunch under her desk and then took a nap in the car.,Her teacher smiled and showed her where to sit.,3
+S17,S,Dan and his dad went fishing at the lake. Dan sat very still and held the rod.,Soon he felt a tug and pulled up a small fish.,Soon the lake got up and walked away.,Soon his dad caught a bus.,Soon he fell asleep and dreamed of the sea and the fish ate his hat.,0
+S18,S,The ice cream was melting in the sun. Rosa licked it as fast as she could.,The sun said it was sorry and went away.,The ice cream turned into a hot cup of tea.,Rosa put the ice cream in the oven to keep it cold.,Some of it dripped on her shirt and she laughed.,3
+S19,S,Leo was learning to swim. At first he was scared of the deep water.,His teacher became a tree.,Leo painted the water blue.,His teacher held his hand until he felt brave enough to try.,Leo jumped in the deep water and swam like a fish on the first day without any help from anyone.,2
+S20,S,Nora saw a rainbow in the sky after the rain.,She ran to tell her brother so he could see it too.,She put the rainbow in her pocket and took it home to eat.,She was sad because it was night.,She closed the sky.,0
+S21,S,Sam lost his favorite toy at the store. He looked everywhere for it.,A kind woman found it and gave it back to him with a smile.,Sam was happy because he had never owned a toy.,Sam bought the whole store and flew away.,"The toy came back and asked Sam where he had been, because it was the one who was lost.",0
+S22,S,The farmer woke up early every morning to feed the animals.,He slept until noon.,"First he gave the chickens some corn, and then he gave the cows some hay.","The animals fed the farmer breakfast, lunch and dinner, and then they went to bed.","First he gave the moon some corn, and then he gave the cows to the sun.",1
+S23,S,Mia and Ben shared one big cookie. Mia broke it in two pieces.,She ate both pieces and Ben said thank you.,She gave Ben the bigger piece and kept the smaller one.,She put the pieces in the sky.,"She threw the cookie to the cow, who was not hungry.",1
+S24,S,A big storm came and the wind blew very hard. The little house shook.,The family went outside to fly kites in the storm and the house was happy.,The family stayed inside and listened to the thunder until the storm passed.,The wind was very small and quiet.,The storm sat down and had tea.,1
+S25,S,Tim's mom gave him some money to buy bread at the shop.,Tim threw the money away and bought a house.,The shop came to Tim's mom.,"Tim walked to the shop, bought the bread and brought it home.",Tim gave the bread money to the bread and the bread paid him back with a hat.,2
+S26,S,The little girl wanted to draw a picture of her family. She took out her crayons and a sheet of paper.,"She drew her mom, her dad and her little dog under a big yellow sun.","She drew a car and then she sat on the paper and cried because she did not have a family, and nobody helped her.",She ate all the crayons and the paper.,She gave the sun a bath.,0
+S27,S,Ben saw a snail on the path. He wanted to see how fast it could go.,It zoomed past him like a rocket.,He watched it move very slowly across the stone for a long time.,The snail was a train.,He asked the snail to drive him home.,1
+S28,S,Kim had a loose tooth. She wiggled it with her tongue all day.,That night the tooth fell out and she put it under her pillow.,The tooth went to school.,That night the tooth grew bigger and bigger until it was a house.,She ate a whole bag of hard candy and her tooth did not move.,0
+S29,S,Oscar and his friends played hide and seek in the garden. Oscar counted to ten with his eyes closed.,Then he fell into the sea.,"Then he closed his eyes again, forgot about the game and was never seen again by anyone.",Then the garden counted to ten for him.,Then he opened his eyes and went to look for his friends behind the trees.,3
+S30,S,Tara was thirsty after playing outside all afternoon.,She put her shoes in the fridge and went back to play.,"She was not thirsty at all, so she went to bed without a drink.",She went inside and drank a big glass of water.,She asked the sun to give her a glass of water.,2

@@ -1,0 +1,5 @@
+group,items,flagged_5gram,mean_overlap_5gram,flagged_8gram,mean_overlap_8gram,flagged_13gram,mean_overlap_13gram
+F: your facts,40,0,0.0,0,0.0,0,0.0
+S: your story items,30,28,0.1989,5,0.0181,0,0.0
+planted: 30 passages copied from the corpus,30,30,1.0,30,1.0,30,1.0
+"planted, every 10th word replaced",30,30,0.522,30,0.2202,0,0.0
