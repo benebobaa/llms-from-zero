@@ -1131,6 +1131,115 @@ def build_lab_3_2_01() -> Path:
     return out
 
 
+
+LAB42 = DATA_DIR / "lab-4-2-cuda"
+
+
+def build_ch_4_2_06() -> Path:
+    """Achieved GFLOP/s of naive, tiled and cuBLAS matmul (Lab 4.2, RTX 3060 float32)."""
+    rows = read_csv_path(LAB42 / "matmul-kernels.csv")
+    ncu_rows = {r["case"]: r for r in read_csv_path(LAB42 / "ncu.csv")}
+
+    order = [
+        ("cublas", "cuBLAS"),
+        ("tiled_16", "tiled_16"),
+        ("tiled_32", "tiled_32"),
+        ("naive_coalesced", "naive_coalesced"),
+        ("naive_strided", "naive_strided"),
+    ]
+    by_kernel: dict[str, list[dict[str, float | int]]] = {}
+    all_sizes: set[int] = set()
+    for r in rows:
+        n = int(r["n"])
+        all_sizes.add(n)
+        by_kernel.setdefault(r["kernel"], []).append({
+            "n": n,
+            "ms": float(r["ms"]),
+            "gflops": float(r["gflops"]),
+            "max_abs_err": float(r["max_abs_err"]),
+        })
+
+    for pts in by_kernel.values():
+        pts.sort(key=lambda p: p["n"])
+
+    base_4096 = next(p["gflops"] for p in by_kernel["naive_strided"] if p["n"] == 4096)
+    coal_4096 = next(p["gflops"] for p in by_kernel["naive_coalesced"] if p["n"] == 4096)
+    t16_4096 = next(p["gflops"] for p in by_kernel["tiled_16"] if p["n"] == 4096)
+    cublas_4096 = next(p["gflops"] for p in by_kernel["cublas"] if p["n"] == 4096)
+
+    series = []
+    for kid, label in order:
+        pts = by_kernel[kid]
+        last = pts[-1]
+        ratio = last["gflops"] / base_4096
+        ratio_label = f"{ratio:.1f}×" if ratio >= 10 else f"{ratio:.2f}×"
+        entry: dict = {
+            "id": kid,
+            "label": label,
+            "finalGflops": last["gflops"],
+            "finalLabel": f"{last['gflops']:,.1f}",
+            "speedupLabel": ratio_label,
+            "points": pts,
+        }
+        if kid == "tiled_32":
+            entry["note"] = f"{float(ncu_rows['tiled_32']['occupancy_pct']):.1f} % occ."
+        series.append(entry)
+
+    out = BOOK_DIR / "vol-4/diagrams/ch-4-2-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-4-2-cuda/matmul-kernels.csv", "data/lab-4-2-cuda/ncu.csv"],
+        "sizes": sorted(all_sizes),
+        "coalescingSpeedup": f"{coal_4096 / base_4096:.2f}×",
+        "cublasVsTiled16": f"{cublas_4096 / t16_4096:.1f}×",
+        "series": series,
+    })
+    return out
+
+
+def build_lab_4_2_01() -> Path:
+    """Lab 4.2 'what you will build': measured RTX 3060 badges read from saved CSVs."""
+    transfers = {r["transfer"]: float(r["gbs"]) for r in read_csv_path(LAB42 / "transfers.csv")}
+    vadd = {r["impl"]: r for r in read_csv_path(LAB42 / "vector-add.csv")}
+    mm = {(r["kernel"], int(r["n"])): float(r["gflops"]) for r in read_csv_path(LAB42 / "matmul-kernels.csv")}
+    corr = {(r["kernel"], int(r["n"])): float(r["max_abs_err"]) for r in read_csv_path(LAB42 / "correctness.csv")}
+    div = {r["mode"]: float(r["ms"]) for r in read_csv_path(LAB42 / "divergence.csv")}
+    ncu = {r["case"]: r for r in read_csv_path(LAB42 / "ncu.csv")}
+
+    out = BOOK_DIR / "vol-4/diagrams/lab-4-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-4-2-cuda/transfers.csv",
+            "data/lab-4-2-cuda/vector-add.csv",
+            "data/lab-4-2-cuda/matmul-kernels.csv",
+            "data/lab-4-2-cuda/correctness.csv",
+            "data/lab-4-2-cuda/divergence.csv",
+            "data/lab-4-2-cuda/ncu.csv",
+        ],
+        "h2dPageable": f"{transfers['host_to_device_pageable']:.1f}",
+        "h2dPinned": f"{transfers['host_to_device_pinned']:.1f}",
+        "d2dCopy": f"{transfers['device_to_device_copy']:.1f}",
+        "vaddGbs": f"{float(vadd['cuda_vector_add_t256']['gbs']):.1f}",
+        "torchAddGbs": f"{float(vadd['torch_add']['gbs']):.1f}",
+        "vaddErr": f"{float(vadd['cuda_vector_add_t256']['max_abs_err']):.1f}",
+        "strided4096": f"{mm[('naive_strided', 4096)]:,.1f}",
+        "coalesced4096": f"{mm[('naive_coalesced', 4096)]:,.1f}",
+        "coalescedSpeedup": f"{mm[('naive_coalesced', 4096)] / mm[('naive_strided', 4096)]:.2f}×",
+        "tiled16_4096": f"{mm[('tiled_16', 4096)]:,.1f}",
+        "tiled32_4096": f"{mm[('tiled_32', 4096)]:,.1f}",
+        "cublas4096": f"{mm[('cublas', 4096)]:,.1f}",
+        "err300": f"{corr[('tiled_16', 300)]:.1e}".replace("e-0", "e-"),
+        "divSlowdown": f"{div['divergent_even_odd_lane'] / div['aligned_by_block']:.2f}×",
+        "sectorsStart": f"{float(ncu['naive_strided']['global_ld_sectors_m']):,.0f} M",
+        "sectorsEnd": f"{float(ncu['cublas']['global_ld_sectors_m']):.1f} M",
+        "occTiled16": f"{float(ncu['tiled_16']['occupancy_pct']):.1f}",
+        "occTiled32": f"{float(ncu['tiled_32']['occupancy_pct']):.1f}",
+        "occCublas": f"{float(ncu['cublas']['occupancy_pct']):.1f}",
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -1164,6 +1273,8 @@ def main() -> None:
         build_ch_3_2_04(),
         build_ch_3_2_07(),
         build_lab_3_2_01(),
+        build_ch_4_2_06(),
+        build_lab_4_2_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

@@ -28,22 +28,19 @@
     {
       "slug": "ch-4-2",
       "title": "Ch 4.2 \u00b7 Your First CUDA Kernels",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-4-2",
       "title": "Lab 4.2",
       "kind": "lab",
-      "parent": "ch-4-2",
-      "draft": true
+      "parent": "ch-4-2"
     },
     {
       "slug": "review-4-2",
       "title": "Review 4.2",
       "kind": "review",
-      "parent": "ch-4-2",
-      "draft": true
+      "parent": "ch-4-2"
     },
     {
       "slug": "ch-4-3",

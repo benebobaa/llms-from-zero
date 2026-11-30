@@ -1,0 +1,7 @@
+machine,impl,threads_per_block,n_elements,ms,gbs,max_abs_err
+NVIDIA GeForce RTX 3060,cuda_vector_add_t64,64,67108864,2.4054,334.8,0.0
+NVIDIA GeForce RTX 3060,cuda_vector_add_t128,128,67108864,2.3962,336.1,0.0
+NVIDIA GeForce RTX 3060,cuda_vector_add_t256,256,67108864,2.3965,336.0,0.0
+NVIDIA GeForce RTX 3060,cuda_vector_add_t512,512,67108864,2.3959,336.1,0.0
+NVIDIA GeForce RTX 3060,cuda_vector_add_t1024,1024,67108864,2.4748,325.4,0.0
+NVIDIA GeForce RTX 3060,torch_add,0,67108864,2.3966,336.0,0.0

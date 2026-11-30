@@ -1,0 +1,4 @@
+machine,transfer,mib,ms,gbs
+NVIDIA GeForce RTX 3060,host_to_device_pageable,64,4.2952,15.62
+NVIDIA GeForce RTX 3060,host_to_device_pinned,64,2.5792,26.02
+NVIDIA GeForce RTX 3060,device_to_device_copy,64,0.4157,322.84
