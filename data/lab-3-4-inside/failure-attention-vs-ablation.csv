@@ -1,0 +1,4 @@
+head,pattern,val_loss_zero,val_delta_zero,val_loss_mean,val_delta_mean
+L1H2,"sharpest: entropy 0.29, prev-token 0.40",2.1861,0.1469,2.1856,0.1464
+L1H0,largest name score 1.48x,2.1053,0.0661,2.1069,0.0677
+L0H2,flattest: entropy 0.97,2.9788,0.9396,3.0534,1.0142

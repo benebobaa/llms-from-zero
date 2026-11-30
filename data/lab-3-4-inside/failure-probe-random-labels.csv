@@ -1,0 +1,15 @@
+probe,labels,n_train,train_acc,test_acc
+"linear, no weight decay",real,100,1.0,0.8905
+"linear, no weight decay",real,200,1.0,0.9307
+"linear, no weight decay",real,500,1.0,0.9137
+"linear, no weight decay",real,1000,1.0,0.9164
+"linear, no weight decay",real,3000,0.9867,0.9503
+"linear, no weight decay",real,9474,0.9793,0.9607
+"linear, no weight decay",shuffled,100,1.0,0.5138
+"linear, no weight decay",shuffled,200,1.0,0.4959
+"linear, no weight decay",shuffled,500,0.728,0.5108
+"linear, no weight decay",shuffled,1000,0.655,0.5045
+"linear, no weight decay",shuffled,3000,0.5923,0.4986
+"linear, no weight decay",shuffled,9474,0.5452,0.4991
+"MLP 128-512-1, 400 Adam steps",real,9474,1.0,0.9657
+"MLP 128-512-1, 400 Adam steps",shuffled,9474,0.9926,0.5029

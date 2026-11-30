@@ -1,0 +1,5 @@
+copy,repeat_length,mean_loss,control_not_repeated_loss
+1,32,12.6098,12.6899
+2,32,12.3774,12.5649
+3,32,12.1246,12.4157
+4,32,11.8805,12.1246

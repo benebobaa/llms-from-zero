@@ -1,0 +1,296 @@
+sentence,position,token,layer,where,top1,top1_prob,true_next,rank_of_true_next,top1_equals_final
+0,0,<|endoftext|>,0,embedding,<|endoftext|>,0.0424,Once,13916,0
+0,1,Once,0,embedding, fibers,0.0014, upon,11765,0
+0,2, upon,0,embedding, upon,1.0, a,18996,0
+0,3, a,0,embedding, a,1.0, time,180,0
+0,4, time,0,embedding, time,1.0,",",15882,0
+0,5,",",0,embedding,",",1.0, there,23,0
+0,6, there,0,embedding, there,1.0, was,87,0
+0,7, was,0,embedding, was,1.0, a,28,0
+0,8, a,0,embedding, a,1.0, little,16,0
+0,9, little,0,embedding, little,1.0, girl,15,0
+0,10, girl,0,embedding, girl,0.736, named,12665,0
+0,11, named,0,embedding, named,1.0, Lily,11295,0
+0,12, Lily,0,embedding, Lily,1.0,.,5401,0
+0,13,.,0,embedding,.,1.0,,,0
+0,0,<|endoftext|>,1,after block 1, extending,0.0002,Once,5169,0
+0,1,Once,1,after block 1, upon,0.0372, upon,1,1
+0,2, upon,1,after block 1, upon,0.1319, a,10,0
+0,3, a,1,after block 1, ninety,0.0005, time,10970,0
+0,4, time,1,after block 1, time,0.2663,",",7,0
+0,5,",",1,after block 1, but,0.002, there,2,0
+0,6, there,1,after block 1, there,0.3433, was,18,0
+0,7, was,1,after block 1, always,0.001, a,8,0
+0,8, a,1,after block 1, ninety,0.0005, little,10441,0
+0,9, little,1,after block 1,uh,0.0004, girl,9491,0
+0,10, girl,1,after block 1,ie,0.0583, named,2,0
+0,11, named,1,after block 1, named,0.1487, Lily,20,0
+0,12, Lily,1,after block 1,my,0.2384,.,11,0
+0,13,.,1,after block 1, The,0.0131,,,0
+0,0,<|endoftext|>,2,after block 2, extending,0.0004,Once,2,0
+0,1,Once,2,after block 2, upon,0.952, upon,1,1
+0,2, upon,2,after block 2, upon,0.3524, a,4,0
+0,3, a,2,after block 2, time,0.0014, time,1,1
+0,4, time,2,after block 2, there,0.3608,",",3,0
+0,5,",",2,after block 2, there,0.4066, there,1,1
+0,6, there,2,after block 2, was,0.1577, was,1,1
+0,7, was,2,after block 2, forbid,0.0004, a,6759,0
+0,8, a,2,after block 2, savior,0.0004, little,8856,0
+0,9, little,2,after block 2, Wings,0.0007, girl,7536,0
+0,10, girl,2,after block 2, named,0.4215, named,1,1
+0,11, named,2,after block 2, named,0.0441, Lily,9,0
+0,12, Lily,2,after block 2,y,0.4074,.,7,0
+0,13,.,2,after block 2, They,0.007,,,0
+0,0,<|endoftext|>,3,after block 3,Once,0.0079,Once,1,1
+0,1,Once,3,after block 3, upon,0.9048, upon,1,1
+0,2, upon,3,after block 3, a,0.9965, a,1,1
+0,3, a,3,after block 3, time,0.9986, time,1,1
+0,4, time,3,after block 3,",",0.7757,",",1,1
+0,5,",",3,after block 3, there,0.9463, there,1,1
+0,6, there,3,after block 3, was,0.9139, was,1,1
+0,7, was,3,after block 3, a,0.954, a,1,1
+0,8, a,3,after block 3, little,0.1448, little,1,1
+0,9, little,3,after block 3, girl,0.5326, girl,1,1
+0,10, girl,3,after block 3, named,0.9545, named,1,1
+0,11, named,3,after block 3, Lily,0.0653, Lily,1,1
+0,12, Lily,3,after block 3,.,0.912,.,1,1
+0,13,.,3,after block 3, She,0.8857,,,1
+0,0,<|endoftext|>,4,after block 4,Once,0.5448,Once,1,1
+0,1,Once,4,after block 4, upon,0.9289, upon,1,1
+0,2, upon,4,after block 4, a,0.9991, a,1,1
+0,3, a,4,after block 4, time,0.9998, time,1,1
+0,4, time,4,after block 4,",",0.7123,",",1,1
+0,5,",",4,after block 4, there,0.9408, there,1,1
+0,6, there,4,after block 4, was,0.943, was,1,1
+0,7, was,4,after block 4, a,0.9809, a,1,1
+0,8, a,4,after block 4, little,0.6185, little,1,1
+0,9, little,4,after block 4, girl,0.5978, girl,1,1
+0,10, girl,4,after block 4, named,0.8748, named,1,1
+0,11, named,4,after block 4, Lily,0.93, Lily,1,1
+0,12, Lily,4,after block 4,.,0.9571,.,1,1
+0,13,.,4,after block 4, She,0.8799,,,1
+1,0,<|endoftext|>,0,embedding,<|endoftext|>,0.0424,Tom,14045,0
+1,1,Tom,0,embedding,Smith,0.0009, and,19039,0
+1,2, and,0,embedding, and,1.0, his,23,0
+1,3, his,0,embedding, his,1.0, dog,950,0
+1,4, dog,0,embedding, dog,0.0049, went,13646,0
+1,5, went,0,embedding, went,0.9997, to,14113,0
+1,6, to,0,embedding, to,1.0, the,3,0
+1,7, the,0,embedding, the,1.0, park,606,0
+1,8, park,0,embedding, park,0.0396,.,19028,0
+1,9,.,0,embedding,.,1.0,,,0
+1,0,<|endoftext|>,1,after block 1, extending,0.0002,Tom,11543,0
+1,1,Tom,1,after block 1, HOME,0.0005, and,11374,0
+1,2, and,1,after block 1, Max,0.0022, his,8847,0
+1,3, his,1,after block 1, ninety,0.0005, dog,12182,0
+1,4, dog,1,after block 1, follower,0.0003, went,10993,0
+1,5, went,1,after block 1, out,0.4674, to,7,0
+1,6, to,1,after block 1, see,0.1289, the,7,0
+1,7, the,1,after block 1,rah,0.0018, park,2545,0
+1,8, park,1,after block 1, that,0.0993,.,8,0
+1,9,.,1,after block 1, The,0.0063,,,0
+1,0,<|endoftext|>,2,after block 2, extending,0.0004,Tom,10982,0
+1,1,Tom,2,after block 2,my,0.034, and,3003,0
+1,2, and,2,after block 2, Ben,0.1559, his,19,0
+1,3, his,2,after block 2, extending,0.0004, dog,10646,0
+1,4, dog,2,after block 2, were,0.0005, went,7683,0
+1,5, went,2,after block 2, to,0.7117, to,1,1
+1,6, to,2,after block 2, the,0.6229, the,1,1
+1,7, the,2,after block 2, big,0.0036, park,15,0
+1,8, park,2,after block 2, to,0.2806,.,3,0
+1,9,.,2,after block 2, The,0.0087,,,0
+1,0,<|endoftext|>,3,after block 3,Once,0.0079,Tom,24,1
+1,1,Tom,3,after block 3,my,0.9885, and,6,0
+1,2, and,3,after block 3, his,0.8655, his,1,0
+1,3, his,3,after block 3, mom,0.5118, dog,20,1
+1,4, dog,3,after block 3, best,0.2697, went,13,0
+1,5, went,3,after block 3, to,0.8267, to,1,1
+1,6, to,3,after block 3, a,0.3856, the,2,0
+1,7, the,3,after block 3, park,0.1173, park,1,1
+1,8, park,3,after block 3, with,0.6008,.,3,0
+1,9,.,3,after block 3, They,0.8886,,,1
+1,0,<|endoftext|>,4,after block 4,Once,0.5448,Tom,5,1
+1,1,Tom,4,after block 4, and,0.5379, and,1,1
+1,2, and,4,after block 4, Lily,0.3206, his,9,1
+1,3, his,4,after block 4, mom,0.6253, dog,4,1
+1,4, dog,4,after block 4,",",0.4635, went,11,1
+1,5, went,4,after block 4, to,0.9407, to,1,1
+1,6, to,4,after block 4, the,0.8788, the,1,1
+1,7, the,4,after block 4, park,0.7394, park,1,1
+1,8, park,4,after block 4,.,0.6085,.,1,1
+1,9,.,4,after block 4, They,0.7535,,,1
+2,0,<|endoftext|>,0,embedding,<|endoftext|>,0.0424,The,13454,0
+2,1,The,0,embedding,The,0.0116, sun,18965,0
+2,2, sun,0,embedding, sun,0.0624, was,19011,0
+2,3, was,0,embedding, was,1.0, hot,1384,0
+2,4, hot,0,embedding, hot,0.1193,",",19031,0
+2,5,",",0,embedding,",",1.0, so,20,0
+2,6, so,0,embedding, so,1.0, the,6,0
+2,7, the,0,embedding, the,1.0, little,26,0
+2,8, little,0,embedding, little,1.0, bird,54,0
+2,9, bird,0,embedding, bird,0.9998,,,0
+2,0,<|endoftext|>,1,after block 1, extending,0.0002,The,8875,0
+2,1,The,1,after block 1, extending,0.0005, sun,11611,0
+2,2, sun,1,after block 1,flower,0.0164, was,8503,0
+2,3, was,1,after block 1, inspires,0.0002, hot,16890,0
+2,4, hot,1,after block 1, in,0.1293,",",3,0
+2,5,",",1,after block 1, but,0.0008, so,9831,0
+2,6, so,1,after block 1, much,0.0887, the,1165,0
+2,7, the,1,after block 1,rah,0.0012, little,6528,0
+2,8, little,1,after block 1, inspires,0.0003, bird,11113,0
+2,9, bird,1,after block 1,ie,0.0722,,,0
+2,0,<|endoftext|>,2,after block 2, extending,0.0004,The,9803,0
+2,1,The,2,after block 2, extending,0.0006, sun,10906,0
+2,2, sun,2,after block 2,ua,0.0004, was,10342,0
+2,3, was,2,after block 2, in,0.1039, hot,12825,0
+2,4, hot,2,after block 2, in,0.5097,",",4,0
+2,5,",",2,after block 2, and,0.4093, so,209,1
+2,6, so,2,after block 2, quick,0.2807, the,182,0
+2,7, the,2,after block 2, extending,0.0009, little,8454,0
+2,8, little,2,after block 2, fibers,0.0004, bird,10556,0
+2,9, bird,2,after block 2,ie,0.2513,,,0
+2,0,<|endoftext|>,3,after block 3,Once,0.0079,The,7,1
+2,1,The,3,after block 3, next,0.0188, sun,5797,0
+2,2, sun,3,after block 3,flower,0.0085, was,2,0
+2,3, was,3,after block 3, shining,0.2205, hot,655,1
+2,4, hot,3,after block 3,",",0.3371,",",1,0
+2,5,",",3,after block 3, and,0.3701, so,44,1
+2,6, so,3,after block 3, they,0.1425, the,2,0
+2,7, the,3,after block 3, little,0.042, little,1,0
+2,8, little,3,after block 3, girl,0.3413, bird,18,1
+2,9, bird,3,after block 3, wanted,0.199,,,0
+2,0,<|endoftext|>,4,after block 4,Once,0.5448,The,10,1
+2,1,The,4,after block 4, little,0.2158, sun,2,1
+2,2, sun,4,after block 4, was,0.7398, was,1,1
+2,3, was,4,after block 4, shining,0.6054, hot,8,1
+2,4, hot,4,after block 4, and,0.6319,",",2,1
+2,5,",",4,after block 4, and,0.6238, so,6,1
+2,6, so,4,after block 4, the,0.252, the,1,1
+2,7, the,4,after block 4, sky,0.1443, little,3,1
+2,8, little,4,after block 4, girl,0.5284, bird,3,1
+2,9, bird,4,after block 4, was,0.2412,,,1
+3,0,<|endoftext|>,0,embedding,<|endoftext|>,0.0424,L,13353,0
+3,1,L,0,embedding,ihu,0.001,ily,11361,0
+3,2,ily,0,embedding,umbered,0.0007, had,18861,0
+3,3, had,0,embedding, had,1.0, a,9288,0
+3,4, a,0,embedding, a,1.0, red,135,0
+3,5, red,0,embedding, red,0.9955, ball,99,0
+3,6, ball,0,embedding, ball,0.0037,.,19017,0
+3,7,.,0,embedding,.,1.0, One,458,0
+3,8, One,0,embedding, One,0.9995, day,15844,0
+3,9, day,0,embedding, day,1.0,",",14945,0
+3,10,",",0,embedding,",",1.0, Lily,128,0
+3,11, Lily,0,embedding, Lily,1.0, and,18450,0
+3,12, and,0,embedding, and,1.0, her,30,0
+3,13, her,0,embedding, her,1.0, mom,52,0
+3,14, mom,0,embedding, mom,0.9999, went,9933,0
+3,15, went,0,embedding, went,1.0, to,14944,0
+3,16, to,0,embedding, to,1.0, the,3,0
+3,17, the,0,embedding, the,1.0, park,564,0
+3,18, park,0,embedding, park,0.6804,.,19030,0
+3,19,.,0,embedding,.,1.0, Lily,100,0
+3,20, Lily,0,embedding, Lily,1.0, threw,1963,0
+3,21, threw,0,embedding, extending,0.0017, the,19035,0
+3,22, the,0,embedding, the,1.0, ball,542,0
+3,23, ball,0,embedding, ball,0.2991,.,19024,0
+3,24,.,0,embedding,.,1.0,,,0
+3,0,<|endoftext|>,1,after block 1, extending,0.0002,L,10084,0
+3,1,L,1,after block 1,ily,0.0933,ily,1,1
+3,2,ily,1,after block 1,ily,0.0153, had,278,0
+3,3, had,1,after block 1,ructure,0.0003, a,392,0
+3,4, a,1,after block 1, ninety,0.0005, red,11328,0
+3,5, red,1,after block 1,iped,0.0004, ball,9507,0
+3,6, ball,1,after block 1, savior,0.0003,.,10603,0
+3,7,.,1,after block 1, The,0.0014, One,5103,0
+3,8, One,1,after block 1, One,0.0021, day,9484,0
+3,9, day,1,after block 1,"""",0.0479,",",2,0
+3,10,",",1,after block 1, but,0.0032, Lily,6143,0
+3,11, Lily,1,after block 1,my,0.1013, and,18,0
+3,12, and,1,after block 1, said,0.0126, her,21,0
+3,13, her,1,after block 1, mom,0.0085, mom,1,1
+3,14, mom,1,after block 1,my,0.5424, went,11119,0
+3,15, went,1,after block 1, out,0.4911, to,5,0
+3,16, to,1,after block 1, see,0.1612, the,5,0
+3,17, the,1,after block 1, back,0.0036, park,104,0
+3,18, park,1,after block 1, that,0.1751,.,8,0
+3,19,.,1,after block 1, The,0.0241, Lily,10621,0
+3,20, Lily,1,after block 1,'s,0.0759, threw,508,0
+3,21, threw,1,after block 1, it,0.0709, the,4,0
+3,22, the,1,after block 1, back,0.0139, ball,10482,0
+3,23, ball,1,after block 1, gateway,0.0003,.,8586,0
+3,24,.,1,after block 1, The,0.0166,,,1
+3,0,<|endoftext|>,2,after block 2, extending,0.0004,L,8299,0
+3,1,L,2,after block 2,ily,0.0465,ily,1,1
+3,2,ily,2,after block 2,my,0.0517, had,125,0
+3,3, had,2,after block 2, a,0.4782, a,1,1
+3,4, a,2,after block 2, extending,0.0005, red,8168,0
+3,5, red,2,after block 2, red,0.0659, ball,7,0
+3,6, ball,2,after block 2, in,0.3135,.,6,0
+3,7,.,2,after block 2, It,0.0226, One,7852,1
+3,8, One,2,after block 2, forbid,0.0006, day,10298,0
+3,9, day,2,after block 2, forbid,0.0003,",",2425,0
+3,10,",",2,after block 2, forbid,0.0003, Lily,2316,0
+3,11, Lily,2,after block 2,my,0.1021, and,14,0
+3,12, and,2,after block 2, said,0.1053, her,6,0
+3,13, her,2,after block 2, mom,0.0008, mom,1,1
+3,14, mom,2,after block 2,my,0.1579, went,8165,0
+3,15, went,2,after block 2, to,0.6029, to,1,1
+3,16, to,2,after block 2, the,0.6751, the,1,1
+3,17, the,2,after block 2, big,0.0123, park,6,0
+3,18, park,2,after block 2, to,0.3334,.,2,0
+3,19,.,2,after block 2, The,0.0102, Lily,8720,0
+3,20, Lily,2,after block 2,'s,0.0172, threw,9243,0
+3,21, threw,2,after block 2, it,0.4252, the,2,0
+3,22, the,2,after block 2, first,0.0008, ball,6974,0
+3,23, ball,2,after block 2, in,0.2667,.,40,0
+3,24,.,2,after block 2, The,0.0057,,,1
+3,0,<|endoftext|>,3,after block 3,Once,0.0079,L,2,1
+3,1,L,3,after block 3,ily,0.6385,ily,1,1
+3,2,ily,3,after block 3,my,0.3256, had,23,0
+3,3, had,3,after block 3, a,0.9761, a,1,1
+3,4, a,3,after block 3, big,0.1572, red,13,1
+3,5, red,3,after block 3, in,0.0144, ball,3,0
+3,6, ball,3,after block 3, in,0.3992,.,7,0
+3,7,.,3,after block 3, It,0.6338, One,5,1
+3,8, One,3,after block 3, day,0.0011, day,1,1
+3,9, day,3,after block 3,",",0.9926,",",1,1
+3,10,",",3,after block 3, a,0.3592, Lily,7,0
+3,11, Lily,3,after block 3, wanted,0.4712, and,2,1
+3,12, and,3,after block 3, her,0.8718, her,1,1
+3,13, her,3,after block 3, mom,0.3152, mom,1,1
+3,14, mom,3,after block 3,my,0.9667, went,3,0
+3,15, went,3,after block 3, to,0.9039, to,1,1
+3,16, to,3,after block 3, the,0.5897, the,1,1
+3,17, the,3,after block 3, park,0.2895, park,1,1
+3,18, park,3,after block 3, to,0.6686,.,3,0
+3,19,.,3,after block 3, They,0.9531, Lily,17,0
+3,20, Lily,3,after block 3, was,0.245, threw,63,0
+3,21, threw,3,after block 3, a,0.401, the,2,0
+3,22, the,3,after block 3, big,0.0027, ball,7641,0
+3,23, ball,3,after block 3, and,0.2614,.,30,0
+3,24,.,3,after block 3, It,0.0224,,,0
+3,0,<|endoftext|>,4,after block 4,Once,0.5448,L,3,1
+3,1,L,4,after block 4,ily,0.7874,ily,1,1
+3,2,ily,4,after block 4, and,0.5562, had,5,1
+3,3, had,4,after block 4, a,0.9506, a,1,1
+3,4, a,4,after block 4, big,0.279, red,4,1
+3,5, red,4,after block 4, ball,0.1924, ball,1,1
+3,6, ball,4,after block 4, that,0.5076,.,3,1
+3,7,.,4,after block 4, It,0.5282, One,7,1
+3,8, One,4,after block 4, day,0.9409, day,1,1
+3,9, day,4,after block 4,",",0.9958,",",1,1
+3,10,",",4,after block 4, she,0.9081, Lily,2,1
+3,11, Lily,4,after block 4, wanted,0.1713, and,5,1
+3,12, and,4,after block 4, her,0.5915, her,1,1
+3,13, her,4,after block 4, mom,0.7196, mom,1,1
+3,14, mom,4,after block 4, went,0.5879, went,1,1
+3,15, went,4,after block 4, to,0.9408, to,1,1
+3,16, to,4,after block 4, the,0.902, the,1,1
+3,17, the,4,after block 4, park,0.6997, park,1,1
+3,18, park,4,after block 4,.,0.5646,.,1,1
+3,19,.,4,after block 4, Lily,0.4707, Lily,1,1
+3,20, Lily,4,after block 4, saw,0.2947, threw,11,1
+3,21, threw,4,after block 4, the,0.7404, the,1,1
+3,22, the,4,after block 4, ball,0.9754, ball,1,1
+3,23, ball,4,after block 4, to,0.3041,.,11,1
+3,24,.,4,after block 4, The,0.3324,,,1
