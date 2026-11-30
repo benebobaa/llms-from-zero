@@ -134,7 +134,7 @@ export default function Ch3103WorkedExample() {
         q_3 = [2.0, 1.0]
       </text>
       <text x="726" y="69" textAnchor="end" fontSize="11.5" fontFamily={mono} fill={quiet}>
-        d_k = 2, √d_k = 1.4142
+        √d_k = 1.4142
       </text>
 
       {/* Column headers */}
