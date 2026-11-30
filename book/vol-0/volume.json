@@ -1,0 +1,14 @@
+{
+  "number": 0,
+  "slug": "vol-0",
+  "title": "The Map",
+  "tabs": [
+    {"slug": "overview",   "title": "Overview", "kind": "overview"},
+    {"slug": "ch-0-1",     "title": "Ch 0.1 · From Silicon to a Chat Reply", "kind": "chapter"},
+    {"slug": "lab-0-1",    "title": "Lab 0.1", "kind": "lab", "parent": "ch-0-1"},
+    {"slug": "review-0-1", "title": "Review 0.1", "kind": "review", "parent": "ch-0-1"},
+    {"slug": "syllabus",   "title": "Syllabus", "kind": "extra"},
+    {"slug": "library",    "title": "Library: Watch, Read, Papers", "kind": "extra"},
+    {"slug": "glossary",   "title": "Glossary and References", "kind": "glossary"}
+  ]
+}
