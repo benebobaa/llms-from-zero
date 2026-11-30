@@ -1,0 +1,3 @@
+rates,slope,r2_log,predicted_test,measured_test,error_percent
+tuned rate per size,-0.0566,0.9166,3.6929,3.70792,-0.41
+one rate (3e-03),-0.0566,0.9166,3.6929,3.70792,-0.41

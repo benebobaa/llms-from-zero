@@ -1,0 +1,4 @@
+fitted_on,slope,r2_log,x_test,x_over_largest_fit,predicted_loss,measured_loss,error_nats,error_percent
+N (blocks only),-0.08359,0.96139,9863680,2.082,2.01363,2.07269,-0.05907,-2.85
+N_total (all weights),-0.15991,0.93462,16039040,1.657,1.95502,2.07269,-0.11767,-5.677
+"compute, counted FLOPs",-0.1571,0.93759,2573457162240000.0,1.66,1.95891,2.07269,-0.11378,-5.49

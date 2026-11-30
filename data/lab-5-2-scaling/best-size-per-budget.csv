@@ -1,0 +1,4 @@
+fraction,tokens_D,best_d_model,best_n_layer,best_n_blocks,val_loss,tokens_per_param_blocks
+0.25,6144000,320,8,9863680,3.13791,0.6
+0.5,12288000,320,8,9863680,2.43448,1.2
+1.0,24576000,320,8,9863680,2.07488,2.5
