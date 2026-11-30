@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,12 +169,56 @@ def build_ch_1_2_06() -> Path:
     return out
 
 
+def read_hidden_size() -> list[dict]:
+    """Lab 1.3 spirals: hidden width vs train accuracy and final loss (real run output)."""
+    csv_path = DATA_DIR / "lab-1-3-layers/hidden-size.csv"
+    rows = []
+    with csv_path.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            pct = (Decimal(row["accuracy"]) * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_EVEN)
+            rows.append({
+                "hidden": int(row["hidden"]),
+                "params": int(row["params"]),
+                "accuracy": float(row["accuracy"]),
+                "accuracyPct": f"{pct} %",  # same strings as the chapter table (96.2 %, 98.8 %)
+                "loss": float(row["loss"]),
+                "lossLabel": row["loss"].strip(),
+            })
+    rows.sort(key=lambda r: r["hidden"])
+    return rows
+
+
+def build_ch_1_3_07() -> Path:
+    """Hidden width vs accuracy and loss on the spirals (Lab 1.3)."""
+    out = BOOK_DIR / "vol-1/diagrams/ch-1-3-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-1-3-layers/hidden-size.csv"],
+        "coinFlipLoss": round(math.log(2), 4),
+        "rows": read_hidden_size(),
+    })
+    return out
+
+
+def build_lab_1_3_01() -> Path:
+    """Lab 1.3 'what you will build': the five spiral accuracies for the sparkline."""
+    out = BOOK_DIR / "vol-1/diagrams/lab-1-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-1-3-layers/hidden-size.csv"],
+        "rows": read_hidden_size(),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
         build_ch_1_1_04(),
         build_ch_1_1_06(),
         build_ch_1_2_06(),
+        build_ch_1_3_07(),
+        build_lab_1_3_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

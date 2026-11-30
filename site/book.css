@@ -413,7 +413,8 @@ figure.explorer [data-explorer] {
   max-width: 100%;
   box-sizing: border-box;
 }
-figure.explorer svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figure.explorer svg:not([width]) { display: block; width: 100%; height: auto; max-width: 100%; }
+figure.explorer svg[width] { display: inline-block; vertical-align: middle; flex: none; } /* small legend icons keep their size */
 figure.explorer [role="button"] { cursor: pointer; }
 figure.explorer [role="button"]:focus-visible {
   outline: 2px solid var(--cds-chart-categorical-1);
