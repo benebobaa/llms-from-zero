@@ -1,0 +1,51 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/components.csv",
+    "data/lab-5-1-memory/configs.csv"
+  ],
+  "params": 29676544,
+  "paramsLabel": "29,676,544",
+  "components": [
+    {
+      "id": "weights_fp32",
+      "label": "Weights",
+      "formulaMB": 118.71,
+      "measuredMB": 119.75,
+      "formulaLabel": "118.71 MB",
+      "measuredLabel": "119.75 MB",
+      "bPerParam": 4.035,
+      "bPerParamLabel": "4.035 B/p"
+    },
+    {
+      "id": "gradients_fp32",
+      "label": "Gradients",
+      "formulaMB": 118.71,
+      "measuredMB": 120.8,
+      "formulaLabel": "118.71 MB",
+      "measuredLabel": "120.80 MB",
+      "bPerParam": 4.071,
+      "bPerParamLabel": "4.071 B/p"
+    },
+    {
+      "id": "adamw_states_fp32",
+      "label": "AdamW m + v",
+      "formulaMB": 237.41,
+      "measuredMB": 242.66,
+      "formulaLabel": "237.41 MB",
+      "measuredLabel": "242.66 MB",
+      "bPerParam": 8.177,
+      "bPerParamLabel": "8.177 B/p"
+    },
+    {
+      "id": "total_static",
+      "label": "Total static",
+      "formulaMB": 474.82,
+      "measuredMB": 483.21,
+      "formulaLabel": "474.82 MB",
+      "measuredLabel": "483.21 MB",
+      "bPerParam": 16.283,
+      "bPerParamLabel": "16.283 B/p"
+    }
+  ]
+}

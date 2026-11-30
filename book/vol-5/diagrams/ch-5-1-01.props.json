@@ -1,0 +1,14 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/configs.csv",
+    "data/lab-5-1-memory/max-batch.csv"
+  ],
+  "bf16Speedup": "2.71\u00d7",
+  "ckptOverheadPct": "+19 %",
+  "maxBatchMult": "3.43\u00d7",
+  "fp32PeakLabel": "3,622.6 MB",
+  "all3PeakLabel": "734.5 MB",
+  "vramReductionMult": "4.93\u00d7",
+  "all3Speedup": "1.97\u00d7"
+}

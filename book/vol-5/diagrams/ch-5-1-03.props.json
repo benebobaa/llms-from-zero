@@ -1,0 +1,119 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/activation-growth.csv"
+  ],
+  "batchSize": 4,
+  "seqLens": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "series": [
+    {
+      "id": "eager-fp32",
+      "label": "Eager attention (fp32)",
+      "points": [
+        {
+          "seqLen": 128,
+          "activationsMB": 136.79,
+          "estMB": 209.72,
+          "activationsLabel": "136.79",
+          "estLabel": "209.72"
+        },
+        {
+          "seqLen": 256,
+          "activationsMB": 351.2,
+          "estMB": 452.98,
+          "activationsLabel": "351.20",
+          "estLabel": "452.98"
+        },
+        {
+          "seqLen": 512,
+          "activationsMB": 960.56,
+          "estMB": 1040.19,
+          "activationsLabel": "960.56",
+          "estLabel": "1,040.19"
+        },
+        {
+          "seqLen": 1024,
+          "activationsMB": 2588.23,
+          "estMB": 2617.25,
+          "activationsLabel": "2,588.23",
+          "estLabel": "2,617.25"
+        }
+      ]
+    },
+    {
+      "id": "sdpa-fp32",
+      "label": "SDPA (fp32)",
+      "points": [
+        {
+          "seqLen": 128,
+          "activationsMB": 137.84,
+          "estMB": 192.94,
+          "activationsLabel": "137.84",
+          "estLabel": "192.94"
+        },
+        {
+          "seqLen": 256,
+          "activationsMB": 283.84,
+          "estMB": 385.88,
+          "activationsLabel": "283.84",
+          "estLabel": "385.88"
+        },
+        {
+          "seqLen": 512,
+          "activationsMB": 689.51,
+          "estMB": 771.75,
+          "activationsLabel": "689.51",
+          "estLabel": "771.75"
+        },
+        {
+          "seqLen": 1024,
+          "activationsMB": 1504.02,
+          "estMB": 1543.5,
+          "activationsLabel": "1,504.02",
+          "estLabel": "1,543.50"
+        }
+      ]
+    },
+    {
+      "id": "sdpa-bf16",
+      "label": "SDPA (bf16)",
+      "points": [
+        {
+          "seqLen": 128,
+          "activationsMB": 129.45,
+          "estMB": 121.63,
+          "activationsLabel": "129.45",
+          "estLabel": "121.63"
+        },
+        {
+          "seqLen": 256,
+          "activationsMB": 197.33,
+          "estMB": 243.27,
+          "activationsLabel": "197.33",
+          "estLabel": "243.27"
+        },
+        {
+          "seqLen": 512,
+          "activationsMB": 450.44,
+          "estMB": 486.54,
+          "activationsLabel": "450.44",
+          "estLabel": "486.54"
+        },
+        {
+          "seqLen": 1024,
+          "activationsMB": 959.81,
+          "estMB": 973.08,
+          "activationsLabel": "959.81",
+          "estLabel": "973.08"
+        }
+      ]
+    }
+  ],
+  "deltaAt1024MB": 1084.21,
+  "deltaAt1024Label": "+1,084 MB"
+}

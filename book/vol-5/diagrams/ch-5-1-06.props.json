@@ -1,0 +1,7 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/configs.csv"
+  ],
+  "bf16OverheadLabel": "+19.1 %"
+}
