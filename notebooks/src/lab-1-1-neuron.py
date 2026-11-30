@@ -228,11 +228,19 @@ except Exception as e:
 
 # %% [markdown]
 # Symptom: the same crash as 7a, but nobody started from big weights. What pushed `p` to exactly
-# 1.0 this time? Then put your crash-proof `loss` from 7a in place (redefine `loss`) and run the
-# cell again with `lr=1.0` and with `lr=2.0`. You will see two *new* symptoms: one where the loss
-# jumps around wildly, and one where the loss freezes at the same value forever. Explain both.
-# Draw the loss as a valley and each step as a jump. For the frozen one, look at the slope of
-# the sigmoid far from 0.
+# 1.0 this time?
+#
+# Then put a crash-proof `loss` in place (redefine `loss`) and run the cell again with `lr=1.0`
+# and with `lr=2.0`. Try **both** fixes from 7a, one at a time:
+#
+# - **clipping** `p` into `[1e-12, 1 − 1e-12]`: at `lr=1.0` the loss jumps around wildly; at
+#   `lr=2.0` it freezes at the same value forever;
+# - **the stable form** (compute `log σ(z)` and `log(1 − σ(z))` directly from `z`, as PyTorch's
+#   `BCEWithLogitsLoss` does): the loss still jumps, but it never freezes.
+#
+# Explain all three behaviours. Draw the loss as a valley and each step as a jump. For the frozen
+# one: what is the slope of a clipped value? Why does the stable form keep a slope even when the
+# neuron is confidently wrong? (This is why libraries use it.)
 
 # ### 7c · The pattern a line cannot draw
 #

@@ -46,7 +46,7 @@ The notebook's Explore table has four knobs: the learning rate (`0.05`, `0.2`, `
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
 | 7a | start from very large weights | `ValueError: math domain error` inside the loss | how a probability rounds to exactly 1.0, and how real libraries avoid `log(0)` |
-| 7b | learning rate 1.0, then 2.0 | the same crash; after your fix, a loss that jumps wildly, then one that freezes | overshooting, and saturation: a flat sigmoid has no slope to follow |
+| 7b | learning rate 1.0, then 2.0 | the same crash; after a fix that clips `p`, a loss that jumps wildly, then one that freezes; with the stable form, no freeze | overshooting, and why a clipped loss has no slope to follow while the stable form keeps one |
 | 7c | a dataset shaped like XOR | no error, but the loss stays at 0.6931 forever | the limit of one straight line, and why networks have layers (Ch 1.3) |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 1.1 has hints.

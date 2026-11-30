@@ -24,9 +24,9 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: print `z` and `p` for every student inside the loss. One fix limits `p`; the other rewrites `log(σ(z))` so that the sigmoid and the log are computed together. Search the PyTorch documentation for `BCEWithLogitsLoss`.
 
-**6. Debug (lab).** In 7b, after fixing the crash, `lr = 2.0` gives a loss that never changes from step to step. Explain why the weights stopped moving, using the sigmoid diagram.
+**6. Debug (lab).** In 7b, with the fix that clips `p`, `lr = 2.0` gives a loss that never changes from step to step; with the stable form it keeps moving. Explain why the weights stopped moving in the first case and not in the second.
 
-> Hint: compute `z` for a few students after the first two steps. Where are they on the sigmoid curve, and what is the curve's slope there?
+> Hint: compute `z` for a few students after the first two steps. Where are they on the sigmoid curve? Then ask what the slope of a clipped value is, and what the slope of `log σ(z)` is when `z` is very negative.
 
 **7. Design.** Your neuron needs 2 loss computations per weight to measure the slopes for one step. Estimate how many passes over the data one training step would take for a model with 124 million weights, and say what Ch 1.2 will do about it.
 
