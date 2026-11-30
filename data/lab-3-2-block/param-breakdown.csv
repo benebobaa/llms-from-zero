@@ -1,0 +1,8 @@
+scope,component,formula,params,pct
+block,attention,4*d^2 + 4*d,2362368,33.33
+block,mlp,8*d^2 + 5*d,4722432,66.63
+block,layernorms,4*d,3072,0.04
+model,12_blocks,12*(12*d^2+13*d),85054464,68.35
+model,token_emb_wte,V*d,38597376,31.02
+model,pos_emb_wpe,T_max*d,786432,0.63
+model,final_ln,2*d,1536,0.001

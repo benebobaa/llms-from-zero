@@ -970,6 +970,167 @@ def build_attention_explorer() -> Path:
     return out
 
 
+
+LAB32 = DATA_DIR / "lab-3-2-block"
+
+
+def _fmt_sci2(v: float, zero: str = "0.0") -> str:
+    return zero if v == 0.0 else f"{v:.2e}"
+
+
+def _fmt_dec2(v: float) -> str:
+    return f"{v:.2f}"
+
+
+def _read_grad_vs_depth() -> list[dict[str, str]]:
+    return read_csv_path(LAB32 / "grad-vs-depth.csv")
+
+
+def _read_param_breakdown() -> list[dict[str, str]]:
+    return read_csv_path(LAB32 / "param-breakdown.csv")
+
+
+def build_ch_3_2_03() -> Path:
+    """L=32 gradient norms for residual highway diagram (Lab 3.2)."""
+    rows = _read_grad_vs_depth()
+    at32 = {r["variant"]: r for r in rows if int(r["depth"]) == 32}
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-2-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-2-block/grad-vs-depth.csv"],
+        "depth": 32,
+        "resAndLnGradInput": _fmt_sci2(float(at32["res_and_ln"]["grad_input"])),
+        "resAndLnGradWq0": _fmt_sci2(float(at32["res_and_ln"]["grad_wq0"])),
+        "noResWithLnGradWq0": _fmt_sci2(float(at32["no_res_with_ln"]["grad_wq0"])),
+        "noResNoLnGradInput": _fmt_sci2(float(at32["no_res_no_ln"]["grad_input"]), zero="0.00"),
+        "noResNoLnGradWq0": _fmt_sci2(float(at32["no_res_no_ln"]["grad_wq0"]), zero="0.00"),
+    })
+    return out
+
+
+def build_ch_3_2_04() -> Path:
+    """Measured gradient norms and activation std vs depth across 4 ablations (Lab 3.2)."""
+    rows = _read_grad_vs_depth()
+    variant_meta = [
+        ("res_and_ln", "Pre-norm + residual"),
+        ("no_res_with_ln", "No residual + LN"),
+        ("res_no_ln", "Residual, no LN"),
+        ("no_res_no_ln", "No residual, no LN"),
+    ]
+    by_variant: dict[str, list[dict[str, float | int]]] = {}
+    depths: set[int] = set()
+    for r in rows:
+        d = int(r["depth"])
+        depths.add(d)
+        by_variant.setdefault(r["variant"], []).append({
+            "depth": d,
+            "act_std": float(r["act_std"]),
+            "grad_input": float(r["grad_input"]),
+            "grad_wq0": float(r["grad_wq0"]),
+            "grad_block0": float(r["grad_block0"]),
+            "grad_blockL": float(r["grad_blockL"]),
+        })
+
+    series = []
+    for vid, label in variant_meta:
+        pts = sorted(by_variant[vid], key=lambda p: p["depth"])
+        last = pts[-1]
+        series.append({
+            "id": vid,
+            "label": label,
+            "points": pts,
+            "at32": {
+                "grad_wq0": _fmt_dec2(last["grad_wq0"]) if last["grad_wq0"] >= 1.0 else _fmt_sci2(last["grad_wq0"]),
+                "grad_input": _fmt_dec2(last["grad_input"]) if last["grad_input"] >= 1.0 else _fmt_sci2(last["grad_input"]),
+                "act_std": _fmt_dec2(last["act_std"]),
+            },
+        })
+
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-2-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-2-block/grad-vs-depth.csv"],
+        "depths": sorted(depths),
+        "series": series,
+    })
+    return out
+
+
+def build_ch_3_2_07() -> Path:
+    """Parameter breakdown of one GPT-2 small block and the full model (Lab 3.2)."""
+    rows = _read_param_breakdown()
+    block_order = [
+        ("mlp", "MLP", "8d² + 5d"),
+        ("attention", "Attention", "4d² + 4d"),
+        ("layernorms", "Two LayerNorms", "4d"),
+    ]
+    model_order = [
+        ("12_blocks", "12 Transformer blocks", "12 × (12d² + 13d)"),
+        ("token_emb_wte", "Token embeddings wte (tied with lm_head)", "V × d"),
+        ("pos_emb_wpe", "Position embeddings wpe", "T_max × d"),
+        ("final_ln", "Final LayerNorm ln_f", "2d"),
+    ]
+
+    by_key = {(r["scope"], r["component"]): r for r in rows}
+
+    def pack(scope: str, order: list[tuple[str, str, str]]) -> tuple[list[dict], int]:
+        items = []
+        total = 0
+        for comp, label, display_formula in order:
+            r = by_key[(scope, comp)]
+            params = int(r["params"])
+            total += params
+            pct_str = r["pct"].strip()
+            items.append({
+                "component": comp,
+                "label": label,
+                "formula": display_formula,
+                "rawFormula": r["formula"].strip(),
+                "params": params,
+                "paramsLabel": f"{params:,}",
+                "pct": float(pct_str),
+                "pctLabel": f"{pct_str} %",
+            })
+        return items, total
+
+    block_rows, block_total = pack("block", block_order)
+    model_rows, model_total = pack("model", model_order)
+
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-2-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-2-block/param-breakdown.csv"],
+        "blockTotal": block_total,
+        "blockTotalLabel": f"{block_total:,}",
+        "modelTotal": model_total,
+        "modelTotalLabel": f"{model_total:,}",
+        "block": block_rows,
+        "model": model_rows,
+    })
+    return out
+
+
+def build_lab_3_2_01() -> Path:
+    """Lab 3.2 'what you will build': CSV-backed depth-32 gradients and GPT-2 total params."""
+    grad_rows = _read_grad_vs_depth()
+    at32 = {r["variant"]: r for r in grad_rows if int(r["depth"]) == 32}
+    model_total = sum(int(r["params"]) for r in _read_param_breakdown() if r["scope"] == "model")
+
+    out = BOOK_DIR / "vol-3/diagrams/lab-3-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-3-2-block/grad-vs-depth.csv",
+            "data/lab-3-2-block/param-breakdown.csv",
+        ],
+        "resAndLnWq0": _fmt_sci2(float(at32["res_and_ln"]["grad_wq0"])),
+        "noResWithLnWq0": _fmt_sci2(float(at32["no_res_with_ln"]["grad_wq0"])),
+        "noResNoLnWq0": _fmt_sci2(float(at32["no_res_no_ln"]["grad_wq0"])),
+        "gpt2Params": f"{model_total:,}",
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -999,6 +1160,10 @@ def main() -> None:
         build_ch_3_1_07(),
         build_lab_3_1_01(),
         build_attention_explorer(),
+        build_ch_3_2_03(),
+        build_ch_3_2_04(),
+        build_ch_3_2_07(),
+        build_lab_3_2_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

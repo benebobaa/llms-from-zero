@@ -1,0 +1,84 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-2-block/param-breakdown.csv"
+  ],
+  "blockTotal": 7087872,
+  "blockTotalLabel": "7,087,872",
+  "modelTotal": 124439808,
+  "modelTotalLabel": "124,439,808",
+  "block": [
+    {
+      "component": "mlp",
+      "label": "MLP",
+      "formula": "8d\u00b2 + 5d",
+      "rawFormula": "8*d^2 + 5*d",
+      "params": 4722432,
+      "paramsLabel": "4,722,432",
+      "pct": 66.63,
+      "pctLabel": "66.63 %"
+    },
+    {
+      "component": "attention",
+      "label": "Attention",
+      "formula": "4d\u00b2 + 4d",
+      "rawFormula": "4*d^2 + 4*d",
+      "params": 2362368,
+      "paramsLabel": "2,362,368",
+      "pct": 33.33,
+      "pctLabel": "33.33 %"
+    },
+    {
+      "component": "layernorms",
+      "label": "Two LayerNorms",
+      "formula": "4d",
+      "rawFormula": "4*d",
+      "params": 3072,
+      "paramsLabel": "3,072",
+      "pct": 0.04,
+      "pctLabel": "0.04 %"
+    }
+  ],
+  "model": [
+    {
+      "component": "12_blocks",
+      "label": "12 Transformer blocks",
+      "formula": "12 \u00d7 (12d\u00b2 + 13d)",
+      "rawFormula": "12*(12*d^2+13*d)",
+      "params": 85054464,
+      "paramsLabel": "85,054,464",
+      "pct": 68.35,
+      "pctLabel": "68.35 %"
+    },
+    {
+      "component": "token_emb_wte",
+      "label": "Token embeddings wte (tied with lm_head)",
+      "formula": "V \u00d7 d",
+      "rawFormula": "V*d",
+      "params": 38597376,
+      "paramsLabel": "38,597,376",
+      "pct": 31.02,
+      "pctLabel": "31.02 %"
+    },
+    {
+      "component": "pos_emb_wpe",
+      "label": "Position embeddings wpe",
+      "formula": "T_max \u00d7 d",
+      "rawFormula": "T_max*d",
+      "params": 786432,
+      "paramsLabel": "786,432",
+      "pct": 0.63,
+      "pctLabel": "0.63 %"
+    },
+    {
+      "component": "final_ln",
+      "label": "Final LayerNorm ln_f",
+      "formula": "2d",
+      "rawFormula": "2*d",
+      "params": 1536,
+      "paramsLabel": "1,536",
+      "pct": 0.001,
+      "pctLabel": "0.001 %"
+    }
+  ]
+}
