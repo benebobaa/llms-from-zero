@@ -1,0 +1,375 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-2-embeddings/loss-curves.csv"
+  ],
+  "logV": 9.0292,
+  "unigram": 5.931,
+  "step100": 5.436,
+  "series": [
+    {
+      "id": "learned-val",
+      "run": "learned_d32",
+      "label": "learned, validation",
+      "points": [
+        {
+          "step": 0,
+          "loss": 9.0234
+        },
+        {
+          "step": 100,
+          "loss": 5.436
+        },
+        {
+          "step": 200,
+          "loss": 4.7468
+        },
+        {
+          "step": 300,
+          "loss": 4.4442
+        },
+        {
+          "step": 400,
+          "loss": 4.2993
+        },
+        {
+          "step": 500,
+          "loss": 4.1769
+        },
+        {
+          "step": 600,
+          "loss": 4.1179
+        },
+        {
+          "step": 700,
+          "loss": 4.0581
+        },
+        {
+          "step": 800,
+          "loss": 4.0032
+        },
+        {
+          "step": 900,
+          "loss": 3.9656
+        },
+        {
+          "step": 1000,
+          "loss": 3.9373
+        },
+        {
+          "step": 1100,
+          "loss": 3.9109
+        },
+        {
+          "step": 1200,
+          "loss": 3.9002
+        },
+        {
+          "step": 1300,
+          "loss": 3.8865
+        },
+        {
+          "step": 1400,
+          "loss": 3.8424
+        },
+        {
+          "step": 1500,
+          "loss": 3.8204
+        },
+        {
+          "step": 1600,
+          "loss": 3.8213
+        },
+        {
+          "step": 1700,
+          "loss": 3.8142
+        },
+        {
+          "step": 1800,
+          "loss": 3.7997
+        },
+        {
+          "step": 1900,
+          "loss": 3.7841
+        },
+        {
+          "step": 2000,
+          "loss": 3.7812
+        }
+      ],
+      "finalLabel": "3.7812"
+    },
+    {
+      "id": "learned-train",
+      "run": "learned_d32",
+      "label": "learned, training",
+      "points": [
+        {
+          "step": 100,
+          "loss": 6.432
+        },
+        {
+          "step": 200,
+          "loss": 4.9678
+        },
+        {
+          "step": 300,
+          "loss": 4.4526
+        },
+        {
+          "step": 400,
+          "loss": 4.2004
+        },
+        {
+          "step": 500,
+          "loss": 4.0286
+        },
+        {
+          "step": 600,
+          "loss": 3.9409
+        },
+        {
+          "step": 700,
+          "loss": 3.8745
+        },
+        {
+          "step": 800,
+          "loss": 3.7962
+        },
+        {
+          "step": 900,
+          "loss": 3.742
+        },
+        {
+          "step": 1000,
+          "loss": 3.6812
+        },
+        {
+          "step": 1100,
+          "loss": 3.6307
+        },
+        {
+          "step": 1200,
+          "loss": 3.6281
+        },
+        {
+          "step": 1300,
+          "loss": 3.5737
+        },
+        {
+          "step": 1400,
+          "loss": 3.5432
+        },
+        {
+          "step": 1500,
+          "loss": 3.5331
+        },
+        {
+          "step": 1600,
+          "loss": 3.4938
+        },
+        {
+          "step": 1700,
+          "loss": 3.4615
+        },
+        {
+          "step": 1800,
+          "loss": 3.4636
+        },
+        {
+          "step": 1900,
+          "loss": 3.4305
+        },
+        {
+          "step": 2000,
+          "loss": 3.4193
+        }
+      ],
+      "finalLabel": "3.4193"
+    },
+    {
+      "id": "frozen-val",
+      "run": "frozen_random",
+      "label": "table frozen at random",
+      "points": [
+        {
+          "step": 0,
+          "loss": 9.0234
+        },
+        {
+          "step": 100,
+          "loss": 5.7354
+        },
+        {
+          "step": 200,
+          "loss": 5.3231
+        },
+        {
+          "step": 300,
+          "loss": 5.1218
+        },
+        {
+          "step": 400,
+          "loss": 5.0115
+        },
+        {
+          "step": 500,
+          "loss": 4.9272
+        },
+        {
+          "step": 600,
+          "loss": 4.8814
+        },
+        {
+          "step": 700,
+          "loss": 4.8456
+        },
+        {
+          "step": 800,
+          "loss": 4.808
+        },
+        {
+          "step": 900,
+          "loss": 4.7876
+        },
+        {
+          "step": 1000,
+          "loss": 4.7617
+        },
+        {
+          "step": 1100,
+          "loss": 4.7453
+        },
+        {
+          "step": 1200,
+          "loss": 4.7343
+        },
+        {
+          "step": 1300,
+          "loss": 4.7229
+        },
+        {
+          "step": 1400,
+          "loss": 4.6865
+        },
+        {
+          "step": 1500,
+          "loss": 4.6725
+        },
+        {
+          "step": 1600,
+          "loss": 4.6703
+        },
+        {
+          "step": 1700,
+          "loss": 4.6577
+        },
+        {
+          "step": 1800,
+          "loss": 4.6543
+        },
+        {
+          "step": 1900,
+          "loss": 4.6394
+        },
+        {
+          "step": 2000,
+          "loss": 4.627
+        }
+      ],
+      "finalLabel": "4.6270"
+    },
+    {
+      "id": "d1-val",
+      "run": "d1",
+      "label": "d = 1",
+      "points": [
+        {
+          "step": 0,
+          "loss": 9.0247
+        },
+        {
+          "step": 100,
+          "loss": 5.8539
+        },
+        {
+          "step": 200,
+          "loss": 5.4164
+        },
+        {
+          "step": 300,
+          "loss": 5.3014
+        },
+        {
+          "step": 400,
+          "loss": 5.2551
+        },
+        {
+          "step": 500,
+          "loss": 5.2179
+        },
+        {
+          "step": 600,
+          "loss": 5.2116
+        },
+        {
+          "step": 700,
+          "loss": 5.1965
+        },
+        {
+          "step": 800,
+          "loss": 5.1694
+        },
+        {
+          "step": 900,
+          "loss": 5.152
+        },
+        {
+          "step": 1000,
+          "loss": 5.1282
+        },
+        {
+          "step": 1100,
+          "loss": 5.1131
+        },
+        {
+          "step": 1200,
+          "loss": 5.1106
+        },
+        {
+          "step": 1300,
+          "loss": 5.0937
+        },
+        {
+          "step": 1400,
+          "loss": 5.0533
+        },
+        {
+          "step": 1500,
+          "loss": 5.0241
+        },
+        {
+          "step": 1600,
+          "loss": 5.0173
+        },
+        {
+          "step": 1700,
+          "loss": 5.0112
+        },
+        {
+          "step": 1800,
+          "loss": 4.9835
+        },
+        {
+          "step": 1900,
+          "loss": 4.9565
+        },
+        {
+          "step": 2000,
+          "loss": 4.9386
+        }
+      ],
+      "finalLabel": "4.9386"
+    }
+  ]
+}

@@ -31,22 +31,19 @@
     {
       "slug": "ch-2-2",
       "title": "Ch 2.2 \u00b7 Embeddings",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-2-2",
       "title": "Lab 2.2",
       "kind": "lab",
-      "parent": "ch-2-2",
-      "draft": true
+      "parent": "ch-2-2"
     },
     {
       "slug": "review-2-2",
       "title": "Review 2.2",
       "kind": "review",
-      "parent": "ch-2-2",
-      "draft": true
+      "parent": "ch-2-2"
     },
     {
       "slug": "ch-2-3",

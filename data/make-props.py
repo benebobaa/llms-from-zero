@@ -211,6 +211,127 @@ def build_lab_1_3_01() -> Path:
     return out
 
 
+LAB22 = DATA_DIR / "lab-2-2-embeddings"
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def build_ch_2_2_06() -> Path:
+    """PCA of the 200 most frequent tokens of the trained d = 32 table (Lab 2.2)."""
+    rows = read_csv(LAB22 / "pca-learned.csv")
+    points = [
+        {"token": r["token"], "count": int(r["count"]),
+         "pc1": round(float(r["pc1"]), 4), "pc2": round(float(r["pc2"]), 4)}
+        for r in rows
+    ]
+    xs = [p["pc1"] for p in points]
+    ys = [p["pc2"] for p in points]
+    out = BOOK_DIR / "vol-2/diagrams/ch-2-2-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-2-embeddings/pca-learned.csv"],
+        # axis ranges: data range plus 0.05, rounded outwards to 0.1
+        "xRange": [math.floor((min(xs) - 0.05) * 10) / 10, math.ceil((max(xs) + 0.05) * 10) / 10],
+        "yRange": [math.floor((min(ys) - 0.05) * 10) / 10, math.ceil((max(ys) + 0.05) * 10) / 10],
+        # variance shares printed by the notebook and quoted in book/vol-2/ch-2-2.md (not in the CSV)
+        "pc1Share": "9.0 %",
+        "pc2Share": "7.8 %",
+        "learnedShare": "16.8 %",
+        "randomShare": "11.1 %",
+        "points": points,
+    })
+    return out
+
+
+def build_ch_2_2_07() -> Path:
+    """Loss while the tiny model learns: learned d=32, frozen random table, d=1 (Lab 2.2)."""
+    rows = read_csv(LAB22 / "loss-curves.csv")
+
+    def series(run: str, column: str) -> list[dict[str, float | int]]:
+        pts = []
+        for r in rows:
+            if r["run"] == run and r[column].strip().lower() != "nan":
+                pts.append({"step": int(r["step"]), "loss": round(float(r[column]), 4)})
+        pts.sort(key=lambda p: p["step"])
+        return pts
+
+    specs = [
+        ("learned-val", "learned_d32", "val_loss", "learned, validation"),
+        ("learned-train", "learned_d32", "train_loss", "learned, training"),
+        ("frozen-val", "frozen_random", "val_loss", "table frozen at random"),
+        ("d1-val", "d1", "val_loss", "d = 1"),
+    ]
+    out_series = []
+    for sid, run, col, label in specs:
+        pts = series(run, col)
+        out_series.append({
+            "id": sid, "run": run, "label": label, "points": pts,
+            "finalLabel": f"{pts[-1]['loss']:.4f}",
+        })
+    learned = out_series[0]["points"]
+    step100 = next(p for p in learned if p["step"] == 100)
+    out = BOOK_DIR / "vol-2/diagrams/ch-2-2-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-2-embeddings/loss-curves.csv"],
+        # reference lines printed by the notebook (V = 8,343; unigram on the validation split)
+        "logV": round(math.log(8343), 4),
+        "unigram": 5.9310,
+        "step100": step100["loss"],
+        "series": out_series,
+    })
+    return out
+
+
+def build_ch_2_2_08() -> Path:
+    """Validation and training loss against embedding size d (Lab 2.2)."""
+    rows = sorted(read_csv(LAB22 / "d-sweep.csv"), key=lambda r: int(r["d"]))
+    table = [
+        {
+            "d": int(r["d"]),
+            "tableParams": int(r["table_params"]),
+            "tableLabel": f"{int(r['table_params']):,}",
+            "train": round(float(r["train_loss"]), 4),
+            "val": round(float(r["val_loss"]), 4),
+        }
+        for r in rows
+    ]
+    by_d = {t["d"]: t for t in table}
+    out = BOOK_DIR / "vol-2/diagrams/ch-2-2-08.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-2-embeddings/d-sweep.csv"],
+        "rows": table,
+        "firstStep": f"{by_d[2]['val'] - by_d[1]['val']:+.2f}".replace("-", "\u2212"),
+        "lastStep": f"{by_d[64]['val'] - by_d[32]['val']:+.2f}".replace("-", "\u2212"),
+        "gap64": f"{by_d[64]['val'] - by_d[64]['train']:.2f}",
+    })
+    return out
+
+
+def build_lab_2_2_01() -> Path:
+    """Lab 2.2 'what you will build': the numbers each stage prints, read from the saved data."""
+    curves = read_csv(LAB22 / "loss-curves.csv")
+
+    def val(run: str, step: int) -> str:
+        r = next(r for r in curves if r["run"] == run and int(r["step"]) == step)
+        return f"{float(r['val_loss']):.4f}"
+
+    out = BOOK_DIR / "vol-2/diagrams/lab-2-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-2-2-embeddings/loss-curves.csv"],
+        "valStart": val("learned_d32", 0),
+        "valEnd": val("learned_d32", 2000),
+        "frozenEnd": val("frozen_random", 2000),
+        "d1End": val("d1", 2000),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -219,6 +340,10 @@ def main() -> None:
         build_ch_1_2_06(),
         build_ch_1_3_07(),
         build_lab_1_3_01(),
+        build_ch_2_2_06(),
+        build_ch_2_2_07(),
+        build_ch_2_2_08(),
+        build_lab_2_2_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")
