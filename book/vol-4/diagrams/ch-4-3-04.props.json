@@ -1,0 +1,28 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-4-3-triton/io-model.csv",
+    "data/lab-4-1-roofline/specs.csv",
+    "data/lab-4-1-roofline/bandwidth.csv",
+    "data/lab-4-1-roofline/matmul.csv"
+  ],
+  "B": 4,
+  "H": 12,
+  "D": 64,
+  "T": 4096,
+  "vramGB": 12,
+  "bwGbs": "336.2",
+  "sharedKB": 100,
+  "registersKB": 256,
+  "sharedTheoreticalTBs": "6.4",
+  "ridgeFp16": "80.3",
+  "qkvoMib": "96",
+  "oneTtMib": "1,536",
+  "stdIoMib": "6,240",
+  "stdAi": "15.8",
+  "flashNcIoMib": "1,584",
+  "flashNcRatio": "3.9 \u00d7",
+  "flashCausalIoMib": "840",
+  "flashCausalRatio": "7.4 \u00d7",
+  "flashCausalAi": "117"
+}
