@@ -10,14 +10,14 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | 2 | 1.1 · A Single Neuron | a neuron that learns, and three ways to break it | laptop |
 | 3 | 1.2 · Gradients and Backpropagation | a tiny automatic-differentiation engine | laptop |
 | 4 | 1.3 · Layers and PyTorch | a network that solves the pattern one neuron cannot | laptop |
-| 5 | 2.1 · Tokens *(coming)* | a byte-pair tokenizer; why Indonesian costs more tokens | laptop |
-| 6 | 2.2 · Embeddings *(coming)* | word vectors and a map of their meanings | laptop |
-| 7 | 2.3 · Softmax, Cross-Entropy and Sampling *(coming)* | a next-token predictor with temperature | laptop |
+| 5 | 2.1 · Tokens | a byte-pair tokenizer; why Indonesian costs more tokens | laptop |
+| 6 | 2.2 · Embeddings | word vectors and a map of their meanings | laptop |
+| 7 | 2.3 · Softmax, Cross-Entropy and Sampling | a next-token predictor with temperature | laptop |
 | 8 | 3.1 · Attention *(coming)* | attention by hand, then as matrices | laptop |
 | 9 | 3.2 · The Transformer Block *(coming)* | a full block with residuals and normalisation | laptop |
 | 10 | 3.3 · A Tiny GPT *(coming)* | a GPT trained on TinyStories | laptop |
 | 11 | 3.4 · What Did the Model Learn? *(coming)* | probes and attention maps of your own model | laptop |
-| 12 | 4.1 · Why GPUs *(coming)* | the roofline of your GPU | free GPU |
+| 12 | 4.1 · Why GPUs | the roofline of your GPU | free GPU |
 | 13 | 4.2 · CUDA *(coming)* | your first GPU kernel | free GPU |
 | 14 | 4.3 · Triton and FlashAttention *(coming)* | a fused kernel, measured against PyTorch | free GPU |
 | 15 | 5.1 · The Training Loop at Scale *(coming)* | mixed precision, gradient accumulation, checkpointing | free GPU |

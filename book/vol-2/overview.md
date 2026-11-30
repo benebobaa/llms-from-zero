@@ -15,7 +15,7 @@ Neural networks only multiply and add numbers, so every language model begins an
 | --- | --- | --- |
 | **2.1 · Tokens** | How does raw text become integers, and why does vocabulary size matter? | build a byte-pair tokenizer; measure Indonesian vs English token counts |
 | **2.2 · Embeddings** | How does a token ID become a vector that carries meaning? | train word vectors and map their neighbours |
-| **2.3 · Softmax, Cross-Entropy and Sampling** | How do 50,257 raw scores become a training loss and a chosen next token? | build stable softmax, cross-entropy and sampling |
+| **2.3 · Softmax, Cross-Entropy and Sampling** | How do 50,257 raw scores become a training loss and a chosen next token? | build stable softmax, cross-entropy and sampling; measure GPT-2's repetition loops |
 
 ## Prerequisites
 
