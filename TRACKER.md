@@ -47,6 +47,11 @@
 - Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
   Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
 
+## 2026-11-30 23:20 WIB: PAUSED by the operator (resume on "continue"; see HANDOFF.md)
+- Merged and reviewed since the night status: Ch 7.1, Ch 5.4, Ch 7.3 (drafts until illustrated); Ch 5.1/5.2
+  illustrations; Vol 5 live (5.1-5.3). Field Guide 47 cards drafted on write/fg-a, write/fg-b (unreviewed).
+- agy lane down until ~2026-12-03 14:20 WIB (Gemini weekly cap) / 15:00 (agy Claude).
+
 ## Next (Gemini pool, from ~16:15 WIB)
 Resume the stopped workers in their worktrees (they keep their context):
 - Ch 1.3: `AGY_CONVERSATION=f915c804-6372-4541-bdcf-64ac45d06d18 ~/.agents/bin/agy-worker <wt llms-ch-1-3> lfc13- gemini-4-neon-high <brief: finish lab-1-3.md, review-1-3.md, SPECS-ch-1-3.md>`
