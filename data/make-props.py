@@ -3721,6 +3721,267 @@ def build_train_memory_explorer() -> Path:
     return out
 
 
+
+LAB52 = DATA_DIR / "lab-5-2-scaling"
+
+
+def _lab52_pred_blocks() -> dict[str, str]:
+    rows = read_csv_path(LAB52 / "prediction.csv")
+    return next(r for r in rows if r["fitted_on"] == "N (blocks only)")
+
+
+def _fmt_lr_short(raw: str) -> str:
+    """Format '2e-03' -> '2e-3' matching the spec."""
+    return raw.strip().replace("e-0", "e-")
+
+
+def build_ch_5_2_01() -> Path:
+    """Ch 5.2 at a glance: measured prediction error from prediction.csv."""
+    pred = _lab52_pred_blocks()
+    err_pct = float(pred["error_percent"])
+    out = VOL5_DIAGRAMS / "ch-5-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-2-scaling/prediction.csv"],
+        "errorPct": err_pct,
+        "errorPctLabel": f"{err_pct:.2f} %".replace("-", "\u2212"),
+    })
+    return out
+
+
+def build_ch_5_2_02() -> Path:
+    """Ch 5.2 FLOP check footnote numbers from flop-check.csv."""
+    rows = sorted(read_csv_path(LAB52 / "flop-check.csv"), key=lambda r: int(r["n_blocks"]))
+    diffs = [
+        abs(float(r["counted_per_token"]) - float(r["six_n_plus_head_plus_attention"]))
+        / float(r["counted_per_token"])
+        * 100.0
+        for r in rows
+    ]
+    small = rows[0]
+    large = rows[-1]
+    out = VOL5_DIAGRAMS / "ch-5-2-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-2-scaling/flop-check.csv"],
+        "minDiffPct": f"{min(diffs):.1f}",
+        "maxDiffPct": f"{max(diffs):.1f}",
+        "smallNLabel": f"{round(int(small['n_blocks']) / 1000)} k",
+        "smallRatio": f"{float(small['counted_over_six_n']):.1f}",
+        "largeNLabel": f"{int(large['n_blocks']) / 1e6:.1f} M",
+        "largeRatio": f"{float(large['counted_over_six_n']):.2f}",
+    })
+    return out
+
+
+def build_ch_5_2_04() -> Path:
+    """Measured validation loss vs 6ND, least-squares fit, and held-back prediction (Lab 5.2)."""
+    sweep = sorted(read_csv_path(LAB52 / "sweep.csv"), key=lambda r: int(r["n_blocks"]))
+    res_by_key = {
+        (int(r["d_model"]), int(r["n_layer"])): r
+        for r in read_csv_path(LAB52 / "residuals.csv")
+    }
+    pred = _lab52_pred_blocks()
+
+    points = []
+    for r in sweep:
+        d = int(r["d_model"])
+        l = int(r["n_layer"])
+        res = res_by_key[(d, l)]
+        seed_gap = float(r["seed_gap"])
+        points.append({
+            "d": d,
+            "L": l,
+            "label": f"({d}, {l})",
+            "nBlocks": int(r["n_blocks"]),
+            "flops6nd": float(r["flops_6nd"]),
+            "valLoss": float(r["val_loss"]),
+            "seedGap": seed_gap,
+            "halfGap": round(seed_gap / 2.0, 5),
+            "bestLr": _fmt_lr_short(r["best_lr"]),
+            "isTest": bool(int(r["is_test"])),
+            "lineVal": float(res["line"]),
+            "residualPct": float(res["residual_percent"]),
+        })
+
+    tokens_d = int(sweep[0]["tokens_D"])
+    max_gap = max(p["seedGap"] for p in points)
+    pt96 = next(p for p in points if p["d"] == 96 and p["L"] == 3)
+    other_lrs = sorted({p["bestLr"] for p in points if not (p["d"] == 96 and p["L"] == 3)})
+    assert len(other_lrs) == 1, other_lrs
+
+    fitted = [p for p in points if not p["isTest"]]
+    test_pt = next(p for p in points if p["isTest"])
+    slope = float(pred["slope"])
+    err_nats = float(pred["error_nats"])
+    err_pct = float(pred["error_percent"])
+
+    out = VOL5_DIAGRAMS / "ch-5-2-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-2-scaling/sweep.csv",
+            "data/lab-5-2-scaling/prediction.csv",
+            "data/lab-5-2-scaling/residuals.csv",
+        ],
+        "tokensD": tokens_d,
+        "tokensDLabel": f"{tokens_d:,}",
+        "maxSeedGapLabel": f"{max_gap:.3f}",
+        "outlier96Label": pt96["label"],
+        "outlier96ResidualLabel": f"{abs(pt96['residualPct']):.1f} %",
+        "outlier96Lr": pt96["bestLr"],
+        "otherLr": other_lrs[0],
+        "fit": {
+            "slope": slope,
+            "alphaLabel": f"{abs(slope):.3f}",
+            "r2Log": float(pred["r2_log"]),
+            "r2Label": f"{float(pred['r2_log']):.2f}",
+            "predictedLoss": float(pred["predicted_loss"]),
+            "predictedLabel": f"{float(pred['predicted_loss']):.4f}",
+            "measuredLoss": float(pred["measured_loss"]),
+            "measuredLabel": f"{float(pred['measured_loss']):.4f}",
+            "errorNats": err_nats,
+            "errorNatsLabel": f"{err_nats:.3f}".replace("-", "\u2212"),
+            "errorPct": err_pct,
+            "errorPctLabel": f"{err_pct:.2f} %".replace("-", "\u2212"),
+            "solidStart": {"flops6nd": fitted[0]["flops6nd"], "loss": fitted[0]["lineVal"]},
+            "solidEnd": {"flops6nd": fitted[-1]["flops6nd"], "loss": fitted[-1]["lineVal"]},
+            "extrapEnd": {"flops6nd": test_pt["flops6nd"], "loss": test_pt["lineVal"]},
+        },
+        "points": points,
+    })
+    return out
+
+
+def build_ch_5_2_06() -> Path:
+    """Loss against counted FLOPs across six sizes and three token budgets (Lab 5.2)."""
+    grid_rows = read_csv_path(LAB52 / "grid.csv")
+    matched_rows = read_csv_path(LAB52 / "matched-compute.csv")
+
+    by_size: dict[tuple[int, int], list[dict[str, str]]] = {}
+    for r in grid_rows:
+        key = (int(r["d_model"]), int(r["n_layer"]))
+        by_size.setdefault(key, []).append(r)
+
+    size_order = sorted(by_size.keys(), key=lambda k: int(by_size[k][0]["n_blocks"]))
+    series = []
+    for d, l in size_order:
+        pts_raw = sorted(by_size[(d, l)], key=lambda r: float(r["fraction"]))
+        series.append({
+            "id": f"{d}-{l}",
+            "label": f"({d}, {l})",
+            "d": d,
+            "L": l,
+            "nBlocks": int(pts_raw[0]["n_blocks"]),
+            "points": [
+                {
+                    "fraction": float(r["fraction"]),
+                    "tokensD": int(r["tokens_D"]),
+                    "flopsCounted": float(r["flops_counted"]),
+                    "valLoss": float(r["val_loss"]),
+                    "tokensPerParamBlocks": float(r["tokens_per_param_blocks"]),
+                    "onFrontier": bool(int(r["on_frontier"])),
+                }
+                for r in pts_raw
+            ],
+        })
+
+    frontier = sorted(
+        [
+            {
+                "label": f"({int(r['d_model'])}, {int(r['n_layer'])})",
+                "d": int(r["d_model"]),
+                "L": int(r["n_layer"]),
+                "fraction": float(r["fraction"]),
+                "flopsCounted": float(r["flops_counted"]),
+                "valLoss": float(r["val_loss"]),
+            }
+            for r in grid_rows
+            if int(r["on_frontier"]) == 1
+        ],
+        key=lambda p: p["flopsCounted"],
+    )
+
+    grid_lookup = {
+        (int(r["d_model"]), int(r["n_layer"]), float(r["fraction"])): r
+        for r in grid_rows
+    }
+
+    def pack_pair(small_key: tuple[int, int, float], big_key: tuple[int, int, float]) -> dict:
+        s_str = f"({small_key[0]},{small_key[1]}) f={small_key[2]}"
+        b_str = f"({big_key[0]},{big_key[1]}) f={big_key[2]}"
+        m = next(r for r in matched_rows if r["small"] == s_str and r["big"] == b_str)
+        sg = grid_lookup[small_key]
+        bg = grid_lookup[big_key]
+        return {
+            "winner": m["winner"],
+            "small": {
+                "label": f"({small_key[0]}, {small_key[1]})",
+                "fraction": small_key[2],
+                "tokensMLabel": f"{int(m['tokens_small']) / 1e6:.1f} M",
+                "flopsCounted": float(sg["flops_counted"]),
+                "valLoss": float(sg["val_loss"]),
+                "lossLabel": f"{float(m['loss_small']):.4f}",
+                "tokensPerParamBlocks": f"{float(sg['tokens_per_param_blocks']):.1f}",
+                "nBlocksKLabel": f"{round(int(sg['n_blocks']) / 1000)} k",
+            },
+            "big": {
+                "label": f"({big_key[0]}, {big_key[1]})",
+                "fraction": big_key[2],
+                "tokensMLabel": f"{int(m['tokens_big']) / 1e6:.1f} M",
+                "flopsCounted": float(bg["flops_counted"]),
+                "valLoss": float(bg["val_loss"]),
+                "lossLabel": f"{float(m['loss_big']):.4f}",
+            },
+        }
+
+    small_wins = sum(1 for r in matched_rows if r["winner"] == "small, more tokens")
+
+    out = VOL5_DIAGRAMS / "ch-5-2-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-2-scaling/grid.csv",
+            "data/lab-5-2-scaling/matched-compute.csv",
+        ],
+        "series": series,
+        "frontier": frontier,
+        "matchedTotal": len(matched_rows),
+        "matchedSmallWins": small_wins,
+        "pairWin": pack_pair((128, 4, 1.0), (192, 5, 0.5)),
+        "pairCounter": pack_pair((64, 2, 1.0), (96, 3, 0.5)),
+    })
+    return out
+
+
+def build_lab_5_2_01() -> Path:
+    """Lab 5.2 'what you will build': summary figures read from sweep.csv and prediction.csv."""
+    sweep = sorted(read_csv_path(LAB52 / "sweep.csv"), key=lambda r: int(r["n_blocks"]))
+    pred = _lab52_pred_blocks()
+    fit_sizes = [f"({int(r['d_model'])}, {int(r['n_layer'])})" for r in sweep if int(r["is_test"]) == 0]
+    test_row = next(r for r in sweep if int(r["is_test"]) == 1)
+    tokens_d = int(sweep[0]["tokens_D"])
+    n_seeds = int(sweep[0]["n_seeds"])
+    err_pct = float(pred["error_percent"])
+
+    out = VOL5_DIAGRAMS / "lab-5-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-2-scaling/sweep.csv",
+            "data/lab-5-2-scaling/prediction.csv",
+        ],
+        "fitSizes": fit_sizes,
+        "testSize": f"({int(test_row['d_model'])}, {int(test_row['n_layer'])})",
+        "tokensMLabel": f"{tokens_d / 1e6:.1f} M",
+        "nSeeds": n_seeds,
+        "predictedLabel": f"{float(pred['predicted_loss']):.4f}",
+        "measuredLabel": f"{float(pred['measured_loss']):.4f}",
+        "errorPctLabel": f"{err_pct:.2f} %".replace("-", "\u2212"),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -3818,6 +4079,11 @@ def main() -> None:
         build_ch_5_1_07(),
         build_lab_5_1_01(),
         build_train_memory_explorer(),
+        build_ch_5_2_01(),
+        build_ch_5_2_02(),
+        build_ch_5_2_04(),
+        build_ch_5_2_06(),
+        build_lab_5_2_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

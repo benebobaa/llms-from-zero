@@ -1,0 +1,333 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-2-scaling/grid.csv",
+    "data/lab-5-2-scaling/matched-compute.csv"
+  ],
+  "series": [
+    {
+      "id": "64-2",
+      "label": "(64, 2)",
+      "d": 64,
+      "L": 2,
+      "nBlocks": 99968,
+      "points": [
+        {
+          "fraction": 0.25,
+          "tokensD": 6144000,
+          "flopsCounted": 51363446784000.0,
+          "valLoss": 3.97554,
+          "tokensPerParamBlocks": 61.5,
+          "onFrontier": true
+        },
+        {
+          "fraction": 0.5,
+          "tokensD": 12288000,
+          "flopsCounted": 102726893568000.0,
+          "valLoss": 3.45599,
+          "tokensPerParamBlocks": 122.9,
+          "onFrontier": true
+        },
+        {
+          "fraction": 1.0,
+          "tokensD": 24576000,
+          "flopsCounted": 205453787136000.0,
+          "valLoss": 3.02334,
+          "tokensPerParamBlocks": 245.8,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "id": "96-3",
+      "label": "(96, 3)",
+      "d": 96,
+      "L": 3,
+      "nBlocks": 335520,
+      "points": [
+        {
+          "fraction": 0.25,
+          "tokensD": 6144000,
+          "flopsCounted": 85953871872000.0,
+          "valLoss": 3.57508,
+          "tokensPerParamBlocks": 18.3,
+          "onFrontier": true
+        },
+        {
+          "fraction": 0.5,
+          "tokensD": 12288000,
+          "flopsCounted": 171907743744000.0,
+          "valLoss": 2.94799,
+          "tokensPerParamBlocks": 36.6,
+          "onFrontier": true
+        },
+        {
+          "fraction": 1.0,
+          "tokensD": 24576000,
+          "flopsCounted": 343815487488000.0,
+          "valLoss": 2.56283,
+          "tokensPerParamBlocks": 73.2,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "id": "128-4",
+      "label": "(128, 4)",
+      "d": 128,
+      "L": 4,
+      "nBlocks": 793088,
+      "points": [
+        {
+          "fraction": 0.25,
+          "tokensD": 6144000,
+          "flopsCounted": 130107310080000.0,
+          "valLoss": 3.51336,
+          "tokensPerParamBlocks": 7.7,
+          "onFrontier": false
+        },
+        {
+          "fraction": 0.5,
+          "tokensD": 12288000,
+          "flopsCounted": 260214620160000.0,
+          "valLoss": 2.92951,
+          "tokensPerParamBlocks": 15.5,
+          "onFrontier": true
+        },
+        {
+          "fraction": 1.0,
+          "tokensD": 24576000,
+          "flopsCounted": 520429240320000.0,
+          "valLoss": 2.51847,
+          "tokensPerParamBlocks": 31.0,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "id": "192-5",
+      "label": "(192, 5)",
+      "d": 192,
+      "L": 5,
+      "nBlocks": 2224320,
+      "points": [
+        {
+          "fraction": 0.25,
+          "tokensD": 6144000,
+          "flopsCounted": 237439549440000.0,
+          "valLoss": 3.33022,
+          "tokensPerParamBlocks": 2.8,
+          "onFrontier": false
+        },
+        {
+          "fraction": 0.5,
+          "tokensD": 12288000,
+          "flopsCounted": 474879098880000.0,
+          "valLoss": 2.68759,
+          "tokensPerParamBlocks": 5.5,
+          "onFrontier": false
+        },
+        {
+          "fraction": 1.0,
+          "tokensD": 24576000,
+          "flopsCounted": 949758197760000.0,
+          "valLoss": 2.28424,
+          "tokensPerParamBlocks": 11.0,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "id": "256-6",
+      "label": "(256, 6)",
+      "d": 256,
+      "L": 6,
+      "nBlocks": 4738560,
+      "points": [
+        {
+          "fraction": 0.25,
+          "tokensD": 6144000,
+          "flopsCounted": 387453026304000.0,
+          "valLoss": 3.16947,
+          "tokensPerParamBlocks": 1.3,
+          "onFrontier": false
+        },
+        {
+          "fraction": 0.5,
+          "tokensD": 12288000,
+          "flopsCounted": 774906052608000.0,
+          "valLoss": 2.52176,
+          "tokensPerParamBlocks": 2.6,
+          "onFrontier": false
+        },
+        {
+          "fraction": 1.0,
+          "tokensD": 24576000,
+          "flopsCounted": 1549812105216000.0,
+          "valLoss": 2.15753,
+          "tokensPerParamBlocks": 5.2,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "id": "320-8",
+      "label": "(320, 8)",
+      "d": 320,
+      "L": 8,
+      "nBlocks": 9863680,
+      "points": [
+        {
+          "fraction": 0.25,
+          "tokensD": 6144000,
+          "flopsCounted": 643364290560000.0,
+          "valLoss": 3.13791,
+          "tokensPerParamBlocks": 0.6,
+          "onFrontier": false
+        },
+        {
+          "fraction": 0.5,
+          "tokensD": 12288000,
+          "flopsCounted": 1286728581120000.0,
+          "valLoss": 2.43448,
+          "tokensPerParamBlocks": 1.2,
+          "onFrontier": false
+        },
+        {
+          "fraction": 1.0,
+          "tokensD": 24576000,
+          "flopsCounted": 2573457162240000.0,
+          "valLoss": 2.07488,
+          "tokensPerParamBlocks": 2.5,
+          "onFrontier": true
+        }
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "label": "(64, 2)",
+      "d": 64,
+      "L": 2,
+      "fraction": 0.25,
+      "flopsCounted": 51363446784000.0,
+      "valLoss": 3.97554
+    },
+    {
+      "label": "(96, 3)",
+      "d": 96,
+      "L": 3,
+      "fraction": 0.25,
+      "flopsCounted": 85953871872000.0,
+      "valLoss": 3.57508
+    },
+    {
+      "label": "(64, 2)",
+      "d": 64,
+      "L": 2,
+      "fraction": 0.5,
+      "flopsCounted": 102726893568000.0,
+      "valLoss": 3.45599
+    },
+    {
+      "label": "(96, 3)",
+      "d": 96,
+      "L": 3,
+      "fraction": 0.5,
+      "flopsCounted": 171907743744000.0,
+      "valLoss": 2.94799
+    },
+    {
+      "label": "(128, 4)",
+      "d": 128,
+      "L": 4,
+      "fraction": 0.5,
+      "flopsCounted": 260214620160000.0,
+      "valLoss": 2.92951
+    },
+    {
+      "label": "(96, 3)",
+      "d": 96,
+      "L": 3,
+      "fraction": 1.0,
+      "flopsCounted": 343815487488000.0,
+      "valLoss": 2.56283
+    },
+    {
+      "label": "(128, 4)",
+      "d": 128,
+      "L": 4,
+      "fraction": 1.0,
+      "flopsCounted": 520429240320000.0,
+      "valLoss": 2.51847
+    },
+    {
+      "label": "(192, 5)",
+      "d": 192,
+      "L": 5,
+      "fraction": 1.0,
+      "flopsCounted": 949758197760000.0,
+      "valLoss": 2.28424
+    },
+    {
+      "label": "(256, 6)",
+      "d": 256,
+      "L": 6,
+      "fraction": 1.0,
+      "flopsCounted": 1549812105216000.0,
+      "valLoss": 2.15753
+    },
+    {
+      "label": "(320, 8)",
+      "d": 320,
+      "L": 8,
+      "fraction": 1.0,
+      "flopsCounted": 2573457162240000.0,
+      "valLoss": 2.07488
+    }
+  ],
+  "matchedTotal": 6,
+  "matchedSmallWins": 5,
+  "pairWin": {
+    "winner": "small, more tokens",
+    "small": {
+      "label": "(128, 4)",
+      "fraction": 1.0,
+      "tokensMLabel": "24.6 M",
+      "flopsCounted": 520429240320000.0,
+      "valLoss": 2.51847,
+      "lossLabel": "2.5185",
+      "tokensPerParamBlocks": "31.0",
+      "nBlocksKLabel": "793 k"
+    },
+    "big": {
+      "label": "(192, 5)",
+      "fraction": 0.5,
+      "tokensMLabel": "12.3 M",
+      "flopsCounted": 474879098880000.0,
+      "valLoss": 2.68759,
+      "lossLabel": "2.6876"
+    }
+  },
+  "pairCounter": {
+    "winner": "big, fewer tokens",
+    "small": {
+      "label": "(64, 2)",
+      "fraction": 1.0,
+      "tokensMLabel": "24.6 M",
+      "flopsCounted": 205453787136000.0,
+      "valLoss": 3.02334,
+      "lossLabel": "3.0233",
+      "tokensPerParamBlocks": "245.8",
+      "nBlocksKLabel": "100 k"
+    },
+    "big": {
+      "label": "(96, 3)",
+      "fraction": 0.5,
+      "tokensMLabel": "12.3 M",
+      "flopsCounted": 171907743744000.0,
+      "valLoss": 2.94799,
+      "lossLabel": "2.9480"
+    }
+  }
+}
