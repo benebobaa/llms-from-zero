@@ -1,0 +1,13 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/hand-loop-batch.csv",
+    "data/lab-6-2-batching/static-vs-continuous.csv",
+    "data/lab-6-2-batching/concurrency.csv"
+  ],
+  "batchMin": 1,
+  "batchMax": 64,
+  "slotPct": 36.8,
+  "concurrencyMax": 64,
+  "mixRequests": 32
+}

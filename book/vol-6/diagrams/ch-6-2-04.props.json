@@ -1,0 +1,42 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-6-2-batching/paging-waste.csv",
+    "data/lab-6-2-batching/server-startup.csv",
+    "data/models.json"
+  ],
+  "waste": [
+    {
+      "layout": "reserve 2048 tokens per request",
+      "wastedPct": 88.6,
+      "tokensHeld": 7488,
+      "slots": 65536
+    },
+    {
+      "layout": "reserve prompt + 512 per request",
+      "wastedPct": 63.4,
+      "tokensHeld": 7488,
+      "slots": 20480
+    },
+    {
+      "layout": "paged, 16-token blocks",
+      "wastedPct": 0.0,
+      "tokensHeld": 7488,
+      "slots": 7488
+    },
+    {
+      "layout": "paged, 64-token blocks",
+      "wastedPct": 6.4,
+      "tokensHeld": 7488,
+      "slots": 8000
+    }
+  ],
+  "vllm": {
+    "blockSize": 64,
+    "blocks": 2976,
+    "tokens": 190464,
+    "kvPerToken": 28672,
+    "bytes": 5460983808,
+    "gib": 5.09
+  }
+}
