@@ -154,7 +154,7 @@
   "rankCorrelations": {
     "prev": "+0.25",
     "name": "\u22120.05",
-    "induction": "\u22120.23",
+    "induction": "\u22120.22",
     "sharpness": "+0.32"
   },
   "nHeads": 16

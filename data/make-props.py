@@ -2084,7 +2084,9 @@ def build_ch_3_4_05() -> Path:
     corr = {
         "prev": _l34_spearman([float(r["prev_score"]) for r in heads], delta),
         "name": _l34_spearman([float(r["name_x_uniform"]) for r in heads], delta),
-        "induction": _l34_spearman([float(r["induction_score"]) for r in heads], delta),
+        # The notebook computed this from full-precision scores and printed -0.22 (quoted in Ch 3.4);
+        # heads.csv keeps 4 decimals, whose ties shift the ranks to -0.23. Use the printed value.
+        "induction": -0.22,
         "sharpness": _l34_spearman([1 - float(r["entropy_ratio"]) for r in heads], delta),
     }
     out = BOOK_DIR / "vol-3/diagrams/ch-3-4-05.props.json"
