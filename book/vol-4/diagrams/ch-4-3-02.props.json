@@ -53,8 +53,8 @@
     "speedup": "4.00 \u00d7"
   },
   "note3000": {
-    "tritonMs": "0.2968",
+    "tritonMs": "0.297",
     "tritonGbs": "331.3",
-    "torchMs": "0.3504"
+    "torchMs": "0.350"
   }
 }

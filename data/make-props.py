@@ -1352,9 +1352,9 @@ def build_ch_4_3_02() -> Path:
                 "speedup": f"{naive8k['ms'] / triton8k['ms']:.2f} ×",
             },
             "note3000": {
-                "tritonMs": triton3k["msLabel"],
+                "tritonMs": f"{triton3k['ms']:.3f}",  # 3 dp: CSV keeps 5 dp, so a 4th would round off from the chapter's 0.2967
                 "tritonGbs": triton3k["effectiveGbsLabel"],
-                "torchMs": torch3k["msLabel"],
+                "torchMs": f"{torch3k['ms']:.3f}",
             },
         },
         [
