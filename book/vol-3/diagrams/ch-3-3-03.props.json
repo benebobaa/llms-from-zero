@@ -1,0 +1,36 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/config.json"
+  ],
+  "stories": 132922,
+  "trainStories": 130263,
+  "valStories": 2659,
+  "trainTokens": 28302567,
+  "valTokens": 573450,
+  "trainMB": 56.6,
+  "mbSlice": 120,
+  "T": 256,
+  "B": 64,
+  "storyTokens": [
+    "One",
+    "day",
+    ",",
+    "Tom",
+    "found",
+    "a",
+    "big",
+    "chest",
+    "in",
+    "his",
+    "room",
+    "."
+  ],
+  "windowTokens": [
+    "Once",
+    "upon",
+    "a",
+    "time",
+    ","
+  ]
+}

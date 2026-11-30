@@ -1133,6 +1133,225 @@ def build_lab_3_2_01() -> Path:
 
 
 
+LAB33 = DATA_DIR / "lab-3-3-tinygpt"
+
+# Values the Lab 3.3 notebook prints but does not save to a CSV or JSON in data/ (recorded in the
+# Checkpoint section of book/vol-3/lab-3-3.md, which quotes the executed run). Everything else the
+# Ch 3.3 / Lab 3.3 diagrams show is read from data/lab-3-3-tinygpt/ or computed from it.
+LAB33_PRINTED = {
+    "stories": 132_922,
+    "train_stories": 130_263,
+    "val_stories": 2_659,
+    "gpt2_vocab": 50_257,
+    "unigram_loss": 6.0062,
+}
+
+# Pictures, not measurements: the words drawn in ch-3-3-03 (the first words of a story, split into tokens
+# for the figure, and the five-token window of Ch 3.3's table, copied from the chapter).
+LAB33_ILLUSTRATION = {
+    "story_tokens": ["One", "day", ",", "Tom", "found", "a", "big", "chest", "in", "his", "room", "."],
+    "window_tokens": ["Once", "upon", "a", "time", ","],
+}
+
+
+def _lab33_facts() -> dict:
+    """Reference-run facts shared by the Ch 3.3 diagrams: config, derived counts, final losses."""
+    cfg = json.loads((LAB33 / "config.json").read_text(encoding="utf-8"))["reference"]
+    m, tr, data = cfg["model"], cfg["training"], cfg["data"]
+    V, T, d, L, H = m["vocab_size"], m["block_size"], m["d_model"], m["n_layer"], m["n_head"]
+    B = tr["batch"]
+    block = 12 * d * d + 13 * d
+    wte, wpe, blocks, lnf = V * d, T * d, L * block, 2 * d
+    total = wte + wpe + blocks + lnf
+    assert total == cfg["parameters"], (total, cfg["parameters"])
+    loss_rows = read_csv_path(LAB33 / "loss-curves-reference.csv")
+    last = loss_rows[-1]
+    final = {r["set"]: r for r in read_csv_path(LAB33 / "final-eval-reference.csv")}
+    val_all = float(final["validation, all 2,240 windows"]["mean_loss"])
+    matmul_weights = L * 12 * d * d + V * d
+    return {
+        "B": B, "T": T, "d": d, "L": L, "heads": H, "dHead": d // H, "V": V,
+        "gpt2Vocab": LAB33_PRINTED["gpt2_vocab"],
+        "params": total,
+        "wte": wte, "wpe": wpe, "block": block, "blocks": blocks, "lnf": lnf,
+        "pctWte": round(100 * wte / total, 1), "pctWpe": round(100 * wpe / total, 1),
+        "pctBlocks": round(100 * blocks / total, 1),
+        "logitsNumbers": B * T * V,
+        "logitsGB": round(B * T * V * 4 / 1e9, 2),
+        "stories": LAB33_PRINTED["stories"],
+        "trainStories": LAB33_PRINTED["train_stories"],
+        "valStories": LAB33_PRINTED["val_stories"],
+        "trainTokens": data["train_tokens"], "valTokens": data["val_tokens"],
+        "trainMB": round(data["train_tokens"] * 2 / 1e6, 1),
+        "mbSlice": data["bytes"] // 1_000_000,
+        "steps": tr["steps"], "warmup": tr["warmup"], "maxLr": tr["max_lr"],
+        "minLrRatio": tr["min_lr_ratio"], "clip": tr["grad_clip"], "weightDecay": tr["weight_decay"],
+        "evalEvery": tr["eval_every"], "evalWindows": tr["eval_windows"],
+        "tokensPerStep": tr["tokens_per_step"],
+        "tokensSeen": int(last["tokens_seen"]),
+        "passes": round(int(last["tokens_seen"]) / data["train_tokens"], 2),
+        "logV": round(math.log(V), 4),
+        "unigram": LAB33_PRINTED["unigram_loss"],
+        "trainLossFinal": round(float(last["train_loss"]), 2),
+        "valLossFinal": round(float(last["val_loss"]), 2),
+        "valLossAll": round(val_all, 2),
+        "perplexity": round(math.exp(val_all), 1),
+        "elapsedS": round(float(last["elapsed_s"])),
+        "flopsPerToken": 6 * matmul_weights + 12 * L * d * T,
+        "machine": cfg["machine"],
+    }
+
+
+def build_ch_3_3_01() -> Path:
+    f = _lab33_facts()
+    keys = ["V", "gpt2Vocab", "stories", "trainTokens", "valTokens", "mbSlice", "B", "T", "L", "d",
+            "clip", "logV", "valLossAll", "perplexity", "params", "elapsedS", "steps", "warmup"]
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/config.json", "data/lab-3-3-tinygpt/loss-curves-reference.csv",
+                     "data/lab-3-3-tinygpt/final-eval-reference.csv"],
+        **{k: f[k] for k in keys},
+    })
+    return out
+
+
+def build_ch_3_3_02() -> Path:
+    f = _lab33_facts()
+    keys = ["B", "T", "d", "L", "heads", "dHead", "V", "params", "wte", "wpe", "block", "blocks", "lnf",
+            "pctWte", "pctWpe", "pctBlocks", "logitsNumbers", "logitsGB"]
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-3-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/config.json"],
+        **{k: f[k] for k in keys},
+    })
+    return out
+
+
+def build_ch_3_3_03() -> Path:
+    f = _lab33_facts()
+    keys = ["stories", "trainStories", "valStories", "trainTokens", "valTokens", "trainMB", "mbSlice", "T", "B"]
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-3-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/config.json"],
+        **{k: f[k] for k in keys},
+        "storyTokens": LAB33_ILLUSTRATION["story_tokens"],
+        "windowTokens": LAB33_ILLUSTRATION["window_tokens"],
+    })
+    return out
+
+
+def build_ch_3_3_04() -> Path:
+    f = _lab33_facts()
+    rows = [r for r in read_csv_path(LAB33 / "lr-schedule.csv") if r["setting"] == "reference"]
+    quick = [r for r in read_csv_path(LAB33 / "lr-schedule.csv") if r["setting"] == "quick"]
+    cfg_q = json.loads((LAB33 / "config.json").read_text(encoding="utf-8"))["quick"]["training"]
+    by_step = {int(r["step"]): float(r["lr"]) for r in rows}
+
+    def lr_at(s: int) -> float:
+        # the schedule of Ch 3.3: linear warm-up, then a cosine to min_lr_ratio * max_lr
+        if s < f["warmup"]:
+            return f["maxLr"] * (s + 1) / f["warmup"]
+        p = (s - f["warmup"]) / (f["steps"] - f["warmup"])
+        return f["maxLr"] * (f["minLrRatio"] + (1 - f["minLrRatio"]) * 0.5 * (1 + math.cos(math.pi * p)))
+
+    # the CSV stores every 10th step: check the formula against it, then use it for step 7,999
+    for s_, v in by_step.items():
+        assert math.isclose(lr_at(s_), v, rel_tol=1e-9), (s_, v, lr_at(s_))
+    marks = [0, f["warmup"], f["steps"] // 2, f["steps"] - 1]
+    by_step.update({s_: lr_at(s_) for s_ in marks if s_ not in by_step})
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-3-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/lr-schedule.csv", "data/lab-3-3-tinygpt/config.json"],
+        "steps": f["steps"], "warmup": f["warmup"], "maxLr": f["maxLr"], "minLrRatio": f["minLrRatio"],
+        "clip": f["clip"], "weightDecay": f["weightDecay"], "B": f["B"], "T": f["T"],
+        "evalEvery": f["evalEvery"], "evalWindows": f["evalWindows"],
+        "step": [int(r["step"]) for r in rows],
+        "lr": [float(r["lr"]) for r in rows],
+        "marks": [{"step": s, "lr": by_step[s]} for s in marks],
+        "quickSteps": cfg_q["steps"], "quickWarmup": cfg_q["warmup"],
+        "quickStep": [int(r["step"]) for r in quick],
+        "quickLr": [float(r["lr"]) for r in quick],
+    })
+    return out
+
+
+def build_ch_3_3_05() -> Path:
+    f = _lab33_facts()
+    rows = read_csv_path(LAB33 / "loss-curves-reference.csv")
+    samples = json.loads((LAB33 / "samples.json").read_text(encoding="utf-8"))["reference"]
+    last = rows[-1]
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-3-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/loss-curves-reference.csv", "data/lab-3-3-tinygpt/samples.json",
+                     "data/lab-3-3-tinygpt/config.json"],
+        "step": [int(r["step"]) for r in rows],
+        "trainLoss": [round(float(r["train_loss"]), 4) for r in rows],
+        "valLoss": [round(float(r["val_loss"]), 4) for r in rows],
+        "trainFinal": f"{float(last['train_loss']):.2f}",
+        "valFinal": f"{float(last['val_loss']):.2f}",
+        "logV": f["logV"], "unigram": f["unigram"],
+        "sampleSteps": sorted(int(k) for k in samples["checkpoints"]),
+        "tokensSeen": f["tokensSeen"], "passes": f["passes"], "elapsedS": f["elapsedS"],
+        "machine": "RTX 3060",
+    })
+    return out
+
+
+def build_ch_3_3_06() -> Path:
+    f = _lab33_facts()
+    rows = read_csv_path(LAB33 / "tokens-per-second.csv") + read_csv_path(LAB33 / "tokens-per-second-cuda.csv")
+    out_rows = []
+    for r in rows:
+        mach, dev, dt, b = r["machine"], r["device"], r["dtype"], int(r["batch"])
+        if "RTX 3060" in mach and dev == "cuda":
+            label, group = f"RTX 3060 · {dt} · batch {b}", "RTX 3060 GPU"
+        elif "Apple" in mach and dev == "mps":
+            label, group = f"Apple M1 GPU (mps) · {dt} · batch {b}", "Apple M1 GPU"
+        elif "Apple" in mach:
+            label, group = f"Apple M1 CPU · {dt} · batch {b}", "CPU"
+        else:
+            label, group = f"ai VM CPU (10 vCPU) · {dt} · batch {b}", "CPU"
+        out_rows.append({
+            "label": label, "group": group, "tokensPerS": int(r["tokens_per_s"]),
+            "gflops": int(r["gflops"]), "load": float(r["load_1min"]),
+        })
+    out_rows.sort(key=lambda r: -r["tokensPerS"])
+    out = BOOK_DIR / "vol-3/diagrams/ch-3-3-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/tokens-per-second.csv", "data/lab-3-3-tinygpt/tokens-per-second-cuda.csv",
+                     "data/lab-3-3-tinygpt/config.json"],
+        "rows": out_rows,
+        "flopsPerToken": f["flopsPerToken"],
+    })
+    return out
+
+
+def build_lab_3_3_01() -> Path:
+    f = _lab33_facts()
+    quick_rows = read_csv_path(LAB33 / "loss-curves-quick.csv")
+    cfg = json.loads((LAB33 / "config.json").read_text(encoding="utf-8"))
+    ckpt = LAB33 / "tinygpt-reference.pt"
+    out = BOOK_DIR / "vol-3/diagrams/lab-3-3-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-3-3-tinygpt/config.json", "data/lab-3-3-tinygpt/loss-curves-quick.csv",
+                     "data/lab-3-3-tinygpt/loss-curves-reference.csv", "data/lab-3-3-tinygpt/tinygpt-reference.pt"],
+        "trainTokensM": round(f["trainTokens"] / 1e6, 1),
+        "quickSteps": cfg["quick"]["training"]["steps"],
+        "quickMinutes": round(float(quick_rows[-1]["elapsed_s"]) / 60),
+        "refSteps": f["steps"],
+        "refMinutes": round(f["elapsedS"] / 60),
+        "checkpointMB": round(ckpt.stat().st_size / 1e6, 1),
+    })
+    return out
+
+
 LAB42 = DATA_DIR / "lab-4-2-cuda"
 
 
@@ -1905,6 +2124,13 @@ def main() -> None:
         build_ch_3_2_04(),
         build_ch_3_2_07(),
         build_lab_3_2_01(),
+        build_ch_3_3_01(),
+        build_ch_3_3_02(),
+        build_ch_3_3_03(),
+        build_ch_3_3_04(),
+        build_ch_3_3_05(),
+        build_ch_3_3_06(),
+        build_lab_3_3_01(),
         build_ch_4_2_06(),
         build_lab_4_2_01(),
         build_ch_6_1_01(),

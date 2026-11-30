@@ -1,0 +1,15 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/config.json",
+    "data/lab-3-3-tinygpt/loss-curves-quick.csv",
+    "data/lab-3-3-tinygpt/loss-curves-reference.csv",
+    "data/lab-3-3-tinygpt/tinygpt-reference.pt"
+  ],
+  "trainTokensM": 28.3,
+  "quickSteps": 1000,
+  "quickMinutes": 13,
+  "refSteps": 8000,
+  "refMinutes": 7,
+  "checkpointMB": 13.1
+}

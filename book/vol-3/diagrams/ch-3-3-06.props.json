@@ -1,0 +1,60 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/tokens-per-second.csv",
+    "data/lab-3-3-tinygpt/tokens-per-second-cuda.csv",
+    "data/lab-3-3-tinygpt/config.json"
+  ],
+  "rows": [
+    {
+      "label": "RTX 3060 \u00b7 bfloat16 \u00b7 batch 64",
+      "group": "RTX 3060 GPU",
+      "tokensPerS": 334406,
+      "gflops": 6994,
+      "load": 1.1
+    },
+    {
+      "label": "RTX 3060 \u00b7 bfloat16 \u00b7 batch 16",
+      "group": "RTX 3060 GPU",
+      "tokensPerS": 284296,
+      "gflops": 5946,
+      "load": 1.1
+    },
+    {
+      "label": "RTX 3060 \u00b7 float32 \u00b7 batch 64",
+      "group": "RTX 3060 GPU",
+      "tokensPerS": 173937,
+      "gflops": 3638,
+      "load": 1.1
+    },
+    {
+      "label": "RTX 3060 \u00b7 float32 \u00b7 batch 16",
+      "group": "RTX 3060 GPU",
+      "tokensPerS": 161113,
+      "gflops": 3370,
+      "load": 1.1
+    },
+    {
+      "label": "Apple M1 GPU (mps) \u00b7 float32 \u00b7 batch 16",
+      "group": "Apple M1 GPU",
+      "tokensPerS": 22149,
+      "gflops": 463,
+      "load": 10.2
+    },
+    {
+      "label": "Apple M1 CPU \u00b7 float32 \u00b7 batch 16",
+      "group": "CPU",
+      "tokensPerS": 9898,
+      "gflops": 207,
+      "load": 10.2
+    },
+    {
+      "label": "ai VM CPU (10 vCPU) \u00b7 float32 \u00b7 batch 16",
+      "group": "CPU",
+      "tokensPerS": 7640,
+      "gflops": 160,
+      "load": 1.1
+    }
+  ],
+  "flopsPerToken": 20914176
+}

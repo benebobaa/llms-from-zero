@@ -1,0 +1,26 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/config.json",
+    "data/lab-3-3-tinygpt/loss-curves-reference.csv",
+    "data/lab-3-3-tinygpt/final-eval-reference.csv"
+  ],
+  "V": 19040,
+  "gpt2Vocab": 50257,
+  "stories": 132922,
+  "trainTokens": 28302567,
+  "valTokens": 573450,
+  "mbSlice": 120,
+  "B": 64,
+  "T": 256,
+  "L": 4,
+  "d": 128,
+  "clip": 1.0,
+  "logV": 9.8543,
+  "valLossAll": 2.07,
+  "perplexity": 7.9,
+  "params": 3263232,
+  "elapsedS": 402,
+  "steps": 8000,
+  "warmup": 200
+}
