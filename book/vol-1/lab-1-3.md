@@ -60,10 +60,10 @@ Apple M1       tiny_2_2_1          params=        9  batch=  8  cpu     0.077 ms
 Apple M1       tiny_2_2_1          params=        9  batch=  8  mps     0.642 ms/step
 Apple M1       big_512_2048_512    params=2,099,712  batch=256  cpu     5.918 ms/step
 Apple M1       big_512_2048_512    params=2,099,712  batch=256  mps     3.062 ms/step
-RTX 3060 box   tiny_2_2_1          params=        9  batch=  8  cpu     0.215 ms/step
-RTX 3060 box   tiny_2_2_1          params=        9  batch=  8  cuda    0.464 ms/step
-RTX 3060 box   big_512_2048_512    params=2,099,712  batch=256  cpu     8.872 ms/step
-RTX 3060 box   big_512_2048_512    params=2,099,712  batch=256  cuda    0.669 ms/step
+RTX 3060 PC   tiny_2_2_1          params=        9  batch=  8  cpu     0.215 ms/step
+RTX 3060 PC   tiny_2_2_1          params=        9  batch=  8  cuda    0.464 ms/step
+RTX 3060 PC   big_512_2048_512    params=2,099,712  batch=256  cpu     8.872 ms/step
+RTX 3060 PC   big_512_2048_512    params=2,099,712  batch=256  cuda    0.669 ms/step
 ```
 
 You are done with the build part when:
