@@ -1,0 +1,41 @@
+language,passage,tokenizer,vocab_size,words,bytes,tokens,tokens_per_word,bytes_per_token
+English,story,"lab BPE, 500 merges",757,100,517,202,2.02,2.559
+English,notice,"lab BPE, 500 merges",757,100,579,252,2.52,2.298
+English,science,"lab BPE, 500 merges",757,102,559,228,2.235,2.452
+English,all,"lab BPE, 500 merges",757,302,1657,683,2.262,2.426
+Indonesian,story,"lab BPE, 500 merges",757,88,576,347,3.943,1.66
+Indonesian,notice,"lab BPE, 500 merges",757,87,606,362,4.161,1.674
+Indonesian,science,"lab BPE, 500 merges",757,98,666,401,4.092,1.661
+Indonesian,all,"lab BPE, 500 merges",757,273,1850,1110,4.066,1.667
+English,story,"lab BPE, 2000 merges",2257,100,517,140,1.4,3.693
+English,notice,"lab BPE, 2000 merges",2257,100,579,185,1.85,3.13
+English,science,"lab BPE, 2000 merges",2257,102,559,165,1.618,3.388
+English,all,"lab BPE, 2000 merges",2257,302,1657,490,1.623,3.382
+Indonesian,story,"lab BPE, 2000 merges",2257,88,576,304,3.455,1.895
+Indonesian,notice,"lab BPE, 2000 merges",2257,87,606,331,3.805,1.831
+Indonesian,science,"lab BPE, 2000 merges",2257,98,666,357,3.643,1.866
+Indonesian,all,"lab BPE, 2000 merges",2257,273,1850,992,3.634,1.865
+English,story,gpt2,50257,100,517,116,1.16,4.457
+English,notice,gpt2,50257,100,579,108,1.08,5.361
+English,science,gpt2,50257,102,559,118,1.157,4.737
+English,all,gpt2,50257,302,1657,342,1.132,4.845
+Indonesian,story,gpt2,50257,88,576,225,2.557,2.56
+Indonesian,notice,gpt2,50257,87,606,232,2.667,2.612
+Indonesian,science,gpt2,50257,98,666,250,2.551,2.664
+Indonesian,all,gpt2,50257,273,1850,706,2.586,2.62
+English,story,cl100k_base,100277,100,517,116,1.16,4.457
+English,notice,cl100k_base,100277,100,579,108,1.08,5.361
+English,science,cl100k_base,100277,102,559,118,1.157,4.737
+English,all,cl100k_base,100277,302,1657,342,1.132,4.845
+Indonesian,story,cl100k_base,100277,88,576,176,2.0,3.273
+Indonesian,notice,cl100k_base,100277,87,606,180,2.069,3.367
+Indonesian,science,cl100k_base,100277,98,666,203,2.071,3.281
+Indonesian,all,cl100k_base,100277,273,1850,559,2.048,3.309
+English,story,o200k_base,200019,100,517,116,1.16,4.457
+English,notice,o200k_base,200019,100,579,108,1.08,5.361
+English,science,o200k_base,200019,102,559,117,1.147,4.778
+English,all,o200k_base,200019,302,1657,341,1.129,4.859
+Indonesian,story,o200k_base,200019,88,576,132,1.5,4.364
+Indonesian,notice,o200k_base,200019,87,606,139,1.598,4.36
+Indonesian,science,o200k_base,200019,98,666,159,1.622,4.189
+Indonesian,all,o200k_base,200019,273,1850,429,1.571,4.312
