@@ -4,16 +4,20 @@
 //   node build/build.mjs --out <site>/llms-from-zero
 //
 // Inputs:  book/book.json (all volumes), book/vol-N/volume.json (tabs), book/vol-N/<slug>.md,
-//          book/vol-N/diagrams/<name>.jsx (+ optional <name>.props.json), book/vol-N/images/*
+//          book/vol-N/diagrams/<name>.jsx (+ optional <name>.props.json),
+//          book/vol-N/explorers/<name>.jsx (+ optional <name>.props.json),
+//          book/vol-N/images/*, notebooks/* (referenced by {{notebook}})
 // Output:  <out>/index.html, <out>/vol-N/index.html (the Overview tab), <out>/vol-N/<slug>.html,
-//          <out>/assets/book.css, <out>/vol-N/images/*
+//          <out>/assets/book.css (with :root --cds-* tokens generated from build/palette.mjs),
+//          <out>/assets/explorers/* (split ESM bundles), <out>/vol-N/images/*
 // Pages assume <out> is one level below the site root (they link ../styles.css etc.).
 import { marked } from 'marked';
 import katex from 'katex';
-import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { renderDiagram } from './render-diagram.mjs';
+import { renderExplorer, bundleExplorers } from './render-explorer.mjs';
 import { PALETTE } from './palette.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -23,15 +27,22 @@ const SLUG = book0.slug; // site path and repo name, e.g. llms-from-zero
 const OUT = path.resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(ROOT, `dist/${SLUG}`));
 const STANDALONE = !args.includes('--out'); // dist build also gets a copy of the site stylesheet for preview
 const REPO = `https://github.com/benebobaa/${SLUG}`;
+const REPO_PATH = new URL(REPO).pathname.replace(/^\/|\/$/g, ''); // e.g. benebobaa/llms-from-zero
 const SITE = 'https://benelabs.tech';
 
 const book = book0;
 const warnings = [];
 const warn = (m) => warnings.push(m);
+const usedExplorers = new Map(); // explorerKey → absolute .jsx path
 
 // ---------- helpers --------------------------------------------------------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const safeJsonForScript = (v) => JSON.stringify(v)
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/\u2028/g, '\\u2028')
+  .replace(/\u2029/g, '\\u2029');
 
 // Claude Docs doc id → where that volume lives now (published volumes only); unpublished → book index.
 const docToVolume = new Map(book.volumes.map((v) => [v.doc, v]));
@@ -53,6 +64,17 @@ function substitutePalette(svg, where) {
     warn(`${where}: unmapped colour ${name}`);
     return '#525252';
   });
+}
+
+function checkPaletteVars(html, where) {
+  for (const m of html.matchAll(/var\((--cds-[a-z0-9-]+)\)/g)) {
+    if (!PALETTE[m[1]]) warn(`${where}: unmapped colour ${m[1]}`);
+  }
+}
+
+function renderPaletteCss() {
+  const vars = Object.entries(PALETTE).map(([name, value]) => `  ${name}: ${value};`).join('\n');
+  return `/* Generated from build/palette.mjs — single source of truth for --cds-* tokens */\n:root {\n${vars}\n}`;
 }
 
 // ---------- markdown → html ------------------------------------------------
@@ -93,7 +115,7 @@ function makeRenderer(depth) {
   return renderer;
 }
 
-async function renderMarkdown(md, volDir, slug, depth) {
+async function renderMarkdown(md, volDir, volSlug, slug, depth) {
   // the doc title (first "# " line) becomes the page <h1>; return it separately
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   let title = null;
@@ -105,23 +127,74 @@ async function renderMarkdown(md, volDir, slug, depth) {
   // the doc byline ("Nov 16, 2026 · @Author") is editor metadata, not book content
   const by = lines.findIndex((l) => l.trim());
   if (by !== -1 && /^[A-Z][a-z]{2} \d{1,2}, \d{4}( · @.*)?\s*$/.test(lines[by].trim())) lines.splice(by, 1);
-  // diagrams: {{diagram file.jsx | caption}}
-  let n = 0;
+  // directives (one per line): {{diagram …}}, {{explorer …}}, {{notebook …}}
+  const up = '../'.repeat(depth);
+  let diagramN = 0;
+  let explorerN = 0;
   const out = [];
   for (const line of lines) {
-    const m = line.match(/^\{\{diagram\s+([^|}]+?)\s*(?:\|\s*(.*?))?\s*\}\}\s*$/);
-    if (!m) { out.push(line); continue; }
-    n += 1;
-    const file = path.join(volDir, 'diagrams', m[1]);
-    const caption = m[2] || '';
-    if (!existsSync(file)) { warn(`${slug}: missing diagram ${m[1]}`); continue; }
-    try {
-      const svg = substitutePalette(await renderDiagram(file, { idPrefix: `${slug}-${n}` }), `${slug}/${m[1]}`);
-      out.push('', `<figure class="diagram">${svg}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`, '');
-    } catch (e) {
-      warn(`${slug}: diagram ${m[1]} failed: ${e.message.split('\n')[0]}`);
-      out.push('', `<p class="meta">[diagram not available: ${esc(caption)}]</p>`, '');
+    const dm = line.match(/^\{\{diagram\s+([^|}]+?)\s*(?:\|\s*(.*?))?\s*\}\}\s*$/);
+    if (dm) {
+      diagramN += 1;
+      const file = path.join(volDir, 'diagrams', dm[1]);
+      const caption = dm[2] || '';
+      if (!existsSync(file)) { warn(`${slug}: missing diagram ${dm[1]}`); continue; }
+      try {
+        const svg = substitutePalette(await renderDiagram(file, { idPrefix: `${slug}-${diagramN}` }), `${slug}/${dm[1]}`);
+        out.push('', `<figure class="diagram">${svg}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`, '');
+      } catch (e) {
+        warn(`${slug}: diagram ${dm[1]} failed: ${e.message.split('\n')[0]}`);
+        out.push('', `<p class="meta">[diagram not available: ${esc(caption)}]</p>`, '');
+      }
+      continue;
     }
+
+    const em = line.match(/^\{\{explorer\s+([^|}]+?)\s*(?:\|\s*(.*?))?\s*\}\}\s*$/);
+    if (em) {
+      explorerN += 1;
+      const name = em[1].trim();
+      const caption = em[2] || '';
+      const explorersDir = path.resolve(volDir, 'explorers');
+      const file = path.resolve(explorersDir, name);
+      if (!file.startsWith(explorersDir + path.sep)) {
+        warn(`${slug}: invalid explorer path ${name}`);
+        continue;
+      }
+      if (!existsSync(file)) { warn(`${slug}: missing explorer ${name}`); continue; }
+      try {
+        const mountId = `explorer-${slug}-${explorerN}`;
+        const { html: ssrHtml, props } = await renderExplorer(file, { idPrefix: mountId });
+        checkPaletteVars(ssrHtml, `${slug}/${name}`);
+        const explorerKey = `${volSlug}-${name.replace(/\.jsx?$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-')}`;
+        usedExplorers.set(explorerKey, file);
+        const figureHtml = `<figure class="explorer"><div id="${esc(mountId)}" data-explorer="${esc(explorerKey)}">${ssrHtml}</div>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+        const scriptHtml = `<script type="module">import { hydrate } from '${up}assets/explorers/hydrate.js'; import Component from '${up}assets/explorers/${esc(explorerKey)}.js'; hydrate('#${esc(mountId)}', Component, ${safeJsonForScript(props)});</script>`;
+        out.push('', figureHtml, scriptHtml, '');
+      } catch (e) {
+        warn(`${slug}: explorer ${name} failed: ${e.message.split('\n')[0]}`);
+        out.push('', `<p class="meta">[explorer not available: ${esc(caption || name)}]</p>`, '');
+      }
+      continue;
+    }
+
+    const nm = line.match(/^\{\{notebook\s+([^|}]+?)\s*(?:\|\s*(.*?))?\s*\}\}\s*$/);
+    if (nm) {
+      const nbPath = nm[1].trim().replace(/^\/+/, '');
+      const caption = nm[2] || '';
+      const absNb = path.resolve(ROOT, nbPath);
+      if (!absNb.startsWith(ROOT + path.sep) || !existsSync(absNb)) {
+        warn(`${slug}: missing notebook ${nbPath}`);
+      }
+      const urlPath = nbPath.split('/').map(encodeURIComponent).join('/');
+      const colabUrl = `https://colab.research.google.com/github/${REPO_PATH}/blob/main/${urlPath}`;
+      const kaggleUrl = `https://kaggle.com/kernels/welcome?src=${REPO}/blob/main/${urlPath}`;
+      const downloadUrl = `https://raw.githubusercontent.com/${REPO_PATH}/main/${urlPath}`;
+      const box = `<aside class="notebook-box"><p class="notebook-title">Notebook${caption ? ` · ${esc(caption)}` : ''}</p><p class="notebook-links"><a href="${esc(colabUrl)}" rel="noopener">Open in Colab</a> <a href="${esc(kaggleUrl)}" rel="noopener">Open in Kaggle</a> <a href="${esc(downloadUrl)}" rel="noopener">Download</a></p><p class="notebook-local">Run locally: <code>uv run --with jupyterlab jupyter lab ${esc(nbPath)}</code></p></aside>`;
+      out.push('', box, '');
+      continue;
+    }
+
+    out.push(line);
   }
   const html = marked.parse(out.join('\n'), { gfm: true, renderer: makeRenderer(depth) });
   return { title, html };
@@ -179,7 +252,12 @@ const KIND_LABEL = { overview: 'Overview', chapter: 'Theory', lab: 'Lab', review
 // ---------- build ----------------------------------------------------------
 await rm(OUT, { recursive: true, force: true });
 await mkdir(path.join(OUT, 'assets'), { recursive: true });
-await cp(path.join(ROOT, 'site/book.css'), path.join(OUT, 'assets/book.css'));
+const rawBookCss = await readFile(path.join(ROOT, 'site/book.css'), 'utf8');
+const paletteCss = renderPaletteCss();
+const builtBookCss = rawBookCss.includes('/* @palette */')
+  ? rawBookCss.replace('/* @palette */', paletteCss)
+  : `${paletteCss}\n\n${rawBookCss}`;
+await writeFile(path.join(OUT, 'assets/book.css'), builtBookCss);
 
 const published = book.volumes.filter((v) => v.published);
 let pages = 0;
@@ -205,7 +283,7 @@ for (const vol of published) {
     } else {
       const mdPath = path.join(volDir, `${tab.slug}.md`);
       if (!existsSync(mdPath)) { warn(`${vol.slug}/${tab.slug}: no markdown yet`); continue; }
-      ({ title, html } = await renderMarkdown(await readFile(mdPath, 'utf8'), volDir, `${vol.slug}-${tab.slug}`, 1));
+      ({ title, html } = await renderMarkdown(await readFile(mdPath, 'utf8'), volDir, vol.slug, `${vol.slug}-${tab.slug}`, 1));
     }
 
     // chapter strip: Theory · Lab · Review for the chapter this tab belongs to
@@ -276,6 +354,14 @@ await writeFile(path.join(OUT, 'index.html'), page({
   canonical: `${SLUG}/index.html`,
 }));
 pages += 1;
+
+if (usedExplorers.size) {
+  try {
+    await bundleExplorers(usedExplorers, path.join(OUT, 'assets/explorers'));
+  } catch (e) {
+    warn(`explorer browser bundle failed: ${e.message.split('\n')[0]}`);
+  }
+}
 
 if (STANDALONE) {
   // preview build: put the site stylesheet one level up so ../styles.css resolves
