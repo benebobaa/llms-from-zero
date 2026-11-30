@@ -35,7 +35,7 @@
     {
       "number": 4,
       "slug": "vol-4",
-      "published": false,
+      "published": true,
       "title": "Why GPUs",
       "summary": "Parallel hardware, SRAM, HBM and DRAM, the roofline, CUDA and Triton kernels, FlashAttention."
     },
