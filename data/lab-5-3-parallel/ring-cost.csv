@@ -1,0 +1,6 @@
+workers_N,per_worker_traffic_in_units_of_S
+2,1.0
+4,1.5
+8,1.75
+64,1.96875
+1024,1.998047

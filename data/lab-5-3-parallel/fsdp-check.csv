@@ -1,0 +1,3 @@
+processes,total_params,max_params_stored_on_one_rank,grad_max_abs_diff
+2,2372618,1186309,5.588e-09
+4,2372618,593667,7.451e-09
