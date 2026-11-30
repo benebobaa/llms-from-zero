@@ -1,0 +1,7 @@
+mode,prompt,k,first_difference,plain_token,spec_token,logit_plain_token,logit_spec_token,top1_minus_top2
+eager,3,1,9,1380,88677,21.047,21.062,0.016
+eager,3,2,9,1380,88677,21.047,21.062,0.016
+eager,3,8,9,1380,88677,21.047,21.062,0.016
+graph,3,3,9,88677,1380,21.062,21.047,0.016
+graph,3,4,9,88677,1380,21.062,21.047,0.016
+graph,3,6,9,88677,1380,21.062,21.047,0.016

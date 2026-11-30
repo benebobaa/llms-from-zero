@@ -1,0 +1,5 @@
+method,output_error_pct,layer
+"weights int8 per row, activations 16-bit",1.16,model.layers.1.mlp.down_proj
+"weights int8 per row, activations int8 per tensor",5.466,model.layers.1.mlp.down_proj
+"weights int8 per row, activations int8 per token",2.37,model.layers.1.mlp.down_proj
+"LLM.int8 split: 115 outlier channels in 16-bit, rest int8",0.586,model.layers.1.mlp.down_proj

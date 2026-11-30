@@ -1,0 +1,8 @@
+scheme,bits,group,ppl,ppl_vs_16bit_pct,tokens
+16-bit (original),16,,10.8836,0.0,65472
+int8 per-tensor,8,,11.2333,3.21,65472
+int8 group 128,8,128,10.8888,0.05,65472
+int4 per-tensor,4,,8590864.4746,78933971.9,65472
+int4 per-row,4,row,19.6052,80.14,65472
+int4 group 128,4,128,13.0525,19.93,65472
+int4 group 32,4,32,12.1397,11.54,65472
