@@ -24,7 +24,7 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | 16 | 5.2 · Scaling Laws *(coming)* | your own small scaling curve | laptop / free GPU |
 | 17 | 5.3 · Many GPUs *(coming)* | data parallel training as several processes | laptop |
 | 18 | 5.4 · From Predictor to Assistant *(coming)* | instruction tuning and LoRA on a small model | free GPU |
-| 19 | 6.1 · Prefill, Decode and the KV Cache *(coming)* | a KV cache, and its memory measured | free GPU |
+| 19 | 6.1 · Prefill, Decode and the KV Cache | a KV cache, and its memory measured | free GPU |
 | 20 | 6.2 · Batching and PagedAttention *(coming)* | throughput versus batch size | free GPU |
 | 21 | 6.3 · Quantization and Speculative Decoding *(coming)* | a 4-bit model, quality and speed measured | free GPU |
 | 22 | 7.1 · Serving a Real Model *(coming)* | vLLM serving an open model, load-tested | free GPU |
