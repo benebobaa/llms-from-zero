@@ -1,0 +1,85 @@
+message,expected,instruct_untuned,instruct_lora_r8
+"Hello support, The delivery driver could not find my building and sent the parcel back. It is blocking my whole team right now.",category=shipping; urgency=high,"I'm sorry to hear that the delivery driver encountered an issue. Here are some steps you can take to address the situation:
+
+1. **Check the Delivery Driver",category=shipping; urgency=high
+Can you split this month's charge between two credit cards? Thank you for your help.,category=billing; urgency=low,"Certainly! To split the charge between two credit cards, you can follow these steps:
+
+1. **Identify the Credit Cards**: Determine which credit card you want",category=billing; urgency=low
+The label on my parcel has a misspelled street name. Please respond immediately.,category=shipping; urgency=high,I'm sorry to hear that you're experiencing this issue. I'll do my best to assist you. Please provide me with the label so I can check the,category=shipping; urgency=high
+"Hey there, Please update my phone number for verification codes. There is no hurry at all.",category=account; urgency=low,I'm sorry to hear that you're having trouble with your phone number for verification codes. I'm here to help. Could you please provide me with the phone,category=account; urgency=low
+"Hello support, Syncing between my phone and my desktop stopped working. Please respond immediately.",category=technical; urgency=high,Hello! I'm here to help. I'm sorry to hear that your phone and desktop are having trouble syncing. Can you please provide me with more details about,category=technical; urgency=high
+"Hello support, My package was marked as lost by the carrier. Just letting you know.",category=shipping; urgency=low,Hello! I'm here to help. Could you please provide me with more details about the package that was marked as lost by the carrier? This will help me,category=shipping; urgency=low
+"Hi, it's me again, The PDF report comes out blank when I download it. No rush.",category=technical; urgency=low,I'm sorry to hear that you're experiencing this issue. It sounds like the PDF report is not displaying properly when you download it. Here are a few steps,category=technical; urgency=low
+"The website looks broken in my browser, the buttons overlap. Please answer as soon as possible.",category=technical; urgency=high,I'm sorry to hear that you're experiencing issues with your website. I'll do my best to assist you as quickly as possible. Please provide me with more,category=technical; urgency=high
+"Dear support, I need to reschedule the delivery to Saturday. There is no hurry at all.",category=shipping; urgency=low,"Dear Support,
+
+Thank you for your prompt attention to my request for rescheduling the delivery to Saturday. I understand that there is no rush, and I appreciate your",category=shipping; urgency=low
+"Hello support, I see a payment on my statement that I did not make. Thank you for your help.",category=billing; urgency=low,Hello! I'm here to help. Please provide me with more details about the payment you're referring to so I can assist you better.,category=billing; urgency=low
+"Good evening, The delivery driver could not find my building and sent the parcel back. There is no hurry at all.",category=shipping; urgency=low,I'm sorry to hear that the delivery driver encountered an issue. It's important to ensure that your building is accessible and that the parcel is properly addressed. Here,category=shipping; urgency=low
+"Hello support, The website looks broken in my browser, the buttons overlap. Thank you for your help.",category=technical; urgency=low,Hello! I'm here to help. Please provide more details about the issue you're experiencing with the website. Is there a specific error message or a screenshot of,category=technical; urgency=low
+"To whom it may concern, I want to change my account from personal to business. Thanks in advance.",category=account; urgency=low,"Certainly! Here's a triage of the support message:
+
+**Triage:**
+
+1. **Relevance and Urgency:**
+   - The message is",category=account; urgency=low
+I forgot which email address I used to register. I cannot work until this is solved.,category=account; urgency=high,"I'm sorry to hear that you're having trouble finding your email address. Here are a few steps you can take to try and resolve this issue:
+
+1.",category=account; urgency=high
+"Hello support, Syncing between my phone and my desktop stopped working. Have a nice day.",category=technical; urgency=low,Hello! I'm sorry to hear that your phone and desktop are experiencing issues. It's important to address this promptly to avoid any further problems. Here are a,category=technical; urgency=low
+"Good morning, My account was suspended and I do not know why. It is blocking my whole team right now.",category=account; urgency=high,Hello! I'm here to help. Please provide more details about the issue you're facing. Is there anything specific you'd like to discuss or ask about?,category=account; urgency=high
+"Dear support, I want to change my account from personal to business. It is blocking my whole team right now.",category=account; urgency=high,"Dear Support,
+
+I hope this message finds you well. I am writing to inform you that I have requested to change my account from personal to business. However,",category=account; urgency=high
+"Hi team, I want to change my account from personal to business. Thank you for your help.",category=account; urgency=low,"Hello! I'm sorry to hear that you're facing this challenge. Changing your account from personal to business can indeed be a significant change, especially if you're",category=account; urgency=low
+"Hi team, The receipt has the wrong company name on it. I cannot work until this is solved.",category=billing; urgency=high,I'm sorry to hear that you're experiencing this issue. It's important to address such problems promptly to ensure that your work is completed on time and to avoid,category=shipping; urgency=high
+"Good evening, I need to reschedule the delivery to Saturday. Please respond immediately.",category=shipping; urgency=high,"Certainly! Here's a triage of the support message:
+
+1. **Request Urgency**: The message indicates that the issue is urgent, requiring immediate attention.
+",category=shipping; urgency=high
+"Hello support, Voice input in the app types random characters. There is no hurry at all.",category=technical; urgency=low,Hello! I'm here to help. It seems like there might be an issue with the voice input feature in your app. Could you please try restarting the app,category=technical; urgency=low
+"Hi team, Syncing between my phone and my desktop stopped working. Have a nice day.",category=technical; urgency=low,I'm sorry to hear that you're experiencing issues with syncing between your phone and your desktop. It sounds like this could be a frustrating problem. Here are a,category=technical; urgency=low
+"Hi, it's me again, The delivery driver could not find my building and sent the parcel back. It is blocking my whole team right now.",category=shipping; urgency=high,"I'm sorry to hear that the delivery driver is having trouble finding your building and sending the parcel back. This can be frustrating for your team, especially if it",category=shipping; urgency=high
+The label on my parcel has a misspelled street name. Thanks in advance.,category=shipping; urgency=low,"Certainly! Here's a triage of the support message:
+
+1. **Immediate Attention**: The message indicates that the label on the parcel has a misspelled",category=shipping; urgency=low
+"Dear support, The receipt has the wrong company name on it. No rush.",category=billing; urgency=low,"Dear Support,
+
+Thank you for reaching out. The receipt you provided contains the wrong company name. We appreciate your prompt attention to this matter and apologize for any inconvenience",category=shipping; urgency=low
+"Hi, it's me again, The PDF report comes out blank when I download it. Thank you for your help.",category=technical; urgency=low,"I'm sorry to hear that you're having trouble with the PDF report. Here are a few steps you can take to troubleshoot and resolve the issue:
+
+1",category=technical; urgency=low
+"Hi team, Please update my phone number for verification codes. My deadline is tonight.",category=account; urgency=high,"Hello team, I hope this message finds you well. I am writing to update your information regarding the verification codes for your phone numbers. As per your request,",category=account; urgency=high
+"Hi team, My account was suspended and I do not know why. It is blocking my whole team right now.",category=account; urgency=high,I'm sorry to hear that you're experiencing this issue. It's important to address any suspension or account issues promptly to avoid any further complications. Here are some,category=account; urgency=high
+"Hello, I see a payment on my statement that I did not make. I need this fixed today.",category=billing; urgency=high,Hello! I'm here to help. Please provide me with the payment details so I can assist you better.,category=billing; urgency=high
+"Hi team, The PDF report comes out blank when I download it. My deadline is tonight.",category=technical; urgency=high,"I'm sorry to hear that you're having trouble with the PDF report. Here are a few steps you can take to troubleshoot and resolve the issue:
+
+1",category=technical; urgency=high
+"To whom it may concern, I forgot which email address I used to register. Thank you for your help.",category=account; urgency=low,I'm sorry to hear that you're having trouble finding your email address. It's important to remember to keep your personal information safe and secure. If you need,category=account; urgency=low
+"Hi, it's me again, The receipt has the wrong company name on it. Please respond immediately.",category=billing; urgency=high,I'm sorry to hear that you're having trouble with the receipt. It's important to ensure that all company names are correct before proceeding with any transactions. Could,category=shipping; urgency=high
+"Hi, it's me again, My package was marked as lost by the carrier. My deadline is tonight.",category=shipping; urgency=high,"I'm sorry to hear that you're having trouble with your package. It's important to keep in mind that the carrier may have a policy on package loss,",category=shipping; urgency=high
+"Dear support, Can you split this month's charge between two credit cards? It is blocking my whole team right now.",category=billing; urgency=high,"Dear Support,
+
+I hope this message finds you well. I am writing to address a concern regarding the charge for the current month. As you are aware, the",category=billing; urgency=high
+"Hello support, The label on my parcel has a misspelled street name. Thank you for your help.",category=shipping; urgency=low,Hello! I'm here to help. Please provide me with the label so I can review it and see if it's spelled correctly.,category=shipping; urgency=low
+My discount disappeared from the latest bill. There is no hurry at all.,category=billing; urgency=low,"I'm sorry to hear that your discount has been taken from your latest bill. It's understandable that you might be feeling frustrated, but it's important to understand",category=billing; urgency=low
+"Hey there, I need to reschedule the delivery to Saturday. Whenever you have time is fine.",category=shipping; urgency=low,"Hello! I'm sorry to hear that you're having trouble rescheduling the delivery. I understand that you're facing some challenges, but I'm here to help",category=shipping; urgency=low
+"Hey there, The website looks broken in my browser, the buttons overlap. There is no hurry at all.",category=technical; urgency=low,"I'm sorry to hear that you're experiencing issues with your website. Here are a few steps you can take to troubleshoot and resolve the problem:
+
+1.",category=technical; urgency=low
+"Dear support, Please update my phone number for verification codes. It is blocking my whole team right now.",category=account; urgency=high,"Dear Support,
+
+I hope this message finds you well. I am writing to inform you that there has been an issue with the verification codes you have been receiving.",category=account; urgency=high
+"Hi team, My discount disappeared from the latest bill. I cannot work until this is solved.",category=billing; urgency=high,I'm sorry to hear that you're experiencing this issue. It's important to address such problems promptly to avoid any further complications. Here are a few steps you,category=billing; urgency=high
+"Hi team, Can you split this month's charge between two credit cards? I need this fixed today.",category=billing; urgency=high,Certainly! I can help you with that. Could you please provide me with the details of the charge and the two credit cards you would like to split it between,category=billing; urgency=high
+"Hello, Voice input in the app types random characters. It is blocking my whole team right now.",category=technical; urgency=high,I'm sorry to hear that you're experiencing this issue with the Voice input feature in the app. It sounds like there may be a problem with the app's,category=technical; urgency=high
+"Good morning, I see a payment on my statement that I did not make. Thank you for your help.",category=billing; urgency=low,Hello! I'm here to help. Could you please provide me with more details about the payment you're referring to? This will help me understand what happened and,category=billing; urgency=low
+"Dear support, My discount disappeared from the latest bill. Thank you for your help.",category=billing; urgency=low,"Dear Support,
+
+I hope this message finds you well. I am writing to inform you that my discount has been removed from the latest bill. I appreciate your assistance",category=billing; urgency=low
+"Hey there, I forgot which email address I used to register. Thanks in advance.",category=account; urgency=low,"Sure, I can help with that. Here's a triage of the message:
+
+1. **Request for Information**: The message starts with ""Hey there,",category=account; urgency=low
+Voice input in the app types random characters. Have a nice day.,category=technical; urgency=low,I'm sorry to hear that you're experiencing this issue with voice input in your app. It's important to address this promptly to ensure a smooth user experience.,category=technical; urgency=low
+"Hi, it's me again, My package was marked as lost by the carrier. I cannot work until this is solved.",category=shipping; urgency=high,I'm sorry to hear that you're experiencing this issue. It's important to address this promptly to ensure that you can continue with your work. Here are a,category=shipping; urgency=high
+"Hi, it's me again, My account was suspended and I do not know why. Whenever you have time is fine.",category=account; urgency=low,I'm sorry to hear that you're experiencing issues with your account. It's important to address any suspension issues promptly to avoid any further complications. Here are a,category=account; urgency=low

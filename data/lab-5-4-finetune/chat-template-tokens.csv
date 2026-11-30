@@ -1,0 +1,68 @@
+position,token_id,token,part,label,in_loss
+0,151644,<|im_start|>,system,-100,0
+1,8948,system,system,-100,0
+2,198,"
+",system,-100,0
+3,2610,You,system,-100,0
+4,525, are,system,-100,0
+5,1207, Q,system,-100,0
+6,16948,wen,system,-100,0
+7,11,",",system,-100,0
+8,3465, created,system,-100,0
+9,553, by,system,-100,0
+10,54364, Alibaba,system,-100,0
+11,14817, Cloud,system,-100,0
+12,13,.,system,-100,0
+13,1446, You,system,-100,0
+14,525, are,system,-100,0
+15,264, a,system,-100,0
+16,10950, helpful,system,-100,0
+17,17847, assistant,system,-100,0
+18,13,.,system,-100,0
+19,151645,<|im_end|>,system,-100,0
+20,198,"
+",system,-100,0
+21,151644,<|im_start|>,system,-100,0
+22,872,user,system,-100,0
+23,198,"
+",system,-100,0
+24,51,T,user,-100,0
+25,8775,riage,user,-100,0
+26,419, this,user,-100,0
+27,1824, support,user,-100,0
+28,1943, message,user,-100,0
+29,382,".
+
+",user,-100,0
+30,2052,Message,user,-100,0
+31,25,:,user,-100,0
+32,21927, Hello,user,-100,0
+33,11,",",user,-100,0
+34,358, I,user,-100,0
+35,572, was,user,-100,0
+36,11430, charged,user,-100,0
+37,10917, twice,user,-100,0
+38,369, for,user,-100,0
+39,847, my,user,-100,0
+40,5470, March,user,-100,0
+41,15142, subscription,user,-100,0
+42,13,.,user,-100,0
+43,1096, This,user,-100,0
+44,374, is,user,-100,0
+45,33671, urgent,user,-100,0
+46,13,.,user,-100,0
+47,151645,<|im_end|>,template,-100,0
+48,198,"
+",template,-100,0
+49,151644,<|im_start|>,template,-100,0
+50,77091,assistant,template,-100,0
+51,198,"
+",template,-100,0
+52,5471,category,answer,5471,1
+53,22086,=b,answer,22086,1
+54,9400,illing,answer,9400,1
+55,26,;,answer,26,1
+56,53817, urgency,answer,53817,1
+57,28,=,answer,28,1
+58,11892,high,answer,11892,1
+59,151645,<|im_end|>,answer,151645,1

@@ -1,0 +1,161 @@
+message,category,urgency
+"Good morning, Your API returns an empty list for projects I can see in the web app. My deadline is tonight.",technical,high
+"Hello support, The export button does nothing when I click it. No rush.",technical,low
+"Hello support, Notifications arrive hours late on my phone. Have a nice day.",technical,low
+"Hi team, I want to add my colleague as a second user on our team plan. This is urgent.",account,high
+"Hello, Only two of my three items were in the package. I cannot work until this is solved.",shipping,high
+"Hello, Dark mode makes the text unreadable on my tablet. This is urgent.",technical,high
+"Good morning, The invoice shows a plan I never signed up for. My deadline is tonight.",billing,high
+"To whom it may concern, Dark mode makes the text unreadable on my tablet. Thanks in advance.",technical,low
+"Hey there, My refund from last week still has not arrived. I need this fixed today.",billing,high
+Your API returns an empty list for projects I can see in the web app. No rush.,technical,low
+"Hi team, The tracking page says delivered but nothing is at my door. Whenever you have time is fine.",shipping,low
+"Hello support, Only two of my three items were in the package. Thanks in advance.",shipping,low
+"To whom it may concern, My username shows the wrong spelling of my name. This is urgent.",account,high
+"Hi team, My order was supposed to arrive on Monday and it is still not here. Whenever you have time is fine.",shipping,low
+"To whom it may concern, Can I merge my two accounts into one?",account,low
+"Hi team, I was charged twice for my March subscription. Just letting you know.",billing,low
+"Hi team, My parcel has been stuck at the sorting centre for six days. Whenever you have time is fine.",shipping,low
+"Hey there, How long does delivery to Bandung usually take? This is urgent.",shipping,high
+"Good morning, Why did the price on my receipt go up this month? Just letting you know.",billing,low
+"Hello support, The search bar returns no results for words that I know exist. Please answer as soon as possible.",technical,high
+"To whom it may concern, I want to add my colleague as a second user on our team plan. My deadline is tonight.",account,high
+"Hello, The app crashes every time I open the settings page. Thanks in advance.",technical,low
+"To whom it may concern, I turned on two-factor login and lost my phone. Please answer as soon as possible.",account,high
+"Hi team, Why did the price on my receipt go up this month? I cannot work until this is solved.",billing,high
+"Hi team, The invoice shows a plan I never signed up for. My deadline is tonight.",billing,high
+"Good morning, The coupon code I used was not applied at checkout. Whenever you have time is fine.",billing,low
+"Hello support, Why did the price on my receipt go up this month? No rush.",billing,low
+The profile photo I uploaded disappears every time I sign out. This is urgent.,account,high
+"Good morning, My card was declined even though it has enough balance. Please answer as soon as possible.",billing,high
+"Hi team, There is a tax line on my bill that I do not understand. Whenever you have time is fine.",billing,low
+"Good morning, I need a copy of last quarter's invoice for my accountant. Please answer as soon as possible.",billing,high
+"To whom it may concern, The mobile app freezes when I scroll the long list. This is urgent.",technical,high
+"Good morning, The dashboard shows an error 500 since this morning. Thanks in advance.",technical,low
+"Good morning, Why did the price on my receipt go up this month? I cannot work until this is solved.",billing,high
+The box arrived crushed and the lamp inside is broken.,shipping,low
+My order was supposed to arrive on Monday and it is still not here. Just letting you know.,shipping,low
+"Hi team, My card was declined even though it has enough balance.",billing,low
+I want to return the shoes I bought last week. Whenever you have time is fine.,shipping,low
+The profile photo I uploaded disappears every time I sign out. This is urgent.,account,high
+"Good morning, Your API returns an empty list for projects I can see in the web app.",technical,low
+"Hey there, I was charged twice for my March subscription. My deadline is tonight.",billing,high
+"To whom it may concern, Uploads fail with a timeout after about thirty seconds.",technical,low
+"Good morning, The box arrived crushed and the lamp inside is broken. This is urgent.",shipping,high
+"Hey there, The courier left my package with a neighbour I do not know. No rush.",shipping,low
+"Hey there, I upgraded my plan but I was billed the old price. Thanks in advance.",billing,low
+"Hey there, The box arrived crushed and the lamp inside is broken. Just letting you know.",shipping,low
+"Hello, How do I delete my account and all my data? I need this fixed today.",account,high
+"To whom it may concern, How do I delete my account and all my data? Please answer as soon as possible.",account,high
+"Hey there, Please cancel the automatic renewal and refund the unused months. This is urgent.",billing,high
+"Hello support, I was locked out after too many password attempts. My deadline is tonight.",account,high
+"Good morning, The app crashes every time I open the settings page. Just letting you know.",technical,low
+"To whom it may concern, How do I delete my account and all my data? No rush.",account,low
+"Hello support, The invoice shows a plan I never signed up for. Have a nice day.",billing,low
+"Hey there, The export button does nothing when I click it. I need this fixed today.",technical,high
+"Hey there, Dark mode makes the text unreadable on my tablet. Please answer as soon as possible.",technical,high
+"To whom it may concern, Can I change the delivery address for my order? No rush.",shipping,low
+"To whom it may concern, I think someone else is using my account. I need this fixed today.",account,high
+"Good morning, Please change the email address on my account. No rush.",account,low
+"Good morning, I ordered a blue jacket and received a red one. My deadline is tonight.",shipping,high
+"Hello, Uploads fail with a timeout after about thirty seconds. I cannot work until this is solved.",technical,high
+"To whom it may concern, The dashboard shows an error 500 since this morning. Whenever you have time is fine.",technical,low
+"Hi team, Can I change the delivery address for my order? I need this fixed today.",shipping,high
+"Good morning, I want to add my colleague as a second user on our team plan. No rush.",account,low
+"Hi team, I cannot log in because the reset email never arrives. Just letting you know.",account,low
+"Good morning, My refund from last week still has not arrived. Have a nice day.",billing,low
+"Hey there, I was charged twice for my March subscription. This is urgent.",billing,high
+"Hi team, The page keeps loading forever on my laptop. I cannot work until this is solved.",technical,high
+"Hello, The search bar returns no results for words that I know exist. Thanks in advance.",technical,low
+Can I merge my two accounts into one? Whenever you have time is fine.,account,low
+"Good morning, I cannot log in because the reset email never arrives. Thanks in advance.",account,low
+The mobile app freezes when I scroll the long list. Just letting you know.,technical,low
+"Hello support, Only two of my three items were in the package. Just letting you know.",shipping,low
+"Hello, My refund from last week still has not arrived. I cannot work until this is solved.",billing,high
+"Hello, The coupon code I used was not applied at checkout. I cannot work until this is solved.",billing,high
+"Hey there, There is a tax line on my bill that I do not understand. This is urgent.",billing,high
+"To whom it may concern, How long does delivery to Bandung usually take? Whenever you have time is fine.",shipping,low
+"Hello, The profile photo I uploaded disappears every time I sign out. Whenever you have time is fine.",account,low
+"Hello, The courier left my package with a neighbour I do not know. Please answer as soon as possible.",shipping,high
+"Hey there, I was locked out after too many password attempts. Whenever you have time is fine.",account,low
+"Hello support, Uploads fail with a timeout after about thirty seconds. Whenever you have time is fine.",technical,low
+"Hi team, My parcel has been stuck at the sorting centre for six days. This is urgent.",shipping,high
+"Good morning, I was charged twice for my March subscription. Have a nice day.",billing,low
+"Hello, How long does delivery to Bandung usually take? I need this fixed today.",shipping,high
+I ordered a blue jacket and received a red one. I cannot work until this is solved.,shipping,high
+"Hello support, Please cancel the automatic renewal and refund the unused months. No rush.",billing,low
+"Hello, There is a tax line on my bill that I do not understand. I cannot work until this is solved.",billing,high
+"Good morning, My parcel has been stuck at the sorting centre for six days. I cannot work until this is solved.",shipping,high
+I turned on two-factor login and lost my phone. No rush.,account,low
+"To whom it may concern, I need a copy of last quarter's invoice for my accountant. Just letting you know.",billing,low
+"Good morning, The mobile app freezes when I scroll the long list. Have a nice day.",technical,low
+"Hi team, I think someone else is using my account. Have a nice day.",account,low
+"Hey there, My order was supposed to arrive on Monday and it is still not here. I need this fixed today.",shipping,high
+"Hey there, How long does delivery to Bandung usually take? Have a nice day.",shipping,low
+"Good morning, I upgraded my plan but I was billed the old price. Just letting you know.",billing,low
+"Hello support, I want to return the shoes I bought last week. Thanks in advance.",shipping,low
+The export button does nothing when I click it. Whenever you have time is fine.,technical,low
+"To whom it may concern, The profile photo I uploaded disappears every time I sign out. Thanks in advance.",account,low
+"Hey there, My refund from last week still has not arrived. Have a nice day.",billing,low
+"To whom it may concern, The page keeps loading forever on my laptop. Whenever you have time is fine.",technical,low
+"Hey there, Can I change the delivery address for my order? Please answer as soon as possible.",shipping,high
+"To whom it may concern, The app crashes every time I open the settings page. I cannot work until this is solved.",technical,high
+"Hello, The box arrived crushed and the lamp inside is broken. I need this fixed today.",shipping,high
+"Hey there, I was locked out after too many password attempts. No rush.",account,low
+"Hey there, There is a tax line on my bill that I do not understand.",billing,low
+"To whom it may concern, Please cancel the automatic renewal and refund the unused months. Just letting you know.",billing,low
+Can I change the delivery address for my order? Thanks in advance.,shipping,low
+"Hi team, Please cancel the automatic renewal and refund the unused months. My deadline is tonight.",billing,high
+"Hello support, Your API returns an empty list for projects I can see in the web app. Please answer as soon as possible.",technical,high
+"Hey there, My order was supposed to arrive on Monday and it is still not here. My deadline is tonight.",shipping,high
+"Good morning, The coupon code I used was not applied at checkout. My deadline is tonight.",billing,high
+"Hello, My username shows the wrong spelling of my name.",account,low
+"Hi team, My card was declined even though it has enough balance. No rush.",billing,low
+Dark mode makes the text unreadable on my tablet. Have a nice day.,technical,low
+"Good morning, Notifications arrive hours late on my phone. Whenever you have time is fine.",technical,low
+"Hey there, I think someone else is using my account. No rush.",account,low
+I turned on two-factor login and lost my phone. Whenever you have time is fine.,account,low
+"Good morning, The tracking page says delivered but nothing is at my door.",shipping,low
+"Hello support, I want to add my colleague as a second user on our team plan. Just letting you know.",account,low
+"Hello, I ordered a blue jacket and received a red one. Have a nice day.",shipping,low
+"Hi team, Can I merge my two accounts into one? I need this fixed today.",account,high
+The coupon code I used was not applied at checkout. Just letting you know.,billing,low
+"Good morning, I turned on two-factor login and lost my phone. This is urgent.",account,high
+"Good morning, The tracking page says delivered but nothing is at my door. Please answer as soon as possible.",shipping,high
+"Hello support, I think someone else is using my account. I cannot work until this is solved.",account,high
+"Hi team, I upgraded my plan but I was billed the old price. I cannot work until this is solved.",billing,high
+"Hello, How do I delete my account and all my data? No rush.",account,low
+"Good morning, I cannot log in because the reset email never arrives. Please answer as soon as possible.",account,high
+"Hello support, The courier left my package with a neighbour I do not know. Have a nice day.",shipping,low
+"Hi team, Notifications arrive hours late on my phone. I cannot work until this is solved.",technical,high
+"Hello, I want to return the shoes I bought last week. I need this fixed today.",shipping,high
+"Hey there, I need a copy of last quarter's invoice for my accountant. I need this fixed today.",billing,high
+The dashboard shows an error 500 since this morning. I cannot work until this is solved.,technical,high
+"Hi team, My card was declined even though it has enough balance. I need this fixed today.",billing,high
+"Hello support, The page keeps loading forever on my laptop. I need this fixed today.",technical,high
+"Hi team, The invoice shows a plan I never signed up for.",billing,low
+"Hi team, Only two of my three items were in the package. I cannot work until this is solved.",shipping,high
+"Good morning, Uploads fail with a timeout after about thirty seconds. I need this fixed today.",technical,high
+"Hello support, I was locked out after too many password attempts. My deadline is tonight.",account,high
+"Hi team, Please change the email address on my account. Have a nice day.",account,low
+"Good morning, Please change the email address on my account. Please answer as soon as possible.",account,high
+"Hi team, The app crashes every time I open the settings page. This is urgent.",technical,high
+"To whom it may concern, The search bar returns no results for words that I know exist. I need this fixed today.",technical,high
+"Hey there, I want to return the shoes I bought last week. This is urgent.",shipping,high
+"Hey there, My username shows the wrong spelling of my name. Whenever you have time is fine.",account,low
+"Hi team, I cannot log in because the reset email never arrives. I cannot work until this is solved.",account,high
+"Good morning, My username shows the wrong spelling of my name. I cannot work until this is solved.",account,high
+"Hello, I ordered a blue jacket and received a red one.",shipping,low
+"Hi team, The search bar returns no results for words that I know exist. Have a nice day.",technical,low
+"Hello, The export button does nothing when I click it. I need this fixed today.",technical,high
+"Hello support, Notifications arrive hours late on my phone. This is urgent.",technical,high
+"Hello, The mobile app freezes when I scroll the long list. My deadline is tonight.",technical,high
+"Hello, I need a copy of last quarter's invoice for my accountant.",billing,low
+"Hey there, Please change the email address on my account. I need this fixed today.",account,high
+"Hey there, The courier left my package with a neighbour I do not know. This is urgent.",shipping,high
+"Hi team, My parcel has been stuck at the sorting centre for six days.",shipping,low
+"Hello, Can I merge my two accounts into one? My deadline is tonight.",account,high
+"Hello support, The tracking page says delivered but nothing is at my door. This is urgent.",shipping,high
+"Hello, The dashboard shows an error 500 since this morning. I need this fixed today.",technical,high
+"Hello support, The page keeps loading forever on my laptop. Whenever you have time is fine.",technical,low
+"Hey there, I upgraded my plan but I was billed the old price. My deadline is tonight.",billing,high

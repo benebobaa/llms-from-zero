@@ -1,0 +1,17 @@
+lr,question,tokens_before,tokens_after,answer_before,answer_after
+5e-05,What is the capital of Italy?,7,7,The capital of Italy is Rome.,The capital of Italy is Rome.
+5e-05,How many legs does a spider have?,6,6,A spider has eight legs.,A spider has eight legs.
+5e-05,What is the boiling point of water in Celsius?,32,13,The boiling point of water is 100 degrees Celsius (or 212 degrees Fahrenheit). This is a well-known fact in chemistry and physics.,The boiling point of water is 100 degrees Celsius.
+5e-05,Who painted the Mona Lisa?,80,10,"The Mona Lisa is a famous painting by the Italian artist Leonardo da Vinci. It was painted in the early 16th century and is housed in the Louvre Museum in Paris, France. The painting is known for its enigmatic smile and enigmatic expression, which has captivated viewers for centuries. Leonardo da Vinci, a renowned artist and scientist, created the Mona Lisa as a portrait of a",The Mona Lisa was painted by Leonardo da Vinci.
+5e-05,What is the smallest prime number?,8,8,The smallest prime number is 2.,The smallest prime number is 2.
+5e-05,Which planet is known as the Red Planet?,10,10,The planet known as the Red Planet is Mars.,The planet known as the Red Planet is Mars.
+5e-05,How many continents are there?,20,19,"There are currently 5 continents: Asia, Africa, North America, South America, and Europe.","There are 5 continents: Asia, Africa, North America, South America, and Europe."
+5e-05,What is the main ingredient of bread?,79,8,"The main ingredient of bread is flour. Flour is a type of carbohydrate that is used to make bread by mixing it with water and yeast to create a dough. The dough is then shaped into the desired shape and baked until it is golden brown and crispy. Other ingredients that may be used in bread, such as salt, butter, and eggs, are also important in the preparation of the bread.",The main ingredient of bread is flour.
+0.0002,What is the capital of Italy?,7,1,The capital of Italy is Rome., Rome
+0.0002,How many legs does a spider have?,6,7,A spider has eight legs.,A spider has 8 legs.
+0.0002,What is the boiling point of water in Celsius?,32,6,The boiling point of water is 100 degrees Celsius (or 212 degrees Fahrenheit). This is a well-known fact in chemistry and physics.,100 degrees Celsius.
+0.0002,Who painted the Mona Lisa?,80,4,"The Mona Lisa is a famous painting by the Italian artist Leonardo da Vinci. It was painted in the early 16th century and is housed in the Louvre Museum in Paris, France. The painting is known for its enigmatic smile and enigmatic expression, which has captivated viewers for centuries. Leonardo da Vinci, a renowned artist and scientist, created the Mona Lisa as a portrait of a", Leonardo da Vinci.
+0.0002,What is the smallest prime number?,8,1,The smallest prime number is 2.,2
+0.0002,Which planet is known as the Red Planet?,10,2,The planet known as the Red Planet is Mars.,Mars
+0.0002,How many continents are there?,20,3,"There are currently 5 continents: Asia, Africa, North America, South America, and Europe.",6.0
+0.0002,What is the main ingredient of bread?,79,3,"The main ingredient of bread is flour. Flour is a type of carbohydrate that is used to make bread by mixing it with water and yeast to create a dough. The dough is then shaped into the desired shape and baked until it is golden brown and crispy. Other ingredients that may be used in bread, such as salt, butter, and eggs, are also important in the preparation of the bread.",Flour.
