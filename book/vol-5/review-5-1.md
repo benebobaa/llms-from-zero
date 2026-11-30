@@ -24,7 +24,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: remember what happens to intermediate *activation* gradients flowing backward through 8 layers in `fp16` before they multiply by inputs to form parameter gradients.
 
-**6. Debug (lab).** In failure playground 7b, forgetting `/ 8` raised the step-0 gradient norm from `5.243` to `41.940` and made SGD diverge. (a) Prove algebraically why dividing each micro-batch loss by `K` makes the accumulated gradient equal to the full-batch gradient. (b) In your notebook, replace `SGD` with `AdamW` (with and without `clip_grad_norm_(..., 1.0)` and `weight_decay = 0.1`): explain why AdamW appears to mask the bug on unconstrained steps yet still behaves wrongly once clipping or weight decay is active.
+**6. Debug (lab).** In failure playground 7b, forgetting `/ 8` raised the step-0 gradient norm from `5.243` to `41.940` and made SGD diverge. (a) Prove algebraically why dividing each micro-batch loss by `K` makes the accumulated gradient equal to the full-batch gradient. (b) In your notebook, replace `SGD` with `AdamW` (with and without `clip_grad_norm_(..., 1.0)` and `weight_decay = 0.1`): explain why AdamW appears to mask the bug on unclipped steps yet still behaves wrongly once clipping is active, and whether weight decay changes anything.
 
 > Hint: look at `m / (√v + ε)` when every gradient is multiplied by a constant `K`, then look at `‖g‖₂` against a fixed `max_norm = 1.0`.
 

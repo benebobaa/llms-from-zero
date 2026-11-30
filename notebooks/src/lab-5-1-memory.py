@@ -887,7 +887,7 @@ clear_mem()
 # `accum_8_UNSCALED` has a gradient norm `8×` larger and its loss climbs instead of falling.
 # Why did forgetting `/ 8` act like multiplying `lr` by `8` under SGD? Now ask a subtler question:
 # if you swap `SGD` for `AdamW`, does the bug disappear, or does it merely *hide* while breaking
-# gradient clipping and weight decay? Test it.
+# gradient clipping? And is AdamW's weight decay affected at all? Test it.
 
 # %% [markdown]
 # ### 7c · Out of Memory (OOM): read the error and find the component that broke the budget

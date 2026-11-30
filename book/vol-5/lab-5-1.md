@@ -78,7 +78,7 @@ The notebook's Explore table has five knobs: swapping `AdamW` for `SGD` (with an
 | | Break | Symptom you will see | What you learn |
 | --- | --- | --- | --- |
 | 7a | run `fp16` autocast at low loss (`0.02379`) without `GradScaler` | zero errors, no `NaN`, yet `27.31 %` of block gradients (`6,887,840` of `25.2 M`) silently underflow to exact `0.0` (while `bf16` has `0.00 %`) | why `fp16`'s 5-bit exponent needs dynamic loss scaling, how intermediate underflow compounds, and why `bf16` avoids it |
-| 7b | accumulate `K = 8` micro-batches without dividing `loss` by `8` | gradient norm is `8.00×` larger (`41.940` vs `5.243`), and SGD training diverges (`4.9442 → 5.1172`) instead of matching full-batch (`4.9442 → 0.7682`) | why `loss / K` preserves the mean gradient, and why AdamW partially hides this bug while distorting clipping and weight decay |
+| 7b | accumulate `K = 8` micro-batches without dividing `loss` by `8` | gradient norm is `8.00×` larger (`41.940` vs `5.243`), and SGD training diverges (`4.9442 → 5.1172`) instead of matching full-batch (`4.9442 → 0.7682`) | why `loss / K` preserves the mean gradient, and why AdamW almost hides this bug while still breaking gradient clipping |
 | 7c | run `fp32` at `B = 64, T = 512` on a 12 GB GPU | `torch.OutOfMemoryError: Tried to allocate 1024.00 MiB` (`10.40 GiB` allocated, `246.47 MiB` reserved-unallocated) | how to read PyTorch's allocator message, distinguish fragmentation from real OOM, and compute which exact tensor did not fit |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, and the fix. Review 5.1 has hints.
