@@ -1,0 +1,11 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-2-block/grad-vs-depth.csv",
+    "data/lab-3-2-block/param-breakdown.csv"
+  ],
+  "resAndLnWq0": "3.61e-02",
+  "noResWithLnWq0": "4.54e-10",
+  "noResNoLnWq0": "0.0",
+  "gpt2Params": "124,439,808"
+}

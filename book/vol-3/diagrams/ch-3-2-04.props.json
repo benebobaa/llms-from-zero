@@ -1,0 +1,219 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-2-block/grad-vs-depth.csv"
+  ],
+  "depths": [
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "series": [
+    {
+      "id": "res_and_ln",
+      "label": "Pre-norm + residual",
+      "points": [
+        {
+          "depth": 2,
+          "act_std": 1.096226,
+          "grad_input": 0.07044865,
+          "grad_wq0": 0.04592734,
+          "grad_block0": 0.4844168,
+          "grad_blockL": 0.4879625
+        },
+        {
+          "depth": 4,
+          "act_std": 1.148897,
+          "grad_input": 0.07099573,
+          "grad_wq0": 0.03623823,
+          "grad_block0": 0.4898996,
+          "grad_blockL": 0.4483667
+        },
+        {
+          "depth": 8,
+          "act_std": 1.307246,
+          "grad_input": 0.07283478,
+          "grad_wq0": 0.03522801,
+          "grad_block0": 0.5427622,
+          "grad_blockL": 0.4373786
+        },
+        {
+          "depth": 16,
+          "act_std": 1.493422,
+          "grad_input": 0.07320021,
+          "grad_wq0": 0.03431504,
+          "grad_block0": 0.6162911,
+          "grad_blockL": 0.3865999
+        },
+        {
+          "depth": 32,
+          "act_std": 1.992821,
+          "grad_input": 0.06700641,
+          "grad_wq0": 0.03605647,
+          "grad_block0": 0.5473475,
+          "grad_blockL": 0.2983213
+        }
+      ],
+      "at32": {
+        "grad_wq0": "3.61e-02",
+        "grad_input": "6.70e-02",
+        "act_std": "1.99"
+      }
+    },
+    {
+      "id": "no_res_with_ln",
+      "label": "No residual + LN",
+      "points": [
+        {
+          "depth": 2,
+          "act_std": 0.1954337,
+          "grad_input": 0.06768389,
+          "grad_wq0": 0.1147427,
+          "grad_block0": 3.160299,
+          "grad_blockL": 2.995755
+        },
+        {
+          "depth": 4,
+          "act_std": 0.2022287,
+          "grad_input": 0.06669888,
+          "grad_wq0": 0.05950476,
+          "grad_block0": 2.945511,
+          "grad_blockL": 2.444877
+        },
+        {
+          "depth": 8,
+          "act_std": 0.1984984,
+          "grad_input": 0.0709507,
+          "grad_wq0": 0.01819161,
+          "grad_block0": 2.944171,
+          "grad_blockL": 3.051377
+        },
+        {
+          "depth": 16,
+          "act_std": 0.1896012,
+          "grad_input": 0.008527044,
+          "grad_wq0": 7.79754e-06,
+          "grad_block0": 0.3350436,
+          "grad_blockL": 2.838692
+        },
+        {
+          "depth": 32,
+          "act_std": 0.2105312,
+          "grad_input": 0.009216597,
+          "grad_wq0": 4.537517e-10,
+          "grad_block0": 0.4628801,
+          "grad_blockL": 2.588188
+        }
+      ],
+      "at32": {
+        "grad_wq0": "4.54e-10",
+        "grad_input": "9.22e-03",
+        "act_std": "0.21"
+      }
+    },
+    {
+      "id": "res_no_ln",
+      "label": "Residual, no LN",
+      "points": [
+        {
+          "depth": 2,
+          "act_std": 1.108269,
+          "grad_input": 0.07872471,
+          "grad_wq0": 0.05281183,
+          "grad_block0": 0.5685339,
+          "grad_blockL": 0.6009968
+        },
+        {
+          "depth": 4,
+          "act_std": 1.178127,
+          "grad_input": 0.08374909,
+          "grad_wq0": 0.04691823,
+          "grad_block0": 0.6040294,
+          "grad_blockL": 0.6259796
+        },
+        {
+          "depth": 8,
+          "act_std": 1.471969,
+          "grad_input": 0.1118569,
+          "grad_wq0": 0.05161941,
+          "grad_block0": 0.9565506,
+          "grad_blockL": 1.005225
+        },
+        {
+          "depth": 16,
+          "act_std": 2.253697,
+          "grad_input": 0.238965,
+          "grad_wq0": 0.07849094,
+          "grad_block0": 2.393367,
+          "grad_blockL": 2.000456
+        },
+        {
+          "depth": 32,
+          "act_std": 10.65323,
+          "grad_input": 4.368011,
+          "grad_wq0": 2.52351,
+          "grad_block0": 43.24287,
+          "grad_blockL": 25.73355
+        }
+      ],
+      "at32": {
+        "grad_wq0": "2.52",
+        "grad_input": "4.37",
+        "act_std": "10.65"
+      }
+    },
+    {
+      "id": "no_res_no_ln",
+      "label": "No residual, no LN",
+      "points": [
+        {
+          "depth": 2,
+          "act_std": 0.04773301,
+          "grad_input": 0.0001250997,
+          "grad_wq0": 0.0001796108,
+          "grad_block0": 0.007141306,
+          "grad_blockL": 0.09352519
+        },
+        {
+          "depth": 4,
+          "act_std": 0.04174908,
+          "grad_input": 4.080475e-07,
+          "grad_wq0": 2.594417e-07,
+          "grad_block0": 1.930845e-05,
+          "grad_blockL": 0.07058189
+        },
+        {
+          "depth": 8,
+          "act_std": 0.04075504,
+          "grad_input": 5.866103e-12,
+          "grad_wq0": 5.570316e-13,
+          "grad_block0": 2.095964e-10,
+          "grad_blockL": 0.09241034
+        },
+        {
+          "depth": 16,
+          "act_std": 0.04265698,
+          "grad_input": 7.297215e-22,
+          "grad_wq0": 0.0,
+          "grad_block0": 2.728163e-20,
+          "grad_blockL": 0.08883015
+        },
+        {
+          "depth": 32,
+          "act_std": 0.04453864,
+          "grad_input": 0.0,
+          "grad_wq0": 0.0,
+          "grad_block0": 0.0,
+          "grad_blockL": 0.08739421
+        }
+      ],
+      "at32": {
+        "grad_wq0": "0.0",
+        "grad_input": "0.0",
+        "act_std": "0.04"
+      }
+    }
+  ]
+}

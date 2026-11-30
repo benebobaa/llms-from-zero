@@ -1,0 +1,12 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-2-block/grad-vs-depth.csv"
+  ],
+  "depth": 32,
+  "resAndLnGradInput": "6.70e-02",
+  "resAndLnGradWq0": "3.61e-02",
+  "noResWithLnGradWq0": "4.54e-10",
+  "noResNoLnGradInput": "0.00",
+  "noResNoLnGradWq0": "0.00"
+}
