@@ -1,0 +1,21 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/components.csv",
+    "data/lab-5-1-memory/activation-growth.csv",
+    "data/lab-5-1-memory/configs.csv",
+    "data/lab-5-1-memory/max-batch.csv",
+    "data/lab-5-1-memory/accum-equiv.csv"
+  ],
+  "paramsM": "29.7 M",
+  "staticMB": "483.21 MB",
+  "staticBpp": "16.283 B/param",
+  "eager1024": "2,588 MB",
+  "sdpaFp32_1024": "1,504",
+  "sdpaBf16_1024": "960 MB",
+  "cfgFp32": "3,623",
+  "cfgAll3": "735 MB",
+  "maxBatchLo": 54,
+  "maxBatchHi": 185,
+  "accumDiffFp32": "9.50\u00d710\u207b\u2078"
+}

@@ -1,0 +1,26 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/configs.csv",
+    "data/lab-5-1-memory/accum-equiv.csv"
+  ],
+  "full": {
+    "actMB": 1980.62,
+    "actLabel": "1,980.6 MB",
+    "peakMB": 2472.36,
+    "peakLabel": "2,472.4 MB",
+    "staticMB": 491.73,
+    "msLabel": "107.19 ms"
+  },
+  "accum": {
+    "actMB": 573.34,
+    "actLabel": "573.3 MB",
+    "peakMB": 1058.78,
+    "peakLabel": "1,058.8 MB",
+    "staticMB": 485.44,
+    "staticApproxLabel": "~485 MB",
+    "msLabel": "123.46 ms"
+  },
+  "equivFp32": "9.50\u00d710\u207b\u2078",
+  "equivBf16": "7.71\u00d710\u207b\u2074"
+}

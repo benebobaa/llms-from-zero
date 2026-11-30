@@ -3343,6 +3343,384 @@ def build_lab_5_3_01() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# Vol 5: Ch 5.1 and Lab 5.1 (RTX 3060 12 GB, data/lab-5-1-memory/*.csv).
+# ---------------------------------------------------------------------------------------------
+LAB51 = DATA_DIR / "lab-5-1-memory"
+VOL5_EXPLORERS = BOOK_DIR / "vol-5/explorers"
+
+
+def _fmt_sci_unicode(val: float, digits: int = 2) -> str:
+    """Format a float like 9.499e-08 as '9.50×10⁻⁸'."""
+    sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+    mant, exp = f"{val:.{digits}e}".split("e")
+    return f"{mant}×10{str(int(exp)).translate(sup)}"
+
+
+def _round_half_up_int(val_str: str) -> int:
+    return int(Decimal(val_str).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def _load_lab51_configs() -> dict[str, dict[str, str]]:
+    return {r["config"]: r for r in read_csv_path(LAB51 / "configs.csv")}
+
+
+def _load_lab51_max_batch() -> dict[str, dict[str, str]]:
+    return {r["config"]: r for r in read_csv_path(LAB51 / "max-batch.csv")}
+
+
+def build_ch_5_1_01() -> Path:
+    """Ch 5.1 at a glance: measured multipliers and headline VRAM/time reduction (Lab 5.1)."""
+    cfgs = _load_lab51_configs()
+    mb = _load_lab51_max_batch()
+    fp32 = cfgs["fp32"]
+    bf16 = cfgs["bf16"]
+    bf16_ckpt = cfgs["bf16 + ckpt"]
+    all3 = cfgs["bf16 + accum + ckpt"]
+
+    bf16_speedup = float(fp32["ms_per_step"]) / float(bf16["ms_per_step"])
+    ckpt_pct = (float(bf16_ckpt["ms_per_step"]) / float(bf16["ms_per_step"]) - 1.0) * 100.0
+    max_batch_mult = int(mb["bf16 + ckpt"]["max_batch"]) / int(mb["fp32"]["max_batch"])
+    vram_mult = float(fp32["peak_alloc_mb"]) / float(all3["peak_alloc_mb"])
+    all3_speedup = float(fp32["ms_per_step"]) / float(all3["ms_per_step"])
+
+    out = VOL5_DIAGRAMS / "ch-5-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-1-memory/configs.csv",
+            "data/lab-5-1-memory/max-batch.csv",
+        ],
+        "bf16Speedup": f"{bf16_speedup:.2f}×",
+        "ckptOverheadPct": f"+{round(ckpt_pct)} %",
+        "maxBatchMult": f"{max_batch_mult:.2f}×",
+        "fp32PeakLabel": f"{float(fp32['peak_alloc_mb']):,.1f} MB",
+        "all3PeakLabel": f"{float(all3['peak_alloc_mb']):,.1f} MB",
+        "vramReductionMult": f"{vram_mult:.2f}×",
+        "all3Speedup": f"{all3_speedup:.2f}×",
+    })
+    return out
+
+
+def build_ch_5_1_02() -> Path:
+    """Static memory breakdown: formula vs measured on RTX 3060 (Lab 5.1 components.csv)."""
+    label_map = {
+        "weights_fp32": "Weights",
+        "gradients_fp32": "Gradients",
+        "adamw_states_fp32": "AdamW m + v",
+        "total_static": "Total static",
+    }
+    rows = []
+    for r in read_csv_path(LAB51 / "components.csv"):
+        key = r["component"]
+        rows.append({
+            "id": key,
+            "label": label_map[key],
+            "formulaMB": float(r["formula_mb"]),
+            "measuredMB": float(r["measured_mb"]),
+            "formulaLabel": f"{float(r['formula_mb']):.2f} MB",
+            "measuredLabel": f"{float(r['measured_mb']):.2f} MB",
+            "bPerParam": float(r["measured_b_per_param"]),
+            "bPerParamLabel": f"{float(r['measured_b_per_param']):.3f} B/p",
+        })
+    cfgs = _load_lab51_configs()
+    n_params = int(cfgs["fp32"]["params"])
+    out = VOL5_DIAGRAMS / "ch-5-1-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-1-memory/components.csv",
+            "data/lab-5-1-memory/configs.csv",
+        ],
+        "params": n_params,
+        "paramsLabel": f"{n_params:,}",
+        "components": rows,
+    })
+    return out
+
+
+def build_ch_5_1_03() -> Path:
+    """Activation memory growth vs sequence length T (Lab 5.1 activation-growth.csv)."""
+    raw = read_csv_path(LAB51 / "activation-growth.csv")
+    specs = [
+        ("eager-fp32", "eager", "fp32", "Eager attention (fp32)"),
+        ("sdpa-fp32", "sdpa", "fp32", "SDPA (fp32)"),
+        ("sdpa-bf16", "sdpa", "bf16", "SDPA (bf16)"),
+    ]
+    series = []
+    seq_lens: set[int] = set()
+    for sid, attn, prec, label in specs:
+        pts = [
+            {
+                "seqLen": int(r["seq_len"]),
+                "activationsMB": float(r["activations_mb"]),
+                "estMB": float(r["est_activations_mb"]),
+                "activationsLabel": f"{float(r['activations_mb']):,.2f}",
+                "estLabel": f"{float(r['est_activations_mb']):,.2f}",
+            }
+            for r in raw
+            if r["attention"] == attn and r["precision"] == prec
+        ]
+        pts.sort(key=lambda p: p["seqLen"])
+        for p in pts:
+            seq_lens.add(p["seqLen"])
+        series.append({"id": sid, "label": label, "points": pts})
+
+    eager_1024 = next(p for p in series[0]["points"] if p["seqLen"] == 1024)["activationsMB"]
+    sdpa_1024 = next(p for p in series[1]["points"] if p["seqLen"] == 1024)["activationsMB"]
+    delta_1024 = eager_1024 - sdpa_1024
+    batch_size = int(raw[0]["batch_size"])
+
+    out = VOL5_DIAGRAMS / "ch-5-1-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-1-memory/activation-growth.csv"],
+        "batchSize": batch_size,
+        "seqLens": sorted(seq_lens),
+        "series": series,
+        "deltaAt1024MB": round(delta_1024, 2),
+        "deltaAt1024Label": f"+{round(delta_1024):,} MB",
+    })
+    return out
+
+
+def build_ch_5_1_05() -> Path:
+    """Gradient accumulation timeline & equivalence numbers (Lab 5.1 configs.csv, accum-equiv.csv)."""
+    cfgs = _load_lab51_configs()
+    eq = {r["precision"]: r for r in read_csv_path(LAB51 / "accum-equiv.csv")}
+    full = cfgs["bf16"]
+    acc = cfgs["bf16 + accum (4x4)"]
+
+    out = VOL5_DIAGRAMS / "ch-5-1-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-1-memory/configs.csv",
+            "data/lab-5-1-memory/accum-equiv.csv",
+        ],
+        "full": {
+            "actMB": float(full["activations_mb"]),
+            "actLabel": f"{float(full['activations_mb']):,.1f} MB",
+            "peakMB": float(full["peak_alloc_mb"]),
+            "peakLabel": f"{float(full['peak_alloc_mb']):,.1f} MB",
+            "staticMB": float(full["static_mb"]),
+            "msLabel": f"{float(full['ms_per_step']):.2f} ms",
+        },
+        "accum": {
+            "actMB": float(acc["activations_mb"]),
+            "actLabel": f"{float(acc['activations_mb']):,.1f} MB",
+            "peakMB": float(acc["peak_alloc_mb"]),
+            "peakLabel": f"{float(acc['peak_alloc_mb']):,.1f} MB",
+            "staticMB": float(acc["static_mb"]),
+            "staticApproxLabel": f"~{round(float(acc['static_mb']))} MB",
+            "msLabel": f"{float(acc['ms_per_step']):.2f} ms",
+        },
+        "equivFp32": _fmt_sci_unicode(float(eq["fp32"]["max_abs_diff"]), 2),
+        "equivBf16": _fmt_sci_unicode(float(eq["bf16"]["max_abs_diff"]), 2),
+    })
+    return out
+
+
+def build_ch_5_1_06() -> Path:
+    """Activation checkpointing measured bf16 step-time overhead (Lab 5.1 configs.csv)."""
+    cfgs = _load_lab51_configs()
+    bf16_ms = float(cfgs["bf16"]["ms_per_step"])
+    ckpt_ms = float(cfgs["bf16 + ckpt"]["ms_per_step"])
+    overhead = (ckpt_ms / bf16_ms - 1.0) * 100.0
+    out = VOL5_DIAGRAMS / "ch-5-1-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-1-memory/configs.csv"],
+        "bf16OverheadLabel": f"+{overhead:.1f} %",
+    })
+    return out
+
+
+def build_ch_5_1_07() -> Path:
+    """Six training configs (VRAM + step time) and max single micro-batch on RTX 3060 (Lab 5.1)."""
+    cfg_rows = read_csv_path(LAB51 / "configs.csv")
+    mb_rows = read_csv_path(LAB51 / "max-batch.csv")
+
+    configs = []
+    for r in cfg_rows:
+        configs.append({
+            "config": r["config"].replace("4x4", "4×4"),
+            "staticMB": float(r["static_mb"]),
+            "activationsMB": float(r["activations_mb"]),
+            "peakMB": float(r["peak_alloc_mb"]),
+            "peakLabel": f"{float(r['peak_alloc_mb']):,.1f} MB",
+            "ms": float(r["ms_per_step"]),
+            "msLabel": f"{float(r['ms_per_step']):.1f} ms",
+            "tokensPerS": float(r["tokens_per_s"]),
+        })
+
+    fp32_c = next(c for c in configs if c["config"] == "fp32")
+    bf16_c = next(c for c in configs if c["config"] == "bf16")
+    all3_c = next(c for c in configs if c["config"] == "bf16 + accum + ckpt")
+    bf16_speedup = fp32_c["ms"] / bf16_c["ms"]
+    bf16_vram_pct = round((1.0 - bf16_c["peakMB"] / fp32_c["peakMB"]) * 100.0)
+    all3_vram_mult = fp32_c["peakMB"] / all3_c["peakMB"]
+    all3_speedup = fp32_c["ms"] / all3_c["ms"]
+
+    base_batch = int(mb_rows[0]["max_batch"])
+    max_batches = []
+    for r in mb_rows:
+        b = int(r["max_batch"])
+        tok_k = float(r["tokens_per_s"]) / 1000.0
+        max_batches.append({
+            "config": r["config"],
+            "maxBatch": b,
+            "oomBatch": int(r["oom_batch"]),
+            "peakMB": float(r["peak_alloc_mb"]),
+            "ms": float(r["ms_per_step"]),
+            "tokKLabel": f"{tok_k:.1f} k tok/s",
+            "multLabel": f"{b / base_batch:.2f}×",
+        })
+
+    out = VOL5_DIAGRAMS / "ch-5-1-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-1-memory/configs.csv",
+            "data/lab-5-1-memory/max-batch.csv",
+        ],
+        "configs": configs,
+        "bf16Callout": f"bf16: {bf16_speedup:.2f}× faster & −{bf16_vram_pct} % VRAM",
+        "all3Callout": f"all three: {all3_vram_mult:.2f}× less VRAM & {all3_speedup:.2f}× faster than fp32",
+        "maxBatches": max_batches,
+    })
+    return out
+
+
+def build_lab_5_1_01() -> Path:
+    """Lab 5.1 'what you will build': summary numbers read from all five Lab 5.1 CSVs."""
+    comp = {r["component"]: r for r in read_csv_path(LAB51 / "components.csv")}
+    act = read_csv_path(LAB51 / "activation-growth.csv")
+    cfgs = _load_lab51_configs()
+    mb = _load_lab51_max_batch()
+    eq = {r["precision"]: r for r in read_csv_path(LAB51 / "accum-equiv.csv")}
+
+    def act_1024(attn: str, prec: str) -> int:
+        r = next(x for x in act if x["attention"] == attn and x["precision"] == prec and int(x["seq_len"]) == 1024)
+        return _round_half_up_int(r["activations_mb"])
+
+    tot = comp["total_static"]
+    out = VOL5_DIAGRAMS / "lab-5-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-1-memory/components.csv",
+            "data/lab-5-1-memory/activation-growth.csv",
+            "data/lab-5-1-memory/configs.csv",
+            "data/lab-5-1-memory/max-batch.csv",
+            "data/lab-5-1-memory/accum-equiv.csv",
+        ],
+        "paramsM": f"{int(cfgs['fp32']['params']) / 1e6:.1f} M",
+        "staticMB": f"{float(tot['measured_mb']):.2f} MB",
+        "staticBpp": f"{float(tot['measured_b_per_param']):.3f} B/param",
+        "eager1024": f"{act_1024('eager', 'fp32'):,} MB",
+        "sdpaFp32_1024": f"{act_1024('sdpa', 'fp32'):,}",
+        "sdpaBf16_1024": f"{act_1024('sdpa', 'bf16'):,} MB",
+        "cfgFp32": f"{_round_half_up_int(cfgs['fp32']['peak_alloc_mb']):,}",
+        "cfgAll3": f"{_round_half_up_int(cfgs['bf16 + accum + ckpt']['peak_alloc_mb']):,} MB",
+        "maxBatchLo": int(mb["fp32"]["max_batch"]),
+        "maxBatchHi": int(mb["bf16 + ckpt"]["max_batch"]),
+        "accumDiffFp32": _fmt_sci_unicode(float(eq["fp32"]["max_abs_diff"]), 2),
+    })
+    return out
+
+
+def build_train_memory_explorer() -> Path:
+    """Training memory calculator presets (SmallGPT N read from Lab 5.1 configs.csv)."""
+    cfgs = _load_lab51_configs()
+    small_gpt_n = int(cfgs["fp32"]["params"])
+    presets = [
+        {
+            "id": "smallgpt-fp32",
+            "label": "Lab 5.1 SmallGPT (29.7 M, fp32, B = 16)",
+            "params": small_gpt_n,
+            "layers": 8,
+            "dModel": 512,
+            "batch": 16,
+            "seqLen": 512,
+            "precision": "fp32",
+            "optimizer": "adamw",
+            "checkpointing": False,
+        },
+        {
+            "id": "smallgpt-bf16-ckpt",
+            "label": "Lab 5.1 SmallGPT (29.7 M, bf16 + ckpt, B = 16)",
+            "params": small_gpt_n,
+            "layers": 8,
+            "dModel": 512,
+            "batch": 16,
+            "seqLen": 512,
+            "precision": "autocast",
+            "optimizer": "adamw",
+            "checkpointing": True,
+        },
+        {
+            "id": "gpt2-small-bf16",
+            "label": "GPT-2 small (124 M, bf16, B = 8, T = 1024)",
+            "params": 124439808,
+            "layers": 12,
+            "dModel": 768,
+            "batch": 8,
+            "seqLen": 1024,
+            "precision": "autocast",
+            "optimizer": "adamw",
+            "checkpointing": False,
+        },
+        {
+            "id": "llm-7b-bf16",
+            "label": "7 B LLM (bf16, B = 1, T = 4096)",
+            "params": 7000000000,
+            "layers": 32,
+            "dModel": 4096,
+            "batch": 1,
+            "seqLen": 4096,
+            "precision": "zero_mixed",
+            "optimizer": "adamw",
+            "checkpointing": False,
+        },
+        {
+            "id": "llm-7b-inf",
+            "label": "7 B LLM (16-bit inference)",
+            "params": 7000000000,
+            "layers": 32,
+            "dModel": 4096,
+            "batch": 1,
+            "seqLen": 4096,
+            "precision": "inference",
+            "optimizer": "adamw",
+            "checkpointing": False,
+        },
+        {
+            "id": "llm-70b-bf16-ckpt",
+            "label": "70 B LLM (bf16 + ckpt, B = 1, T = 4096)",
+            "params": 70000000000,
+            "layers": 80,
+            "dModel": 8192,
+            "batch": 1,
+            "seqLen": 4096,
+            "precision": "zero_mixed",
+            "optimizer": "adamw",
+            "checkpointing": True,
+        },
+    ]
+    out = VOL5_EXPLORERS / "train-memory.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-1-memory/configs.csv",
+            "book/vol-5/diagrams/SPECS-ch-5-1.md",
+        ],
+        "initialPreset": "smallgpt-fp32",
+        "presets": presets,
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -3432,6 +3810,14 @@ def main() -> None:
         build_ch_5_3_06(),
         build_ch_5_3_07(),
         build_lab_5_3_01(),
+        build_ch_5_1_01(),
+        build_ch_5_1_02(),
+        build_ch_5_1_03(),
+        build_ch_5_1_05(),
+        build_ch_5_1_06(),
+        build_ch_5_1_07(),
+        build_lab_5_1_01(),
+        build_train_memory_explorer(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

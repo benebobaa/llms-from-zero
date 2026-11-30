@@ -1,0 +1,82 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-1-memory/configs.csv",
+    "book/vol-5/diagrams/SPECS-ch-5-1.md"
+  ],
+  "initialPreset": "smallgpt-fp32",
+  "presets": [
+    {
+      "id": "smallgpt-fp32",
+      "label": "Lab 5.1 SmallGPT (29.7 M, fp32, B = 16)",
+      "params": 29676544,
+      "layers": 8,
+      "dModel": 512,
+      "batch": 16,
+      "seqLen": 512,
+      "precision": "fp32",
+      "optimizer": "adamw",
+      "checkpointing": false
+    },
+    {
+      "id": "smallgpt-bf16-ckpt",
+      "label": "Lab 5.1 SmallGPT (29.7 M, bf16 + ckpt, B = 16)",
+      "params": 29676544,
+      "layers": 8,
+      "dModel": 512,
+      "batch": 16,
+      "seqLen": 512,
+      "precision": "autocast",
+      "optimizer": "adamw",
+      "checkpointing": true
+    },
+    {
+      "id": "gpt2-small-bf16",
+      "label": "GPT-2 small (124 M, bf16, B = 8, T = 1024)",
+      "params": 124439808,
+      "layers": 12,
+      "dModel": 768,
+      "batch": 8,
+      "seqLen": 1024,
+      "precision": "autocast",
+      "optimizer": "adamw",
+      "checkpointing": false
+    },
+    {
+      "id": "llm-7b-bf16",
+      "label": "7 B LLM (bf16, B = 1, T = 4096)",
+      "params": 7000000000,
+      "layers": 32,
+      "dModel": 4096,
+      "batch": 1,
+      "seqLen": 4096,
+      "precision": "zero_mixed",
+      "optimizer": "adamw",
+      "checkpointing": false
+    },
+    {
+      "id": "llm-7b-inf",
+      "label": "7 B LLM (16-bit inference)",
+      "params": 7000000000,
+      "layers": 32,
+      "dModel": 4096,
+      "batch": 1,
+      "seqLen": 4096,
+      "precision": "inference",
+      "optimizer": "adamw",
+      "checkpointing": false
+    },
+    {
+      "id": "llm-70b-bf16-ckpt",
+      "label": "70 B LLM (bf16 + ckpt, B = 1, T = 4096)",
+      "params": 70000000000,
+      "layers": 80,
+      "dModel": 8192,
+      "batch": 1,
+      "seqLen": 4096,
+      "precision": "zero_mixed",
+      "optimizer": "adamw",
+      "checkpointing": true
+    }
+  ]
+}
