@@ -1,0 +1,21 @@
+server,key,value
+main,model_loading,Model loading took 2.98 GiB memory and 3.968113 seconds
+main,kv_memory_gib,5.59
+main,kv_cache_tokens,"190,464"
+main,max_concurrency_line,"Maximum concurrency for 4,096 tokens per request: 46.50x"
+main,startup_s,33.6
+main,block_size,64
+main,num_gpu_blocks,2976
+small-cache,model_loading,Model loading took 2.98 GiB memory and 3.489253 seconds
+small-cache,kv_cache_tokens,"4,672"
+small-cache,max_concurrency_line,"Maximum concurrency for 4,096 tokens per request: 1.14x"
+small-cache,startup_s,31.5
+small-cache,block_size,64
+small-cache,num_gpu_blocks,73
+main-again,model_loading,Model loading took 2.98 GiB memory and 4.263405 seconds
+main-again,kv_memory_gib,5.59
+main-again,kv_cache_tokens,"190,464"
+main-again,max_concurrency_line,"Maximum concurrency for 4,096 tokens per request: 46.50x"
+main-again,startup_s,33.5
+main-again,block_size,64
+main-again,num_gpu_blocks,2976
