@@ -11,42 +11,36 @@
     {
       "slug": "ch-3-1",
       "title": "Ch 3.1 \u00b7 Attention",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-3-1",
       "title": "Lab 3.1",
       "kind": "lab",
-      "parent": "ch-3-1",
-      "draft": true
+      "parent": "ch-3-1"
     },
     {
       "slug": "review-3-1",
       "title": "Review 3.1",
       "kind": "review",
-      "parent": "ch-3-1",
-      "draft": true
+      "parent": "ch-3-1"
     },
     {
       "slug": "ch-3-2",
       "title": "Ch 3.2 \u00b7 The Transformer Block",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-3-2",
       "title": "Lab 3.2",
       "kind": "lab",
-      "parent": "ch-3-2",
-      "draft": true
+      "parent": "ch-3-2"
     },
     {
       "slug": "review-3-2",
       "title": "Review 3.2",
       "kind": "review",
-      "parent": "ch-3-2",
-      "draft": true
+      "parent": "ch-3-2"
     },
     {
       "slug": "ch-3-3",
