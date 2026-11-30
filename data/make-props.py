@@ -132,11 +132,48 @@ def build_ch_1_1_06() -> Path:
     return out
 
 
+def build_ch_1_2_06() -> Path:
+    """Time per training step vs number of inputs, numerical gradient vs backprop (Lab 1.2)."""
+    csv_path = DATA_DIR / "lab-1-2-backprop/step-time.csv"
+    with csv_path.open(encoding="utf-8", newline="") as f:
+        rows = sorted(csv.DictReader(f), key=lambda r: int(r["n_inputs"]))
+
+    n_examples = {int(r["n_examples"]) for r in rows}
+    if len(n_examples) != 1:
+        raise ValueError(f"step-time.csv mixes example counts: {sorted(n_examples)}")
+    examples = n_examples.pop()
+
+    def points(column: str) -> list[dict[str, float | int]]:
+        return [
+            {"n": int(r["n_inputs"]), "params": int(r["n_params"]), "ms": float(r[column])}
+            for r in rows
+        ]
+
+    series = [
+        {"id": "numerical", "label": "numerical gradient", "points": points("numerical_ms")},
+        {"id": "backprop", "label": "backprop (Value)", "points": points("backprop_ms")},
+    ]
+    speedups = [{"n": int(r["n_inputs"]), "speedup": float(r["speedup"])} for r in rows]
+
+    out = BOOK_DIR / "vol-1/diagrams/ch-1-2-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-1-2-backprop/step-time.csv"],
+        "nExamples": examples,
+        # machine and Python version: data/README.md, row for step-time.csv
+        "note": f"Apple M1, Python 3.12, {examples} examples per step; Lab 1.2",
+        "series": series,
+        "speedups": speedups,
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
         build_ch_1_1_04(),
         build_ch_1_1_06(),
+        build_ch_1_2_06(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

@@ -1,0 +1,94 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-1-2-backprop/step-time.csv"
+  ],
+  "nExamples": 64,
+  "note": "Apple M1, Python 3.12, 64 examples per step; Lab 1.2",
+  "series": [
+    {
+      "id": "numerical",
+      "label": "numerical gradient",
+      "points": [
+        {
+          "n": 2,
+          "params": 3,
+          "ms": 0.12
+        },
+        {
+          "n": 8,
+          "params": 9,
+          "ms": 0.557
+        },
+        {
+          "n": 32,
+          "params": 33,
+          "ms": 4.803
+        },
+        {
+          "n": 128,
+          "params": 129,
+          "ms": 61.353
+        },
+        {
+          "n": 512,
+          "params": 513,
+          "ms": 932.005
+        }
+      ]
+    },
+    {
+      "id": "backprop",
+      "label": "backprop (Value)",
+      "points": [
+        {
+          "n": 2,
+          "params": 3,
+          "ms": 0.885
+        },
+        {
+          "n": 8,
+          "params": 9,
+          "ms": 1.931
+        },
+        {
+          "n": 32,
+          "params": 33,
+          "ms": 6.736
+        },
+        {
+          "n": 128,
+          "params": 129,
+          "ms": 29.365
+        },
+        {
+          "n": 512,
+          "params": 513,
+          "ms": 124.084
+        }
+      ]
+    }
+  ],
+  "speedups": [
+    {
+      "n": 2,
+      "speedup": 0.14
+    },
+    {
+      "n": 8,
+      "speedup": 0.29
+    },
+    {
+      "n": 32,
+      "speedup": 0.71
+    },
+    {
+      "n": 128,
+      "speedup": 2.09
+    },
+    {
+      "n": 512,
+      "speedup": 7.51
+    }
+  ]
+}

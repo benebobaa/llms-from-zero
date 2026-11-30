@@ -28,22 +28,19 @@
     {
       "slug": "ch-1-2",
       "title": "Ch 1.2 \u00b7 Gradients and Backpropagation",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-1-2",
       "title": "Lab 1.2",
       "kind": "lab",
-      "parent": "ch-1-2",
-      "draft": true
+      "parent": "ch-1-2"
     },
     {
       "slug": "review-1-2",
       "title": "Review 1.2",
       "kind": "review",
-      "parent": "ch-1-2",
-      "draft": true
+      "parent": "ch-1-2"
     },
     {
       "slug": "ch-1-3",
