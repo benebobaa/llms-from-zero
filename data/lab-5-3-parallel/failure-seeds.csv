@@ -1,0 +1,4 @@
+mode,weight_spread_between_ranks,eval_loss_rank0,eval_loss_rank1
+diff_seed_manual,1.2482e-01,2.3254,2.3114
+same_seed_manual,0.0000e+00,2.2896,2.2896
+diff_seed_ddp,0.0000e+00,2.2911,2.2911

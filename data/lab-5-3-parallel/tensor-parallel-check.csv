@@ -1,0 +1,3 @@
+ways,params_per_rank,params_unsplit,forward_allreduces,backward_allreduces,bytes_per_forward_allreduce,worst_max_abs_diff
+2,16576,33088,1,1,8192,1.192e-06
+4,8320,33088,1,1,8192,1.311e-06

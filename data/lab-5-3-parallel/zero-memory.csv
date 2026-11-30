@@ -1,0 +1,13 @@
+case,parameters,gpus,stage,bytes_per_param,GB_per_gpu
+7 B on 8 GPUs,7000000000.0,8,plain data parallel,16.0,112.0
+7 B on 8 GPUs,7000000000.0,8,ZeRO-1,5.5,38.5
+7 B on 8 GPUs,7000000000.0,8,ZeRO-2,3.75,26.25
+7 B on 8 GPUs,7000000000.0,8,ZeRO-3,2.0,14.0
+7.5 B on 64 GPUs (the ZeRO paper's example),7500000000.0,64,plain data parallel,16.0,120.0
+7.5 B on 64 GPUs (the ZeRO paper's example),7500000000.0,64,ZeRO-1,4.1875,31.406
+7.5 B on 64 GPUs (the ZeRO paper's example),7500000000.0,64,ZeRO-2,2.2188,16.641
+7.5 B on 64 GPUs (the ZeRO paper's example),7500000000.0,64,ZeRO-3,0.25,1.875
+7 B on 1 GPU,7000000000.0,1,plain data parallel,16.0,112.0
+7 B on 1 GPU,7000000000.0,1,ZeRO-1,16.0,112.0
+7 B on 1 GPU,7000000000.0,1,ZeRO-2,16.0,112.0
+7 B on 1 GPU,7000000000.0,1,ZeRO-3,16.0,112.0
