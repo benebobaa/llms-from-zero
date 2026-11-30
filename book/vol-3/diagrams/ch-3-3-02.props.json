@@ -1,0 +1,24 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-3-3-tinygpt/config.json"
+  ],
+  "B": 64,
+  "T": 256,
+  "d": 128,
+  "L": 4,
+  "heads": 4,
+  "dHead": 32,
+  "V": 19040,
+  "params": 3263232,
+  "wte": 2437120,
+  "wpe": 32768,
+  "block": 198272,
+  "blocks": 793088,
+  "lnf": 256,
+  "pctWte": 74.7,
+  "pctWpe": 1.0,
+  "pctBlocks": 24.3,
+  "logitsNumbers": 311951360,
+  "logitsGB": 1.25
+}

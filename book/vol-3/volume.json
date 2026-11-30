@@ -51,22 +51,19 @@
     {
       "slug": "ch-3-3",
       "title": "Ch 3.3 \u00b7 A Tiny GPT",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-3-3",
       "title": "Lab 3.3",
       "kind": "lab",
-      "parent": "ch-3-3",
-      "draft": true
+      "parent": "ch-3-3"
     },
     {
       "slug": "review-3-3",
       "title": "Review 3.3",
       "kind": "review",
-      "parent": "ch-3-3",
-      "draft": true
+      "parent": "ch-3-3"
     },
     {
       "slug": "ch-3-4",
