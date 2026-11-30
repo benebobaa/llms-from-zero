@@ -1,0 +1,12 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-3-softmax/repetition.csv",
+    "data/lab-2-3-softmax/sampling-10k.csv"
+  ],
+  "nPrompts": 5,
+  "maxErr10k": "0.0039",
+  "greedyPct": "76.8%",
+  "t1Pct": "0.4%",
+  "t07Pct": "19.9%"
+}

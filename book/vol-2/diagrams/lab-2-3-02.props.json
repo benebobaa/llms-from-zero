@@ -1,0 +1,76 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-2-3-softmax/repetition.csv"
+  ],
+  "nPrompts": 5,
+  "nTokens": 200,
+  "machine": "Darwin arm64 (cpu)",
+  "strategies": [
+    {
+      "strategy": "greedy",
+      "label": "greedy (T = 0)",
+      "runs": 5,
+      "meanPct": 76.75,
+      "minPct": 51.27,
+      "maxPct": 89.34,
+      "runsPct": [
+        82.23,
+        79.7,
+        81.22,
+        89.34,
+        51.27
+      ]
+    },
+    {
+      "strategy": "T=1.0",
+      "label": "sampling (T = 1.0)",
+      "runs": 15,
+      "meanPct": 0.37,
+      "minPct": 0.0,
+      "maxPct": 2.03,
+      "runsPct": [
+        0.0,
+        1.02,
+        0.0,
+        0.0,
+        0.0,
+        1.52,
+        0.51,
+        0.0,
+        0.0,
+        2.03,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.51
+      ]
+    },
+    {
+      "strategy": "T=0.7, top-p=0.9",
+      "label": "T = 0.7, top-p = 0.9",
+      "runs": 15,
+      "meanPct": 19.93,
+      "minPct": 0.51,
+      "maxPct": 57.36,
+      "runsPct": [
+        57.36,
+        29.44,
+        6.09,
+        5.08,
+        3.55,
+        0.51,
+        10.15,
+        43.65,
+        30.96,
+        32.99,
+        29.95,
+        14.72,
+        1.02,
+        10.15,
+        23.35
+      ]
+    }
+  ]
+}
