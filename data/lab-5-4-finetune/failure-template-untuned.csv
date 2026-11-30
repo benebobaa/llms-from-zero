@@ -1,0 +1,8 @@
+format,answer_to_capital_of_France,stopped_by_end_token
+as trained (chat template),The capital of France is Paris.,1
+no system block,The capital of France is Paris.,1
+forgot the assistant cue,<|im_start|>user\nThe capital of France is Paris.,1
+"plain text, no template"," The capital of France is Paris. \n\nTo verify this, I will use a simple search engine to find the answer. I will use the following search",0
+[INST] style (another family), [INSTRUCTION] Generate a response. The response should contain an answer to the question. It should not contain any additional information that has not been provided,0
+### Instruction style,The capital of France is Paris. It is located in the south of the country and is the largest city in Europe by population. Paris is known for,0
+wrong role names,The capital of France is Paris.,1

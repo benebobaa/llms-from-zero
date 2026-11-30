@@ -1,0 +1,8 @@
+format,heldout_format_ok,heldout_exact,heldout_category_ok,heldout_first_line_exact,heldout_stopped_by_end_token,first_answer
+as trained (chat template),1.0000,0.9375,0.9375,0.9375,1.0000,category=shipping; urgency=high
+no system block,1.0000,0.9375,0.9375,0.9375,1.0000,category=shipping; urgency=high
+forgot the assistant cue,0.0000,0.0000,0.2917,0.0000,1.0000,<|im_start|>=user
+"plain text, no template",0.0000,0.0000,0.6458,0.1667,0.0000, I need urgent help. Please help me. urgency=high; urgency=high; urgen
+[INST] style (another family),0.0000,0.0000,0.7917,0.8125,0.7083, category=shipping; urgency=high\n\ncategory=shipping; urgency=high
+### Instruction style,0.0208,0.0208,0.8125,0.7083,0.0833,category=shipping; urgency=high\n\ncategory=shipping; urgency=high\n\n
+wrong role names,1.0000,0.9375,0.9375,0.9375,1.0000,category=shipping; urgency=high

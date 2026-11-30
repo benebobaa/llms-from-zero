@@ -1,0 +1,49 @@
+message,category,urgency
+"Hello support, The delivery driver could not find my building and sent the parcel back. It is blocking my whole team right now.",shipping,high
+Can you split this month's charge between two credit cards? Thank you for your help.,billing,low
+The label on my parcel has a misspelled street name. Please respond immediately.,shipping,high
+"Hey there, Please update my phone number for verification codes. There is no hurry at all.",account,low
+"Hello support, Syncing between my phone and my desktop stopped working. Please respond immediately.",technical,high
+"Hello support, My package was marked as lost by the carrier. Just letting you know.",shipping,low
+"Hi, it's me again, The PDF report comes out blank when I download it. No rush.",technical,low
+"The website looks broken in my browser, the buttons overlap. Please answer as soon as possible.",technical,high
+"Dear support, I need to reschedule the delivery to Saturday. There is no hurry at all.",shipping,low
+"Hello support, I see a payment on my statement that I did not make. Thank you for your help.",billing,low
+"Good evening, The delivery driver could not find my building and sent the parcel back. There is no hurry at all.",shipping,low
+"Hello support, The website looks broken in my browser, the buttons overlap. Thank you for your help.",technical,low
+"To whom it may concern, I want to change my account from personal to business. Thanks in advance.",account,low
+I forgot which email address I used to register. I cannot work until this is solved.,account,high
+"Hello support, Syncing between my phone and my desktop stopped working. Have a nice day.",technical,low
+"Good morning, My account was suspended and I do not know why. It is blocking my whole team right now.",account,high
+"Dear support, I want to change my account from personal to business. It is blocking my whole team right now.",account,high
+"Hi team, I want to change my account from personal to business. Thank you for your help.",account,low
+"Hi team, The receipt has the wrong company name on it. I cannot work until this is solved.",billing,high
+"Good evening, I need to reschedule the delivery to Saturday. Please respond immediately.",shipping,high
+"Hello support, Voice input in the app types random characters. There is no hurry at all.",technical,low
+"Hi team, Syncing between my phone and my desktop stopped working. Have a nice day.",technical,low
+"Hi, it's me again, The delivery driver could not find my building and sent the parcel back. It is blocking my whole team right now.",shipping,high
+The label on my parcel has a misspelled street name. Thanks in advance.,shipping,low
+"Dear support, The receipt has the wrong company name on it. No rush.",billing,low
+"Hi, it's me again, The PDF report comes out blank when I download it. Thank you for your help.",technical,low
+"Hi team, Please update my phone number for verification codes. My deadline is tonight.",account,high
+"Hi team, My account was suspended and I do not know why. It is blocking my whole team right now.",account,high
+"Hello, I see a payment on my statement that I did not make. I need this fixed today.",billing,high
+"Hi team, The PDF report comes out blank when I download it. My deadline is tonight.",technical,high
+"To whom it may concern, I forgot which email address I used to register. Thank you for your help.",account,low
+"Hi, it's me again, The receipt has the wrong company name on it. Please respond immediately.",billing,high
+"Hi, it's me again, My package was marked as lost by the carrier. My deadline is tonight.",shipping,high
+"Dear support, Can you split this month's charge between two credit cards? It is blocking my whole team right now.",billing,high
+"Hello support, The label on my parcel has a misspelled street name. Thank you for your help.",shipping,low
+My discount disappeared from the latest bill. There is no hurry at all.,billing,low
+"Hey there, I need to reschedule the delivery to Saturday. Whenever you have time is fine.",shipping,low
+"Hey there, The website looks broken in my browser, the buttons overlap. There is no hurry at all.",technical,low
+"Dear support, Please update my phone number for verification codes. It is blocking my whole team right now.",account,high
+"Hi team, My discount disappeared from the latest bill. I cannot work until this is solved.",billing,high
+"Hi team, Can you split this month's charge between two credit cards? I need this fixed today.",billing,high
+"Hello, Voice input in the app types random characters. It is blocking my whole team right now.",technical,high
+"Good morning, I see a payment on my statement that I did not make. Thank you for your help.",billing,low
+"Dear support, My discount disappeared from the latest bill. Thank you for your help.",billing,low
+"Hey there, I forgot which email address I used to register. Thanks in advance.",account,low
+Voice input in the app types random characters. Have a nice day.,technical,low
+"Hi, it's me again, My package was marked as lost by the carrier. I cannot work until this is solved.",shipping,high
+"Hi, it's me again, My account was suspended and I do not know why. Whenever you have time is fine.",account,low

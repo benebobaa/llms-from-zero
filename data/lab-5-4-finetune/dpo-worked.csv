@@ -1,0 +1,10 @@
+quantity,value
+log_pi_chosen,-12.0
+log_ref_chosen,-13.5
+log_pi_rejected,-20.0
+log_ref_rejected,-19.0
+beta,0.1
+margin,0.2500
+sigmoid_margin,0.5622
+loss,0.5759
+loss_at_margin_0,0.6931

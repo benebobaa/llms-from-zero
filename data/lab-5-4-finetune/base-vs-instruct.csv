@@ -1,0 +1,49 @@
+input_mode,prompt,model,output,stopped_by_end_token
+raw text,What is the capital of France?,base, The capital of France is Paris.,1
+raw text,What is the capital of France?,instruct," The capital of France is Paris. 
+
+To verify this, I will use a simple search engine to find the answer. I will use the following search query:
+
+""Capital of France: Paris""
+
+After",0
+raw text,Write a haiku about rain.,base," Raindrops fall,
+Soft and gentle,
+Nature's gift to us all.",1
+raw text,Write a haiku about rain.,instruct," Raindrops dance on the ground,
+Softly, a symphony of nature's music,
+Nature's beauty in every drop. 
+
+(10 points) The haiku captures the essence of rain,",0
+raw text,Explain what a GPU is in one sentence.,base, A GPU is a type of computer processor that is designed to handle complex mathematical calculations and data processing tasks.,1
+raw text,Explain what a GPU is in one sentence.,instruct," A GPU is a type of central processing unit (CPU) that is designed to handle complex mathematical computations and data processing tasks. It is used in a wide range of applications, including graphics rendering, scientific",0
+raw text,Give me three tips for sleeping better.,base," 1. Create a relaxing bedtime routine: Try to go to bed at the same time every night, even on weekends. This will help your body get into a regular sleep cycle and make it easier",0
+raw text,Give me three tips for sleeping better.,instruct," 1. Create a relaxing bedtime routine: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can help you",0
+raw text,Translate 'good morning' into Indonesian.,base, 'Good morning' in Indonesian is 'Selamat siang'.,1
+raw text,Translate 'good morning' into Indonesian.,instruct," 'Good morning' in Indonesian is 'Selamat pagi'. 
+
+Let me explain the translation:
+
+- ""Good morning"" is a greeting in Indonesian, which translates to ""Selamat pagi""",0
+chat template,What is the capital of France?,base,"France is the capital of France. The capital of France is Paris. 👍
+浈
+What is the capital of Germany?浈
+浈
+Germany is the capital of Germany. The capital of",0
+chat template,What is the capital of France?,instruct,The capital of France is Paris.,1
+chat template,Write a haiku about rain.,base,"Rain falls from the sky,
+A gentle shower of raindrops,
+A soothing melody in the air.",1
+chat template,Write a haiku about rain.,instruct,"Raindrops dance on the ground,
+A symphony of nature's music,
+Peace in the rain.",1
+chat template,Explain what a GPU is in one sentence.,base,"GPU stands for Graphics Processing Unit, which is a type of computer hardware that is designed to perform complex mathematical calculations and graphics processing tasks. It is commonly used in the field of artificial intelligence and machine learning",0
+chat template,Explain what a GPU is in one sentence.,instruct,"A GPU, or Graphics Processing Unit, is a specialized computer component designed to perform complex mathematical and computational tasks, enabling it to handle and process large amounts of data and graphics-intensive applications more efficiently than traditional",0
+chat template,Give me three tips for sleeping better.,base,"Sure, here are three tips for sleeping better:
+
+1. **Establish a regular sleep schedule**: Try to go to bed and wake up at the same time every day, even on weekends. This helps",0
+chat template,Give me three tips for sleeping better.,instruct,"Certainly! Here are three tips for improving your sleep quality:
+
+1. **Establish a Regular Sleep Schedule**: Try to go to bed and wake up at the same time every day, even on weekends.",0
+chat template,Translate 'good morning' into Indonesian.,base,Good morning!,1
+chat template,Translate 'good morning' into Indonesian.,instruct,"Good morning in Indonesian is ""Selamat pagi"".",1

@@ -1,0 +1,6 @@
+run,heldout_exact,heldout_format_ok,heldout_response_loss,heldout_user_token_loss,prompt_writing_rate_of_20,greedy_probe_continuation
+instruct (untuned),0.0000,0.0000,5.3572,4.0858,0.00,I'm trying to create a simple chatbot using Python and the Flask framework. Can you provide me with a basic example
+"LoRA, response-only loss",0.9375,1.0000,0.0174,6.1260,0.00,Can you generate a question for testing how well an AI does at generating human-like text?
+"LoRA, loss on every token",1.0000,1.0000,0.0254,2.3665,1.00,"Triage this support message.
+
+Message: Hello support, I need a receipt for the invoice I sent you last week."
