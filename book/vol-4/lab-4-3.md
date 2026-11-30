@@ -1,0 +1,61 @@
+# Lab 4.3 · Triton and FlashAttention
+
+**Goal:** write a fused row-wise softmax kernel in Triton and measure its memory bandwidth against unfused PyTorch and `torch.softmax`; build online softmax and tiled attention by hand in plain PyTorch to verify exactness; run a minimal Triton FlashAttention forward kernel; measure time and peak VRAM of naive attention versus PyTorch's FlashAttention backend (`scaled_dot_product_attention`) until naive runs out of memory; and break the code three ways.
+
+**Time:** about 2.5 hours. **Runs on:** an NVIDIA GPU with Triton (free Kaggle or Colab T4, or any Ampere+ GPU). Without a CUDA GPU, the online-softmax, tiled-attention, analytical IO, and precision cells still run cleanly on CPU while Triton and CUDA benchmark cells skip with a note; use a GPU for the real lab.
+
+**Versions tested:** the book's numbers come from the `ai` machine: NVIDIA GeForce RTX 3060 12 GB (compute capability 8.6, driver 580.178.04), Python 3.12.3, PyTorch 2.15.0+cu132 (CUDA runtime 13.2), Triton 3.9.0, matplotlib 3.11.2, Linux, executed headless on 2026-11-30. The CPU fallback path (GPU/Triton cells skipped) was also executed on an Apple Silicon laptop (macOS arm64), Python 3.12.10, PyTorch 2.15.0, matplotlib 3.11.2. Not run here: a T4 (note that T4 is Turing `sm_75`, where PyTorch SDPA selects the memory-efficient attention backend rather than Ampere's FlashAttention-2 backend; your times will differ, and checking which backend runs is part of the exercise).
+
+{{diagram lab-4-3-01.jsx | What you will build}}
+
+{{notebook notebooks/lab-4-3-triton.ipynb | Lab 4.3 · Triton and FlashAttention}}
+
+## Steps
+
+The notebook walks through each step with code you run and modify. In outline:
+
+1. **Predict first.** Write down your predictions for the fused softmax speed-up, the online-softmax rescaling factor, the GiB size of one `[4, 12, T, T]` attention matrix at `T = 4,096` and `8,192`, whether FlashAttention cuts FLOPs or bytes, and whether `torch.equal` passes in float16.
+2. **Triton fused softmax.** Write the 16-line `@triton.jit` row-wise softmax kernel, check it against `torch.softmax` on both power-of-two (`4,096 × 4,096`) and non-power-of-two (`1,024 × 3,000`) matrices, and benchmark naive 5-op PyTorch, `torch.softmax`, and Triton across six widths (`512` to `8,192`) → `data/lab-4-3-triton/softmax.csv`.
+3. **By hand: online softmax and tiled attention.** Trace every intermediate number on `[2.0, 1.0]` + `[4.0, 0.0]` with `v = [10, 20, 30, 40]`, then build `online_softmax_1d` and `tiled_flash_attention_ref` in plain PyTorch and verify exactness against naive attention in float32 (runs on CPU and GPU).
+4. **Minimal Triton FlashAttention forward kernel (optional).** Turn the tiled PyTorch loop into a ~70-line Triton forward kernel using `tl.dot`, online `(m_i, l_i, acc)` rescaling, and causal block skipping; check it against PyTorch SDPA and float32 ground truth.
+5. **Measure attention scaling (`T = 512 … 16,384`).** Print the analytical IO table (`data/lab-4-3-triton/io-model.csv`), verify that `SDPBackend.FLASH_ATTENTION` runs on your GPU, then time and measure peak VRAM (`torch.cuda.max_memory_allocated`) for naive attention, PyTorch SDPA, and our Triton kernel until naive hits OOM → `data/lab-4-3-triton/attention-bench.csv`, plus two side-by-side plots.
+
+## Checkpoint
+
+On the book's RTX 3060 your run prints these lines (your GPU's times will differ; the *relations* below must hold on any NVIDIA GPU):
+
+```text
+shape 4096x4096: max |triton - torch| = 2.79e-09  |  max |naive - torch| = 3.73e-09
+shape 1024x3000: max |triton - torch| = 1.86e-09  |  max |naive - torch| = 3.73e-09
+4096 | naive 1.6449 ms (81.6 GB/s eff) | torch 0.4276 ms (313.9 GB/s) | triton 0.4045 ms (331.8 GB/s, 4.07 x)
+8192 | naive 3.2336 ms (83.0 GB/s eff) | torch 0.8114 ms (330.8 GB/s) | triton 0.8076 ms (332.4 GB/s, 4.00 x)
+o_online = 27.489343, |o_online - o_full| = 0.00e+00
+tiled_flash_attention_ref (2x4x256x64 fp32, causal=True ): max abs diff = 5.36e-07
+Triton FlashAttention (4x12x1024x64 fp16, causal=True ): max|triton - sdpa| = 4.88e-04
+T= 4096 | naive       64.0502 ms | peak 3192.2 MiB (extra 3120.1 MiB) |  1.61 TFLOP/s
+T= 4096 | sdpa_flash   4.3772 ms | peak   96.9 MiB (extra   24.8 MiB) | 23.55 TFLOP/s
+T= 4096 | triton_flash 4.4506 ms | peak   96.1 MiB (extra   24.0 MiB) | 23.16 TFLOP/s
+T= 8192 | naive       OOM
+T= 8192 | sdpa_flash  16.9569 ms | peak  193.6 MiB (extra   49.5 MiB) | 24.32 TFLOP/s
+T=16384 | sdpa_flash  66.8584 ms | peak  387.1 MiB (extra   99.0 MiB) | 24.67 TFLOP/s
+```
+
+You are done with the measuring part when:
+
+- your Triton fused softmax matches `torch.softmax` to `~1e-7` or better (including on non-power-of-two widths) and runs roughly 4 × faster than the 5-op baseline, near your GPU's measured bandwidth ceiling;
+- your online softmax and tiled PyTorch attention match full attention to `~1e-6` in float32 (exact to float rounding);
+- your attention benchmark shows naive peak VRAM growing as `T²` until it hits OOM, while SDPA FlashAttention and the Triton kernel grow linearly in `T` and push achieved TFLOP/s dramatically higher.
+
+## Explore
+
+The notebook's Explore table has six knobs: softmax row width (`n_cols` up to `65,536`: where does loading a full row into SRAM hit a limit?), `num_warps` in `softmax_kernel` (`2, 4, 8, 16`), chunk size `block_c` in `tiled_flash_attention_ref` (`16, 32, 64, 128`), `is_causal` (`False` vs `True`: why does causal speed up FlashAttention by nearly 2 × while barely moving naive?), `dtype` in SDPA (`float32` vs `float16` vs `bfloat16`: which backend runs for float32, and what happens to peak VRAM?), and Triton FlashAttention tile sizes (`block_m`, `block_n`). For each knob, write one sentence: *what changed, and why*.
+
+## Failure playground
+
+| | Break | Symptom you will see | What you learn |
+| --- | --- | --- | --- |
+| 8a | remove the `exp(m_old - m_new)` rescaling factor from online softmax | no crash, no `NaN`, yet `l` is almost twice too large (`2.386` vs `1.203`) and output `o` is off by `7.34` | why every earlier chunk must be rescaled when the running max rises |
+| 8b | run `naive_attention` on `B = 4, H = 12, T = 8,192, d = 64` (only `144 MiB` of inputs) | `CUDA out of memory. Tried to allocate 6.00 GiB` — while SDPA finishes the exact same tensors in `193.6 MiB` | how `O(T²)` intermediates blow up VRAM long before inputs do |
+| 8c | assert `torch.equal(naive_fp16, sdpa_fp16)` in a unit test | `False` (`322,421 / 524,288` elements differ up to `1.95e-03`), yet `sdpa_fp16` is *closer* to float32 than `naive_fp16` | floating-point non-associativity, fp32 on-chip accumulation, and testing with `torch.allclose` |
+
+Diagnose each failure in writing before fixing it: symptom, root cause, evidence that convinced you, and fix. Review 4.3 has hints.
