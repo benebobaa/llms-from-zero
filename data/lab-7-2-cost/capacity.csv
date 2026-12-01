@@ -1,0 +1,5 @@
+p95_ttft_target_ms,capacity_req_per_s,p95_ttft_ms_there,tokens_per_s_there,next_rate_measured_req_per_s,users_at_think_s,think_s_assumed,share_of_ceiling
+100,12,95.9,1495.4,16,720.0,60.0,0.606
+200,18,186.9,2239.6,20,1080.0,60.0,0.907
+500,20,293.3,2360.3,22,1200.0,60.0,0.956
+1000,20,293.3,2360.3,22,1200.0,60.0,0.956
