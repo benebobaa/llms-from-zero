@@ -1,0 +1,3 @@
+# 8 · Serving
+
+These ten cards cover what it takes to run a model as a service and to know whether it is still good. The first five come from Ch 7.1. They cover the HTTP API and its token stream, load tests that tell the truth, and the knee where latency explodes. They also cover health checks and restarts that do not cut users off, and serving on several GPUs (not run here). The last five come from Ch 7.3: bits per byte, multiple-choice scoring with a bootstrap error bar, the regression check, contamination, and the alerts worth waking up for. The numbers were measured with vLLM 0.34.0 and Qwen2.5-1.5B-Instruct on the RTX 3060. Keep the group open when you test a server, compare two builds of a model, or choose alert thresholds.
