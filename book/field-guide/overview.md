@@ -19,4 +19,4 @@ Numbers on the cards come from the same runs as the chapters: measured on the bo
 
 ## Groups
 
-The cards follow the path of the book: the numbers and hardware underneath, neural networks, training at scale, text, the Transformer, GPU programming, and inference. A serving group follows when Vol 7 is finished.
+The cards follow the path of the book: the numbers and hardware underneath, neural networks, training at scale, text, the Transformer, GPU programming, inference, and serving.
