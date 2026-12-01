@@ -1,0 +1,17 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/lora-params.csv",
+    "data/lab-5-4-finetune/finetune-measure.csv"
+  ],
+  "dIn": 896,
+  "dOut": 896,
+  "rank": 8,
+  "alpha": 16,
+  "alphaOverR": 2,
+  "fullWeights": "802,816",
+  "aParams": "7,168",
+  "bParams": "7,168",
+  "loraParams": "14,336",
+  "layerPct": "1.79"
+}

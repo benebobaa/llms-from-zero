@@ -1,0 +1,22 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/finetune-measure.csv",
+    "data/lab-5-4-finetune/base-vs-instruct.csv",
+    "data/lab-5-4-finetune/chat-template-tokens.csv",
+    "data/lab-5-4-finetune/triage-train.csv",
+    "data/lab-5-4-finetune/triage-heldout.csv",
+    "book/vol-5/ch-5-4.md (numbers printed by the notebook that are in no CSV)"
+  ],
+  "nPrompts": 5,
+  "templateTokens": 36,
+  "maskLoss": 8,
+  "maskTotal": 60,
+  "rank": 8,
+  "trainable": "4,399,104",
+  "nTrain": 160,
+  "nHeldout": 48,
+  "trainSeconds": 8.0,
+  "exactBefore": "0.0",
+  "exactAfter": "93.8"
+}

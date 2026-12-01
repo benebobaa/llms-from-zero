@@ -3982,6 +3982,351 @@ def build_lab_5_2_01() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------
+# Ch 5.4 / Lab 5.4: From Predictor to Assistant (data/lab-5-4-finetune/*.csv)
+# ---------------------------------------------------------------------------
+LAB54 = DATA_DIR / "lab-5-4-finetune"
+
+# Numbers the Lab 5.4 notebook printed and ch-5-4.md quotes, but that are in no CSV
+# (the committed notebook has no outputs and counting tokens needs the tokenizer).
+# Each is tagged with where the book states it.
+_L54_PRINTED = {
+    "templateTokens": 36,        # ch-5-4.md part 1: the template of one message is 36 tokens
+    "answerShareOfTrainPct": "12.4",  # ch-5-4.md part 2: answers are 12.4 % of all tokens in the 160 examples
+    "dpoChosenTokens": "3.8",    # ch-5-4.md part 5: chosen answers average 3.8 tokens
+    "dpoRejectedTokens": "43.1", # ch-5-4.md part 5: rejected answers average 43.1 tokens
+    # ch-5-4.md 13c table: held-out exactly right, per run (failure-overfit.csv has losses only)
+    "overfitExact": {
+        "r=4, lr=1e-4": "91.7 %",
+        "r=64, lr=1e-4": "100 %",
+        "r=64, lr=1e-3": "72.9 %",
+    },
+}
+_L54_PRINTED_SRC = "book/vol-5/ch-5-4.md (numbers printed by the notebook that are in no CSV)"
+
+
+def _l54_int(v) -> str:
+    return f"{int(round(float(v))):,}"
+
+
+def _l54_pct2(raw: str) -> str:
+    """Two decimals, half up, from the CSV string (0.445 -> 0.45)."""
+    return str(Decimal(raw).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def _l54_measure() -> dict[str, dict[str, str]]:
+    return {r["run"]: r for r in read_csv_path(LAB54 / "finetune-measure.csv")}
+
+
+def _l54_row(m: dict[str, dict[str, str]], run: str) -> dict[str, str]:
+    return m[run]
+
+
+def _l54_pct1(x: float) -> str:
+    return str(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def build_ch_5_4_01() -> Path:
+    """Ch 5.4 at a glance: LoRA count and the two measured peaks."""
+    m = _l54_measure()
+    lora8 = _l54_row(m, "LoRA r=8")
+    full = _l54_row(m, "full fine-tuning (fp32 weights)")
+    out = VOL5_DIAGRAMS / "ch-5-4-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-4-finetune/finetune-measure.csv"],
+        "rank": int(lora8["rank"]),
+        "trainable": _l54_int(lora8["trainable_params"]),
+        "totalParams": _l54_int(lora8["total_params"]),
+        "trainablePct": _l54_pct2(lora8["trainable_pct"]),
+        "loraPeakMiB": float(lora8["peak_mib"]),
+        "fullPeakMiB": float(full["peak_mib"]),
+        "loraPeakLabel": _l54_int(lora8["peak_mib"]),
+        "fullPeakLabel": _l54_int(full["peak_mib"]),
+    })
+    return out
+
+
+def build_ch_5_4_02() -> Path:
+    """Pipeline: the lab's France example (base vs instruct, chat template) and the DPO token averages."""
+    rows = read_csv_path(LAB54 / "base-vs-instruct.csv")
+    base = next(r for r in rows if r["input_mode"] == "chat template" and r["model"] == "base"
+                and r["prompt"] == "What is the capital of France?")
+    inst = next(r for r in rows if r["input_mode"] == "chat template" and r["model"] == "instruct"
+                and r["prompt"] == "What is the capital of France?")
+    head = base["output"].split(" \U0001F44D")[0].strip()
+    germ = "What is the capital of Germany?"
+    assert germ in base["output"]
+    out = VOL5_DIAGRAMS / "ch-5-4-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-4-finetune/base-vs-instruct.csv", _L54_PRINTED_SRC],
+        "prompt": base["prompt"],
+        "baseAnswerHead": head,
+        "baseNextQuestion": germ,
+        "baseStopped": base["stopped_by_end_token"] == "1",
+        "instructAnswer": inst["output"].strip(),
+        "instructStopped": inst["stopped_by_end_token"] == "1",
+        "chosenTokens": _L54_PRINTED["dpoChosenTokens"],
+        "rejectedTokens": _L54_PRINTED["dpoRejectedTokens"],
+    })
+    return out
+
+
+def build_ch_5_4_03() -> Path:
+    """Loss mask over the 60 tokens of one example (chat-template-tokens.csv)."""
+    rows = read_csv_path(LAB54 / "chat-template-tokens.csv")
+    rows.sort(key=lambda r: int(r["position"]))
+    end_id = rows[-1]["token_id"]
+    assert rows[-1]["token"] == "<|im_end|>" and rows[-1]["in_loss"] == "1"
+
+    def group_of(r):
+        if r["part"] == "answer" and int(r["position"]) == len(rows) - 1:
+            return "end"
+        return r["part"]
+
+    groups = []
+    for r in rows:
+        g = group_of(r)
+        if not groups or groups[-1]["id"] != g:
+            groups.append({"id": g, "start": int(r["position"]), "tokens": []})
+        groups[-1]["tokens"].append(r)
+    gl = []
+    for g in groups:
+        toks = g["tokens"]
+        gl.append({
+            "id": g["id"],
+            "start": g["start"],
+            "end": g["start"] + len(toks) - 1,
+            "count": len(toks),
+            "inLoss": all(t["in_loss"] == "1" for t in toks),
+            "first": toks[0]["token"],
+            "last": toks[-1]["token"],
+        })
+    zoom = [
+        {
+            "position": int(r["position"]),
+            "token": r["token"],
+            "label": r["label"],
+            "inLoss": r["in_loss"] == "1",
+        }
+        for r in rows if int(r["position"]) >= 47
+    ]
+    n_total = len(rows)
+    n_loss = sum(1 for r in rows if r["in_loss"] == "1")
+    out = VOL5_DIAGRAMS / "ch-5-4-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-4-finetune/chat-template-tokens.csv", _L54_PRINTED_SRC],
+        "total": n_total,
+        "promptTokens": n_total - n_loss,
+        "answerTokens": n_loss,
+        "sharePct": _l54_pct1(n_loss / n_total * 100),
+        "answerShareOfTrainPct": _L54_PRINTED["answerShareOfTrainPct"],
+        "nTrainExamples": len(read_csv_path(LAB54 / "triage-train.csv")),
+        "groups": gl,
+        "zoom": zoom,
+    })
+    return out
+
+
+def build_ch_5_4_04() -> Path:
+    """LoRA on one q_proj layer: shapes and counts (lora-params.csv, finetune-measure.csv)."""
+    lp = {r["layer"]: r for r in read_csv_path(LAB54 / "lora-params.csv")}
+    q = lp["q_proj"]
+    m = _l54_measure()
+    row = _l54_row(m, "LoRA r=8")
+    r = int(row["rank"])
+    alpha = int(row["alpha"])
+    d_in, d_out = int(q["in_features"]), int(q["out_features"])
+    a_params, b_params = r * d_in, d_out * r
+    assert a_params + b_params == int(q["lora_r8"])
+    full = int(q["full_params"])
+    out = VOL5_DIAGRAMS / "ch-5-4-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-4-finetune/lora-params.csv",
+            "data/lab-5-4-finetune/finetune-measure.csv",
+        ],
+        "dIn": d_in,
+        "dOut": d_out,
+        "rank": r,
+        "alpha": alpha,
+        "alphaOverR": alpha // r,
+        "fullWeights": f"{full:,}",
+        "aParams": f"{a_params:,}",
+        "bParams": f"{b_params:,}",
+        "loraParams": f"{int(q['lora_r8']):,}",
+        "layerPct": _l54_pct2(str(int(q["lora_r8"]) / full * 100)),
+    })
+    return out
+
+
+def build_ch_5_4_05() -> Path:
+    """Trainable parameters: full fine-tuning vs LoRA r = 16/8/4, and the per-block table at r = 8."""
+    m = _l54_measure()
+    bars = []
+    for label, run in [
+        ("full fine-tuning", "full fine-tuning (fp32 weights)"),
+        ("LoRA r = 16", "LoRA r=16"),
+        ("LoRA r = 8", "LoRA r=8"),
+        ("LoRA r = 4", "LoRA r=4"),
+    ]:
+        row = _l54_row(m, run)
+        n = int(row["trainable_params"])
+        bars.append({
+            "label": label,
+            "params": n,
+            "paramsLabel": f"{n:,}",
+            "pctLabel": "100" if run.startswith("full") else _l54_pct2(row["trainable_pct"]),
+            "isLora": not run.startswith("full"),
+        })
+    lp = read_csv_path(LAB54 / "lora-params.csv")
+    layers = [{"layer": r["layer"], "r8": f"{int(r['lora_r8']):,}"} for r in lp]
+    block = sum(int(r["lora_r8"]) for r in lp)
+    r8_total = int(_l54_row(m, "LoRA r=8")["trainable_params"])
+    assert r8_total % block == 0
+    out = VOL5_DIAGRAMS / "ch-5-4-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-4-finetune/finetune-measure.csv",
+            "data/lab-5-4-finetune/lora-params.csv",
+        ],
+        "bars": bars,
+        "layers": layers,
+        "blockTotal": f"{block:,}",
+        "nBlocks": r8_total // block,
+        "r8Total": f"{r8_total:,}",
+    })
+    return out
+
+
+def build_ch_5_4_06() -> Path:
+    """Measured peak memory (with static bill) and median step time for six runs."""
+    m = _l54_measure()
+    runs = [
+        ("full fp32", None, "full fine-tuning (fp32 weights)"),
+        ("full bf16", None, "full fine-tuning (bf16 weights)"),
+        ("LoRA r=4", None, "LoRA r=4"),
+        ("LoRA r=8", None, "LoRA r=8"),
+        ("LoRA r=16", None, "LoRA r=16"),
+        ("LoRA r=8", "fp32 weights", "LoRA r=8 (fp32 weights)"),
+    ]
+    rows = []
+    for label, sub, run in runs:
+        r = _l54_row(m, run)
+        peak = float(r["peak_mib"])
+        static = float(r["predicted_static_mib"])
+        rows.append({
+            "label": label,
+            "sub": sub,
+            "peakMiB": peak,
+            "staticMiB": static,
+            "peakLabel": _l54_int(peak),
+            "staticLabel": _l54_int(static),
+            "stepMs": float(r["median_step_ms"]),
+            "stepLabel": r["median_step_ms"],
+            "isLora": label.startswith("LoRA"),
+        })
+    vram = int(next(r for r in read_csv_path(DATA_DIR / "lab-4-1-roofline" / "specs.csv")
+                    if r["key"] == "vram_bytes")["value"])
+    vis = int(round(vram / (1024 * 1024)))
+    ref = _l54_row(m, "LoRA r=8")
+    out = VOL5_DIAGRAMS / "ch-5-4-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-4-finetune/finetune-measure.csv",
+            "data/lab-4-1-roofline/specs.csv (vram_bytes, rounded to MiB)",
+        ],
+        "rows": rows,
+        "visibleMiB": vis,
+        "visibleLabel": f"{vis:,}",
+        "batchSize": int(ref["batch_size"]),
+        "epochs": int(ref["epochs"]),
+        "model": "Qwen2.5-0.5B-Instruct",
+    })
+    return out
+
+
+def build_ch_5_4_07() -> Path:
+    """Overfitting: train and held-out loss per epoch for three settings (failure-overfit.csv)."""
+    runs: dict[str, list[dict[str, str]]] = {}
+    for r in read_csv_path(LAB54 / "failure-overfit.csv"):
+        runs.setdefault(r["run"], []).append(r)
+    heldout_n = len(read_csv_path(LAB54 / "triage-heldout.csv"))
+    panels = []
+    for name, rows in runs.items():
+        rows.sort(key=lambda r: int(r["epoch"]))
+        lo = min(float(r["heldout_loss"]) for r in rows)
+        # the CSV rounds to 4 decimals; ties go to the latest epoch (the notebook's unrounded minimum
+        # for r=64, lr=1e-4 is epoch 27, which ch-5-4.md quotes; epochs 23 and 27 both print 0.0023)
+        best = [r for r in rows if float(r["heldout_loss"]) == lo][-1]
+        last = rows[-1]
+        rank = int(rows[0]["rank"])
+        lr = float(rows[0]["lr"])
+        panels.append({
+            "run": name,
+            "title": f"r = {rank}, lr = {lr:.0e}".replace("e-0", "e-"),
+            "epochs": [int(r["epoch"]) for r in rows],
+            "train": [float(r["train_loss"]) for r in rows],
+            "heldout": [float(r["heldout_loss"]) for r in rows],
+            "bestEpoch": int(best["epoch"]),
+            "bestLabel": f"{best['heldout_loss']} at epoch {best['epoch']}",
+            "bestValue": float(best["heldout_loss"]),
+            "lastTrain": last["train_loss"],
+            "lastHeldout": last["heldout_loss"],
+            "exact": _L54_PRINTED["overfitExact"][name],
+        })
+    out = VOL5_DIAGRAMS / "ch-5-4-07.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": ["data/lab-5-4-finetune/failure-overfit.csv", "data/lab-5-4-finetune/triage-heldout.csv", _L54_PRINTED_SRC],
+        "panels": panels,
+        "heldoutN": heldout_n,
+        "onePointPct": _l54_pct1(100 / heldout_n),
+        "nTrain": 24,
+    })
+    return out
+
+
+def build_lab_5_4_01() -> Path:
+    """Lab 5.4 'what you will build': counts and before/after from the CSVs."""
+    m = _l54_measure()
+    lora8 = _l54_row(m, "LoRA r=8")
+    untuned = _l54_row(m, "instruct (untuned)")
+    base_rows = read_csv_path(LAB54 / "base-vs-instruct.csv")
+    n_prompts = len({r["prompt"] for r in base_rows})
+    tok = read_csv_path(LAB54 / "chat-template-tokens.csv")
+    n_loss = sum(1 for r in tok if r["in_loss"] == "1")
+    out = VOL5_DIAGRAMS / "lab-5-4-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            "data/lab-5-4-finetune/finetune-measure.csv",
+            "data/lab-5-4-finetune/base-vs-instruct.csv",
+            "data/lab-5-4-finetune/chat-template-tokens.csv",
+            "data/lab-5-4-finetune/triage-train.csv",
+            "data/lab-5-4-finetune/triage-heldout.csv",
+            _L54_PRINTED_SRC,
+        ],
+        "nPrompts": n_prompts,
+        "templateTokens": _L54_PRINTED["templateTokens"],
+        "maskLoss": n_loss,
+        "maskTotal": len(tok),
+        "rank": int(lora8["rank"]),
+        "trainable": _l54_int(lora8["trainable_params"]),
+        "nTrain": len(read_csv_path(LAB54 / "triage-train.csv")),
+        "nHeldout": len(read_csv_path(LAB54 / "triage-heldout.csv")),
+        "trainSeconds": float(lora8["train_s"]),
+        "exactBefore": _l54_pct1(float(untuned["exact"]) * 100),
+        "exactAfter": _l54_pct1(float(lora8["exact"]) * 100),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -4084,6 +4429,14 @@ def main() -> None:
         build_ch_5_2_04(),
         build_ch_5_2_06(),
         build_lab_5_2_01(),
+        build_ch_5_4_01(),
+        build_ch_5_4_02(),
+        build_ch_5_4_03(),
+        build_ch_5_4_04(),
+        build_ch_5_4_05(),
+        build_ch_5_4_06(),
+        build_ch_5_4_07(),
+        build_lab_5_4_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")

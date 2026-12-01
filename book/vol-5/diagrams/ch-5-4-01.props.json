@@ -1,0 +1,14 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/finetune-measure.csv"
+  ],
+  "rank": 8,
+  "trainable": "4,399,104",
+  "totalParams": "494,032,768",
+  "trainablePct": "0.89",
+  "loraPeakMiB": 2989.0,
+  "fullPeakMiB": 10258.0,
+  "loraPeakLabel": "2,989",
+  "fullPeakLabel": "10,258"
+}

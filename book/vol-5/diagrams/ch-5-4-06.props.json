@@ -1,0 +1,80 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/finetune-measure.csv",
+    "data/lab-4-1-roofline/specs.csv (vram_bytes, rounded to MiB)"
+  ],
+  "rows": [
+    {
+      "label": "full fp32",
+      "sub": null,
+      "peakMiB": 10258.0,
+      "staticMiB": 7538.0,
+      "peakLabel": "10,258",
+      "staticLabel": "7,538",
+      "stepMs": 278.8,
+      "stepLabel": "278.8",
+      "isLora": false
+    },
+    {
+      "label": "full bf16",
+      "sub": null,
+      "peakMiB": 5413.0,
+      "staticMiB": 3769.0,
+      "peakLabel": "5,413",
+      "staticLabel": "3,769",
+      "stepMs": 188.2,
+      "stepLabel": "188.2",
+      "isLora": false
+    },
+    {
+      "label": "LoRA r=4",
+      "sub": null,
+      "peakMiB": 2959.0,
+      "staticMiB": 976.0,
+      "peakLabel": "2,959",
+      "staticLabel": "976",
+      "stepMs": 131.2,
+      "stepLabel": "131.2",
+      "isLora": true
+    },
+    {
+      "label": "LoRA r=8",
+      "sub": null,
+      "peakMiB": 2989.0,
+      "staticMiB": 1009.0,
+      "peakLabel": "2,989",
+      "staticLabel": "1,009",
+      "stepMs": 133.1,
+      "stepLabel": "133.1",
+      "isLora": true
+    },
+    {
+      "label": "LoRA r=16",
+      "sub": null,
+      "peakMiB": 3049.0,
+      "staticMiB": 1077.0,
+      "peakLabel": "3,049",
+      "staticLabel": "1,077",
+      "stepMs": 134.1,
+      "stepLabel": "134.1",
+      "isLora": true
+    },
+    {
+      "label": "LoRA r=8",
+      "sub": "fp32 weights",
+      "peakMiB": 4875.0,
+      "staticMiB": 1952.0,
+      "peakLabel": "4,875",
+      "staticLabel": "1,952",
+      "stepMs": 145.1,
+      "stepLabel": "145.1",
+      "isLora": true
+    }
+  ],
+  "visibleMiB": 11910,
+  "visibleLabel": "11,910",
+  "batchSize": 8,
+  "epochs": 3,
+  "model": "Qwen2.5-0.5B-Instruct"
+}

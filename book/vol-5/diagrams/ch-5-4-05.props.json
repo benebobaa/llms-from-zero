@@ -1,0 +1,70 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/finetune-measure.csv",
+    "data/lab-5-4-finetune/lora-params.csv"
+  ],
+  "bars": [
+    {
+      "label": "full fine-tuning",
+      "params": 494032768,
+      "paramsLabel": "494,032,768",
+      "pctLabel": "100",
+      "isLora": false
+    },
+    {
+      "label": "LoRA r = 16",
+      "params": 8798208,
+      "paramsLabel": "8,798,208",
+      "pctLabel": "1.78",
+      "isLora": true
+    },
+    {
+      "label": "LoRA r = 8",
+      "params": 4399104,
+      "paramsLabel": "4,399,104",
+      "pctLabel": "0.89",
+      "isLora": true
+    },
+    {
+      "label": "LoRA r = 4",
+      "params": 2199552,
+      "paramsLabel": "2,199,552",
+      "pctLabel": "0.45",
+      "isLora": true
+    }
+  ],
+  "layers": [
+    {
+      "layer": "q_proj",
+      "r8": "14,336"
+    },
+    {
+      "layer": "k_proj",
+      "r8": "8,192"
+    },
+    {
+      "layer": "v_proj",
+      "r8": "8,192"
+    },
+    {
+      "layer": "o_proj",
+      "r8": "14,336"
+    },
+    {
+      "layer": "gate_proj",
+      "r8": "46,080"
+    },
+    {
+      "layer": "up_proj",
+      "r8": "46,080"
+    },
+    {
+      "layer": "down_proj",
+      "r8": "46,080"
+    }
+  ],
+  "blockTotal": "183,296",
+  "nBlocks": 24,
+  "r8Total": "4,399,104"
+}
