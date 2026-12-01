@@ -2,7 +2,7 @@
 
 ## What and why
 
-A regression check compares a candidate build with a baseline, item by item, against a margin chosen before the run, and returns pass, inconclusive or regression. Fix the margin `m` first: the loss you accept, such as `2` points of accuracy or `0.01` bits per byte. Chosen after the data, any result can be called acceptable. Compute the paired interval of `candidate − baseline` over the same items. The whole interval on the bad side of 0 is a *regression*. A loss larger than `m` ruled out is a *pass*. Anything else is *inconclusive*, which means "measure more", not "fine".
+A regression check compares a candidate build with a baseline, item by item, against a margin chosen before the run, and returns pass, inconclusive or regression. Fix the margin `m` first: the loss you accept, such as `2` points of accuracy or `0.01` bits per byte. Chosen after the data, any result can be called acceptable. Compute the paired interval of `candidate − baseline` over the same items. The whole interval beyond the margin, so that a loss larger than `m` is certain, is a *regression*. A loss larger than `m` ruled out is a *pass*, even if a smaller loss is real. Anything else is *inconclusive*, which means "measure more", not "fine".
 
 ## Diagram
 
