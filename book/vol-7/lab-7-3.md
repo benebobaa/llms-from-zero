@@ -45,7 +45,7 @@ Qwen2.5-1.5B-Instruct NF4    plain  all   byte   70      66    94.3 %  [ 88.6 %,
   token: 65/70 = 92.9 %
   byte : 66/70 = 94.3 %
   multiple-choice accuracy (per-byte), 70 items: delta +0.0000 [+0.0000, +0.0000] -> INCONCLUSIVE: only 0 of 70 items disagree; a loss of up to 5.1 % of the items (95 % upper bound) is not ruled out, margin 0.02
-  bits per byte on held-out stories: delta +0.0212 [+0.0207, +0.0217] -> REGRESSION: the whole 95 % interval is on the bad side of 0
+  bits per byte on held-out stories: delta +0.0212 [+0.0207, +0.0217] -> REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than 0.01 is certain
 items: both right 66, both wrong 4, only 16-bit right 0, only 4-bit right 0
 indexed 20,000 training stories in 9 s: 2,720,647 distinct 5-grams, 3,205,886 distinct 8-grams, 3,214,546 distinct 13-grams
 F: your facts                                    0/40      0.0 %           0/40      0.0 %           0/40      0.0 %
