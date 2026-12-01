@@ -1,0 +1,18 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sweep-main.csv",
+    "data/lab-7-2-cost/assumptions-and-prices.csv",
+    "data/lab-7-2-cost/idle-power.csv",
+    "data/lab-7-2-cost/prefill-ignored.csv",
+    "data/lab-7-2-cost/day-summary.csv",
+    "data/lab-7-2-cost/token-cost-coefficients.csv"
+  ],
+  "thinkS": 60.0,
+  "ratioLow": 2.1,
+  "ratioHigh": 3.6,
+  "priceRatio": 5.0,
+  "dayUtilPct": 31.5,
+  "prefillTimes": 4.26,
+  "idleW": 20.5
+}

@@ -4860,6 +4860,289 @@ def build_lab_7_3_01() -> Path:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Vol 7, Ch 7.2 and Lab 7.2: capacity, cost per token, power (data/lab-7-2-cost/*.csv and data/lab-7-1-serve/sweep-main.csv).
+# Everything a diagram prints that is measured, fitted or derived from those files is computed here; the diagrams hold
+# only layout and the words of the labels.
+# ---------------------------------------------------------------------------------------------------------------
+L72 = DATA_DIR / "lab-7-2-cost"
+_L72_SRC = "data/lab-7-2-cost/"
+
+
+def _l72(name: str) -> list[dict[str, str]]:
+    return read_csv_path(L72 / name)
+
+
+def _l72_assumptions() -> dict[str, dict[str, str]]:
+    return {r["name"]: r for r in _l72("assumptions-and-prices.csv")}
+
+
+def _l72_coeff(kind: str = "gpu time") -> dict[str, float]:
+    row = next(r for r in _l72("token-cost-coefficients.csv") if r["fit"] == kind)
+    return {"a": float(row["a_input_token_ms"]), "b": float(row["b_output_token_ms"]), "d": float(row["d_ms_per_thousand_cached_tokens_read"])}
+
+
+def _l72_gpu_ms(c: dict[str, float], n_in: int, n_out: int) -> dict:
+    """The fit of Ch 7.2 part 5, per request: a * n_in, b * n_out and the cache read d * n_out * (n_in + n_out / 2) / 1000."""
+    prompt = c["a"] * n_in
+    out = c["b"] * n_out
+    cache = c["d"] * n_out * (n_in + n_out / 2) / 1000
+    total = prompt + out + cache
+    return {"prompt": prompt, "output": out, "cache": cache, "total": total, "promptShare": prompt / total}
+
+
+def _l72_ceiling() -> dict:
+    top = max(_l71_sweep(), key=lambda r: r["offered"])
+    return {"reqPerS": top["throughput_req_per_s"], "tokPerS": top["throughput_tokens_per_s"]}
+
+
+def _l72_capacity() -> list[dict]:
+    sweep = _l71_sweep()
+    rows = []
+    for r in _l72("capacity.csv"):
+        nxt = float(r["next_rate_measured_req_per_s"])
+        rows.append({
+            "targetMs": int(float(r["p95_ttft_target_ms"])),
+            "capacity": float(r["capacity_req_per_s"]),
+            "p95There": float(r["p95_ttft_ms_there"]),
+            "tokPerSThere": float(r["tokens_per_s_there"]),
+            "users": float(r["users_at_think_s"]),
+            "thinkS": float(r["think_s_assumed"]),
+            "shareOfCeiling": float(r["share_of_ceiling"]),
+            "nextRate": nxt,
+            "nextP95": _l71_at(sweep, nxt)["ttft_ms_p95"],
+        })
+    return rows
+
+
+def _l72_ratio_range() -> dict:
+    """Output token cost over input token cost on a busy server, at the two contexts of the chapter (128 / 128 and 1,024 / 128)."""
+    c = _l72_coeff()
+    ctx = [128 + 128 // 2, 1024 + 128 // 2]
+    ms = [c["b"] + c["d"] * k / 1000 for k in ctx]
+    return {"contexts": ctx, "outputMs": ms, "ratios": [m / c["a"] for m in ms]}
+
+
+def _l72_day() -> dict:
+    day = _l72("day-summary.csv")[0]
+    ceil = _l72_ceiling()
+    return {
+        "meanTokPerS": float(day["mean_output_tokens_per_s"]),
+        "utilisation": float(day["mean_output_tokens_per_s"]) / ceil["tokPerS"],
+    }
+
+
+def _l72_prefill() -> dict:
+    rows = {r["quantity"]: r for r in _l72("prefill-ignored.csv")}
+    rps = rows["requests per second at saturation"]
+    ms = rows["GPU milliseconds per request, from the fit of section 5"]
+    share = rows["share of that time spent on the prompt (fit)"]
+    return {
+        "plannedRps": float(rps["plan_from_128_128"]),
+        "measuredRps": float(rps["measured_1024_128"]),
+        "plannedMs": float(ms["plan_from_128_128"]),
+        "measuredMs": float(ms["measured_1024_128"]),
+        "plannedShare": float(share["plan_from_128_128"]),
+        "measuredShare": float(share["measured_1024_128"]),
+    }
+
+
+def build_ch_7_2_01() -> Path:
+    """Ch 7.2 at a glance: the numbers on the tags (idle power, the output/input range, the three failures, the price ratio)."""
+    ass = _l72_assumptions()
+    idle = {r["phase"]: float(r["power_w_mean"]) for r in _l72("idle-power.csv")}
+    pre = _l72_prefill()
+    day = _l72_day()
+    ratios = _l72_ratio_range()["ratios"]
+    outs = [float(ass[f"Claude {m} output"]["value"]) for m in ("Opus 5.5", "Sonnet 5.5")]
+    ins = [float(ass[f"Claude {m} input"]["value"]) for m in ("Opus 5.5", "Sonnet 5.5")]
+    out = VOL7_DIAGRAMS / "ch-7-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv", _L72_SRC + "assumptions-and-prices.csv", _L72_SRC + "idle-power.csv",
+                     _L72_SRC + "prefill-ignored.csv", _L72_SRC + "day-summary.csv", _L72_SRC + "token-cost-coefficients.csv"],
+        "thinkS": float(ass["THINK_S"]["value"]),
+        "ratioLow": round(ratios[0], 1),
+        "ratioHigh": round(ratios[1], 1),
+        "priceRatio": outs[0] / ins[0] if outs[0] / ins[0] == outs[1] / ins[1] else None,
+        "dayUtilPct": round(day["utilisation"] * 100, 1),
+        "prefillTimes": round(pre["plannedRps"] / pre["measuredRps"], 2),
+        "idleW": idle["gpu idle, no server process"],
+    })
+    return out
+
+
+def build_ch_7_2_02() -> Path:
+    """Latency against offered rate with a target line: the Lab 7.1 sweep, the Lab 7.2 repeat and the capacity at each target."""
+    main = _l71_sweep()
+    rep = [r for r in _l72("power-sweep.csv") if float(r["load"]) >= 2.0]
+    cap = _l72_capacity()
+    out = VOL7_DIAGRAMS / "ch-7-2-02.props.json"
+    last_pass = _l71_at(main, 20.0)
+    first_fail = _l71_at(main, 22.0)
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv", _L72_SRC + "power-sweep.csv", _L72_SRC + "capacity.csv"],
+        "sweep": [{"rate": r["offered"], "p95": r["ttft_ms_p95"]} for r in main],
+        "repeat": [{"rate": float(r["load"]), "p95": float(r["ttft_ms_p95"])} for r in rep],
+        "targets": [{"targetMs": c["targetMs"], "capacity": c["capacity"], "p95There": c["p95There"]} for c in cap],
+        "gap": {"from": last_pass["offered"], "to": first_fail["offered"], "p95From": last_pass["ttft_ms_p95"], "p95To": first_fail["ttft_ms_p95"]},
+        "run": {"nIn": int(main[0]["n_in"]), "nOut": int(main[0]["n_out"])},
+    })
+    return out
+
+
+def build_ch_7_2_03() -> Path:
+    """Capacity bars with users at the assumed think time, the ceiling, and the same capacity at other think times."""
+    cap = _l72_capacity()
+    ass = _l72_assumptions()
+    base = next(c for c in cap if c["targetMs"] == 200)
+    other = [10.0, 600.0]
+    think = float(ass["THINK_S"]["value"])
+    strip = sorted([{"thinkS": t, "users": base["capacity"] * t} for t in other + [think]], key=lambda x: x["thinkS"])
+    out = VOL7_DIAGRAMS / "ch-7-2-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv", _L72_SRC + "capacity.csv", _L72_SRC + "assumptions-and-prices.csv"],
+        "bars": cap,
+        "ceiling": _l72_ceiling(),
+        "thinkS": think,
+        "strip": {"rate": base["capacity"], "rows": strip},
+    })
+    return out
+
+
+def build_ch_7_2_04() -> Path:
+    """The cost formula: the inputs of the worked example (assumed, measured, quoted) and the three results."""
+    ass = _l72_assumptions()
+    card = float(ass["CARD_USD"]["value"])
+    years = float(ass["CARD_YEARS"]["value"])
+    kwh = float(ass["KWH_USD"]["value"])
+    full = next(r for r in _l72("cost-per-mtok.csv") if float(r["utilisation_of_capacity"]) == 1.0)
+    cap200 = next(c for c in _l72_capacity() if c["targetMs"] == 200)
+    watts = float(full["watts_interpolated"])
+    secure = ass["Runpod RTX 3090 24 GB, Secure Cloud"]
+    community = ass["Runpod RTX 3090 24 GB, Community Cloud"]
+    card_h = card / (years * 8760)
+    power_h = kwh * watts / 1000
+    assert abs(card_h + power_h - float(full["owned_usd_per_hour"])) < 6e-5
+    assert float(full["output_tokens_per_s"]) == cap200["tokPerSThere"]
+    out = VOL7_DIAGRAMS / "ch-7-2-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L72_SRC + "assumptions-and-prices.csv", _L72_SRC + "cost-per-mtok.csv", _L72_SRC + "capacity.csv"],
+        "card": card, "years": years, "kwh": kwh,
+        "watts": watts, "targetMs": cap200["targetMs"], "capacityTokPerS": cap200["tokPerSThere"],
+        "cardPerHour": round(card_h, 4), "powerPerHour": round(power_h, 4), "ownedPerHour": float(full["owned_usd_per_hour"]),
+        "ownedPerMillion": float(full["owned_usd_per_million"]),
+        "secure": {"perHour": float(secure["value"]), "perMillion": float(full["cloud_secure_usd_per_million"])},
+        "community": {"perHour": float(community["value"]), "perMillion": float(full["cloud_community_usd_per_million"])},
+        "url": secure["source"], "quotedDate": secure["date"],
+    })
+    return out
+
+
+def build_ch_7_2_05() -> Path:
+    """Energy per output token against output tokens per second, closed loop and open loop, with the board power."""
+    conc = _l72("concurrency-power.csv")
+    sweep = _l72("power-sweep.csv")
+    idle = {r["phase"]: float(r["power_w_mean"]) for r in _l72("idle-power.csv")}
+    c1, c256 = conc[0], conc[-1]
+    r4 = next(r for r in sweep if float(r["load"]) == 4.0)
+    r18 = next(r for r in sweep if float(r["load"]) == 18.0)
+
+    def pts(rows: list[dict[str, str]], key) -> list[dict]:
+        return [{"label": key(r), "tok": float(r["output_tokens_per_s"]), "j": float(r["j_per_output_token"]), "w": float(r["power_w_mean"])} for r in rows]
+
+    f = lambda r: f"{float(r['load']):g}"
+    t1, t256 = float(c1["output_tokens_per_s"]), float(c256["output_tokens_per_s"])
+    w1, w256 = float(c1["power_w_mean"]), float(c256["power_w_mean"])
+    out = VOL7_DIAGRAMS / "ch-7-2-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L72_SRC + "concurrency-power.csv", _L72_SRC + "power-sweep.csv", _L72_SRC + "idle-power.csv"],
+        "closed": pts(conc, f),
+        "open": pts(sweep, f),
+        "idleW": idle["server up, no request, 30 to 60 s after the last one"],
+        "limitW": 170.0,
+        "closedRatio": {
+            "tokens": round(t256 / t1, 0), "tokFrom": t1, "tokTo": t256, "power": round(w256 / w1, 2),
+            "wFrom": w1, "wTo": w256, "energy": round(float(c1["j_per_output_token"]) / float(c256["j_per_output_token"]), 0),
+        },
+        "openSpan": {
+            "from": float(r4["load"]), "to": float(r18["load"]),
+            "tokFrom": float(r4["output_tokens_per_s"]), "tokTo": float(r18["output_tokens_per_s"]),
+            "wFrom": float(r4["power_w_mean"]), "wTo": float(r18["power_w_mean"]),
+            "tokens": round(float(r18["output_tokens_per_s"]) / float(r4["output_tokens_per_s"]), 1),
+            "power": round(float(r18["power_w_mean"]) / float(r4["power_w_mean"]), 2),
+        },
+    })
+    return out
+
+
+def build_ch_7_2_06() -> Path:
+    """GPU milliseconds per request for five shapes (the fit of part 5), the token costs and the one-user cost."""
+    c = _l72_coeff()
+    energy = _l72_coeff("energy")
+    pre = _l72_prefill()
+    conc = _l72("concurrency-power.csv")
+    shapes = [(128, 128), (1024, 128), (16, 512), (512, 256), (1024, 1)]
+    names = {(r["n_in"], r["n_out"]) for r in _l72("token-cost-fit.csv")}
+    rows = []
+    for n_in, n_out in shapes:
+        assert (str(n_in), str(n_out)) in names, (n_in, n_out)
+        g = _l72_gpu_ms(c, n_in, n_out)
+        rows.append({"nIn": n_in, "nOut": n_out, **{k: round(v, 4) for k, v in g.items()}})
+    # the two shapes that prefill-ignored.csv states must agree with the fit
+    assert abs(rows[0]["total"] - pre["plannedMs"]) < 0.05 and abs(rows[1]["total"] - pre["measuredMs"]) < 0.05
+    assert abs(rows[0]["promptShare"] - pre["plannedShare"]) < 0.0006 and abs(rows[1]["promptShare"] - pre["measuredShare"]) < 0.0006
+    ratios = _l72_ratio_range()
+    one = conc[0]
+    alone_ms = 1000.0 / float(one["output_tokens_per_s"])
+    ass = _l72_assumptions()
+    price = {}
+    for m in ("Opus 5.5", "Sonnet 5.5", "Haiku 5.5 (prompts up to 100,000 tokens)"):
+        price[m] = {"in": float(ass[f"Claude {m} input"]["value"]), "out": float(ass[f"Claude {m} output"]["value"])}
+    out = VOL7_DIAGRAMS / "ch-7-2-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L72_SRC + "token-cost-coefficients.csv", _L72_SRC + "token-cost-fit.csv", _L72_SRC + "prefill-ignored.csv",
+                     _L72_SRC + "concurrency-power.csv", _L72_SRC + "assumptions-and-prices.csv"],
+        "coef": {"a": c["a"], "b": c["b"], "d": c["d"], "aMj": energy["a"]},
+        "shapes": rows,
+        "times": round(pre["measuredMs"] / pre["plannedMs"], 2),
+        "measuredRps": [pre["plannedRps"], pre["measuredRps"]],
+        "measuredTimes": round(pre["plannedRps"] / pre["measuredRps"], 2),
+        "outputTokens": [{"context": k, "ms": round(m, 3), "times": round(r, 1)} for k, m, r in zip(ratios["contexts"], ratios["outputMs"], ratios["ratios"])],
+        "alone": {"ms": round(alone_ms, 2), "tokPerS": float(one["output_tokens_per_s"]), "times": round(alone_ms / c["a"], 0)},
+        "prices": price,
+        "priceRatio": next(iter({round(p["out"] / p["in"], 6) for p in price.values()})) if len({round(p["out"] / p["in"], 6) for p in price.values()}) == 1 else None,
+        "priceUrl": ass["Claude Opus 5.5 input"]["source"], "priceDate": ass["Claude Opus 5.5 input"]["date"],
+    })
+    return out
+
+
+def build_lab_7_2_01() -> Path:
+    """Lab 7.2 'what you will build': checks that every CSV the diagram names exists in data/lab-7-2-cost/ and the Lab 7.1 sweep."""
+    names = [
+        "capacity.csv", "idle-power.csv", "power-trace.csv", "power-sweep.csv", "concurrency-power.csv", "shapes.csv",
+        "token-cost-fit.csv", "token-cost-coefficients.csv", "cost-per-mtok.csv", "assumptions-and-prices.csv",
+        "day-profile.csv", "day-summary.csv", "prefill-ignored.csv", "per-request-vs-per-token.csv",
+    ]
+    for n in names:
+        assert (L72 / n).is_file(), n
+    assert (LAB71 / "sweep-main.csv").is_file()
+    ass = _l72_assumptions()
+    out = VOL7_DIAGRAMS / "lab-7-2-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv"] + [_L72_SRC + n for n in names],
+        "files": names,
+        "hourlyPrices": sorted(float(r["value"]) for r in ass.values() if r["kind"] == "quoted price" and r["unit"] == "USD/hour"),
+    })
+    return out
+
+
 def main() -> None:
     written = [
         build_ch_0_1_05(),
@@ -4986,6 +5269,13 @@ def main() -> None:
         build_ch_7_3_07(),
         build_ch_7_3_08(),
         build_lab_7_3_01(),
+        build_ch_7_2_01(),
+        build_ch_7_2_02(),
+        build_ch_7_2_03(),
+        build_ch_7_2_04(),
+        build_ch_7_2_05(),
+        build_ch_7_2_06(),
+        build_lab_7_2_01(),
     ]
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")
