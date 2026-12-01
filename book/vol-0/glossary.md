@@ -13,12 +13,14 @@ Terms used in Vol 0 to Vol 6, with the chapter that explains each one. The Field
 | attention | each token builds its output as a weighted average of earlier tokens' values, weighted by query-key match | Ch 3.1 |
 | attention head | one of the parallel attention computations inside a multi-head attention layer | Ch 3.1, Ch 3.4 |
 | backpropagation | the algorithm that computes every weight's gradient in one backward pass | Ch 1.2 |
+| base model | a model after pretraining only: it continues text rather than answering | Ch 5.4 |
 | bfloat16 (bf16) | a 16-bit float with float32's 8-bit exponent: the same range, less precision | Ch 5.1 |
 | bias | the number added to a neuron's weighted sum, independent of the inputs | Ch 1.1 |
 | binary cross-entropy | the loss for yes/no predictions: −[y·log p + (1−y)·log(1−p)], averaged | Ch 1.1 |
 | BPE (byte-pair encoding) | builds a tokenizer by repeatedly merging the most frequent pair of neighbouring tokens | Ch 2.1 |
 | bytes per token | how much text one token covers on average; higher means shorter sequences | Ch 2.1 |
 | causal mask | sets scores for future positions to −∞ before softmax, so a token cannot see what comes after it | Ch 3.1 |
+| chat template | the text format that marks system, user and assistant turns, with special tokens the model was trained on | Ch 5.4 |
 | chunked prefill | splitting a long prompt's prefill into pieces mixed with other users' decode steps | Ch 6.2 |
 | coalescing | neighbouring threads reading neighbouring addresses, so one memory transaction serves a whole warp | Ch 4.2 |
 | compute-optimal (Chinchilla) | the split of a fixed compute budget between model size and tokens that gives the lowest loss | Ch 5.2 |
@@ -30,6 +32,7 @@ Terms used in Vol 0 to Vol 6, with the chapter that explains each one. The Field
 | decision boundary | where a classifier is exactly undecided; a straight line for one neuron | Ch 1.1 |
 | decode | the inference phase that produces the reply one token per step | Ch 0.1, Vol 6 |
 | distributional hypothesis | words used in similar contexts get similar meanings (and similar embeddings) | Ch 2.2 |
+| DPO | direct preference optimisation: a classification loss on chosen against rejected answers, no reward model | Ch 5.4 |
 | embedding | the list of numbers that stands for a token inside the model | Ch 0.1, Vol 2 |
 | embedding table | the [V, d] matrix with one learned row per token; lookup picks a row | Ch 2.2 |
 | FlashAttention | exact attention computed in on-chip tiles, never writing the T × T score matrix to GPU memory | Ch 4.3 |
@@ -47,7 +50,9 @@ Terms used in Vol 0 to Vol 6, with the chapter that explains each one. The Field
 | learning rate | how big a step each weight takes against its gradient | Ch 1.1 |
 | logit | the raw score a model gives each possible next token, before softmax | Ch 0.1, Ch 2.3 |
 | logit lens | applying the output layer to an intermediate layer to read the prediction as it forms | Ch 3.4 |
+| LoRA | fine-tuning that freezes W and trains a low-rank add-on B·A, a few million numbers instead of all | Ch 5.4 |
 | loss | one number measuring how wrong the model's predictions are | Ch 1.1 |
+| loss mask | labels set to −100 so the loss ignores the prompt and learns only the answer | Ch 5.4 |
 | loss scaling | multiplying the loss before backward so small float16 gradients do not round to zero | Ch 5.1 |
 | master weights | a float32 copy of the weights that the optimizer updates, so tiny steps are not lost | Ch 5.1 |
 | matrix multiplication | the core operation of neural networks; 2n³ FLOP for two n × n matrices | Ch 0.1 |
@@ -70,6 +75,7 @@ Terms used in Vol 0 to Vol 6, with the chapter that explains each one. The Field
 | quantization | storing weights in fewer bits (8, 4) to save memory and bandwidth | Ch 0.1, Vol 6 |
 | query, key, value | three vectors per token: the query asks, keys are matched against it, values are what gets averaged | Ch 3.1 |
 | residual connection | adds a sublayer's input to its output, giving gradients a direct path through deep stacks | Ch 3.2 |
+| RLHF | training on human preferences with a reward model and reinforcement learning (PPO) | Ch 5.4 |
 | roofline | attainable FLOP/s = min(peak FLOP/s, intensity × bandwidth); the ridge point is where the two roofs meet | Ch 4.1 |
 | sampling | choosing the next token at random according to the model's probabilities | Ch 0.1, Ch 2.3 |
 | scaling law | a power law that predicts a model's loss from its size, its data and the compute spent | Ch 5.2 |
@@ -81,6 +87,7 @@ Terms used in Vol 0 to Vol 6, with the chapter that explains each one. The Field
 | special token | a vocabulary entry no text produces by itself, such as end-of-text | Ch 2.1 |
 | speculative decoding | a small draft model proposes several tokens and the big model checks them in one pass | Ch 6.3 |
 | SRAM | the small, very fast memory next to a GPU's cores | Ch 0.1, Vol 4 |
+| supervised fine-tuning (SFT) | training a pretrained model on prompt-answer pairs, with the loss on the answer tokens only | Ch 5.4 |
 | synchronize | waiting until a GPU has finished the work queued for it | Lab 0.1 |
 | temperature | divides the logits before softmax: below 1 sharpens, above 1 flattens | Ch 2.3 |
 | tensor core | GPU hardware specialised for small matrix multiplies in low precision | Ch 0.1, Vol 4 |

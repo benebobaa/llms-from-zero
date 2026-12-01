@@ -4,4 +4,4 @@ How does a chatbot actually work, from the arithmetic to the GPU? This free, han
 
 **How it works.** Every chapter has a lab: a notebook you run on your laptop or on a free cloud GPU (Kaggle or Colab). Each lab starts with *Predict* (write down your estimate first) and ends with a *Failure playground*, a broken version for you to diagnose. Every number in the book's charts was measured, and the lab says where.
 
-**Status.** Being written. Volumes 0 to 6 are online, except Ch 5.4; Vol 7 (serving) and the Field Guide follow as their labs pass a clean run and their pages are checked.
+**Status.** Being written. Volumes 0 to 6 are online; Vol 7 (serving) and the Field Guide follow as their labs pass a clean run and their pages are checked.

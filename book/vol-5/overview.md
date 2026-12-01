@@ -16,7 +16,7 @@ Vol 3 trained a tiny GPT on one GPU in minutes. Real language models are trained
 | **5.1 · The Training Loop at Scale** | A model that fits for inference often cannot be trained on the same GPU. Where does the memory go, and what makes it fit? | measure static memory and activations; compare fp32, bf16, accumulation and checkpointing; find the largest batch |
 | **5.2 · Scaling Laws** | With a fixed compute budget, should you train a bigger model on less data or a smaller one on more? | train six sizes, fit a line, predict a held-back size, count FLOPs |
 | **5.3 · Many GPUs** | A frontier model fits on no single GPU. How is the work split across thousands? | a ring all-reduce by hand, DDP, ZeRO-1, FSDP and tensor parallelism as CPU processes |
-| 5.4 · From Predictor to Assistant *(coming)* | What training turns a text predictor into an assistant, and how do you fine-tune on one small GPU? | instruction tuning and LoRA |
+| **5.4 · From Predictor to Assistant** | What training turns a text predictor into an assistant, and how do you fine-tune on one small GPU? | instruction tuning and LoRA |
 
 ## Prerequisites
 
