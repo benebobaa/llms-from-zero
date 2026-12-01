@@ -46,7 +46,7 @@ export default function Ch7102Lifecycle({
     },
     {
       title: 'Admission',
-      what: ['admit when running <', `max-num-seqs (${maxSeqs} here)`, 'and free KV blocks fit', 'the prompt; each step', 'has a token budget'],
+      what: ['admit when running <', `max-num-seqs (${maxSeqs})`, 'and free KV blocks fit', 'the prompt; each step', 'has a token budget'],
       setLabel: 'SETTINGS',
       set: [
         { t: '--max-num-seqs', m: true },
