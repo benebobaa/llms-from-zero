@@ -1,0 +1,3 @@
+# 1 · Numbers and hardware
+
+Every language model is arithmetic on grids of numbers moved through physical memory, so speed and capacity follow directly from hardware limits. These five cards cover the units that measure compute and memory traffic, how floats are stored in bits, how the roofline combines compute and bandwidth into one ceiling, and how to time GPU code without being fooled by asynchronous launches or caches. Keep them beside you whenever you estimate whether a model fits or predict how fast a step can run. They draw mainly on [Ch 0.1](../vol-0/ch-0-1.html), [Ch 4.1](../vol-4/ch-4-1.html), and [Ch 5.1](../vol-5/ch-5-1.html).
