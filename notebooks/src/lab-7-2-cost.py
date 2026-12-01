@@ -358,7 +358,7 @@ if ON_GPU:
     atexit.register(meter.stop)
     atexit.register(lambda: [stop_server(s) for s in list(RUNNING)])
 
-IDLE_S = 8.0 if QUICK else 20.0
+IDLE_S = 8.0 if QUICK else 30.0
 idle_rows, srv = [], None
 if HAVE_VLLM:
     time.sleep(2)
@@ -378,8 +378,8 @@ else:
 # The load generator is Lab 7.1's (Poisson arrivals drawn in advance, unlimited client connections, latency from
 # the scheduled arrival, fixed token counts with `ignore_eos`), with three changes for this lab:
 #
-# 1. **A steady window.** Throughput and power are read over the window from second 10 to second 30 of a 30-second
-#    run, not over the whole run. Throughput comes from the **server's own counters**
+# 1. **A steady window.** Throughput and power are read over a window inside the run (seconds 15 to 45 of a 45-second
+#    run for the sweep; the lengths are set where `DURATION` and `WIN` are defined), not over the whole run. Throughput comes from the **server's own counters**
 #    (`vllm:prompt_tokens_total`, `vllm:generation_tokens_total`, `vllm:request_success_total`) read twice a second
 #    at both ends of the window; power is the mean of the meter's readings inside the same window. Energy is mean
 #    power × window length.
@@ -391,8 +391,14 @@ else:
 
 # %%
 WARMUP_S = 5.0
-DURATION = 14.0 if QUICK else 30.0
-WIN = (4.0, DURATION) if QUICK else (10.0, DURATION)   # steady window, seconds from the start of a run
+# Run lengths and steady windows (seconds from the start of a run). A first full run of this notebook with 30-second runs and a
+# window from second 10 showed that near and above the knee the batch is still filling in that window (the server counts tokens of
+# requests that have not finished), so the sweep runs 45 s with the window from second 15, the closed loops 40 s from second 15,
+# and the saturated shapes 70 s from second 30.
+if QUICK:
+    DURATION, WIN, LOW_DURATION, LOW_WIN, CLOSED_DURATION, CLOSED_WIN, SHAPE_DURATION, SHAPE_WIN = 14.0, (4.0, 14.0), 14.0, (4.0, 14.0), 14.0, (4.0, 14.0), 20.0, (8.0, 20.0)
+else:
+    DURATION, WIN, LOW_DURATION, LOW_WIN, CLOSED_DURATION, CLOSED_WIN, SHAPE_DURATION, SHAPE_WIN = 45.0, (15.0, 45.0), 60.0, (15.0, 60.0), 40.0, (15.0, 40.0), 70.0, (30.0, 70.0)
 LONG_IDS = None
 if HAVE_VLLM:
     from transformers import AutoTokenizer
@@ -531,7 +537,7 @@ def nearest(store, t):
     return min(store, key=lambda s: abs(s["ts"] - t))
 
 
-def measure(run, label, win=WIN):
+def measure(run, label, win):
     """Throughput (server counters) and power over the steady window [win] of one run, plus client-side latency."""
     store = run["store"]
     a, b = nearest(store, run["t0_wall"] + win[0]), nearest(store, run["t0_wall"] + win[1])
@@ -543,10 +549,12 @@ def measure(run, label, win=WIN):
     energy_j = ps["power_w_mean"] * dt
     meas = [r for r in run["results"] if r["status"] == 200 and r["chunks"] > 0 and WARMUP_S <= r["sched_s"] < win[1] - 5.0]
     late = [r for r in run["results"] if WARMUP_S <= r["sched_s"] < win[1] - 5.0 and not (r["status"] == 200 and r["chunks"] > 0)]
-    ttft = [r["ttft_ms"] for r in meas]
+    # a request that had no first token when the run ended waited at least until then: count it at that lower bound, not as nothing
+    ttft = [r["ttft_ms"] for r in meas] + [(win[1] - r["sched_s"]) * 1e3 for r in late]
     itl = [g for r in meas for g in r["itl"]]
     row = {"label": label, "mode": run["mode"], "load": run["load"], "n_in": run["n_in"], "n_out": run["n_out"], "window_s": round(dt, 2),
-           "requests_per_s": round(d_done / dt, 2), "prompt_tokens_per_s": round(d_prompt / dt, 1), "output_tokens_per_s": round(d_gen / dt, 1),
+           "requests_per_s": round(d_done / dt, 2), "requests_per_s_from_out_tokens": round(d_gen / run["n_out"] / dt, 2),
+           "requests_per_s_from_in_tokens": round(d_prompt / run["n_in"] / dt, 2), "prompt_tokens_per_s": round(d_prompt / dt, 1), "output_tokens_per_s": round(d_gen / dt, 1),
            "power_w_mean": ps["power_w_mean"], "power_w_max": ps["power_w_max"], "gpu_util_pct_mean": ps["gpu_util_pct_mean"],
            "sm_clock_mhz_mean": ps["sm_clock_mhz_mean"], "temp_c_mean": ps["temp_c_mean"], "energy_j_window": round(energy_j, 1),
            "j_per_request": round(energy_j / d_done, 2) if d_done else "",
@@ -568,9 +576,9 @@ def show(r):
           f"TTFT p50/p95 {f(r['ttft_ms_p50'], 7)}/{f(r['ttft_ms_p95'], 7)} ms  run {r['running_max']:.0f} wait {r['waiting_max']:.0f}")
 
 
-def one(mode, load, n_in, n_out, label, seed, duration=None):
-    run = run_async(load_run(mode, load, duration or DURATION, n_in, n_out, seed=seed))
-    row = measure(run, label, win=(WIN[0] if mode == "open" else min(WIN[0], 6.0), duration or DURATION))
+def one(mode, load, n_in, n_out, label, seed, duration, win):
+    run = run_async(load_run(mode, load, duration, n_in, n_out, seed=seed))
+    row = measure(run, label, win=win)
     run_async(wait_idle())
     time.sleep(3)
     return row
@@ -586,17 +594,17 @@ if srv:
     print("warm-up: 6 s at 4 requests/s (discarded)")
     run_async(load_run("open", 4, 6.0, 128, 128, seed=99))
     run_async(wait_idle())
-    time.sleep(6)
-    ta = time.time()
-    time.sleep(IDLE_S)
-    tb = time.time()
-    PHASES.append(("idle-server-up", ta, tb))
-    idle_rows.append({"phase": "server up, model loaded, no request", "window_s": IDLE_S, **power_stats(meter.window(ta, tb))})
+    for k, (lo, hi) in enumerate([(0, IDLE_S), (IDLE_S, 2 * IDLE_S)]):
+        ta = time.time()
+        time.sleep(hi - lo)
+        tb = time.time()
+        PHASES.append((f"idle-server-up-{k + 1}", ta, tb))
+        idle_rows.append({"phase": f"server up, no request, {lo:.0f} to {hi:.0f} s after the last one", "window_s": hi - lo, **power_stats(meter.window(ta, tb))})
     for r in idle_rows:
-        print(f"  {r['phase']:40s} {r['power_w_mean']:6.1f} W (min {r['power_w_min']}, max {r['power_w_max']})  util {r['gpu_util_pct_mean']} %  "
-              f"SM {r['sm_clock_mhz_mean']} MHz  mem used {r['mem_used_mib']:.0f} MiB  pstate {r['pstates']}")
+        print(f"  {r['phase']:55s} {r['power_w_mean']:6.1f} W (min {r['power_w_min']}, max {r['power_w_max']})  util {r['gpu_util_pct_mean']} %  "
+              f"SM {r['sm_clock_mhz_mean']} MHz  mem used {r['mem_used_mib']:.0f} MiB  pstates {r['pstates']}")
     save_csv("idle-power.csv", idle_rows)
-    IDLE_W = idle_rows[1]["power_w_mean"]
+    IDLE_W = idle_rows[2]["power_w_mean"]  # the card at rest with the model loaded, after it has left its busy state
     mt = parse_metrics(httpx.get(f"{BASE}/metrics", timeout=5).text)
     print("counters read from /metrics:", [k for k in mt if k.endswith("_total") and ("token" in k or "success" in k)])
 
@@ -607,11 +615,13 @@ if srv:
 # columns with Lab 7.1's table: this is a second run of the same experiment, with the power meter added.
 
 # %%
-POWER_RATES = [2, 8, 16] if QUICK else [2, 4, 8, 12, 16, 18, 20, 22, 24, 32]
+POWER_RATES = [1, 2, 8, 16] if QUICK else [0.1, 0.3, 1, 2, 4, 8, 12, 16, 18, 20, 22, 24, 32]
 sweep_rows = []
 if srv:
     for rate in POWER_RATES:
-        row = one("open", rate, 128, 128, f"open {rate}/s", seed=int(rate * 10) + 7200)
+        # below 1 request/s a window holds only a handful of requests, so those runs last longer
+        dur, win = (LOW_DURATION, LOW_WIN) if rate < 1 else (DURATION, WIN)
+        row = one("open", rate, 128, 128, f"open {rate}/s", seed=int(rate * 10) + 7200, duration=dur, win=win)
         sweep_rows.append(row)
         show(row)
     save_csv("power-sweep.csv", sweep_rows)
@@ -629,7 +639,7 @@ CONCURRENCY = [1, 16, 256] if QUICK else [1, 2, 4, 8, 16, 32, 64, 128, 256]
 conc_rows = []
 if srv:
     for c in CONCURRENCY:
-        row = one("closed", c, 128, 128, f"{c} users", seed=7300 + c, duration=DURATION - 5.0 if not QUICK else DURATION)
+        row = one("closed", c, 128, 128, f"{c} users", seed=7300 + c, duration=CLOSED_DURATION, win=CLOSED_WIN)
         conc_rows.append(row)
         show(row)
     save_csv("concurrency-power.csv", conc_rows)
@@ -639,23 +649,28 @@ if srv:
 #
 # Now the same server with requests of other shapes, offered far above what it can do (so it is saturated and what
 # completes per second is its capacity for that shape). A prompt of 1,024 tokens and a single output token is
-# almost pure **prefill**; 16 tokens in and 512 out is almost pure **decode**; the rest are mixtures. The row for
-# 128 in and 128 out is the 32 requests per second run of 4b, which is also saturated.
+# almost pure **prefill**; 16 tokens in and 512 out is almost pure **decode**; the rest are mixtures. These runs last
+# 70 seconds with the window from second 30 (170 seconds for the longest answers), because a server fed long prompts or long answers needs a while to fill its batch. The
+# requests per second are counted three ways (requests finished, output tokens ÷ `n_out`, prompt tokens ÷ `n_in`); in a
+# steady state the three agree, and the notebook prints them so you can see whether the window was steady.
 
 # %%
-SHAPES = [(1024, 1, 14), (2048, 1, 8), (16, 128, 50), (16, 512, 10), (1024, 128, 12), (512, 256, 10)]
+# (prompt tokens, output tokens, offered requests/s, run seconds, window): a request of 512 output tokens lasts about a minute on a
+# saturated server, so that shape runs 170 s with the window from second 100.
+SHAPES = [(1024, 1, 14, SHAPE_DURATION, SHAPE_WIN), (2048, 1, 8, SHAPE_DURATION, SHAPE_WIN), (128, 128, 40, SHAPE_DURATION, SHAPE_WIN),
+          (16, 128, 50, SHAPE_DURATION, SHAPE_WIN), (16, 512, 10, 170.0, (100.0, 170.0)), (1024, 128, 12, SHAPE_DURATION, SHAPE_WIN),
+          (512, 256, 10, SHAPE_DURATION, SHAPE_WIN)]
 if QUICK:
-    SHAPES = SHAPES[:2] + SHAPES[3:4]
+    SHAPES = SHAPES[:3] + SHAPES[4:5]
+    SHAPES[-1] = (16, 512, 10, 30.0, (15.0, 30.0))
 shape_rows = []
 if srv:
-    for n_in, n_out, rate in SHAPES:
-        row = one("open", rate, n_in, n_out, f"{n_in} in / {n_out} out", seed=7400 + n_in + n_out)
+    for n_in, n_out, rate, dur, win in SHAPES:
+        row = one("open", rate, n_in, n_out, f"{n_in} in / {n_out} out", seed=7400 + n_in + n_out, duration=dur, win=win)
         shape_rows.append(row)
         show(row)
-    base = next((r for r in sweep_rows if r["load"] == max(POWER_RATES)), None)
-    if base:
-        base = dict(base, label="128 in / 128 out")
-        shape_rows.insert(2, base)
+        print(f"{'':>22} requests/s three ways: completions {row['requests_per_s']}, output tokens / n_out {row['requests_per_s_from_out_tokens']}, "
+              f"prompt tokens / n_in {row['requests_per_s_from_in_tokens']}")
     save_csv("shapes.csv", shape_rows)
 
 # %% [markdown]
@@ -680,54 +695,93 @@ if srv:
     print(f"meter: {len(meter.samples)} readings over {meter.samples[-1][0] - t_first:.0f} s; highest reading {max(s[1] for s in meter.samples)} W")
 
 # %% [markdown]
+# *Optional, no GPU:* set the environment variable `LAB_REUSE_DIR` to a folder holding the CSV files of sections 4a to 4d
+# (for example the book's `data/lab-7-2-cost/`) and the next cell loads them instead of measuring, so sections 5 to 9
+# run on your laptop with your own prices.
+
+# %%
+REUSE_DIR = os.environ.get("LAB_REUSE_DIR")
+
+
+def reuse(name):
+    rows = list(csv.DictReader(open(pathlib.Path(REUSE_DIR) / name)))
+    for r in rows:
+        for k, v in r.items():
+            try:
+                r[k] = float(v)
+                if r[k] == int(r[k]) and k in ("n_in", "n_out", "load"):
+                    r[k] = int(r[k])
+            except ValueError:
+                pass
+    return rows
+
+
+if REUSE_DIR and not sweep_rows:
+    idle_rows, sweep_rows = reuse("idle-power.csv"), reuse("power-sweep.csv")
+    conc_rows, shape_rows = reuse("concurrency-power.csv"), reuse("shapes.csv")
+    IDLE_W = idle_rows[2]["power_w_mean"]
+    print("loaded the measurements from", REUSE_DIR)
+
+# %% [markdown]
 # ## 5 · Input tokens against output tokens
 #
-# A request costs the GPU some seconds. We have the capacity of the server for seven shapes, so we know how many
-# GPU-seconds (and joules) one request of each shape cost *on a busy server*: `1 ÷ requests per second`, and
-# `window energy ÷ requests`. Model the cost of a request as a fixed part plus a part per input token plus a part
-# per output token:
+# What does one input token cost the GPU, and one output token? We cannot time a single token, but a saturated server
+# gives an equation. If the GPU is busy the whole window, then in every second it spends exactly one second, and it spends
+# it on prompt tokens (`X` per second), output tokens (`Y` per second) and, for every output token, on reading the KV cache
+# of the request it belongs to (a decode step reads the cache of every running request, Ch 6.1, so the longer the context,
+# the more it reads). Write `Z` for the thousands of cached tokens read per second: each output token reads about
+# `n_in + n_out/2` of them on average, so `Z = Y × (n_in + n_out/2) ÷ 1000`. Then:
 #
 # ```
-# seconds per request = c + a × n_in + b × n_out
+# 1 second  =  a × X  +  b × Y  +  d × Z        (a, b in seconds per token; d in seconds per thousand cached tokens read)
 # ```
 #
-# Seven requests shapes, three unknowns: a least-squares fit finds `c`, `a` and `b`. The model is a simplification
-# (the cost of a decode step depends on how many requests share it, which varies with the shape), so the notebook
-# prints how far its predictions are from each measured shape.
+# Each saturated run of 4d gives one such equation (`X` and `Y` are the server's own counters over the window), seven
+# runs, three unknowns: a least-squares fit finds `a`, `b` and `d`. The same fit on the power draw (watts instead of one
+# second) gives the energy of each kind of work. The model is a simplification, so the notebook prints, for every shape,
+# how busy it says the GPU was; it should say 1.00.
 
 # %%
 fit_rows, FIT = [], None
 if shape_rows and len(shape_rows) >= 4:
-    X = np.array([[1.0, r["n_in"], r["n_out"]] for r in shape_rows])
-    y_s = np.array([1.0 / r["requests_per_s"] for r in shape_rows])
-    y_j = np.array([r["j_per_request"] for r in shape_rows])
-    (c_s, a_s, b_s), *_ = np.linalg.lstsq(X, y_s, rcond=None)
-    (c_j, a_j, b_j), *_ = np.linalg.lstsq(X, y_j, rcond=None)
-    FIT = {"c_s": c_s, "a_s": a_s, "b_s": b_s, "c_j": c_j, "a_j": a_j, "b_j": b_j}
-    print(f"GPU time:  fixed {c_s * 1e3:7.2f} ms/request | input token {a_s * 1e3:7.4f} ms | output token {b_s * 1e3:7.4f} ms | output / input = {b_s / a_s:5.1f}")
-    print(f"energy:    fixed {c_j:7.3f} J/request  | input token {a_j * 1e3:7.3f} mJ | output token {b_j * 1e3:7.3f} mJ | output / input = {b_j / a_j:5.1f}")
-    print(f"prefill speed implied by the fit: {1 / a_s:,.0f} input tokens/s (Ch 6.1, single request on the same card: 6,743 tokens/s at 4,096 tokens)")
-    print(f"\n{'shape':>20} {'measured req/s':>15} {'fit req/s':>10} {'error':>7}")
-    for r, xr in zip(shape_rows, X):
-        pred = 1.0 / float(xr @ np.array([c_s, a_s, b_s]))
-        err = pred / r["requests_per_s"] - 1
-        print(f"{r['label']:>20} {r['requests_per_s']:>15} {pred:>10.2f} {err:>+7.1%}")
-        fit_rows.append({"shape": r["label"], "n_in": r["n_in"], "n_out": r["n_out"], "measured_req_per_s": r["requests_per_s"], "fit_req_per_s": round(pred, 3),
-                         "error_pct": round(100 * err, 1), "measured_j_per_request": r["j_per_request"],
-                         "fit_j_per_request": round(float(xr @ np.array([c_j, a_j, b_j])), 3),
-                         "prompt_share_of_gpu_time_pct": round(100 * a_s * r["n_in"] * (r["requests_per_s"]), 1)})
-    save_csv("token-cost-coefficients.csv",
-             [{"fit": "gpu time", "c": round(c_s * 1e3, 3), "c_unit": "ms per request", "a": round(a_s * 1e3, 5), "a_unit": "ms per input token",
-               "b": round(b_s * 1e3, 5), "b_unit": "ms per output token"},
-              {"fit": "energy", "c": round(c_j, 4), "c_unit": "J per request", "a": round(a_j * 1e3, 4), "a_unit": "mJ per input token",
-               "b": round(b_j * 1e3, 4), "b_unit": "mJ per output token"}])
+    XX = np.array([[r["prompt_tokens_per_s"], r["output_tokens_per_s"],
+                    r["output_tokens_per_s"] * (r["n_in"] + r["n_out"] / 2) / 1000.0] for r in shape_rows])
+    ones = np.ones(len(shape_rows))
+    watts = np.array([r["power_w_mean"] for r in shape_rows])
+    (a_s, b_s, d_s), *_ = np.linalg.lstsq(XX, ones, rcond=None)
+    (a_j, b_j, d_j), *_ = np.linalg.lstsq(XX, watts, rcond=None)
+    (a2_s, b2_s), *_ = np.linalg.lstsq(XX[:, :2], ones, rcond=None)  # the same without the cache-read term
+    FIT = {"a_s": a_s, "b_s": b_s, "d_s": d_s, "a_j": a_j, "b_j": b_j, "d_j": d_j}
+    print(f"GPU time: input token {a_s * 1e3:.4f} ms (= {1 / a_s:,.0f} input tokens/s) | output token {b_s * 1e3:.4f} ms | "
+          f"reading the cache {d_s * 1e3:.4f} ms per thousand cached tokens")
+    print(f"energy:   input token {a_j * 1e3:.2f} mJ | output token {b_j * 1e3:.2f} mJ | reading the cache {d_j * 1e3:.2f} mJ per thousand cached tokens")
+    print(f"without the cache term the fit is a = {a2_s * 1e3:.4f} ms, b = {b2_s * 1e3:.4f} ms (output / input = {b2_s / a2_s:.1f})")
+    print(f"\n{'shape':>20} {'X in/s':>8} {'Y out/s':>8} {'predicted busy':>15} {'(no cache term)':>16}")
+    for r, xr in zip(shape_rows, XX):
+        busy, busy2 = float(xr @ np.array([a_s, b_s, d_s])), float(xr[:2] @ np.array([a2_s, b2_s]))
+        print(f"{r['label']:>20} {xr[0]:>8.0f} {xr[1]:>8.0f} {busy:>15.3f} {busy2:>16.3f}")
+        fit_rows.append({"shape": r["label"], "n_in": r["n_in"], "n_out": r["n_out"], "prompt_tokens_per_s": xr[0], "output_tokens_per_s": xr[1],
+                         "cached_thousands_read_per_s": round(xr[2], 2), "predicted_busy_fraction": round(busy, 3),
+                         "predicted_busy_fraction_no_cache_term": round(busy2, 3), "measured_power_w": r["power_w_mean"],
+                         "fit_power_w": round(float(xr @ np.array([a_j, b_j, d_j])), 1)})
     save_csv("token-cost-fit.csv", fit_rows)
+    save_csv("token-cost-coefficients.csv",
+             [{"fit": "gpu time", "a_input_token_ms": round(a_s * 1e3, 5), "b_output_token_ms": round(b_s * 1e3, 5), "d_ms_per_thousand_cached_tokens_read": round(d_s * 1e3, 5)},
+              {"fit": "energy", "a_input_token_ms": round(a_j * 1e3, 4), "b_output_token_ms": round(b_j * 1e3, 4), "d_ms_per_thousand_cached_tokens_read": round(d_j * 1e3, 4)},
+              {"fit": "gpu time, no cache term", "a_input_token_ms": round(a2_s * 1e3, 5), "b_output_token_ms": round(b2_s * 1e3, 5), "d_ms_per_thousand_cached_tokens_read": 0}])
+    print("\ncost of one output token against one input token, at saturation, by the fit (context = tokens the output token reads):")
+    for ctx in (192, 1088, 4000):
+        print(f"  context {ctx:>5} tokens: output token {(b_s + d_s * ctx / 1000) * 1e3:.3f} ms = {(b_s + d_s * ctx / 1000) / a_s:.1f} x an input token")
     print("\nthe same two numbers at batch 1 (closed loop, 1 user), for contrast:")
     one_user = next((r for r in conc_rows if r["load"] == 1), None)
     if one_user:
         print(f"  1 user: {one_user['output_tokens_per_s']} output tokens/s -> {1e3 / one_user['output_tokens_per_s']:.2f} ms per output token, "
               f"{one_user['j_per_output_token']} J per output token; at 256 users: "
               f"{conc_rows[-1]['output_tokens_per_s']} tokens/s -> {1e3 / conc_rows[-1]['output_tokens_per_s']:.2f} ms, {conc_rows[-1]['j_per_output_token']} J")
+    pf = next((r for r in shape_rows if r["n_in"] == 1024 and r["n_out"] == 1), None)
+    if pf:
+        print(f"  an input token needs no such help: 1,024 in / 1 out saturates at {pf['prompt_tokens_per_s']} prompt tokens/s = {1e3 / pf['prompt_tokens_per_s']:.3f} ms each, "
+              f"{pf['power_w_mean'] / pf['prompt_tokens_per_s'] * 1e3:.1f} mJ each (Ch 6.1's hand loop alone: 6,965 tokens/s at 1,024)")
 
 # %% [markdown]
 # ## 6 · The cost calculator
@@ -779,7 +833,8 @@ if power_curve:
     if FIT:
         h_sat = hourly_owned(max(r["power_w_mean"] for r in shape_rows))
         print(f"\ninput and output tokens at saturation, owned card at {h_sat:.4f} $/h (GPU time from the fit of section 5):")
-        print(f"  one million input tokens  {h_sat / 3600 * FIT['a_s'] * 1e6:8.4f} $   | one million output tokens {h_sat / 3600 * FIT['b_s'] * 1e6:8.4f} $   | ratio {FIT['b_s'] / FIT['a_s']:.1f}")
+        print(f"  one million input tokens {h_sat / 3600 * FIT['a_s'] * 1e6:8.4f} $ | one million output tokens at context 192: "
+              f"{h_sat / 3600 * (FIT['b_s'] + FIT['d_s'] * 0.192) * 1e6:8.4f} $, at context 1,088: {h_sat / 3600 * (FIT['b_s'] + FIT['d_s'] * 1.088) * 1e6:8.4f} $")
     save_csv("assumptions-and-prices.csv",
              [{"kind": "assumption", "name": "THINK_S", "value": THINK_S, "unit": "s", "source": "assumed", "date": ""},
               {"kind": "assumption", "name": "CARD_USD", "value": CARD_USD, "unit": "USD", "source": "assumed", "date": ""},
@@ -814,7 +869,7 @@ if sweep_rows:
 if conc_rows:
     print(f"closed loop: {conc_rows[0]['load']} user {conc_rows[0]['j_per_output_token']} J/token -> {conc_rows[-1]['load']} users {conc_rows[-1]['j_per_output_token']} J/token")
 if FIT:
-    print(f"output token / input token: {FIT['b_s'] / FIT['a_s']:.1f} x GPU time, {FIT['b_j'] / FIT['a_j']:.1f} x energy")
+    print(f"output token / input token at context 192: {(FIT['b_s'] + FIT['d_s'] * 0.192) / FIT['a_s']:.1f} x GPU time")
 print("your predictions:", PREDICT)
 
 # %% [markdown]
@@ -893,8 +948,14 @@ if shape_rows:
         pref_rows.append({"quantity": "output tokens per second", "plan_from_128_128": base["output_tokens_per_s"], "measured_1024_128": long["output_tokens_per_s"]})
         pref_rows.append({"quantity": "joules per request", "plan_from_128_128": base["j_per_request"], "measured_1024_128": long["j_per_request"]})
         if FIT:
-            pref_rows.append({"quantity": "share of GPU time spent on the prompt (fit)", "plan_from_128_128": 0.0,
-                              "measured_1024_128": round(FIT["a_s"] * 1024 / (FIT["c_s"] + FIT["a_s"] * 1024 + FIT["b_s"] * 128), 3)})
+            def gpu_s(n_in, n_out):
+                return FIT["a_s"] * n_in + FIT["b_s"] * n_out + FIT["d_s"] * n_out * (n_in + n_out / 2) / 1000
+            pref_rows.append({"quantity": "GPU milliseconds per request, from the fit of section 5", "plan_from_128_128": round(gpu_s(128, 128) * 1e3, 2),
+                              "measured_1024_128": round(gpu_s(1024, 128) * 1e3, 2)})
+            pref_rows.append({"quantity": "share of that time spent on the prompt (fit)", "plan_from_128_128": round(FIT["a_s"] * 128 / gpu_s(128, 128), 3),
+                              "measured_1024_128": round(FIT["a_s"] * 1024 / gpu_s(1024, 128), 3)})
+            print(f"  the fit of section 5 puts a request of 1,024/128 at {gpu_s(1024, 128) * 1e3:.1f} ms of GPU time against {gpu_s(128, 128) * 1e3:.1f} ms for 128/128 "
+                  f"({gpu_s(1024, 128) / gpu_s(128, 128):.2f} x); the prompt is {FIT['a_s'] * 1024 / gpu_s(1024, 128):.0%} of it")
         save_csv("prefill-ignored.csv", pref_rows)
 # Questions: where did the extra GPU time go (use prompt tokens per second and Ch 6.1's prefill speed)? Does the
 # server still report 128 output tokens per request? Which of the two kinds of token would a price list have to
@@ -914,15 +975,17 @@ if shape_rows:
     base = next(r for r in shape_rows if r["n_in"] == 128 and r["n_out"] == 128)
     flat = H_SAT / 3600 / base["requests_per_s"] * 1.20
     print(f"  flat price per request: ${flat * 1e3:.4f} per thousand requests (cost of a 128/128 request x 1.2)")
-    print(f"{'shape':>20} {'cost/request':>13} {'$/M output tok':>15} {'flat price covers cost?':>25} {'margin':>8}")
+    print(f"{'shape':>20} {'cost/request':>13} {'$/M output tok':>15} {'flat price covers cost?':>25} {'margin':>8}  steady?")
     for r in shape_rows:
         cost_req = H_SAT / 3600 / r["requests_per_s"]
         per_m_out = cost_req / r["n_out"] * 1e6
         margin = flat / cost_req - 1
-        print(f"{r['label']:>20} {cost_req * 1e3:>10.4f} /k {per_m_out:>15.3f} {'yes' if flat >= cost_req else 'NO':>25} {margin:>+8.0%}")
+        est = [r["requests_per_s"], r["requests_per_s_from_out_tokens"], r["requests_per_s_from_in_tokens"]]
+        steady = (max(est) - min(est)) / max(est) <= 0.10  # the three ways of counting requests agree within 10 %
+        print(f"{r['label']:>20} {cost_req * 1e3:>10.4f} /k {per_m_out:>15.3f} {'yes' if flat >= cost_req else 'NO':>25} {margin:>+8.0%}  {'yes' if steady else 'NO: the window was not steady'}")
         mix_rows.append({"shape": r["label"], "n_in": r["n_in"], "n_out": r["n_out"], "usd_per_thousand_requests": round(cost_req * 1e3, 5),
                          "usd_per_million_output_tokens": round(per_m_out, 4), "flat_price_usd_per_thousand_requests": round(flat * 1e3, 5),
-                         "margin_pct": round(100 * margin, 1)})
+                         "margin_pct": round(100 * margin, 1), "request_counts_agree_within_10pct": steady})
     by_req = [m["shape"] for m in sorted(mix_rows, key=lambda m: m["usd_per_thousand_requests"])]
     by_tok = [m["shape"] for m in sorted(mix_rows, key=lambda m: m["usd_per_million_output_tokens"])]
     print("  cheapest to dearest per request:     ", by_req)

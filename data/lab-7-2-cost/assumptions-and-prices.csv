@@ -1,0 +1,15 @@
+kind,name,value,unit,source,date
+assumption,THINK_S,60.0,s,assumed,
+assumption,CARD_USD,300.0,USD,assumed,
+assumption,CARD_YEARS,3.0,years,assumed,
+assumption,KWH_USD,0.1,USD/kWh,assumed,
+assumption,HOST_WATTS,0.0,W,assumed,
+quoted price,"Runpod RTX 3090 24 GB, Secure Cloud",0.5,USD/hour,https://www.runpod.io/pricing,2026-11-30
+quoted price,"Runpod RTX 3090 24 GB, Community Cloud",0.22,USD/hour,https://www.runpod.io/pricing,2026-11-30
+quoted price,"Runpod L4 24 GB, Secure Cloud",0.69,USD/hour,https://www.runpod.io/pricing,2026-11-30
+quoted price,Claude Opus 5.5 input,4.0,USD per million tokens,https://platform.claude.com/docs/en/about-claude/pricing,2026-11-30
+quoted price,Claude Sonnet 5.5 input,2.0,USD per million tokens,https://platform.claude.com/docs/en/about-claude/pricing,2026-11-30
+quoted price,"Claude Haiku 5.5 (prompts up to 100,000 tokens) input",0.1,USD per million tokens,https://platform.claude.com/docs/en/about-claude/pricing,2026-11-30
+quoted price,Claude Opus 5.5 output,20.0,USD per million tokens,https://platform.claude.com/docs/en/about-claude/pricing,2026-11-30
+quoted price,Claude Sonnet 5.5 output,10.0,USD per million tokens,https://platform.claude.com/docs/en/about-claude/pricing,2026-11-30
+quoted price,"Claude Haiku 5.5 (prompts up to 100,000 tokens) output",0.5,USD per million tokens,https://platform.claude.com/docs/en/about-claude/pricing,2026-11-30
