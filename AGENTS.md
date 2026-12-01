@@ -1,9 +1,9 @@
 # LLMs from Zero — authoring rules
 
 A learning book on how large language models work, from the neuron to the GPU to the serving
-engine. Sister book of *Cloud Native from Zero* (`../cloud-native-from-zero`, rules in
-`../cncf-k8s/CLAUDE.md`): same template, visual standard and toolchain unless a rule below says
-otherwise. Decided by the operator in a grilling session on 2026-11-30; open decisions are marked.
+engine. Built on the same toolchain, page template and visual standard as *Cloud Native from Zero*
+(`../cloud-native-from-zero`, rules in `../cncf-k8s/CLAUDE.md`) unless a rule below says otherwise.
+The two books' topics are unrelated: never present them to readers as companions. Decided by the operator in a grilling session on 2026-11-30; open decisions are marked.
 
 ## Settled decisions (do not re-litigate)
 - **One book**, ~8 volumes + a Field Guide (one card per concept). Not separate books for
