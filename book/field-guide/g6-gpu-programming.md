@@ -1,0 +1,3 @@
+# 6 · GPU programming
+
+These seven cards open the GPU box and explain how code actually maps onto streaming multiprocessors, warps, registers, shared memory, and global VRAM. They start from the hardware execution model (SMs, warps, SIMT) and move through CUDA's grid-block-thread hierarchy, coalesced loads, shared-memory tiling, operator fusion, block-level programming in Triton, and finally online softmax and FlashAttention. The group draws on Volume 4 (Ch 4.1 through Ch 4.3) and its RTX 3060 measurements and Nsight Compute profiles. Use these cards when diagnosing why a kernel is memory-bound, debugging CUDA races or divergence, or checking why FlashAttention turns quadratic memory into linear memory.
