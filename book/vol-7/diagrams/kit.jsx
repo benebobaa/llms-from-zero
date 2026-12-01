@@ -128,7 +128,8 @@ export const pct1 = (v) => (Math.round(v * 1000 + 1e-6) / 10).toFixed(1);
 export const signed4 = (v) => `${v >= 0 ? '+' : '-'}${Math.abs(v).toFixed(4)}`;
 
 // A rectangle with centred lines of text (first line bold when title is true).
-export function Card({ x, y, w, h, lines = [], title = true, fill = C.bg, stroke = C.edge, sw = 1.3, dash, size = 12, rx = 8, color = C.ink }) {
+export function Card({ x: x0, y: y0_, w: w0, h: h0, lines = [], title = false, fill = C.bg, stroke = C.edge, sw = 1.3, dash, size = 12, rx = 8, color = C.ink }) {
+  const [x, y, w, h] = [Number(x0), Number(y0_), Number(w0), Number(h0)];
   const lh = 15;
   const y0 = y + h / 2 - ((lines.length - 1) * lh) / 2 + 4;
   return (
