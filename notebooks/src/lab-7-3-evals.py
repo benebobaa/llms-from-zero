@@ -758,8 +758,8 @@ save_csv("mc-per-item.csv", per_item)
 def regression_verdict(delta_stats, margin, higher_is_better=True):
     """delta_stats: bootstrap statistics of (candidate - baseline). margin > 0: the loss you accept."""
     lo, hi = ci95(delta_stats if higher_is_better else -delta_stats)    # now positive = candidate better
-    if hi < 0:
-        return "REGRESSION: the whole 95 % interval is on the bad side of 0", lo, hi
+    if hi < -margin:
+        return f"REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than {margin} is certain", lo, hi
     if lo >= -margin:
         return f"PASS: a loss larger than {margin} is ruled out", lo, hi
     return f"INCONCLUSIVE: the interval reaches beyond -{margin}; more data needed", lo, hi
@@ -784,8 +784,8 @@ def accuracy_verdict(base, cand, margin):
     d = cand - base
     lo, hi = ci95(bootstrap_stats(n, lambda idx: d[idx].mean(1)))
     bound = cp_upper(lost, n)
-    if lost + gained >= 10 and hi < 0:
-        v = "REGRESSION: the whole 95 % paired interval is below 0"
+    if lost + gained >= 10 and hi < -margin:
+        v = f"REGRESSION: the whole 95 % paired interval is beyond the margin {margin}"
     elif bound <= margin:
         v = f"PASS: at most {100 * bound:.1f} % of items lost (95 % upper bound), within the margin {margin}"
     else:

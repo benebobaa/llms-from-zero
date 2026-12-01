@@ -18,7 +18,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **4. Read this diagram.** In the chart of tokens per word, English against Indonesian for five tokenizers, find the tokenizer with the smallest gap. Read off the two values and say what the ratio means for the price of the same content and for how much fits in a 4,096-token context window.
 
-> Hint: divide the Indonesian bar by the English bar. For the window, divide 4,096 by tokens per word.
+> Hint: the two texts say the same thing, so the price ratio is total Indonesian tokens ÷ total English tokens (the chapter's last column), not the ratio of the bars: Indonesian uses fewer, longer words, so tokens per word exaggerate the gap. For the window, divide 4,096 by tokens per word.
 
 **5. Debug (lab).** In failure playground 13b, the streamed text contains `�` although decoding all IDs at once is exact. What is a token boundary allowed to cut? What must a streaming decoder do before showing text?
 

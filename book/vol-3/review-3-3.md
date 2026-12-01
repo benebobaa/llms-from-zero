@@ -30,7 +30,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **7. Debug (lab).** In failure playground 10a the learning rate is 10 and 100 times too high and nothing crashes. Use `failure-lr.csv` to say what the loss at step 200 is for each run, which run is closest to the unigram loss, and what that says about what the model has learned. Does gradient clipping rescue the run with the 100 times rate? Would you have noticed the problem in a real run if you only looked at the loss at step 50?
 
-> Hint: compare each run's final value with the healthy run's, and with the unigram loss printed above the playground. Then ask which curve is still falling at step 200 and which is flat.
+> Hint: compare each run's final value with the healthy run's, and with the unigram loss printed above the playground. Then compare how much each curve still falls between step 150 and step 200: all of them are still falling, so the question is how far behind the healthy run each one is, not whether it has stopped.
 
 **8. Debug (lab).** In 10b the "validation" loss on the training slice keeps falling, while the loss on unseen stories has a minimum and then rises. Find the step of the minimum in `failure-same-data.csv`, say what the model is doing after it, and propose two changes to the training setup that would delay it (one about the data, one about the model).
 

@@ -12,7 +12,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: in step `s` of the reduce-scatter, worker `i` sends chunk `(i - s) mod N` to worker `i + 1`, which adds it to its own copy. The total is `2(N-1)` chunks of size `S/N`.
 
-**3. Read this diagram.** In the ZeRO diagram (`ch-5-3-04`), find the 7 B-on-8-GPUs bars. Which segment shrinks between plain data parallelism and ZeRO-1, which between ZeRO-1 and ZeRO-2, and which between ZeRO-2 and ZeRO-3? Which bar first gets under the "12 GB" line, and does it fit on an RTX 3060 once activations are added? Say what the diagram leaves out.
+**3. Read this diagram.** In the ZeRO diagram (`ch-5-3-04`), find the 7 B-on-8-GPUs bars. Which segment shrinks between plain data parallelism and ZeRO-1, which between ZeRO-1 and ZeRO-2, and which between ZeRO-2 and ZeRO-3? Does any bar get under the "12 GB" line? How many GPUs would ZeRO-3 need for the 112 GB to drop below 12 GB, before any activations are added? Say what the diagram leaves out.
 
 > Hint: read the footnote under the diagram. Each stage divides one more kind of state by `N = 8`; the three kinds are weights (2 B/param), gradients (2 B/param) and optimizer state (12 B/param).
 

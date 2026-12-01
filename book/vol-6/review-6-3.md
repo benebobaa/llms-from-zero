@@ -12,7 +12,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: `s = max |w| ÷ 7`, `q = round(w ÷ s)`, `ŵ = q × s`. With groups, each group has its own maximum. Compare with the eight-number table in the chapter.
 
-**3. Concept.** Define perplexity and explain, in two sentences each, why (a) a model's perplexity on a text it has probably seen in training does not tell you how good it is on new text, and (b) a 4-bit model's perplexity can be compared with a 16-bit model's only if four things are the same. Name them.
+**3. Concept.** Define perplexity and explain, in two sentences each, why (a) a model's perplexity on a text it has probably seen in training does not tell you how good it is on new text, and (b) a 4-bit model's perplexity can be compared with a 16-bit model's only if three things are the same. Name them.
 
 > Hint: perplexity is `exp` of an average over *tokens*. What could differ in the text, the way it is cut up, and the model's input? Look at failure playground 7b.
 

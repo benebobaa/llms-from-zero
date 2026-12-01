@@ -14,7 +14,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **3. Read this diagram.** Look at the measured gradient-norm-vs-depth chart (`ch-3-2-04`). Compare the `res_and_ln` curve with `no_res_no_ln` and `res_no_ln` as depth goes from `L = 2` to `L = 32`. Which curve stays nearly horizontal, which falls off the bottom of the log chart to zero, and which climbs sharply upward? What does the `act_std` panel add to the explanation?
 
-> Hint: read both the `‖∂L/∂W_q0‖` (or `‖∂L/∂x‖`) panel and the `act_std` panel together. Ask why `res_no_ln`'s activation standard deviation reaching `10.65` at depth 32 causes its gradients to climb to `43.24`.
+> Hint: read both the `‖∂L/∂W_q0‖` (or `‖∂L/∂x‖`) panel and the `act_std` panel together. Ask why `res_no_ln`'s activation standard deviation reaching `10.65` at depth 32 makes its plotted gradients climb (`‖∂L/∂W_q0‖` to `2.52`, `‖∂L/∂x‖` to `4.37`).
 
 **4. Trace.** Using 2-D RoPE with base angle `θ = 45°` (`π/4` rad), take `q = [1, 0]` at position `m = 2` and `k = [1, 0]` at position `n = 0`. Compute `q_rot`, `k_rot`, and their dot product `q_rot · k_rot`. Now shift both tokens forward by 3 positions to `(m = 5, n = 3)` and verify that the dot product is unchanged.
 

@@ -20,7 +20,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: the chart shows each model's interval; the paired difference is in a separate strip or in `compare-fp16-nf4.csv`. The width of an interval is set by the number of items; the width of a paired interval is set by the number of items *where the models disagree*.
 
-**5. Debug (lab).** Your 4-bit model scores 10 points below the 16-bit model on the fact questions. Open `failure-format.csv`. Find the two cells of the table that were compared, say which line of the table shows that the weights are not the cause, and write the corrected comparison.
+**5. Debug (lab).** Your 4-bit model scores 17.5 points below the 16-bit model on the fact questions. Open `failure-format.csv`. Find the two cells of the table that were compared, say which line of the table shows that the weights are not the cause, and write the corrected comparison.
 
 > Hint: a harness has weights *and* a prompt format. Which of the two differed between the cells that produced the 10 points? What do the three formats give for the *same* weights?
 

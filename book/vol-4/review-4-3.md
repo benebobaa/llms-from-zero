@@ -16,7 +16,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: compute per head first (`T × d × 2 B` and `T² × 2 B`), then multiply by `B × H = 32`. Remember `1 GiB = 1,024 MiB = 2^{30}` bytes.
 
-**4. Read this diagram.** Look at the measured time and peak-VRAM charts (diagrams `ch-4-3-05` and `ch-4-3-06`). (a) Between `T = 2,048` and `T = 4,096`, both naive attention and SDPA FlashAttention take roughly `4 ×` longer when `T` doubles — yet SDPA is 14.6 × faster at `T = 4,096`. Why do *both* curves scale as `T²` in time while sitting more than an order of magnitude apart? (b) Why does naive's peak-VRAM curve bend steeply upward and stop before `T = 8,192`, while SDPA's peak-VRAM curve stays a straight line all the way to `T = 16,384`?
+**4. Read this diagram.** Look at the measured time and peak-VRAM charts (diagrams `ch-4-3-05` and `ch-4-3-06`). (a) Between `T = 2,048` and `T = 4,096`, both naive attention and SDPA FlashAttention take roughly `4 ×` longer when `T` doubles (`4.7 ×` and `3.7 ×` in the data) — yet SDPA is 14.6 × faster at `T = 4,096`. Why do *both* curves scale as `T²` in time while sitting more than an order of magnitude apart? (b) Why does naive's peak-VRAM curve bend steeply upward and stop before `T = 8,192`, while SDPA's peak-VRAM curve stays a straight line all the way to `T = 16,384`?
 
 > Hint: compare total FLOPs (`O(T²)`) against which roof each kernel hits (1.61 TFLOP/s memory-bound vs 23.55 TFLOP/s compute-bound). For (b), ask which tensors live in VRAM at the same time in each implementation.
 

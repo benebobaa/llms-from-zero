@@ -22,7 +22,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **5. Trace.** The DPO loss is `−log σ(β · [(log π(y_w) − log π_ref(y_w)) − (log π(y_l) − log π_ref(y_l))])`. With `β = 0.1`, chosen log-probabilities `π = −10.0`, `π_ref = −12.0` and rejected `π = −16.0`, `π_ref = −15.0`, compute the margin, `σ(margin)` and the loss. Is the model currently preferring the chosen answer more than the reference does? What is the loss when the policy equals the reference?
 
-> Hint: the first bracket is `+2.0`; the second is `−1.0`, so the difference is `3.0`. Use the chapter's table of `σ` values or a calculator. At equality both brackets are 0, so `σ(0) = 0.5`.
+> Hint: the first bracket is `+2.0`; the second is `−1.0`, so the difference is `3.0`. Compute `σ(x) = 1 / (1 + e^(−x))` with a calculator, as in the chapter's worked example. At equality both brackets are 0, so `σ(0) = 0.5`.
 
 **6. Debug (lab).** In failure playground 13a the model trained on every token gives right answers on the held-out messages, yet something is different from the masked run. Which numbers in the printed table show it? What can the model now do that nobody asked for, and in which kind of product would that matter?
 

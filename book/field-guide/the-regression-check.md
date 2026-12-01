@@ -14,7 +14,7 @@ Shortened from `regression_verdict` in `notebooks/src/lab-7-3-evals.py`:
 
 ```python
 lo, hi = ci95(delta_stats)          # bootstrap of (candidate - baseline)
-if hi < 0:           verdict = "REGRESSION"      # whole interval on the bad side
+if hi < -margin:     verdict = "REGRESSION"      # whole interval beyond the margin
 elif lo >= -margin:  verdict = "PASS"            # a loss beyond the margin is ruled out
 else:                verdict = "INCONCLUSIVE"    # measure more
 ```

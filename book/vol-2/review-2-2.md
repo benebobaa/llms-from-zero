@@ -14,7 +14,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **3. Read this diagram.** In the PCA picture of the 200 most frequent tokens, find the first names. Are they close together? Then read the axis labels or the caption: how much of the total spread do the two axes carry, and what does that tell you about how much the picture can be trusted?
 
-> Hint: two directions out of 32 cannot show everything. Two tokens that are far apart in the picture may be close in the full space; can two tokens that are close in the picture be far apart in the full space?
+> Hint: two directions out of 32 cannot show everything. A projection can only shrink distances, so two tokens far apart in the picture are at least as far apart in the full space. Can two tokens that are close in the picture be far apart in the full space?
 
 **4. Concept.** One gradient step on a batch changes only some rows of the embedding table. Which rows, and why? What follows for a token that occurs only twice in the whole training text?
 
