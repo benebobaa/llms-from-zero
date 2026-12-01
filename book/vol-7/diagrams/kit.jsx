@@ -1,4 +1,4 @@
-// Shared drawing helpers for the Ch 7.3 / Lab 7.3 diagrams (same kit as Vol 6): colour tokens (var(--cds-*) only), number
+// Shared drawing helpers for the Vol 7 diagrams (same helpers as Vol 6's kit, plus pct1, signed4, Card): colour tokens (var(--cds-*) only), number
 // formatting, scales, marker shapes and an arrow head. No measured number lives here; they come from
 // *.props.json (data/make-props.py).
 export const C = {

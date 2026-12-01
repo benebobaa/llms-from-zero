@@ -1,0 +1,51 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sweep-main.csv",
+    "data/lab-7-1-serve/server-startup.csv"
+  ],
+  "waiting": [
+    {
+      "rate": 2.0,
+      "max": 0
+    },
+    {
+      "rate": 20.0,
+      "max": 0
+    },
+    {
+      "rate": 22.0,
+      "max": 62
+    },
+    {
+      "rate": 32.0,
+      "max": 294
+    }
+  ],
+  "running": [
+    {
+      "rate": 2.0,
+      "max": 8
+    },
+    {
+      "rate": 20.0,
+      "max": 209
+    },
+    {
+      "rate": 22.0,
+      "max": 256
+    }
+  ],
+  "lightRate": 2.0,
+  "ttftMs": 47.3,
+  "itlMs": 11.12,
+  "gaps": 127,
+  "e2eS": 1.5,
+  "startupS": 33.6,
+  "loadS": 3.97,
+  "kvTokens": "190,464",
+  "maxSeqs": 256,
+  "kvBlocks": 2976,
+  "blockSize": 64,
+  "kvGiB": 5.59
+}

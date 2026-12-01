@@ -1,0 +1,128 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sweep-main.csv"
+  ],
+  "points": [
+    {
+      "rate": 2.0,
+      "ttftP50": 47.3,
+      "ttftP95": 52.1,
+      "ttftP99": 67.2,
+      "itlP50": 11.12,
+      "itlP99": 27.0,
+      "tput": 1.89
+    },
+    {
+      "rate": 4.0,
+      "ttftP50": 49.1,
+      "ttftP95": 70.8,
+      "ttftP99": 82.3,
+      "itlP50": 11.33,
+      "itlP99": 27.96,
+      "tput": 3.9
+    },
+    {
+      "rate": 8.0,
+      "ttftP50": 52.4,
+      "ttftP95": 83.8,
+      "ttftP99": 93.7,
+      "itlP50": 11.87,
+      "itlP99": 31.11,
+      "tput": 6.9
+    },
+    {
+      "rate": 12.0,
+      "ttftP50": 64.6,
+      "ttftP95": 95.9,
+      "ttftP99": 110.1,
+      "itlP50": 13.22,
+      "itlP99": 49.24,
+      "tput": 11.68
+    },
+    {
+      "rate": 16.0,
+      "ttftP50": 79.9,
+      "ttftP95": 118.9,
+      "ttftP99": 128.0,
+      "itlP50": 14.49,
+      "itlP99": 53.71,
+      "tput": 15.66
+    },
+    {
+      "rate": 18.0,
+      "ttftP50": 132.1,
+      "ttftP95": 186.9,
+      "ttftP99": 209.5,
+      "itlP50": 22.67,
+      "itlP99": 93.42,
+      "tput": 17.5
+    },
+    {
+      "rate": 20.0,
+      "ttftP50": 165.2,
+      "ttftP95": 293.3,
+      "ttftP99": 349.9,
+      "itlP50": 41.66,
+      "itlP99": 133.26,
+      "tput": 18.44
+    },
+    {
+      "rate": 22.0,
+      "ttftP50": 330.9,
+      "ttftP95": 2924.4,
+      "ttftP99": 3019.6,
+      "itlP50": 75.1,
+      "itlP99": 205.98,
+      "tput": 18.83
+    },
+    {
+      "rate": 24.0,
+      "ttftP50": 336.3,
+      "ttftP95": 4055.6,
+      "ttftP99": 4352.8,
+      "itlP50": 95.9,
+      "itlP99": 187.58,
+      "tput": 18.19
+    },
+    {
+      "rate": 28.0,
+      "ttftP50": 4700.4,
+      "ttftP95": 10166.0,
+      "ttftP99": 12168.2,
+      "itlP50": 99.33,
+      "itlP99": 172.55,
+      "tput": 19.12
+    },
+    {
+      "rate": 32.0,
+      "ttftP50": 8989.7,
+      "ttftP95": 15038.7,
+      "ttftP99": 15476.2,
+      "itlP50": 100.34,
+      "itlP99": 230.94,
+      "tput": 19.29
+    }
+  ],
+  "knee": {
+    "rate": 20.0,
+    "ttftP99": 349.9,
+    "itlP99": 133.26,
+    "nextRate": 22.0,
+    "nextTtftP99": 3019.6
+  },
+  "ceiling": {
+    "reqPerS": 19.29,
+    "tokPerS": 2469.6
+  },
+  "run": {
+    "durationS": 30.0,
+    "nIn": 128,
+    "nOut": 128,
+    "warmupDropped": 5
+  },
+  "targets": {
+    "ttftP99Ms": 1000,
+    "itlP99Ms": 150
+  }
+}

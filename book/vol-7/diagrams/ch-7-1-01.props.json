@@ -1,0 +1,15 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sweep-main.csv",
+    "data/lab-7-1-serve/server-startup.csv"
+  ],
+  "kneeRate": 20.0,
+  "ceilingReqPerS": 19.29,
+  "ceilingTokPerS": 2469.6,
+  "idleRate": 2.0,
+  "idleTtftMs": 47.3,
+  "idleItlMs": 11.12,
+  "maxSeqs": 256,
+  "kvTokens": "190,464"
+}
