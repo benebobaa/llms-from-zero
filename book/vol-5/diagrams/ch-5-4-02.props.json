@@ -1,0 +1,15 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/base-vs-instruct.csv",
+    "book/vol-5/ch-5-4.md (numbers printed by the notebook that are in no CSV)"
+  ],
+  "prompt": "What is the capital of France?",
+  "baseAnswerHead": "France is the capital of France. The capital of France is Paris.",
+  "baseNextQuestion": "What is the capital of Germany?",
+  "baseStopped": false,
+  "instructAnswer": "The capital of France is Paris.",
+  "instructStopped": true,
+  "chosenTokens": "3.8",
+  "rejectedTokens": "43.1"
+}

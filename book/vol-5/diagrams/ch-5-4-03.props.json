@@ -1,0 +1,140 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-5-4-finetune/chat-template-tokens.csv",
+    "book/vol-5/ch-5-4.md (numbers printed by the notebook that are in no CSV)"
+  ],
+  "total": 60,
+  "promptTokens": 52,
+  "answerTokens": 8,
+  "sharePct": "13.3",
+  "answerShareOfTrainPct": "12.4",
+  "nTrainExamples": 160,
+  "groups": [
+    {
+      "id": "system",
+      "start": 0,
+      "end": 23,
+      "count": 24,
+      "inLoss": false,
+      "first": "<|im_start|>",
+      "last": "\n"
+    },
+    {
+      "id": "user",
+      "start": 24,
+      "end": 46,
+      "count": 23,
+      "inLoss": false,
+      "first": "T",
+      "last": "."
+    },
+    {
+      "id": "template",
+      "start": 47,
+      "end": 51,
+      "count": 5,
+      "inLoss": false,
+      "first": "<|im_end|>",
+      "last": "\n"
+    },
+    {
+      "id": "answer",
+      "start": 52,
+      "end": 58,
+      "count": 7,
+      "inLoss": true,
+      "first": "category",
+      "last": "high"
+    },
+    {
+      "id": "end",
+      "start": 59,
+      "end": 59,
+      "count": 1,
+      "inLoss": true,
+      "first": "<|im_end|>",
+      "last": "<|im_end|>"
+    }
+  ],
+  "zoom": [
+    {
+      "position": 47,
+      "token": "<|im_end|>",
+      "label": "-100",
+      "inLoss": false
+    },
+    {
+      "position": 48,
+      "token": "\n",
+      "label": "-100",
+      "inLoss": false
+    },
+    {
+      "position": 49,
+      "token": "<|im_start|>",
+      "label": "-100",
+      "inLoss": false
+    },
+    {
+      "position": 50,
+      "token": "assistant",
+      "label": "-100",
+      "inLoss": false
+    },
+    {
+      "position": 51,
+      "token": "\n",
+      "label": "-100",
+      "inLoss": false
+    },
+    {
+      "position": 52,
+      "token": "category",
+      "label": "5471",
+      "inLoss": true
+    },
+    {
+      "position": 53,
+      "token": "=b",
+      "label": "22086",
+      "inLoss": true
+    },
+    {
+      "position": 54,
+      "token": "illing",
+      "label": "9400",
+      "inLoss": true
+    },
+    {
+      "position": 55,
+      "token": ";",
+      "label": "26",
+      "inLoss": true
+    },
+    {
+      "position": 56,
+      "token": " urgency",
+      "label": "53817",
+      "inLoss": true
+    },
+    {
+      "position": 57,
+      "token": "=",
+      "label": "28",
+      "inLoss": true
+    },
+    {
+      "position": 58,
+      "token": "high",
+      "label": "11892",
+      "inLoss": true
+    },
+    {
+      "position": 59,
+      "token": "<|im_end|>",
+      "label": "151645",
+      "inLoss": true
+    }
+  ]
+}
