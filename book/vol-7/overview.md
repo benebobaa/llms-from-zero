@@ -14,8 +14,8 @@ Vol 6 made one GPU serve many users at once and measured what each of them pays 
 | Chapter | The question it answers | Lab |
 | --- | --- | --- |
 | **7.1 · Serving a Real Model** | What does it take to run a model as a service many people can call, and how do you know it is healthy? | serve the model with vLLM on the loopback address; write an open-loop load generator; find the knee of the latency curve; read the server's metrics; break the measurement three ways |
-| 7.2 · Capacity and Cost per Token *(coming)* | How many users can one GPU serve, and what does a million tokens cost you to produce? | |
-| 7.3 · Observability and Model Evals *(coming)* | The server is up and fast; is the model any good, and will you notice when it gets worse? | |
+| **7.2 · Capacity and Cost per Token** | How many users can one GPU serve, and what does a million tokens cost you to produce? | read capacity at a latency target from the sweep; measure the card's power under load; fit the cost of an input and an output token; build a cost calculator; break the cost three ways |
+| **7.3 · Observability and Model Evals** | The server is up and fast; is the model any good, and will you notice when it gets worse? | perplexity and bits per byte on held-out text; multiple choice by log-likelihood; bootstrap intervals; a regression check on 4-bit; contamination; alerts from measured serving numbers |
 
 ## Prerequisites
 
