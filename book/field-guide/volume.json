@@ -325,6 +325,71 @@
       "title": "Speculative decoding",
       "kind": "card",
       "parent": "g7-inference"
+    },
+    {
+      "slug": "g8-serving",
+      "title": "8 \u00b7 Serving",
+      "kind": "group"
+    },
+    {
+      "slug": "the-serving-api-and-streaming",
+      "title": "The serving API and streaming",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "load-testing-open-and-closed-loops",
+      "title": "Load testing: open and closed loops",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "the-knee-latency-against-request-rate",
+      "title": "The knee: latency against request rate",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "health-checks-and-graceful-restarts",
+      "title": "Health checks and graceful restarts",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "serving-on-several-gpus",
+      "title": "Serving on several GPUs",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "bits-per-byte-and-held-out-perplexity",
+      "title": "Bits per byte and held-out perplexity",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "multiple-choice-evals-and-the-bootstrap",
+      "title": "Multiple-choice evals and the bootstrap",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "the-regression-check",
+      "title": "The regression check",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "contamination",
+      "title": "Contamination",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
+      "slug": "alerts-that-matter",
+      "title": "Alerts that matter",
+      "kind": "card",
+      "parent": "g8-serving"
     }
   ]
 }
