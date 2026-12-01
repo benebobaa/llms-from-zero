@@ -350,6 +350,12 @@
       "parent": "g8-serving"
     },
     {
+      "slug": "capacity-and-cost-per-token",
+      "title": "Capacity and cost per token",
+      "kind": "card",
+      "parent": "g8-serving"
+    },
+    {
       "slug": "health-checks-and-graceful-restarts",
       "title": "Health checks and graceful restarts",
       "kind": "card",
