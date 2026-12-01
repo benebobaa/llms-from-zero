@@ -23,7 +23,7 @@ ms_per_token = bytes_weights / bw_measured * 1e3   # 17.8 ms -> <= 56 tok/s
 | Number | What it is | Source |
 | --- | --- | --- |
 | `256 KB` / SM | RTX 3060 registers (`65,536` × 4 B), lane speed | Ch 4.1, `data/lab-4-1-roofline/specs.csv` |
-| `128 KB` / SM (`≤ 100 KB` shared) | on-chip L1/SRAM, `≈ 6.4 TB/s` theoretical | Ch 4.1, `data/lab-4-1-roofline/specs.csv` |
+| `128 KB` / SM (`≤ 100 KB` shared) | on-chip L1/SRAM per SM; `≈ 6.4 TB/s` theoretical across all 28 SMs together | Ch 4.1, `data/lab-4-1-roofline/specs.csv` |
 | `2.25 MiB` (`2,359,296` B) | RTX 3060 L2 cache (`2 MiB` copy hits `570.5 GB/s`) | Ch 4.1, `data/lab-4-1-roofline/bandwidth.csv` |
 | `12 GB` GDDR6, `360 GB/s` spec | RTX 3060 VRAM (`192`-bit bus at `7,501 MHz`) | Ch 4.1, `data/lab-4-1-roofline/specs.csv` |
 | `336.2 GB/s` (`93.4 %` of spec) | RTX 3060 best sustained bandwidth (`3 GiB` add) | Ch 4.1, `data/lab-4-1-roofline/bandwidth.csv` |
