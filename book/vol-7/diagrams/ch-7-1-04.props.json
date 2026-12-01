@@ -1,0 +1,40 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/closed-vs-open.csv",
+    "data/lab-7-1-serve/queue-sim.csv"
+  ],
+  "closed": {
+    "users": 256,
+    "reqPerS": 25.01,
+    "ttftP99": 1364.1
+  },
+  "open": [
+    {
+      "rate": 25.0,
+      "ttftP99": 6704.3
+    },
+    {
+      "rate": 31.3,
+      "ttftP99": 15443.5
+    }
+  ],
+  "simClosed": [
+    {
+      "users": 1,
+      "reqPerS": 10.0,
+      "meanS": 0.1
+    },
+    {
+      "users": 16,
+      "reqPerS": 10.0,
+      "meanS": 1.599
+    },
+    {
+      "users": 64,
+      "reqPerS": 10.0,
+      "meanS": 6.396
+    }
+  ],
+  "simServiceRate": 10.0
+}

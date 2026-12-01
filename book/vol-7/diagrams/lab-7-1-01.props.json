@@ -1,0 +1,35 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/queue-sim.csv",
+    "data/lab-7-1-serve/server-startup.csv",
+    "data/lab-7-1-serve/sse-events.csv",
+    "data/lab-7-1-serve/sweep-main.csv",
+    "data/lab-7-1-serve/requests-raw.csv",
+    "data/lab-7-1-serve/metrics-timeseries.csv",
+    "data/lab-7-1-serve/health-during-load.csv",
+    "data/lab-7-1-serve/sweep-small-cache.csv",
+    "data/lab-7-1-serve/graceful-restart.csv",
+    "data/lab-7-1-serve/tp-arithmetic.csv",
+    "data/lab-7-1-serve/closed-vs-open.csv",
+    "data/lab-7-1-serve/tail.csv",
+    "data/lab-7-1-serve/overload-slices.csv",
+    "data/lab-7-1-serve/duration-vs-percentile.csv"
+  ],
+  "files": [
+    "queue-sim.csv",
+    "server-startup.csv",
+    "sse-events.csv",
+    "sweep-main.csv",
+    "requests-raw.csv",
+    "metrics-timeseries.csv",
+    "health-during-load.csv",
+    "sweep-small-cache.csv",
+    "graceful-restart.csv",
+    "tp-arithmetic.csv",
+    "closed-vs-open.csv",
+    "tail.csv",
+    "overload-slices.csv",
+    "duration-vs-percentile.csv"
+  ]
+}

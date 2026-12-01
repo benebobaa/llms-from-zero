@@ -1,0 +1,91 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sse-events.csv"
+  ],
+  "completions": [
+    {
+      "t": 27.0,
+      "lineNo": 0,
+      "text": " Paris"
+    },
+    {
+      "t": 37.3,
+      "lineNo": 2,
+      "text": "."
+    },
+    {
+      "t": 47.7,
+      "lineNo": 4,
+      "text": " The"
+    },
+    {
+      "t": 173.0,
+      "lineNo": 28,
+      "text": " Spain"
+    },
+    {
+      "t": 183.5,
+      "lineNo": 30,
+      "text": "?\\n",
+      "finish": "length"
+    },
+    {
+      "t": 183.6,
+      "lineNo": 32,
+      "done": true
+    }
+  ],
+  "chat": [
+    {
+      "t": 29.9,
+      "lineNo": 0,
+      "content": "",
+      "role": "assistant"
+    },
+    {
+      "t": 29.9,
+      "lineNo": 2,
+      "content": "The"
+    },
+    {
+      "t": 40.3,
+      "lineNo": 4,
+      "content": " River"
+    },
+    {
+      "t": 144.9,
+      "lineNo": 24,
+      "finish": "stop",
+      "content": ""
+    },
+    {
+      "t": 145.0,
+      "lineNo": 26,
+      "usage": {
+        "prompt": 35,
+        "total": 47,
+        "completion": 12
+      }
+    },
+    {
+      "t": 145.0,
+      "lineNo": 28,
+      "done": true
+    }
+  ],
+  "nEvents": 16,
+  "ttftMs": 27.0,
+  "firstGaps": [
+    10.3,
+    10.4
+  ],
+  "meanGapMs": 10.4,
+  "lastMs": 183.5,
+  "chatEvents": 14,
+  "chatUsage": {
+    "prompt": 35,
+    "total": 47,
+    "completion": 12
+  }
+}

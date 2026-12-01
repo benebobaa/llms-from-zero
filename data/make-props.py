@@ -2148,6 +2148,326 @@ def _l34_head_id(r: dict) -> str:
     return f"L{r['layer']}H{r['head']}"
 
 
+# ---------------------------------------------------------------------------------------------
+# Ch 7.1 and Lab 7.1 (serving a real model): data/lab-7-1-serve/*.csv, executed on the RTX 3060.
+# ---------------------------------------------------------------------------------------------
+LAB71 = DATA_DIR / "lab-7-1-serve"
+VOL7_DIAGRAMS = BOOK_DIR / "vol-7/diagrams"
+_L71_SRC = "data/lab-7-1-serve/"
+
+
+def _l71(name: str) -> list[dict[str, str]]:
+    return read_csv_path(LAB71 / name)
+
+
+def _l71_sweep(name: str = "sweep-main.csv") -> list[dict]:
+    """Sweep rows with the numeric columns as floats, ordered by offered rate."""
+    rows = []
+    for r in _l71(name):
+        row = {k: v for k, v in r.items()}
+        for k, v in r.items():
+            if k in ("label", "mode"):
+                continue
+            row[k] = float(v)
+        rows.append(row)
+    return sorted(rows, key=lambda r: r["offered"])
+
+
+def _l71_at(rows: list[dict], rate: float) -> dict:
+    hits = [r for r in rows if r["offered"] == rate]
+    assert len(hits) == 1, (rate, len(hits))
+    return hits[0]
+
+
+def _l71_knee(rows: list[dict]) -> dict:
+    """The chapter's definition: the highest offered rate with p99 TTFT <= 1,000 ms and p99 ITL <= 150 ms."""
+    ok = [r for r in rows if r["ttft_ms_p99"] <= 1000.0 and r["itl_ms_p99"] <= 150.0]
+    knee = max(ok, key=lambda r: r["offered"])
+    after = min((r for r in rows if r["offered"] > knee["offered"]), key=lambda r: r["offered"])
+    return {
+        "rate": knee["offered"],
+        "ttftP99": knee["ttft_ms_p99"],
+        "itlP99": knee["itl_ms_p99"],
+        "nextRate": after["offered"],
+        "nextTtftP99": after["ttft_ms_p99"],
+    }
+
+
+def _l71_startup(server: str = "main") -> dict[str, str]:
+    return {r["key"]: r["value"] for r in _l71("server-startup.csv") if r["server"] == server}
+
+
+def _l71_event_text(line: str) -> dict:
+    """What can be read from one (shortened) SSE data line of sse-events.csv."""
+    import re
+
+    out: dict = {}
+    m = re.search(r'"text":"(.*?)"', line)
+    if m:
+        out["text"] = m.group(1)
+    m = re.search(r'"finish_reason":"(\w+)"', line)
+    if m:
+        out["finish"] = m.group(1)
+    m = re.search(r'"content":"(.*?)"', line)
+    if m is not None:
+        out["content"] = m.group(1)
+    if '"role":"assistant"' in line:
+        out["role"] = "assistant"
+    m = re.search(r'"usage":\{"prompt_tokens":(\d+),"total_tokens":(\d+),"completion_tokens":(\d+)', line)
+    if m:
+        out["usage"] = {"prompt": int(m.group(1)), "total": int(m.group(2)), "completion": int(m.group(3))}
+    return out
+
+
+def build_ch_7_1_01() -> Path:
+    """Ch 7.1 at a glance: the three result tags and the planned cache, from the sweep and the start-up log."""
+    main = _l71_sweep()
+    low = _l71_at(main, 2.0)
+    top = max(main, key=lambda r: r["offered"])
+    knee = _l71_knee(main)
+    st = _l71_startup()
+    out = VOL7_DIAGRAMS / "ch-7-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv", _L71_SRC + "server-startup.csv"],
+        "kneeRate": knee["rate"],
+        "ceilingReqPerS": top["throughput_req_per_s"],
+        "ceilingTokPerS": top["throughput_tokens_per_s"],
+        "idleRate": low["offered"],
+        "idleTtftMs": low["ttft_ms_p50"],
+        "idleItlMs": low["itl_ms_p50"],
+        "maxSeqs": int(max(r["server_running_max"] for r in main)),
+        "kvTokens": st["kv_cache_tokens"],
+    })
+    return out
+
+
+def build_ch_7_1_02() -> Path:
+    """Lifecycle of a request: per-gate numbers from the sweep, the light-load timing and the start-up log."""
+    import re
+
+    main = _l71_sweep()
+    low = _l71_at(main, 2.0)
+    st = _l71_startup()
+    load_s = float(re.search(r"([\d.]+) seconds", st["model_loading"]).group(1))
+    rates = [20.0, 22.0, 32.0]
+    out = VOL7_DIAGRAMS / "ch-7-1-02.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv", _L71_SRC + "server-startup.csv"],
+        "waiting": [{"rate": r, "max": int(_l71_at(main, r)["server_waiting_max"])} for r in [2.0] + rates[:1] + rates[1:]],
+        "running": [{"rate": r, "max": int(_l71_at(main, r)["server_running_max"])} for r in [2.0, 20.0, 22.0]],
+        "lightRate": low["offered"],
+        "ttftMs": low["ttft_ms_p50"],
+        "itlMs": low["itl_ms_p50"],
+        "gaps": int(low["n_out"]) - 1,
+        "e2eS": low["e2e_s_p50"],
+        "startupS": float(st["startup_s"]),
+        "loadS": round(load_s, 2),
+        "kvTokens": st["kv_cache_tokens"],
+        "maxSeqs": int(max(r["server_running_max"] for r in main)),
+        "kvBlocks": int(st["num_gpu_blocks"]),
+        "blockSize": int(st["block_size"]),
+        "kvGiB": float(st["kv_memory_gib"]),
+    })
+    return out
+
+
+def build_ch_7_1_03() -> Path:
+    """The SSE streams in time: every non-empty data line of sse-events.csv with its arrival time."""
+    rows = _l71("sse-events.csv")
+
+    def stream(endpoint: str) -> list[dict]:
+        ev = []
+        for r in rows:
+            if r["endpoint"] != endpoint or not r["line"]:
+                continue
+            e = {"t": float(r["t_ms"]), "lineNo": int(r["line_no"])}
+            if r["line"].strip() == "data: [DONE]":
+                e["done"] = True
+            else:
+                e.update(_l71_event_text(r["line"]))
+            ev.append(e)
+        return ev
+
+    comp = stream("/v1/completions")
+    chat = stream("/v1/chat/completions")
+    data_comp = [e for e in comp if not e.get("done")]
+    # The CSV keeps the first events and the last ones (the chapter prints "..." between); the number of events
+    # follows from the 34 lines (16 events + [DONE], each followed by a blank line) = 2 x (events + 1).
+    n_lines = 1 + max(int(r["line_no"]) for r in rows if r["endpoint"] == "/v1/completions")
+    n_events = n_lines // 2 - 1
+    last = data_comp[-1]
+    assert last.get("finish") == "length"
+    ttft = data_comp[0]["t"]
+    gaps = [round(data_comp[1]["t"] - data_comp[0]["t"], 1), round(data_comp[2]["t"] - data_comp[1]["t"], 1)]
+    usage = next(e["usage"] for e in chat if "usage" in e)
+    # the same count for the chat stream: 30 lines = 2 x (events + 1)
+    chat_lines = 1 + max(int(r["line_no"]) for r in rows if r["endpoint"] == "/v1/chat/completions")
+    chat_events = chat_lines // 2 - 1
+    out = VOL7_DIAGRAMS / "ch-7-1-03.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sse-events.csv"],
+        "completions": comp,
+        "chat": chat,
+        "nEvents": n_events,
+        "ttftMs": ttft,
+        "firstGaps": gaps,
+        "meanGapMs": round((last["t"] - ttft) / (n_events - 1), 1),
+        "lastMs": last["t"],
+        "chatEvents": chat_events,
+        "chatUsage": usage,
+    })
+    return out
+
+
+def build_ch_7_1_04() -> Path:
+    """Open loop against closed loop: the measured comparison and the toy simulation."""
+    cvo = {(r["label"], r["offered"]): r for r in _l71("closed-vs-open.csv")}
+    closed = cvo[("closed-loop", "256 users")]
+    opens = [r for r in _l71("closed-vs-open.csv") if r["label"] == "open-loop-at-closed-rate"]
+    sim = _l71("queue-sim.csv")
+    sim_closed = [r for r in sim if r["mode"] == "closed" and r["load"] in ("1", "16", "64")]
+    out = VOL7_DIAGRAMS / "ch-7-1-04.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "closed-vs-open.csv", _L71_SRC + "queue-sim.csv"],
+        "closed": {
+            "users": int(closed["offered"].split()[0]),
+            "reqPerS": float(closed["throughput_req_per_s"]),
+            "ttftP99": float(closed["ttft_ms_p99"]),
+        },
+        "open": [{"rate": float(r["offered"]), "ttftP99": float(r["ttft_ms_p99"])} for r in opens],
+        "simClosed": [
+            {"users": int(r["load"]), "reqPerS": float(r["throughput_per_s"]), "meanS": float(r["mean_s"])}
+            for r in sim_closed
+        ],
+        "simServiceRate": float(next(r for r in sim if r["mode"] == "closed" and r["load"] == "1")["throughput_per_s"]),
+    })
+    return out
+
+
+def build_ch_7_1_05() -> Path:
+    """The knee: latency percentiles, ITL and throughput against the offered rate (sweep-main.csv)."""
+    main = _l71_sweep()
+    knee = _l71_knee(main)
+    top = max(main, key=lambda r: r["offered"])
+    keep = ["offered", "ttft_ms_p50", "ttft_ms_p95", "ttft_ms_p99", "itl_ms_p50", "itl_ms_p99", "throughput_req_per_s"]
+    first = main[0]
+    out = VOL7_DIAGRAMS / "ch-7-1-05.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + "sweep-main.csv"],
+        "points": [
+            {
+                "rate": r["offered"],
+                "ttftP50": r["ttft_ms_p50"],
+                "ttftP95": r["ttft_ms_p95"],
+                "ttftP99": r["ttft_ms_p99"],
+                "itlP50": r["itl_ms_p50"],
+                "itlP99": r["itl_ms_p99"],
+                "tput": r["throughput_req_per_s"],
+            }
+            for r in main
+        ],
+        "knee": knee,
+        "ceiling": {"reqPerS": top["throughput_req_per_s"], "tokPerS": top["throughput_tokens_per_s"]},
+        "run": {
+            "durationS": first["duration_s"],
+            "nIn": int(first["n_in"]),
+            "nOut": int(first["n_out"]),
+            "warmupDropped": 5,
+        },
+        "targets": {"ttftP99Ms": 1000, "itlP99Ms": 150},
+    })
+    return out
+
+
+def build_ch_7_1_06() -> Path:
+    """The dashboard: running, waiting and KV usage against time for two runs of metrics-timeseries.csv."""
+    ts = _l71("metrics-timeseries.csv")
+    main = _l71_sweep()
+    small = _l71_sweep("sweep-small-cache.csv")
+
+    def series(server: str, rate: str) -> list[dict]:
+        return [
+            {
+                "t": float(r["t_s"]),
+                "running": float(r["running"]),
+                "waiting": float(r["waiting"]),
+                "kv": float(r["kv_usage"]),
+            }
+            for r in ts
+            if r["server"] == server and r["rate"] == rate
+        ]
+
+    left_row = _l71_at(main, 32.0)
+    right_row = _l71_at(small, 12.0)
+    small_32 = _l71_at(small, 32.0)
+    left = series("main", "32")
+    right = series("small-cache", "12")
+    st_small = _l71_startup("small-cache")
+    st_main = _l71_startup("main")
+    out = VOL7_DIAGRAMS / "ch-7-1-06.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [
+            _L71_SRC + "metrics-timeseries.csv",
+            _L71_SRC + "sweep-main.csv",
+            _L71_SRC + "sweep-small-cache.csv",
+            _L71_SRC + "server-startup.csv",
+        ],
+        "left": {
+            "rate": left_row["offered"],
+            "tokens": st_main["kv_cache_tokens"],
+            "itlP50": left_row["itl_ms_p50"],
+            "ttftP50": left_row["ttft_ms_p50"],
+            "runningMax": left_row["server_running_max"],
+            "waitingMax": left_row["server_waiting_max"],
+            "kvMax": left_row["kv_usage_max"],
+            "preemptions": int(left_row["preemptions"]),
+            "series": left,
+        },
+        "right": {
+            "rate": right_row["offered"],
+            "tokens": st_small["kv_cache_tokens"],
+            "itlP50": right_row["itl_ms_p50"],
+            "ttftP50": right_row["ttft_ms_p50"],
+            "runningMax": right_row["server_running_max"],
+            "waitingMax": right_row["server_waiting_max"],
+            "kvMax": right_row["kv_usage_max"],
+            "preemptions": int(right_row["preemptions"]),
+            "series": right,
+        },
+        "compare": {
+            "rate": small_32["offered"],
+            "preemptionsMain": int(left_row["preemptions"]),
+            "preemptionsSmall": int(small_32["preemptions"]),
+        },
+        "arrivalsStopS": left_row["duration_s"],
+    })
+    return out
+
+
+def build_lab_7_1_01() -> Path:
+    """Lab 7.1 'what you will build': checks that every CSV the diagram names exists in data/lab-7-1-serve/."""
+    names = [
+        "queue-sim.csv", "server-startup.csv", "sse-events.csv", "sweep-main.csv", "requests-raw.csv",
+        "metrics-timeseries.csv", "health-during-load.csv", "sweep-small-cache.csv", "graceful-restart.csv",
+        "tp-arithmetic.csv", "closed-vs-open.csv", "tail.csv", "overload-slices.csv", "duration-vs-percentile.csv",
+    ]
+    for n in names:
+        assert (LAB71 / n).is_file(), n
+    out = VOL7_DIAGRAMS / "lab-7-1-01.props.json"
+    write_json(out, {
+        "_generated_by": "data/make-props.py",
+        "_sources": [_L71_SRC + n for n in names],
+        "files": names,
+    })
+    return out
+
+
 def build_ch_3_4_01() -> Path:
     """Ch 3.4 at a glance: the number each instrument reports."""
     ref = _l34_ref()
@@ -4387,6 +4707,13 @@ def main() -> None:
         build_ch_6_2_06(),
         build_lab_6_2_01(),
         build_prefill_decode_explorer(),
+        build_ch_7_1_01(),
+        build_ch_7_1_02(),
+        build_ch_7_1_03(),
+        build_ch_7_1_04(),
+        build_ch_7_1_05(),
+        build_ch_7_1_06(),
+        build_lab_7_1_01(),
         build_ch_3_4_01(),
         build_ch_3_4_02(),
         build_ch_3_4_04(),
