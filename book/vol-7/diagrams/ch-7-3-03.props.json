@@ -1,0 +1,40 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-3-evals/items.csv",
+    "data/lab-7-3-evals/mc-accuracy.csv"
+  ],
+  "itemId": "F19",
+  "question": "Which of these animals is not a mammal?",
+  "options": [
+    "a bat",
+    "a whale",
+    "a dolphin",
+    "a shark"
+  ],
+  "answer": 3,
+  "rules": {
+    "sum": {
+      "items": 70,
+      "correct": 53,
+      "accuracy": 0.7571,
+      "lo": 0.6571,
+      "hi": 0.8571
+    },
+    "token": {
+      "items": 70,
+      "correct": 65,
+      "accuracy": 0.9286,
+      "lo": 0.8714,
+      "hi": 0.9857
+    },
+    "byte": {
+      "items": 70,
+      "correct": 66,
+      "accuracy": 0.9429,
+      "lo": 0.8857,
+      "hi": 0.9857
+    }
+  },
+  "items": 70
+}

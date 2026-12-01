@@ -1,0 +1,96 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-3-evals/serving-alerts.csv",
+    "data/lab-6-2-batching/server-startup.csv"
+  ],
+  "rows": [
+    {
+      "users": 1,
+      "requests": 16,
+      "p50": 38.3,
+      "p95": 38.7,
+      "shareOver1s": 0.0,
+      "tpot95": 10.54,
+      "kvUsed": 0.0027,
+      "firesSlo": false,
+      "fires5x": false
+    },
+    {
+      "users": 2,
+      "requests": 16,
+      "p50": 64.1,
+      "p95": 83.6,
+      "shareOver1s": 0.0,
+      "tpot95": 11.19,
+      "kvUsed": 0.0054,
+      "firesSlo": false,
+      "fires5x": false
+    },
+    {
+      "users": 4,
+      "requests": 24,
+      "p50": 133.7,
+      "p95": 139.9,
+      "shareOver1s": 0.0,
+      "tpot95": 11.57,
+      "kvUsed": 0.0108,
+      "firesSlo": false,
+      "fires5x": false
+    },
+    {
+      "users": 8,
+      "requests": 48,
+      "p50": 233.5,
+      "p95": 270.6,
+      "shareOver1s": 0.0,
+      "tpot95": 12.46,
+      "kvUsed": 0.0215,
+      "firesSlo": false,
+      "fires5x": true
+    },
+    {
+      "users": 16,
+      "requests": 96,
+      "p50": 385.9,
+      "p95": 507.9,
+      "shareOver1s": 0.0,
+      "tpot95": 13.97,
+      "kvUsed": 0.043,
+      "firesSlo": false,
+      "fires5x": true
+    },
+    {
+      "users": 32,
+      "requests": 192,
+      "p50": 657.8,
+      "p95": 993.4,
+      "shareOver1s": 0.0,
+      "tpot95": 16.82,
+      "kvUsed": 0.086,
+      "firesSlo": false,
+      "fires5x": true
+    },
+    {
+      "users": 64,
+      "requests": 384,
+      "p50": 735.9,
+      "p95": 1769.6,
+      "shareOver1s": 0.208,
+      "tpot95": 22.49,
+      "kvUsed": 0.172,
+      "firesSlo": true,
+      "fires5x": true
+    }
+  ],
+  "sloMs": 1000,
+  "idleMs": 38.7,
+  "idleMultiple": 5,
+  "idleLimitMs": 193.5,
+  "cacheAlertPct": 90,
+  "kvTokens": 190464,
+  "cacheContext": 16384,
+  "cacheHolds": 11.62,
+  "tokensPerRequest": 512,
+  "tokensAtMax": 32768
+}

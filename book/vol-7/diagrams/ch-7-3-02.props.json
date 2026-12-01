@@ -1,0 +1,9 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-3-evals/perplexity.csv"
+  ],
+  "stories": 2188,
+  "bytes": 1622879,
+  "resamples": 10000
+}

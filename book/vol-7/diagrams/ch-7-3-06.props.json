@@ -1,0 +1,18 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-3-evals/compare-fp16-nf4.csv",
+    "data/lab-7-3-evals/perplexity.csv"
+  ],
+  "bpbDelta": 0.0212,
+  "bpbLo": 0.0207,
+  "bpbHi": 0.0217,
+  "bpbMargin": 0.01,
+  "stories": 2188,
+  "items": 70,
+  "differ": 0,
+  "accLo": 0.0,
+  "accHi": 0.0,
+  "accMargin": 0.02,
+  "upperLost": 0.05133379715102371
+}
