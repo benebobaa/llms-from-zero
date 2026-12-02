@@ -1,0 +1,17 @@
+python 3.12.10 | numpy 2.5.5 | bootstrap 10,000 resamples, seed 0, margin 0.02
+    n lost gained     net | OLD verdict -> NEW verdict
+   70    0      0   +0.0% | INCONCLUSIVE -> INCONCLUSIVE  paired 95 % [+0.0, +0.0] %, net-loss upper end 5.1 %, sign-test p 1.0000
+   70    8      0  -11.4% | INCONCLUSIVE -> REGRESSION    paired 95 % [-20.0, -4.3] %, net-loss upper end 21.3 %, sign-test p 0.0039
+   70    5      0   -7.1% | INCONCLUSIVE -> INCONCLUSIVE  paired 95 % [-14.3, -1.4] %, net-loss upper end 15.9 %, sign-test p 0.0312
+   70    0      1   +1.4% | INCONCLUSIVE -> INCONCLUSIVE  paired 95 % [+0.0, +4.3] %, net-loss upper end 5.1 %, sign-test p 1.0000
+  200    5     50  +22.5% | INCONCLUSIVE -> PASS          paired 95 % [+16.0, +29.0] %, net-loss upper end -13.4 %, sign-test p 1.0000
+ 1000   25     25   +0.0% | INCONCLUSIVE -> INCONCLUSIVE  paired 95 % [-1.4, +1.4] %, net-loss upper end 2.0 %, sign-test p 0.5561
+ 1000    0      0   +0.0% | PASS         -> PASS          paired 95 % [+0.0, +0.0] %, net-loss upper end 0.4 %, sign-test p 1.0000
+ 2188   30      5   -1.1% | PASS         -> PASS          paired 95 % [-1.7, -0.6] %, net-loss upper end 1.9 %, sign-test p 0.0000
+
+cp_upper(0, 70) = 0.0513 | 1 - 0.025^(1/70) = 0.0513 | items needed for 2 points with no flips (alpha 2.5 %): 183 | with a one-sided 5 % bound instead: 0.0419 and 149 items
+
+lab row from mc-per-item.csv: 70 items, 16-bit 66 right, NF4 66 right, lost 0, gained 0, paired interval [+0.0000, +0.0000]
+verdict: INCONCLUSIVE: 0 of 70 items disagree; a net loss of up to 5.1 % of the items (upper end of the exact 95 % interval) is not ruled out, margin 0.02
+bits-per-byte verdict from the saved interval: REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than 0.01 is indicated at 95 % confidence
+rewrote /Users/bene/Documents/benelabs/.worktrees/llms-fix-g-7/data/lab-7-3-evals/compare-fp16-nf4.csv (verdict column only)

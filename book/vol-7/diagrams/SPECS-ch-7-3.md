@@ -52,7 +52,7 @@ Point: a rule fixed in advance turns an interval into one of three verdicts.
 Top: two boxes "baseline build" and "candidate build" feeding "same items, same format, same decoding, paired by item (or by story)".
 Middle: a horizontal axis for the difference "candidate - baseline" (bits per byte, lower is better; accuracy, higher is better; draw the bits-per-byte version), with the margin drawn as a shaded band from 0 to +0.01 ("margin m = 0.01 bits per byte, chosen before the run").
 Three example intervals drawn as whiskers on three rows, each with its verdict at the right: row 1 entirely inside the band -> "pass: a loss larger than m is ruled out"; row 2 straddling the band's end -> "inconclusive: measure more"; row 3 entirely beyond the band -> "regression: stop".
-Mark the measured case as a fourth, highlighted row: "4-bit vs 16-bit on 2,188 stories: +0.0212 [+0.0207, +0.0217] -> regression (margin 0.01)". Next to it a second highlighted row for questions: "0 of 70 items differ: interval width 0 (degenerate); 95 % upper bound on items lost 5.1 % > 2 % margin -> inconclusive". The three generic rows are labelled "illustration".
+Mark the measured case as a fourth, highlighted row: "4-bit vs 16-bit on 2,188 stories: +0.0212 [+0.0207, +0.0217] -> regression (margin 0.01)". Next to it a second highlighted row for questions: "0 of 70 items differ: interval width 0 (degenerate); upper end of the exact 95 % interval for items lost 5.1 % > 2 % margin -> inconclusive". The three generic rows are labelled "illustration".
 Footer: "paired bootstrap over stories (or items); Lab 7.3 section 5".
 
 ## ch-7-3-07 · An n-gram overlap check

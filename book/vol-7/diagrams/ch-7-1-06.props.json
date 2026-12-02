@@ -1086,10 +1086,5 @@
       }
     ]
   },
-  "compare": {
-    "rate": 32.0,
-    "preemptionsMain": 0,
-    "preemptionsSmall": 381
-  },
   "arrivalsStopS": 30.0
 }

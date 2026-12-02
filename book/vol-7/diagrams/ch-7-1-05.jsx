@@ -76,11 +76,11 @@ export default function Ch7105Knee({ points = [], knee, ceiling, run, targets })
     <svg
       viewBox="0 0 760 700"
       role="img"
-      aria-label={`Measured on an RTX 3060: latency against the offered request rate, open loop, ${run.nIn} tokens in and ${run.nOut} out, ${run.durationS} s per rate with the first ${run.warmupDropped} s dropped. TTFT p50 rises from ${first.ttftP50} to ${grp(last.ttftP50, 1)} ms, p95 from ${first.ttftP95} to ${grp(last.ttftP95, 1)} ms and p99 from ${first.ttftP99} to ${grp(last.ttftP99, 1)} ms on a log axis, crossing the ${grp(targets.ttftP99Ms)} ms target between ${knee.rate} and ${knee.nextRate} requests per second. ITL p50 rises from ${first.itlP50} to ${last.itlP50} ms and flattens near 100 ms because the batch is full; ITL p99 rises from ${first.itlP99} to ${last.itlP99} ms and crosses the ${targets.itlP99Ms} ms target between ${knee.rate} and ${knee.nextRate}. Throughput rises from ${first.tput} to ${last.tput} requests per second and stops at a ceiling of ${ceiling.reqPerS.toFixed(1)} requests per second (${grp(ceiling.tokPerS)} tokens per second) while the offered rate goes on to ${last.rate}. The knee is ${knee.rate} requests per second (p99 TTFT ${knee.ttftP99} ms); at ${knee.nextRate} it is ${grp(knee.nextTtftP99, 1)} ms.`}
+      aria-label={`Measured on an RTX 3060: latency against the offered request rate, open loop, ${run.nIn} tokens in and ${run.nOut} out, ${run.durationS} s per rate with the first ${run.warmupDropped} s dropped. TTFT p50 rises from ${first.ttftP50} to ${grp(last.ttftP50, 1)} ms, p95 from ${first.ttftP95} to ${grp(last.ttftP95, 1)} ms and p99 from ${first.ttftP99} to ${grp(last.ttftP99, 1)} ms on a log axis, crossing the ${grp(targets.ttftP99Ms)} ms target between ${knee.rate} and ${knee.nextRate} requests per second. ITL p50 rises from ${first.itlP50} to ${last.itlP50} ms and flattens near 100 ms because the batch is full; ITL p99 rises from ${first.itlP99} to ${last.itlP99} ms and crosses the ${targets.itlP99Ms} ms target between ${knee.rate} and ${knee.nextRate}. Throughput rises from ${first.tput} to ${last.tput} requests per second and flattens at ${ceiling.reqPerS.toFixed(1)} requests per second (${grp(ceiling.tokPerS)} tokens per second) while the offered rate goes on to ${last.rate}; each point is a 30 s whole-run average, so the plateau is a lower bound on what the server can do. The knee is ${knee.rate} requests per second (p99 TTFT ${knee.ttftP99} ms); at ${knee.nextRate} it is ${grp(knee.nextTtftP99, 1)} ms.`}
       fontSize="13"
     >
       <text x="20" y="26" fontSize="15" fontWeight="600" fill={ink}>
-        Latency is flat, then explodes; throughput hits a ceiling
+        Latency is flat, then explodes; throughput flattens
       </text>
 
       {/* knee band across the three panels */}
@@ -190,7 +190,7 @@ export default function Ch7105Knee({ points = [], knee, ceiling, run, targets })
         measured throughput
       </text>
       {tag(end, Y3(last.rate) + 4, 'offered = throughput', false)}
-      {tag(end, Y3(ceiling.reqPerS) - 2, `ceiling ${ceiling.reqPerS.toFixed(1)} requests/s`, true)}
+      {tag(end, Y3(ceiling.reqPerS) - 2, `30 s plateau ${ceiling.reqPerS.toFixed(1)} requests/s`, true)}
       {tag(end, Y3(ceiling.reqPerS) + 13, `(${grp(ceiling.tokPerS)} tokens/s)`, true)}
 
       {/* x axis */}

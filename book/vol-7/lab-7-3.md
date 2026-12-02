@@ -18,9 +18,9 @@ The notebook walks through each step with code you run and change. In outline:
 2. **Held-out text and the Vol 3 GPT.** Repeat Lab 3.3's random 98 % / 2 % split of the stories (numpy seed 0), load the checkpoint, and reproduce Lab 3.3's validation loss over all 2,240 windows before trusting anything else.
 3. **Perplexity by hand and bits per byte.** Write `score_stories` (one forward pass per batch of `[start token] + story`, the loss of every story token) and a bootstrap over stories. Score the 2,188 held-out stories of at most 255 GPT-2 tokens with the Vol 3 GPT, Qwen2.5-0.5B-Instruct and the serving model in 16 and 4 bits (`perplexity.csv`).
 4. **A multiple-choice set and its scoring rule.** Read the 70 questions (`items.csv`: 40 facts, 30 story openings, answers shuffled with a fixed seed). Write `option_scores` (the log-probability of each option's tokens, given the prompt) and three rules: sum, mean per token, sum per byte. Score every model, with three prompt formats for the facts; put a bootstrap interval on every accuracy (`mc-accuracy.csv`, `mc-per-item.csv`).
-5. **A fair comparison and a regression check.** Pair the items of the 16-bit and 4-bit models, run the paired bootstrap, the exact upper bound on the items lost and the same check on bits per byte paired by story, with margins chosen before the run (`compare-fp16-nf4.csv`).
+5. **A fair comparison and a regression check.** Pair the items of the 16-bit and 4-bit models, run the paired bootstrap, the exact intervals for the items lost and gained and the same check on bits per byte paired by story, with margins chosen before the run (`compare-fp16-nf4.csv`).
 6. **Contamination.** Index the n-grams (5, 8 and 13 words) of 20,000 training stories and check your questions, 30 passages copied from the corpus and the same passages with every 10th word replaced (`contamination.csv`).
-7. **Observability.** Read Lab 6.2's `requests-raw.csv` and `server-startup.csv`; compute TTFT percentiles, the share of requests over 1 s, the cache use and which thresholds fire at which number of users (`serving-alerts.csv`); print the alert rules with the metric names of vLLM 0.34.0.
+7. **Observability.** Read Lab 6.2's `requests-raw.csv` and `server-startup.csv`; compute TTFT percentiles, the share of requests over 1 s, the cache use and which thresholds fire at which number of users (`serving-alerts.csv`; remember that Lab 6.2's load test was a closed loop of at most 64 users, so its queue never formed); print the alert rules with the metric names of vLLM 0.34.0.
 8. **Check your Predict answers** against the printed numbers, then the Explore table and the three failure playgrounds.
 
 ## Checkpoint
@@ -31,7 +31,7 @@ On the RTX 3060 the notebook printed these lines (the timings differ on your mac
 stories: train 130,263, validation 2,659
 validation tokens 573,450 (Lab 3.3: 573,450) | 2,240 windows | mean loss 2.0649 nats (Lab 3.3, bf16: 2.0653) | perplexity 7.88
 held-out stories of at most 255 GPT-2 tokens: 2,188 of 2,659 validation stories (82 %), 1,622,879 bytes
-Vol 3 GPT (3.3 M)    held-out stories            2188 stories  387,742 tokens  4.18 bytes/token  ppl   7.760  bits/byte 0.7063  [0.7001, 0.7124]
+Vol 3 GPT (3.3 M)    held-out stories            2188 stories  387,742 tokens  4.19 bytes/token  ppl   7.760  bits/byte 0.7063  [0.7001, 0.7124]
 Qwen2.5-0.5B-Instruct fp16    2188 stories  378,585 tokens  4.29 bytes/token  ppl   6.888  bits/byte 0.6495  [0.6456, 0.6531]
 Qwen2.5-1.5B-Instruct fp16    2188 stories  378,585 tokens  4.29 bytes/token  ppl   5.480  bits/byte 0.5725  [0.5685, 0.5764]
 Qwen2.5-1.5B-Instruct NF4     2188 stories  378,585 tokens  4.29 bytes/token  ppl   5.837  bits/byte 0.5937  [0.5897, 0.5976]
@@ -44,8 +44,8 @@ Qwen2.5-1.5B-Instruct NF4    plain  all   byte   70      66    94.3 %  [ 88.6 %,
   sum  : 53/70 = 75.7 %
   token: 65/70 = 92.9 %
   byte : 66/70 = 94.3 %
-  multiple-choice accuracy (per-byte), 70 items: delta +0.0000 [+0.0000, +0.0000] -> INCONCLUSIVE: only 0 of 70 items disagree; a loss of up to 5.1 % of the items (95 % upper bound) is not ruled out, margin 0.02
-  bits per byte on held-out stories: delta +0.0212 [+0.0207, +0.0217] -> REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than 0.01 is certain
+  multiple-choice accuracy (per-byte), 70 items: delta +0.0000 [+0.0000, +0.0000] -> INCONCLUSIVE: 0 of 70 items disagree; a net loss of up to 5.1 % of the items (upper end of the exact 95 % interval) is not ruled out, margin 0.02
+  bits per byte on held-out stories: delta +0.0212 [+0.0207, +0.0217] -> REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than 0.01 is indicated at 95 % confidence
 items: both right 66, both wrong 4, only 16-bit right 0, only 4-bit right 0
 indexed 20,000 training stories in 9 s: 2,720,647 distinct 5-grams, 3,205,886 distinct 8-grams, 3,214,546 distinct 13-grams
 F: your facts                                    0/40      0.0 %           0/40      0.0 %           0/40      0.0 %
@@ -55,6 +55,8 @@ planted, every 10th word replaced               30/30     52.2 %          30/30 
    32      192   657.8ms   993.4ms    0.0%   16.82ms     8.6%  False | True
    64      384   735.9ms  1769.6ms   20.8%   22.49ms    17.2%  True  | True
 ```
+
+**Provenance notes.** Some numbers of the Checkpoint and of Ch 7.3 were printed by the notebook and not saved at the time: the validation loss 2.0649 and perplexity 7.88, the three n-gram index sizes, the 17.1 passes of playground 10a and its 100.0 % and 17.1 % 8-gram overlaps. A CPU rerun with the notebook's own code reproduces all of them and saves them in `data/lab-7-3-evals/reruns/printed_numbers.json` (the 1,500-step training of 10a is a GPU run and is not repeated). The two verdict lines above come from the corrected `accuracy_verdict` and `regression_verdict`; `data/lab-7-3-evals/reruns/accuracy_verdict.py` reruns them on the saved per-item picks and rewrote the `verdict` column of `compare-fp16-nf4.csv`, leaving every number as the GPU run saved it.
 
 You are done with the build part when:
 

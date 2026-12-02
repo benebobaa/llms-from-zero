@@ -159,6 +159,7 @@ MU = 10.0  # requests per second the toy server can do
 
 
 def sim_open(lam, n, seed=0):
+    """Returns the latency of every request and the time the last one finished (to compute the throughput)."""
     rng = random.Random(seed)
     t_arr, free_at, lat = 0.0, 0.0, []
     for _ in range(n):
@@ -166,7 +167,7 @@ def sim_open(lam, n, seed=0):
         start = max(t_arr, free_at)
         free_at = start + rng.expovariate(MU)
         lat.append(free_at - t_arr)
-    return lat
+    return lat, free_at
 
 
 def sim_closed(users, n, seed=0):
@@ -185,24 +186,26 @@ def sim_closed(users, n, seed=0):
 queue_rows = []
 print(f"{'mode':>12} {'load':>10} {'mean s':>8} {'p50 s':>8} {'p99 s':>8} {'theory mean':>12} {'theory p99':>11}")
 for lam in (2, 5, 8, 9, 9.5):
-    lat = sim_open(lam, 400_000)
+    lat, t_last = sim_open(lam, 400_000)
     th_mean, th_p99 = 1 / (MU - lam), math.log(100) / (MU - lam)
     queue_rows.append({"mode": "open", "load": lam, "mean_s": round(statistics.mean(lat), 3), "p50_s": round(pct(lat, .5), 3),
                        "p99_s": round(pct(lat, .99), 3), "theory_mean_s": round(th_mean, 3), "theory_p99_s": round(th_p99, 3),
-                       "throughput_per_s": lam})
+                       "throughput_per_s": round(len(lat) / t_last, 2), "last_2000_mean_s": ""})
     r = queue_rows[-1]
     print(f"{'open':>12} {lam:>7} /s {r['mean_s']:8.3f} {r['p50_s']:8.3f} {r['p99_s']:8.3f} {th_mean:12.3f} {th_p99:11.3f}")
-lat = sim_open(11, 20_000)
+lat, t_last = sim_open(11, 20_000)
 tail = lat[-2000:]
 queue_rows.append({"mode": "open", "load": 11, "mean_s": round(statistics.mean(lat), 3), "p50_s": round(pct(lat, .5), 3),
-                   "p99_s": round(pct(lat, .99), 3), "theory_mean_s": "", "theory_p99_s": "", "throughput_per_s": 11})
+                   "p99_s": round(pct(lat, .99), 3), "theory_mean_s": "", "theory_p99_s": "",
+                   "throughput_per_s": round(len(lat) / t_last, 2), "last_2000_mean_s": round(statistics.mean(tail), 1)})
 print(f"{'open':>12} {11:>7} /s {statistics.mean(lat):8.3f} {pct(lat, .5):8.3f} {pct(lat, .99):8.3f}   (over capacity: no steady state;"
-      f" the last 2,000 requests of 20,000 waited {statistics.mean(tail):.1f} s on average)")
+      f" the last 2,000 requests of 20,000 waited {statistics.mean(tail):.1f} s on average;"
+      f" the server finished {len(lat) / t_last:.2f} requests/s, at most {MU:.0f})")
 for users in (1, 4, 16, 64):
     lat, wall = sim_closed(users, 200_000)
     queue_rows.append({"mode": "closed", "load": users, "mean_s": round(statistics.mean(lat), 3), "p50_s": round(pct(lat, .5), 3),
                        "p99_s": round(pct(lat, .99), 3), "theory_mean_s": round(users / MU, 3), "theory_p99_s": "",
-                       "throughput_per_s": round(len(lat) / wall, 2)})
+                       "throughput_per_s": round(len(lat) / wall, 2), "last_2000_mean_s": ""})
     r = queue_rows[-1]
     print(f"{'closed':>12} {users:>5} users {r['mean_s']:8.3f} {r['p50_s']:8.3f} {r['p99_s']:8.3f} "
           f"{r['theory_mean_s']:12.3f}   throughput {r['throughput_per_s']:.2f} requests/s")
@@ -307,8 +310,8 @@ def startup_facts(srv):
         "kv_memory_gib": r"Available KV cache memory: ([\d.]+) GiB",
         "kv_cache_tokens": r"GPU KV cache size: ([\d,]+) tokens",
         "max_concurrency_line": r"(Maximum concurrency for [\d,]+ tokens per request: [\d.]+x)",
-        "max_num_seqs": r"max_num_seqs=(\d+)",
-        "max_num_batched_tokens": r"max_num_batched_tokens=(\d+)",
+        "max_num_seqs": r"max[_-]num[_-]seqs\W+(\d+)",                 # the first run's pattern ("max_num_seqs=") found nothing in the log
+        "max_num_batched_tokens": r"max[_-]num[_-]batched[_-]tokens\W+(\d+)",
     }
     for key, pat in pats.items():
         m = re.search(pat, text)
@@ -351,31 +354,52 @@ def errmsg(r):
     return str(e.get("message", e) if isinstance(e, dict) else e)
 
 
+api_rows = []          # saved as api-tour.csv, so that every number the chapter quotes from this tour is in a file
+
+
+def api_note(what, value):
+    api_rows.append({"what": what, "value": value})
+
+
 if srv:
     print("GET /health ->", httpx.get(f"{BASE}/health").status_code, "(empty body)")
     models = httpx.get(f"{BASE}/v1/models").json()["data"][0]
     print("GET /v1/models ->", {k: models[k] for k in ("id", "max_model_len", "owned_by") if k in models})
     mt = httpx.get(f"{BASE}/metrics").text
     print("GET /metrics ->", len(mt.splitlines()), "lines of Prometheus text; the ones starting with vllm: are the server's own")
+    api_note("GET /metrics: lines of text", len(mt.splitlines()))
+    api_note("GET /v1/models: max_model_len", models.get("max_model_len"))
 
     req = {"model": SERVED, "prompt": "The capital of France is", "max_tokens": 12, "temperature": 0}
     r = httpx.post(f"{BASE}/v1/completions", json=req).json()
     print("\nPOST /v1/completions", json.dumps(req))
     print("  text:", repr(r["choices"][0]["text"]), "| finish_reason:", r["choices"][0]["finish_reason"], "| usage:", r["usage"])
+    api_note("completion: text", r["choices"][0]["text"])
+    api_note("completion: finish_reason", r["choices"][0]["finish_reason"])
+    api_note("completion: usage", json.dumps(r["usage"]))
+    plain_prompt_tokens = r["usage"]["prompt_tokens"]
 
     chat = {"model": SERVED, "messages": [{"role": "user", "content": "The capital of France is"}], "max_tokens": 12, "temperature": 0}
     r = httpx.post(f"{BASE}/v1/chat/completions", json=chat).json()
     print("\nPOST /v1/chat/completions", json.dumps(chat))
     print("  message:", r["choices"][0]["message"], "| finish_reason:", r["choices"][0]["finish_reason"], "| usage:", r["usage"])
     print("  the chat endpoint applied the model's chat template: same words, more prompt tokens than the plain completion")
+    api_note("chat: message", json.dumps(r["choices"][0]["message"]))
+    api_note("chat: finish_reason", r["choices"][0]["finish_reason"])
+    api_note("chat: usage", json.dumps(r["usage"]))
+    api_note("chat: prompt tokens minus completion prompt tokens (the template)", r["usage"]["prompt_tokens"] - plain_prompt_tokens)
 
     print("\nrefusals:")
     r = httpx.post(f"{BASE}/v1/completions", json={**req, "model": "no-such-model"})
     print("  unknown model ->", r.status_code, errmsg(r)[:100])
+    api_note("refusal: unknown model", f"{r.status_code} {errmsg(r)}")
     r = httpx.post(f"{BASE}/v1/completions", json={**req, "prompt": [1000] * 5000})
     print("  5,000-token prompt, --max-model-len 4096 ->", r.status_code, errmsg(r)[:170])
+    api_note("refusal: 5,000-token prompt", f"{r.status_code} {errmsg(r)}")
     r = httpx.post(f"{BASE}/v1/completions", json={"model": SERVED, "prompt": "hi", "max_tokens": "many"})
     print("  malformed request ->", r.status_code, errmsg(r)[:100])
+    api_note("refusal: max_tokens is text", f"{r.status_code} {errmsg(r)}")
+    save_csv("api-tour.csv", api_rows)
 
 # %% [markdown]
 # ### 4b · The stream, byte by byte
@@ -626,6 +650,9 @@ def summarize(run, label, n_out=N_OUT):
         "server_ttft_ms_mean": round(delta("vllm:time_to_first_token_seconds_sum") / srv_ttft_n * 1e3, 1) if srv_ttft_n else "",
         "server_itl_ms_mean": round(delta("vllm:inter_token_latency_seconds_sum", "vllm:time_per_output_token_seconds_sum")
                                     / srv_itl_n * 1e3, 2) if srv_itl_n else "",
+        # the server's histograms cover the whole run, the warm-up included; these client means cover the same requests
+        "ttft_ms_mean_all": round(statistics.mean(r["ttft_ms"] for r in res), 1) if res else "",
+        "itl_ms_mean_all": round(statistics.mean(g for r in res for g in r["itl"]), 2) if res and any(r["itl"] for r in res) else "",
         "health_polls": len(st), "health_ok": len(ok_h),
         "health_ms_median": round(statistics.median([s["health_ms"] for s in st]), 1) if st else "",
         "health_ms_max": round(max(s["health_ms"] for s in st), 1) if st else "",
@@ -656,7 +683,7 @@ if srv:
 #
 # Open loop, 30 seconds per rate (the first 5 are dropped), Poisson arrivals, 128 tokens in and 128 out. The
 # columns: *req/s* and *tok/s* are the **throughput of the whole run**: every request that finished (the
-# warm-up included) divided by the time from the first arrival to the last answer, so the drain after the last
+# warm-up included) divided by the time from the start of the run to the last answer, so the drain after the last
 # arrival is counted. Below capacity they are slightly under the offered rate (the drain is in the denominator); above
 # capacity they flatten at what the server can do. *run* and *wait* are the largest number of requests the server
 # reported running and waiting; *KV* is the largest fraction of its KV cache in use; *drain* is how long after the
@@ -714,14 +741,18 @@ if sweep_rows:
 # `vllm:kv_cache_usage_perc`, `vllm:num_preemptions_total`, and the histograms
 # `vllm:time_to_first_token_seconds` and `vllm:inter_token_latency_seconds`. The table compares what the *server*
 # measured for TTFT and ITL (its means, from the histograms' `_sum` and `_count`) with what the *client* measured.
+# **Compare like with like.** The server's counters cover the whole run, the 5-second warm-up included, while the
+# client's means (`ttft_ms_mean`, `itl_ms_mean`, like every percentile) drop the requests scheduled in the first 5 s. At
+# high rates those early requests are fast, so dropping them lifts the client's mean, by about 1.5 s at 32 requests per
+# second. The `_all` columns are the client's means over every finished request, the same set the server counted.
 
 # %%
 if sweep_rows:
-    print(f"{'offered':>8} {'client TTFT mean':>17} {'server TTFT mean':>17} {'client ITL mean':>16} {'server ITL mean':>16} "
+    print(f"{'offered':>8} {'client TTFT mean':>17} {'(all requests)':>15} {'server TTFT mean':>17} {'client ITL mean':>16} {'(all requests)':>15} {'server ITL mean':>16} "
           f"{'running max':>12} {'waiting max':>12} {'KV max':>7} {'KV median':>10} {'preempt':>8}")
     for r in sweep_rows:
-        print(f"{r['offered']:>8} {r['ttft_ms_mean']:17.1f} {r['server_ttft_ms_mean']:17.1f} {r['itl_ms_mean']:16.2f} "
-              f"{r['server_itl_ms_mean']:16.2f} {r['server_running_max']:12.0f} {r['server_waiting_max']:12.0f} "
+        print(f"{r['offered']:>8} {r['ttft_ms_mean']:17.1f} {r['ttft_ms_mean_all']:15.1f} {r['server_ttft_ms_mean']:17.1f} {r['itl_ms_mean']:16.2f} "
+              f"{r['itl_ms_mean_all']:15.2f} {r['server_itl_ms_mean']:16.2f} {r['server_running_max']:12.0f} {r['server_waiting_max']:12.0f} "
               f"{r['kv_usage_max']:7.3f} {r['kv_usage_median']:10.3f} {r['preemptions']:8.0f}")
     save_csv("metrics-timeseries.csv", ts_rows)
     # a text view of the queue over time at the top rate, 1 second per character
@@ -786,7 +817,9 @@ if health_rows:
 
 # %%
 async def sigterm_test(srv, n_streams=4, n_out=400, wait_before=1.0):
-    ev = []
+    """The probes, the streams and the process exit are watched by separate tasks, so that every time is the time the thing
+    really happened: a probe that sleeps until +1.0 s must not set the time at which the streams ended or the process exited."""
+    ev, t_exit_box = [], {}
     async with httpx.AsyncClient(timeout=None, limits=httpx.Limits(max_connections=None)) as client:
         t0 = time.perf_counter()
         streams = [asyncio.create_task(stream_request(client, make_prompt(5000 + i, 64), n_out, time.perf_counter(), t0, "inflight"))
@@ -795,22 +828,31 @@ async def sigterm_test(srv, n_streams=4, n_out=400, wait_before=1.0):
         t_term = time.perf_counter()
         os.kill(srv.proc.pid, signal.SIGTERM)  # the server process itself, not the whole group
         ev.append(("SIGTERM sent", 0.0))
-        for delay in (0.3, 1.0):
-            await asyncio.sleep(max(0.0, t_term + delay - time.perf_counter()))
-            for what, fn in (("GET /health", lambda: client.get(f"{BASE}/health", timeout=3)),
-                             ("new completion", lambda: client.post(f"{BASE}/v1/completions", timeout=5, json={
-                                 "model": SERVED, "prompt": "Hello", "max_tokens": 4}))):
-                try:
-                    r = await fn()
-                    out = f"HTTP {r.status_code}"
-                except Exception as e:
-                    out = type(e).__name__
-                ev.append((f"{what} at +{delay:.1f} s", out))
-        res = await asyncio.gather(*streams)
-        t_streams = time.perf_counter() - t_term
-        while srv.proc.poll() is None and time.perf_counter() - t_term < 120:
-            await asyncio.sleep(0.1)
-        t_exit = time.perf_counter() - t_term
+
+        async def watch_exit():                # when does the process exit?
+            while srv.proc.poll() is None and time.perf_counter() - t_term < 120:
+                await asyncio.sleep(0.02)
+            t_exit_box["t"] = time.perf_counter() - t_term
+
+        async def probe():
+            for delay in (0.3, 1.0):
+                await asyncio.sleep(max(0.0, t_term + delay - time.perf_counter()))
+                for what, fn in (("GET /health", lambda: client.get(f"{BASE}/health", timeout=3)),
+                                 ("new completion", lambda: client.post(f"{BASE}/v1/completions", timeout=5, json={
+                                     "model": SERVED, "prompt": "Hello", "max_tokens": 4}))):
+                    try:
+                        r = await fn()
+                        out = f"HTTP {r.status_code}"
+                    except Exception as e:
+                        out = type(e).__name__
+                    ev.append((f"{what} at +{delay:.1f} s", out))
+
+        exit_task = asyncio.create_task(watch_exit())
+        res, _ = await asyncio.gather(asyncio.gather(*streams), probe())
+        await exit_task
+        # a stream ends when its last event arrived: done_s counts from t0, SIGTERM was sent t_term - t0 after it
+        t_streams = max(r["done_s"] for r in res if "done_s" in r) - (t_term - t0)
+        t_exit = t_exit_box["t"]
     return res, ev, t_streams, t_exit, srv.proc.poll()
 
 
@@ -895,7 +937,7 @@ print("your predictions:", PREDICT)
 # | --- | --- | --- |
 # | `SWEEP_RATES` | add rates between the last two below the knee and the first above it | How sharp is the knee? Between which two rates does p99 TTFT grow most? |
 # | `N_IN`, `N_OUT` | 1,024 in and 32 out; 32 in and 512 out | Which workload has the lower knee in requests per second, and which in tokens per second? Which of TTFT and ITL moves? |
-# | `DURATION` | 15 and 60 seconds | Which rows change, and which do not? (Failure playground 7c.) |
+# | `DURATION` | 15 and 60 seconds | Which rows change, and which do not? (Failure playground 9c.) |
 # | `TTFT_SLO_MS` | 300, 3,000 | How far does the knee move? Is the "capacity" of the server a property of the server? |
 # | `--max-num-seqs` | 16 and 64 (add to `start_server(extra=...)`) | With a limit of 16, where do the other requests wait, and which `/metrics` line shows it? What happens to ITL? |
 # | `--max-num-batched-tokens` | 512 and 8,192 | What changes in ITL p99 at a rate near the knee, and why? (Ch 6.2, part 6.) |
@@ -974,7 +1016,7 @@ if sweep_rows:
 
 # %% [markdown]
 # Questions: at which rate does the mean first stay green while p99 is more than three times the mean? How many of
-# the 128 inter-token gaps of one request does a single slow step affect? Why is the tail of ITL (a step shared with a
+# the 127 inter-token gaps of one request does a single slow step affect? Why is the tail of ITL (a step shared with a
 # prompt chunk, Ch 6.2) a different story from the tail of TTFT (waiting in a queue)? How many requests does a
 # p99 stand on at the lowest rate, and what is the p99 of 20 numbers? What would you alert on instead of the mean?
 
