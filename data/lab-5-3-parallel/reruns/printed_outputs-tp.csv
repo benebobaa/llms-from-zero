@@ -1,0 +1,4 @@
+ways,backward_allreduce,forward_diff,input_grad_diff,A_shard_grad_diff,B_shard_grad_diff,bA_shard_grad_diff,bB_grad_diff
+2,1,1.192e-06,1.397e-09,2.794e-09,4.657e-09,1.863e-09,3.260e-09
+4,1,1.311e-06,1.164e-09,3.260e-09,4.657e-09,1.863e-09,3.725e-09
+2,0,1.192e-06,1.888e-03,2.794e-09,4.657e-09,1.863e-09,3.260e-09

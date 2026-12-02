@@ -6,6 +6,8 @@ export default function Ch5206LabGrid({
   frontier = [],
   matchedTotal = 6,
   matchedSmallWins = 5,
+  equalComputeSmallWins = 4,
+  smallerHasMoreCompute = 4,
   pairWin = null,
   pairCounter = null,
 }) {
@@ -101,9 +103,9 @@ export default function Ch5206LabGrid({
 
   return (
     <svg
-      viewBox="0 0 760 584"
+      viewBox="0 0 760 602"
       role="img"
-      aria-label={`What the lab's grid says: validation loss against counted FLOPs for six model sizes at three token budgets (measured, RTX 3060, TinyStories GPT): ${title} ${matchedSmallWins} of ${matchedTotal} matched-compute pairs are won by the smaller model on more tokens. Pair A: ${pairWin ? `${pairWin.small.label} on ${pairWin.small.tokensMLabel} tokens, loss ${pairWin.small.lossLabel}, beats ${pairWin.big.label} on ${pairWin.big.tokensMLabel} tokens, loss ${pairWin.big.lossLabel}` : ''}. Counter-example, pair B: ${pairCounter ? `${pairCounter.small.label} on ${pairCounter.small.tokensMLabel} tokens, loss ${pairCounter.small.lossLabel}, loses to ${pairCounter.big.label} on ${pairCounter.big.tokensMLabel} tokens, loss ${pairCounter.big.lossLabel}` : ''}. x counts real FLOPs, not 6 N D; one seed (1337); does not reproduce Chinchilla's 20 tokens per parameter.`}
+      aria-label={`What the lab's grid says: validation loss against counted FLOPs for six model sizes at three token budgets (measured, RTX 3060, TinyStories GPT): ${title} ${matchedSmallWins} of ${matchedTotal} matched-compute pairs are won by the smaller model on more tokens (${equalComputeSmallWins} of ${matchedTotal} when its loss is interpolated to equal compute). Pair A: ${pairWin ? `${pairWin.small.label} on ${pairWin.small.tokensMLabel} tokens, loss ${pairWin.small.lossLabel}, beats ${pairWin.big.label} on ${pairWin.big.tokensMLabel} tokens, loss ${pairWin.big.lossLabel}` : ''}. Counter-example, pair B: ${pairCounter ? `${pairCounter.small.label} on ${pairCounter.small.tokensMLabel} tokens, loss ${pairCounter.small.lossLabel}, loses to ${pairCounter.big.label} on ${pairCounter.big.tokensMLabel} tokens, loss ${pairCounter.big.lossLabel}` : ''}. x counts real FLOPs, not 6 N D; one seed (1337); does not reproduce Chinchilla's 20 tokens per parameter.`}
       fontSize="13"
     >
       <title>{title}</title>
@@ -221,12 +223,15 @@ export default function Ch5206LabGrid({
 
       {/* Headline callout box in upper-right empty space */}
       <g>
-        <rect x="462" y="106" width="262" height="52" rx="7" fill={surface} stroke={cat1} strokeWidth="1.3" />
+        <rect x="462" y="106" width="262" height="68" rx="7" fill={surface} stroke={cat1} strokeWidth="1.3" />
         <text x="474" y="126" fontSize="12" fontWeight="700" fill={ink}>
-          {matchedSmallWins} of {matchedTotal} matched-compute pairs:
+          {matchedSmallWins} of {matchedTotal} pairs within 20 % compute:
         </text>
         <text x="474" y="145" fontSize="11.5" fill={quiet}>
           the smaller model on more tokens wins
+        </text>
+        <text x="474" y="162" fontSize="11.5" fill={quiet}>
+          ({equalComputeSmallWins} of {matchedTotal} at equal compute, interpolated)
         </text>
       </g>
 
@@ -388,13 +393,16 @@ export default function Ch5206LabGrid({
 
       {/* Footnote */}
       <text x="20" y="532" fontSize="11.5" fill={quiet}>
-        Measured, RTX 3060, TinyStories GPT; x counts real FLOPs (6(N + V d) + 12 L d T, FlopCounter), not 6 N D.
+        Measured, RTX 3060; x counts the FLOPs PyTorch's FlopCounterMode reports (not 6 N D; causal mask ignored).
       </text>
       <text x="20" y="550" fontSize="11.5" fill={quiet}>
         One seed (1337); learning rate tuned on the quarter budget only; 28.3 M training tokens in all,
       </text>
       <text x="20" y="568" fontSize="11.5" fill={quiet}>
-        so D cannot grow beyond ~1 pass; this does NOT reproduce Chinchilla&apos;s 20 tokens per parameter (grid.csv).
+        so D stays below 1 pass; this does NOT reproduce Chinchilla&apos;s 20 tokens per parameter (grid.csv).
+      </text>
+      <text x="20" y="586" fontSize="11.5" fill={quiet}>
+        In {smallerHasMoreCompute} of the {matchedTotal} pairs the smaller model has up to 20 % more FLOP; interpolated to equal FLOP it wins {equalComputeSmallWins} of {matchedTotal}.
       </text>
     </svg>
   );

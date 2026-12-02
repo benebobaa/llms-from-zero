@@ -17,9 +17,9 @@ The notebook walks through each step with code you run and change. In outline:
 1. **Predict first.** Write down how far DDP's gradient will be from the single-process one, how many numbers each worker sends in a 4-worker ring all-reduce, the speed-up you expect with 4 processes, ZeRO's memory for a 7 B model on 8 GPUs, and the pipeline bubble for 4 stages.
 2. **A helper module.** One cell writes the worker functions to a file so that spawned processes can import them (a notebook cell cannot be pickled to a child). Read it: each function is a few lines. Every worker uses one CPU thread.
 3. **Ring all-reduce by hand.** Plain Python lists, 4 workers, the exact table of the chapter; count what each worker sends. Save `ring-cost.csv`.
-4. **A real all-reduce.** Time `dist.all_reduce` for 1 KB to 64 MB between 2 and 4 processes; save `allreduce-size.csv`.
+4. **A real all-reduce.** Time `dist.all_reduce` for 1 KiB to 64 MiB (`2^24` float32 numbers, 67.1 MB) between 2 and 4 processes; save `allreduce-size.csv`.
 5. **DDP against one process.** Compare gradients (float32 and float64), 20 SGD steps, and the spread between replicas; save `ddp-equivalence.csv`.
-6. **Step time, 1, 2 and 4 processes.** Strong scaling (global batch 256), weak scaling (64 per process) and real DDP, with the step split into compute, wait, all-reduce and optimizer; 4 interleaved repeats; save `scaling.csv` (with the machine load average of every run).
+6. **Step time, 1, 2 and 4 processes.** Strong scaling (global batch 256), weak scaling (64 per process) and real DDP, with the step split into compute, wait, all-reduce and optimizer (the all-reduce block includes copying the gradients in and out of one flat tensor); 4 interleaved repeats; save `scaling.csv` (with the machine load average of every run).
 7. **ZeRO.** The memory arithmetic for stages 1 to 3 (7 B on 8 GPUs, and the ZeRO paper's example), then `ZeroRedundancyOptimizer` on real processes; save `zero-memory.csv`, `zero1-measured.csv`.
 8. **FSDP on the CPU.** `fully_shard`, first with defaults (which fails on a Mac: read the error), then with an explicit CPU device mesh; compare gradients and count parameters per rank; save `fsdp-check.csv`.
 9. **Tensor parallelism.** A 2-way (and 4-way) column-then-row split of an MLP with Megatron's two operators as `autograd.Function`s; check output and every gradient against the unsplit layer, then remove the backward all-reduce; save `tensor-parallel-check.csv`.
@@ -83,7 +83,7 @@ You are done with the build part when:
 
 - the ring ends with `[28, 32, 36, 40]` on every worker and `6` chunks sent per worker;
 - DDP's gradients differ from the single process by rounding noise only (about `1e-8` in float32, `1e-17` in float64) and the replicas are identical;
-- you can explain, with your own step-time table, why 4 processes are *slower* than one for this model (the all-reduce is as large as the compute it saves);
+- you can explain, with your own step-time table, why 4 processes are *slower* than one for this model (the all-reduce block is as large as the compute it saves, and on a shared laptop the processes also slow each other down: look at how the optimizer time grows);
 - the ZeRO table and the tensor-parallel and pipeline checks agree with the lines above. On Linux the FSDP default call may work without the error; if it does, say so in your notes.
 
 ## Explore
@@ -94,8 +94,8 @@ The notebook's Explore table has seven knobs: the all-reduce message size (up to
 
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
-| 13a | model built on each rank with `seed = 100 + rank`, gradients averaged by hand | after 50 steps the weights differ between ranks by `1.248e-01` and the held-out losses are `2.3254` and `2.3114`; with the same seed or with DDP the spread is `0` | averaging gradients keeps replicas in step but never pulls them together; DDP hides this bug by broadcasting rank 0's weights at wrap time |
+| 13a | model built on each rank with `seed = 100 + rank`, gradients averaged by hand | after 50 steps the weights differ between ranks by `1.248e-01`, the gap they started with (it is `1.2482e-01` before step 0 too), and the held-out losses are `2.3254` and `2.3114`; with the same seed or with DDP the spread is `0` and the losses `2.2896` and `2.2911`. All of these are close to the chance loss `ln 10 = 2.3026`: 50 steps on 256 examples is short, so read the spread, not the loss | averaging gradients keeps replicas in step but never pulls them together (identical gradients cannot change the gap); DDP hides this bug by broadcasting rank 0's weights at wrap time |
 | 13b | every rank reads the same indices (no rank offset in the data loader) | no error; `32` distinct examples per step instead of `128`, `1,280` seen in 40 steps instead of `2,048`, held-out loss `1.9926` against `1.4860` | data parallelism's gain comes from different data per rank; an "epoch" per rank is then `64` steps instead of `16`, with all the work repeated |
 | 13c | `if rank == 0: dist.all_reduce(loss)` | rank 0 waits `5.0` s and raises `Timed out waiting 5000ms for recv operation to complete`; rank 1 reports nothing | a collective needs every rank; a stuck job fails only because a timeout was set; put the call outside the `if` |
 
-Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 5.3 has hints.
+Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 5.3 has hints. The printed numbers of 13a and 13c and of the tensor-parallel checks are saved again in `data/lab-5-3-parallel/reruns/printed_outputs-output.txt`.

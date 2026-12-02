@@ -1,0 +1,33 @@
+1. matched-compute pairs: compute small / big, loss measured, small's loss interpolated to the big model's compute
+      (64,2) f=0.5 vs (96,3) f=0.25   ratio 1.195 (+19.5 %)  measured 3.4560 vs 3.5751  interpolated to equal compute: small 3.5827 vs big 3.5751 -> BIG wins
+      (64,2) f=1.0 vs (96,3) f=0.5    ratio 1.195 (+19.5 %)  measured 3.0233 vs 2.9480  interpolated to equal compute: small 3.1291 vs big 2.9480 -> BIG wins
+      (64,2) f=1.0 vs (192,5) f=0.25  ratio 0.866 (-13.4 %)  measured 3.0233 vs 3.3302  small has LESS compute and wins (more compute would only lower its loss)
+     (128,4) f=0.5 vs (192,5) f=0.25  ratio 1.096 (+9.6 %)  measured 2.9295 vs 3.3302  interpolated to equal compute: small 3.0007 vs big 3.3302 -> small wins
+      (96,3) f=1.0 vs (256,6) f=0.25  ratio 0.887 (-11.3 %)  measured 2.5628 vs 3.1695  small has LESS compute and wins (more compute would only lower its loss)
+     (128,4) f=1.0 vs (192,5) f=0.5   ratio 1.096 (+9.6 %)  measured 2.5185 vs 2.6876  interpolated to equal compute: small 2.5693 vs big 2.6876 -> small wins
+   pair A: measured gap 0.1691 nats (2.6876 - 2.5185); at equal compute the small model's loss is 2.5693, so 0.0508 nats of the gap (30 %) is the extra 9.6 % of compute
+   smaller model has the lower measured loss in 5 of 6; at equal compute (interpolated) in 4 of 6
+   pairs where the smaller model has MORE compute: 4 of 6
+
+2. the same pairs with attention counted as 7 L d T (a kernel that skips the masked half; an estimate)
+      (64,2) f=0.5 vs (96,3) f=0.25   ratio counted 1.195  causal-half 1.207
+      (64,2) f=1.0 vs (96,3) f=0.5    ratio counted 1.195  causal-half 1.207
+      (64,2) f=1.0 vs (192,5) f=0.25  ratio counted 0.866  causal-half 0.881
+     (128,4) f=0.5 vs (192,5) f=0.25  ratio counted 1.096  causal-half 1.097
+      (96,3) f=1.0 vs (256,6) f=0.25  ratio counted 0.887  causal-half 0.894
+     (128,4) f=1.0 vs (192,5) f=0.5   ratio counted 1.096  causal-half 1.097
+
+3. playground 9c: fit the three smallest sizes, extrapolate (error = (prediction - measured) / measured)
+   tuned rates, 2 seeds (the chapter's 9c)    slope -0.0936  R2 0.892  errors at 2.80x / 5.97x / 12.44x: -2.26 % / -3.75 % / -6.45 %
+   tuned rates, seed 1337 only                slope -0.0914  R2 0.889  errors at 2.80x / 5.97x / 12.44x: -1.90 % / -3.07 % / -5.74 %
+   one rate 2e-3, seed 1337 only              slope -0.0891  R2 0.990  errors at 2.80x / 5.97x / 12.44x: -0.05 % / -1.07 % / -3.63 %
+   share of the seed-1337 tuned error that disappears with one rate: 98 % / 65 % / 37 %
+   one rate, FIVE sizes: slope -0.0869  error at the held-back size -2.89 %
+
+4. residual percent: of the line (residuals.csv, what the chapter's table shows) vs of the measured loss
+   (64,2) measured 3.02933 line 2.95581  (measured - line) / line +2.487 %   (measured - line) / measured +2.427 %
+   (96,3) measured 2.55929 line 2.67128  (measured - line) / line -4.192 %   (measured - line) / measured -4.376 %
+   (128,4) measured 2.51184 line 2.48593  (measured - line) / line +1.042 %   (measured - line) / measured +1.032 %
+   (192,5) measured 2.28080 line 2.28060  (measured - line) / line +0.009 %   (measured - line) / measured +0.009 %
+   (256,6) measured 2.15766 line 2.14089  (measured - line) / line +0.783 %   (measured - line) / measured +0.777 %
+   (320,8) measured 2.07269 line 2.01363  (measured - line) / line +2.933 %   (measured - line) / measured +2.849 %

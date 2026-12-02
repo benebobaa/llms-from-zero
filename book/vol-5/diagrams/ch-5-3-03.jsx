@@ -194,7 +194,7 @@ export default function Ch5303RingAllReduce({ ringCost = [] }) {
     <svg
       viewBox="0 0 760 700"
       role="img"
-      aria-label={`Ring all-reduce with four workers: ${title} Workers 0, 1, 2, 3 sit clockwise on a ring, starting with [1,2,3,4], [5,6,7,8], [9,10,11,12], [13,14,15,16]. Three reduce-scatter steps add incoming chunks (+) until each worker holds one finished sum; three all-gather steps overwrite (=) until every worker holds [28,32,36,40]. Side table from ring-cost.csv: N = 2, 4, 8, 64, 1024 give 1.0000, 1.5000, 1.7500, 1.9688, 1.9980 S per worker, compared with naive 6 S.`}
+      aria-label={`Ring all-reduce with four workers: ${title} Workers 0, 1, 2, 3 sit clockwise on a ring, starting with [1,2,3,4], [5,6,7,8], [9,10,11,12], [13,14,15,16]. Three reduce-scatter steps add incoming chunks (+) until each worker holds one finished sum; three all-gather steps overwrite (=) until every worker holds [28,32,36,40]. Side table from ring-cost.csv: N = 2, 4, 8, 64, 1024 give 1.0000, 1.5000, 1.7500, 1.9688, 1.9980 S sent per worker; the naive scheme's busiest worker receives 3 S and then sends 3 S, 6 S of link time, against 1.5 S for a ring worker.`}
       fontSize="13"
     >
       <title>{title}</title>
@@ -303,7 +303,7 @@ export default function Ch5303RingAllReduce({ ringCost = [] }) {
       <g>
         <rect x="474" y="46" width="266" height="162" rx="8" fill={surface} stroke={edge} strokeWidth="1.2" />
         <text x="488" y="68" fontSize="12" fontWeight="700" fill={ink}>
-          Per-worker traffic (units of S)
+          Sent per worker (units of S)
         </text>
         <text x="488" y="88" fontSize="11.5" fontFamily={mono} fontWeight="600" fill={quiet}>
           workers N
@@ -329,11 +329,14 @@ export default function Ch5303RingAllReduce({ ringCost = [] }) {
 
         {/* Naive comparison note */}
         <rect x="474" y="218" width="266" height="58" rx="8" fill={bg} stroke={edge} strokeWidth="1.2" />
-        <text x="488" y="240" fontSize="11.5" fontWeight="600" fill={ink}>
+        <text x="488" y="236" fontSize="11.5" fontWeight="600" fill={ink}>
           naive (gather to one worker):
         </text>
-        <text x="488" y="260" fontSize="11.5" fontFamily={mono} fill={quiet}>
-          receives 3 + sends 3 vectors = 6 S
+        <text x="488" y="253" fontSize="11.5" fontFamily={mono} fill={quiet}>
+          receives 3 S, then sends 3 S
+        </text>
+        <text x="488" y="270" fontSize="11.5" fontFamily={mono} fill={quiet}>
+          = 6 S of link time (ring: 1.5 S)
         </text>
       </g>
 

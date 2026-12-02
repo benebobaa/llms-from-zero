@@ -37,7 +37,7 @@ In Lab 5.3's 2-way tensor-parallel MLP (`d = 64, h = 256`), each rank holds `16,
 | --- | --- | --- |
 | Forward output matches (`1.19e-06`), yet input gradient is wrong by `1.89e-03` | Backward all-reduce (`f` operator) was omitted in tensor parallelism | All-reduce input gradients in backward and verify against unsplit layer |
 | Pipeline workers sit idle `43 %`–`75 %` of the step | Too few micro-batches `m` relative to stages `p` | Increase `m` (with activation checkpointing to bound memory) |
-| Tensor parallelism across servers runs far slower than expected | All-reduce inside every layer saturates slow inter-node links (`50 GB/s` IB vs `600–900 GB/s` NVLink) | Keep tensor parallelism inside one NVLink server; put pipeline/DP across servers |
+| Tensor parallelism across servers runs far slower than expected | All-reduce inside every layer saturates slow inter-node links (`50 GB/s` IB vs `300–450 GB/s` NVLink, both per direction) | Keep tensor parallelism inside one NVLink server; put pipeline/DP across servers |
 
 ## Related
 
