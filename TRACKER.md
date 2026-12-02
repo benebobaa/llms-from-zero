@@ -47,6 +47,17 @@
 - Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
   Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
 
+## 2026-12-02 midday: beginner pass + verified review fixes
+- Beginner pass (authoring/beginner-pass.md, build/check_beginner.py) merged: 1.2, 3.1-3.4, 4.1, 5.1-5.4, 6.1-6.3,
+  7.1-7.3, plus Vol 0 "Maths you need". Running: 1.3, 2.1-2.3, 4.2-4.3. Left: 0.1, 1.1.
+- Gemini technical review of Ch 7.2 + 5.4: 28 findings, 25 confirmed or partly, fixed (fix/verify-*). Lesson: the
+  cross-family review caught errors the director missed (e.g. electricity vs card cost) -> run it on other chapters.
+- NEEDS A GPU RE-RUN (no measured number changed yet):
+  - Lab 7.2: count requests cancelled at the end at the lower bound (end - sched_s) in load_run/measure; changes
+    power-sweep.csv, shapes.csv, concurrency-power.csv TTFT columns and the ch-7-2-02 repeat series.
+  - Lab 5.4: check 3 (W frozen), pair_stats beta, logits print (329 MiB), loss-share print; T4 path (fp16 weights,
+    scaler in run_dpo) untested.
+
 ## 2026-12-02 ~09:10 WIB: THE WHOLE BOOK IS LIVE
 - Vol 0-7 (23 chapters, 23 labs, 23 reviews), Field Guide (58 cards, 8 groups), glossary 117 terms,
   Instructor Companion (private Claude Doc) answer keys for every Review except 7.2.
