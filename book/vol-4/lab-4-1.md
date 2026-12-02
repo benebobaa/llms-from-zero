@@ -28,7 +28,7 @@ The notebook walks through each step with code you run and change. In outline:
 
 ## Checkpoint
 
-On the book's RTX 3060 your run prints these lines (your numbers will differ; the *relations* below must hold on any GPU):
+On the book's RTX 3060 your run prints these lines (your numbers will differ; the *relations* below should hold on a recent NVIDIA GPU, with the small-batch exception in the last-but-one bullet):
 
 ```text
 copy 2^28 elements: 333.1 GB/s (92.5 % of spec 360)
@@ -44,12 +44,14 @@ points above their roof (> 105 %): none
 
 and, from the fusion step on 67,108,864 floats, the unfused chain at 4.848 ms against 1.616 ms fused (3.00 ×). You are done with the measuring part when:
 
-- the best copy or add bandwidth is a large fraction of the spec-sheet figure and never above it for tensors much larger than the L2 cache (small tensors can read above it: they live in the cache);
+- the best copy or add bandwidth is a large fraction of the spec-sheet figure and never above it for tensors much larger than the L2 cache (small tensors can read above it: their time is the launch floor, so the GB/s column only reflects the size);
 - float32 matmul at a large `n` reaches a good share of the spec peak and float16 is several times faster still;
 - the fused chain is faster than the unfused one by about the ratio of bytes moved (24 ÷ 8 = 3) once the tensor is large;
 - a launch costs microseconds, not nanoseconds, and one operation on 1,000 elements costs the same as one on 1 element;
-- the weights-times-batch time stays almost flat for small `b`, and you can say at which `b` it starts to grow and why;
+- the weights-times-batch time stays almost flat for small `b` (on the book's 3060 in `float16` from `b = 1`; in `float32` and on the Colab T4 the step from `b = 1` to `b = 2` is already visible, so start the flat part at `b = 2`), and you can say at which `b` it starts to grow and why;
 - no point on your roofline lies above its roof.
+
+**Printed by the book's GPU run but not saved to a file.** The notebook prints these values, but no file under `data/` holds them, so they could not be re-checked and the chapter no longer leans on them. Compare your run with the relation, not the digits: the first `512 × 512` multiply in a fresh process took `154 ms` against `0.107 ms` for the second; the first call of the compiled chain took `1.42 s` (with the saved `0.205 ms` saving per call, about `6,900` calls to break even); in playground 7b, `exp`, `tanh` and `erf` on `2^26` floats took `1.614 ms` each (`332.6` to `332.7 GB/s`); `nvidia-smi` showed an SM clock of `1,935 MHz` right after the matmul sweep.
 
 ## Explore
 
@@ -61,6 +63,6 @@ The notebook's Explore table has seven knobs: tensor size (where does the bandwi
 | --- | --- | --- | --- |
 | 7a | time a GPU matmul with a plain stopwatch, then with events whose result is read too early | a speed far above the chip's peak, and a `RuntimeError` from `elapsed_time` | what an asynchronous launch costs the clock; where `synchronize` must go |
 | 7b | replace `tanh` with "cheaper maths" to speed up an elementwise kernel | five operations with very different FLOP counts take the same time | a memory-bound kernel is limited by bytes: compute the intensity and compare it with the ridge |
-| 7c | time the first call of a matmul and of a compiled function | a first call more than 1,000 times slower than the second | warm-up, compilation, and the break-even number of calls |
+| 7c | time the first call of a matmul and of a compiled function | a first call far slower than the second | warm-up, compilation, and the break-even number of calls |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 4.1 has hints.

@@ -44,7 +44,7 @@ export default function Ch4105Bandwidth({ series = [], specGBs, bestGBs, bestLab
     <svg
       viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label={`Measured on the RTX 3060: achieved bandwidth of copy and add against bytes moved. Small tensors sit on a launch floor of ${floorUs} microseconds; a 2 MiB copy reaches ${peakCopy.gbs} GB per second because it fits in the ${l2Bytes / 2 ** 20} MiB L2 cache; large tensors plateau at ${bestGBs} GB per second, ${bestPct} percent of the ${specGBs} GB per second spec sheet`}
+      aria-label={`Measured on the RTX 3060: achieved bandwidth of copy and add against bytes moved. Small tensors sit on a launch floor of ${floorUs} microseconds; a 2 MiB copy shows ${peakCopy.gbs} GB per second, which is only its bytes divided by the launch floor, not a memory speed (the L2 cache is ${l2Bytes / 2 ** 20} MiB); large tensors plateau at ${bestGBs} GB per second, ${bestPct} percent of the ${specGBs} GB per second spec sheet`}
       fontSize="13"
     >
       <text x="20" y="30" fontSize="15" fontWeight="600" fill={ink}>
@@ -127,7 +127,7 @@ export default function Ch4105Bandwidth({ series = [], specGBs, bestGBs, bestLab
 
       {/* annotations */}
       <text x={toX(peakCopy.bytes) + 12} y={toY(peakCopy.gbs) + 4} fontSize="11.5" fontWeight="600" fill={ink}>
-        in L2: {peakCopy.gbs} GB/s (2 MiB copy)
+        2 MiB ÷ floor: {peakCopy.gbs} GB/s
       </text>
       <g>
         <text x={pad.left + 10} y={toY(540)} fontSize="11.5" fill={ink}>

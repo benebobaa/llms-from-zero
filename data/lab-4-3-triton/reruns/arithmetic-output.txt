@@ -1,0 +1,31 @@
+dense (full-square) FLOP  = 206.2 GFLOP
+causal-useful FLOP        = 103.1 GFLOP   (what the notebook's TFLOP/s column uses: 2*B*H*T^2*d)
+naive T=4096: 64.0502 ms -> useful 1.61 TFLOP/s (6.0 % of 26.99), executed (dense) 3.22 TFLOP/s (11.9 %)
+sdpa_flash T=4096: 4.3772 ms -> useful 23.55 TFLOP/s (87.2 % of ceiling)
+
+standard 3-kernel IO 6.54 GB; flash non-causal 1.66 GB; flash causal 0.88 GB
+standard (dense FLOP, no causal skipping) : 31.5 FLOP/byte
+standard (useful half only, chapter's old 15.8): 15.8 FLOP/byte
+flash non-causal (dense FLOP)             : 124.1 FLOP/byte
+flash causal (useful FLOP, 840 MiB)       : 117.0 FLOP/byte
+IO ratios: standard / flash non-causal 3.94x, standard / flash causal 7.43x
+
+speed ratio vs time reduction (Triton vs torch.softmax at n_cols = 3000; Triton vs SDPA at T = 512, 1024, 2048):
+  softmax 3000: torch 0.35045 ms / triton 0.29675 ms = 1.181x faster; time reduction 15.3 %
+  T=512: sdpa 0.1118 ms / triton 0.0952 ms = 1.174x; time reduction 14.8 %
+  T=1024: sdpa 0.3376 ms / triton 0.3198 ms = 1.056x; time reduction 5.3 %
+  T=2048: sdpa 1.1748 ms / triton 1.167 ms = 1.007x; time reduction 0.7 %
+  T=4096: triton 4.4506 ms vs sdpa 4.3772 ms: triton is 1.7 % slower
+  T=6144: triton 9.8568 ms vs sdpa 9.6632 ms: triton is 2.0 % slower
+  T=8192: triton 17.3956 ms vs sdpa 16.9569 ms: triton is 2.6 % slower
+  T=16384: triton 69.9103 ms vs sdpa 66.8584 ms: triton is 4.6 % slower
+  SDPA time T=16384 / T=8192 = 3.94x
+
+naive 'extra' MiB: algebra (S + P + O + bool mask) vs measured
+  T=512: predicted     51.25  measured     59.4  difference +8.15
+  T=1024: predicted    199.00  measured    207.1  difference +8.10
+  T=2048: predicted    784.00  measured    792.1  difference +8.10
+  T=4096: predicted   3112.00  measured   3120.1  difference +8.10
+  T=6144: predicted   6984.00  measured   6992.1  difference +8.10
+  sdpa_flash T=4096: O = 24.0 MiB, O + log-sum-exp = 24.75 MiB, measured extra 24.8
+  triton_flash T=4096: O = 24.0 MiB, O + log-sum-exp = 24.75 MiB, measured extra 24.0

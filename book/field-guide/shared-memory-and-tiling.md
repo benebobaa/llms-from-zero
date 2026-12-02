@@ -2,7 +2,7 @@
 
 ## What and why
 
-Naive matrix multiplication reads an entire row of `A` and column of `B` from global memory for every output element (`0.25 FLOP/byte`), saturating memory pipes while the FP32 lanes sit idle. **Tiling** breaks `A` and `B` into `TILE × TILE` squares loaded collaboratively by each thread block into fast on-chip `__shared__` memory (up to `100 KB` per SM on the RTX 3060), reusing each float `TILE` times before moving to the next square. That raises global arithmetic intensity from `0.25` to `TILE / 4` FLOP/byte (`4.0` at `TILE = 16`). Production GEMMs (cuBLAS) add a second tiling level in registers so each thread computes an `8 × 8` patch instead of one output.
+Naive matrix multiplication reads an entire row of `A` and column of `B` from global memory for every output element (`0.25 FLOP/byte`), saturating memory pipes while the FP32 lanes sit idle. **Tiling** breaks `A` and `B` into `TILE × TILE` squares loaded collaboratively by each thread block into fast on-chip `__shared__` memory (up to `100 KB` per SM on the RTX 3060), reusing each float `TILE` times before moving to the next square. That raises global arithmetic intensity from `0.25` to `TILE / 4` FLOP/byte (`4.0` at `TILE = 16`). Production GEMMs (cuBLAS) add a second tiling level in registers so each thread computes many outputs (`64` per thread in the profiled `128 × 64` kernel) instead of one.
 
 ## Diagram
 
@@ -32,15 +32,15 @@ At `N = 4,096`, `tiled_16` reaches `1,099.6 GFLOP/s` (`5.43 ×` over strided nai
 | `100 KB` / SM (`~6.4 TB/s`) | Max programmer-managed shared memory per SM and theoretical chip bandwidth on RTX 3060 | Ch 4.1 |
 | `0.25` → `4.0` → `8.0 FLOP/byte` | Global arithmetic intensity: naive vs `TILE = 16` vs `TILE = 32` (`TILE / 4`) | Ch 4.2 |
 | `1,099.6` vs `7,504.1 GFLOP/s` | `tiled_16` (`125.0 ms`) vs cuBLAS (`18.3 ms`) at `N = 4,096` float32 (`allow_tf32 = False`) | `data/lab-4-2-cuda/matmul-kernels.csv` |
-| `97.6 %` vs `10.7 %` | `tiled_16` `ncu` L1/shared pipe utilisation vs FP32 FMA active (`N = 2,048`) | `data/lab-4-2-cuda/ncu.csv` |
-| `63.8 %` FMA (`0.194 GB`) | cuBLAS `ampere_sgemm_128x64_nn` (`64` register outputs/thread, vs `2.226 GB` DRAM in `tiled_16`) | `data/lab-4-2-cuda/ncu.csv` |
+| `97.6 %` vs `10.7 %` | `tiled_16` `ncu` L1/shared pipe utilisation vs FMA-pipe active cycles (`N = 2,048`; not a FLOP utilisation, which is `8.6 %` of peak at `N = 4,096`) | `data/lab-4-2-cuda/ncu.csv` |
+| `63.8 %` FMA-pipe (`0.194 GB`) | cuBLAS `ampere_sgemm_128x64_nn` (`64` register outputs/thread, vs `2.226 GB` DRAM in `tiled_16`; the larger block tile and L2 reuse explain the DRAM drop) | `data/lab-4-2-cuda/ncu.csv` |
 
 ## How it fails
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Non-deterministic wrong output (`max_abs_err` varies `5.52` to `8.47` across runs; `out[0, 0]` can look right) | Missing second `__syncthreads()`; fast warps overwrite `As`/`Bs` with tile `t + 1` while slow warps read tile `t` | Place `__syncthreads()` both after loading tiles and after the inner `k` multiply-add loop |
-| `tiled_16` stalls at `14.7 %` of cuBLAS despite low DRAM traffic (`28.7 %`) | Computing `1` output/thread issues `2` shared-memory loads per FMA, saturating `l1tex` at `97.6 %` | Use cuBLAS/CUTLASS for GEMMs, or register-tile multiple outputs per thread (`8 × 8` in cuBLAS) |
+| Non-deterministic wrong output (`max_abs_err` differs on every run of the same inputs; `out[0, 0]` can look right) | Missing second `__syncthreads()`; fast warps overwrite `As`/`Bs` with tile `t + 1` while slow warps read tile `t` | Place `__syncthreads()` both after loading tiles and after the inner `k` multiply-add loop |
+| `tiled_16` stalls at `14.7 %` of cuBLAS despite low DRAM traffic (`28.7 %`) | Computing `1` output/thread issues `2` shared-memory loads per FMA, saturating `l1tex` at `97.6 %` | Use cuBLAS/CUTLASS for GEMMs, or register-tile multiple outputs per thread (`64` per thread in cuBLAS's `128 × 64` kernel) |
 | Wrong answers on matrices whose `N` is not a multiple of `TILE` (e.g. `N = 300`) | Out-of-bounds tile lanes read garbage instead of zero, polluting the inner dot product | Zero-pad out-of-bounds loads (`(row < N && a_col < N) ? A[...] : 0.0f`) and guard the store to `C` |
 
 ## Related

@@ -33,7 +33,7 @@ attainable(1 / 12, 12737, 336.2)   # 28.0 GFLOP/s -> memory-bound (> 99.7 % idle
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Replacing `tanh`/`erf` with cheaper ops gives `0 %` speedup (`1.614 ms` each) | Elementwise ops sit far left of the ridge (`≤ 3.75 FLOP/byte`) | Cut bytes moved via kernel fusion or narrower dtypes |
+| Replacing `tanh`/`erf` with cheaper ops gives about `0 %` speedup (each takes about as long as `x + 1`; playground 7b) | Elementwise ops sit far left of the ridge (`≤ 3.75 FLOP/byte`) | Cut bytes moved via kernel fusion or narrower dtypes |
 | `n = 256` fp32 matmul (`I = 42.7`) hits only `23.2 %` of peak | Roofline ignores launch floor (`~5 µs`) and SM fill | Use larger matrices or batches to fill all `28` SMs |
 | Ideal intensity (`682.7`) hides real memory traffic | Real `n = 4,096` fp32 matmul moved `2.1 GB` vs `0.2 GB` (`I = 65`) | Measure actual bus bytes with Nsight Compute (`ncu`) |
 

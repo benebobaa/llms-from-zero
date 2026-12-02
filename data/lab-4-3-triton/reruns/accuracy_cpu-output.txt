@@ -1,0 +1,12 @@
+torch 2.15.0, cpu
+
+online_softmax_1d (4096 float32, block 64, seed 42): max abs diff vs torch.softmax = 4.66e-10
+tiled_flash_attention_ref (2x4x256x64 float32, causal=False): max abs diff = 3.28e-07
+tiled_flash_attention_ref (2x4x256x64 float32, causal=True): max abs diff = 5.36e-07
+
+Playground 8c on CPU (seed 7, 2x8x512x64 float16, causal), several seeds for the accuracy ratio:
+  seed 7: torch.equal = False (326,137/524,288 differ, max 1.95e-03); naive vs fp32 max 1.26e-03 mean 4.71e-05; sdpa vs fp32 max 9.68e-04 mean 2.69e-05; ratio naive/sdpa: max 1.31, mean 1.75
+  seed 0: torch.equal = False (325,823/524,288 differ, max 1.95e-03); naive vs fp32 max 1.60e-03 mean 4.73e-05; sdpa vs fp32 max 9.98e-04 mean 2.68e-05; ratio naive/sdpa: max 1.60, mean 1.76
+  seed 1: torch.equal = False (324,109/524,288 differ, max 1.95e-03); naive vs fp32 max 1.43e-03 mean 4.71e-05; sdpa vs fp32 max 1.07e-03 mean 2.70e-05; ratio naive/sdpa: max 1.34, mean 1.74
+  seed 2: torch.equal = False (327,495/524,288 differ, max 1.95e-03); naive vs fp32 max 1.52e-03 mean 4.64e-05; sdpa vs fp32 max 1.07e-03 mean 2.67e-05; ratio naive/sdpa: max 1.42, mean 1.74
+  seed 3: torch.equal = False (324,588/524,288 differ, max 1.95e-03); naive vs fp32 max 1.49e-03 mean 4.72e-05; sdpa vs fp32 max 8.95e-04 mean 2.72e-05; ratio naive/sdpa: max 1.66, mean 1.74

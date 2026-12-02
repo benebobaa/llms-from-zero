@@ -260,7 +260,7 @@ export default function Lab4201WhatYouWillBuild({
 
       {/* Footer */}
       <text x="20" y="434" fontSize="11.5" fill={quiet}>
-        Runs on: Kaggle / Colab T4 or any NVIDIA GPU (load_inline + nvcc + ninja); CPU skips GPU cells cleanly
+        Runs on: an NVIDIA GPU (load_inline + nvcc + ninja; a T4 was not tried); CPU skips GPU cells cleanly
       </text>
     </svg>
   );

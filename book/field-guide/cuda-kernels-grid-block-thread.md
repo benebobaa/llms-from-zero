@@ -30,7 +30,7 @@ For `n = 1,000,003` and `threads = 256`, this launches `3,907` blocks (`1,000,19
 | --- | --- | --- |
 | `1,024` | Hardware limit on threads per block (`max_threads_per_block`) | Ch 4.2 |
 | `336.0 GB/s` | Five-line CUDA `vector_add` (`256` threads/block, `n = 2^26`), tying `torch.add` (`336.0 GB/s`) | `data/lab-4-2-cuda/vector-add.csv` |
-| `15.62` / `26.02` vs `322.84 GB/s` | 64 MiB copy: host pageable / pinned → GPU vs GPU → GPU (`12–21×` faster on device) | `data/lab-4-2-cuda/transfers.csv` |
+| `15.62` / `26.02` vs `322.84 GB/s` | 64 MiB copy: host pageable / pinned → GPU vs GPU → GPU (the same 64 MiB takes `10×` / `6×` less time on device; the clone is credited read plus write) | `data/lab-4-2-cuda/transfers.csv` |
 | `5.73 µs` / `13.20 µs` | Launch cost of one tiny GPU op back to back vs round trip with `synchronize` | `data/lab-4-1-roofline/launch.csv` |
 
 ## How it fails

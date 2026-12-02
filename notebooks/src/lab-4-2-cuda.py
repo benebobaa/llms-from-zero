@@ -6,7 +6,7 @@
 # check each against PyTorch, measure GFLOP/s against cuBLAS, inspect them with Nsight Compute, and
 # break them three ways.
 #
-# **Runs on:** an NVIDIA GPU (free Kaggle or Colab T4; the book's numbers come from an RTX 3060).
+# **Runs on:** an NVIDIA GPU (the book's numbers come from an RTX 3060; a T4 was not tried for this lab).
 # Compiles kernels with `torch.utils.cpp_extension.load_inline`, which needs `nvcc` (pre-installed on
 # Colab, Kaggle and the book's GPU machine) and `ninja` (installed automatically on Colab/Kaggle, or
 # `pip install ninja` locally). Without an NVIDIA GPU, every cell still runs and prints why the GPU
@@ -269,6 +269,7 @@ if CAN_COMPILE:
                 "n_elements": n_big,
                 "ms": round(ms, 4),
                 "gbs": round(gbs, 1),
+                # NOTE: only the 256-thread run's error was measured; the other rows hold a literal 0.0, not a measurement.
                 "max_abs_err": err_big if threads == 256 else 0.0,
             }
         )
@@ -281,7 +282,7 @@ if CAN_COMPILE:
             "n_elements": n_big,
             "ms": round(ms_pt, 4),
             "gbs": round(12 * n_big / ms_pt / 1e6, 1),
-            "max_abs_err": 0.0,
+            "max_abs_err": 0.0,  # NOTE: literal 0.0 (torch_add is the reference itself), not a measurement
         }
     )
 
@@ -737,7 +738,7 @@ else:
 # ## 5 · Checkpoint
 #
 # Compare your outputs with the reference RTX 3060 run on the Lab 4.2 page. Your exact GFLOP/s will
-# differ on a T4 or another GPU, but these relations must hold on **any** NVIDIA GPU:
+# differ on another GPU (a T4 was not tried), but these relations should hold on a recent NVIDIA GPU:
 #
 # - `vector_add` matches `a + b` with `max_abs_err = 0.0` (including for `n = 1,000,003`) and runs at
 #   virtually the same GB/s as `torch.add`;
@@ -978,7 +979,7 @@ else:
 
 # %% [markdown]
 # Symptom: without a launch check, the kernel silently never executes and returns all zeros; with the
-# check, CUDA rejects the launch with an invalid-argument error. What is the maximum number of threads
+# check, CUDA rejects the launch with an error for the invalid launch configuration. Note that the unchecked wrapper allocates its output with `zeros_like`, so "all zeros" is what a kernel that never ran leaves behind. What is the maximum number of threads
 # per block on your GPU, why is it a fixed hardware limit, and why should every CUDA launcher call
 # `C10_CUDA_KERNEL_LAUNCH_CHECK()` (or `cudaGetLastError()`) right after `<<<...>>>`?
 

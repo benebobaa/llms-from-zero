@@ -246,7 +246,7 @@ export default function Lab4301WhatYouWillBuild({
 
       {/* Footer */}
       <text x="20" y="444" fontSize="11.5" fill={quiet}>
-        Runs on: Kaggle / Colab GPU or any NVIDIA GPU with Triton; online softmax &amp; precision cells also run on CPU
+        Runs on: an NVIDIA GPU with Triton (a T4 was not tried); online softmax &amp; precision cells also run on CPU
       </text>
     </svg>
   );

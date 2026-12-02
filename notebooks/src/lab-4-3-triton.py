@@ -7,8 +7,8 @@
 # peak VRAM of naive attention versus PyTorch's FlashAttention backend (`scaled_dot_product_attention`)
 # until naive runs out of memory; and break the code three ways.
 #
-# **Runs on:** an NVIDIA GPU with Triton (free Kaggle or Colab T4, or any Ampere+ GPU; the book's
-# numbers come from an RTX 3060 12 GB). Without a CUDA GPU, the online-softmax, tiled-attention, and
+# **Runs on:** an NVIDIA GPU with Triton (the book's numbers come from an Ampere RTX 3060 12 GB; a T4
+# was not tried, and which GPUs Triton supports was not checked here). Without a CUDA GPU, the online-softmax, tiled-attention, and
 # precision cells still run on CPU while GPU/Triton-only cells skip cleanly.
 #
 # **Versions tested:** printed by the last cell.
@@ -768,21 +768,21 @@ except ImportError:
 # Compare your outputs against the book's RTX 3060 reference run (numbers on a T4 or another GPU
 # will differ; the *relations* must hold):
 #
-# - **Triton fused softmax (`4,096 × 4,096`, float32):**
+# - **Triton fused softmax (`4,096 × 4,096`, float32):** the differences against `torch.softmax` print at
+#   float32 rounding (the book's GPU printout was not saved, so no value is quoted). Timings:
 #
 # ```text
-# shape 4096x4096: max |triton - torch| = 2.79e-09  |  max |naive - torch| = 3.73e-09
 # 4096 | naive 1.6449 ms (81.6 GB/s eff) | torch 0.4276 ms (313.9 GB/s) | triton 0.4045 ms (331.8 GB/s, 4.07 x)
 # 8192 | naive 3.2336 ms (83.0 GB/s eff) | torch 0.8114 ms (330.8 GB/s) | triton 0.8076 ms (332.4 GB/s, 4.00 x)
 # ```
 #
 # - **Online softmax worked example (`[2.0, 1.0, 4.0, 0.0]`, `v = [10, 20, 30, 40]`):**
 #   `m2 = 4.0000`, `alpha = 0.135335`, `l2 = 1.203438`, `o_online = 27.489343`,
-#   `|o_online - o_full| = 0.00e+00`.
-# - **Didactic tiled FlashAttention (`2×4×256×64`, float32):** `max abs diff = 4.77e-07`
-#   (non-causal) and `5.36e-07` (causal).
-# - **Triton FlashAttention (`4×12×1024×64`, float16):** `max |triton - sdpa| = 4.88e-04`
-#   (both non-causal and causal).
+#   `|o_online - o_full| = 0.00e+00` (a last-bit difference in `float64` is also normal for other inputs).
+# - **Didactic tiled FlashAttention (`2×4×256×64`, float32):** float32 rounding; the CPU rerun saved in
+#   the repo gives `max abs diff = 3.28e-07` (non-causal) and `5.36e-07` (causal).
+# - **Triton FlashAttention (`4×12×1024×64`, float16):** `max |triton - sdpa|` near float16 rounding
+#   (the book's value was not saved).
 # - **Attention scaling (`B = 4, H = 12, d = 64`, float16, causal):**
 #
 # ```text
@@ -846,8 +846,11 @@ print(f"8a error in output o: {abs(o_bad.item() - o_full.item()):.6f} (factor of
 
 # %% [markdown]
 # Symptom: no crash, no `NaN`, yet the output `o` is off by more than 7 units and the denominator
-# `l` is nearly twice too large (so `exp(x - m_2) / l_bad` does not even sum to 1). Why did chunk 1
-# get `e^2 ≈ 7.39×` too much weight? What single factor fixes both `l_bad` and `o_tilde_bad`?
+# `l` is nearly twice too large. (The printed `sum(exp(x-m2)/l_bad)` of about 0.50 mixes the correct
+# numerators with the wrong denominator; the weights the loop effectively applies, chunk 1 shifted by
+# `m_1` and chunk 2 by `m_2` over the same `l_bad`, sum to exactly 1, so a sum-to-1 assertion would
+# not catch this bug.) Why are chunk 1's terms `e^2 ≈ 7.39×` too large relative to chunk 2's? What
+# single factor fixes both `l_bad` and `o_tilde_bad`?
 #
 # ### 8b · Naive attention out of memory at long `T`
 #
