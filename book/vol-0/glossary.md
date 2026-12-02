@@ -7,7 +7,7 @@ Terms used in every volume, with the chapter that explains each one. The [Field 
 | ablation | switching part of a trained model off to see what it was doing | Ch 3.4 |
 | activation checkpointing | keeping only each block's input in the forward pass and recomputing the rest during backward | Ch 5.1 |
 | activation function | the function applied to a neuron's weighted sum, such as the sigmoid | Ch 1.1 |
-| AdamW | the optimizer most LLMs use: per-weight step sizes from running gradient averages, plus decoupled weight decay | Ch 5.1 |
+| AdamW | the optimizer most LLMs use: per-weight step sizes from running gradient averages, plus decoupled weight decay | Ch 3.3, Ch 5.1 |
 | all-reduce | a collective operation that leaves the sum (or mean) of every worker's tensor on every worker | Ch 5.3 |
 | arithmetic intensity | FLOP done per byte moved to or from memory; decides which roof limits a kernel | Ch 4.1 |
 | attention | each token builds its output as a weighted average of earlier tokens' values, weighted by query-key match | Ch 3.1 |
