@@ -130,7 +130,7 @@ export default function Ch6307Formats({ formats = [], profile = [], vramBytes, v
       {[
         { label: 'kernels per step', vals: profile.map((p) => grp(p.kernels)) },
         { label: 'GPU busy (ms)', vals: profile.map((p) => f2(p.gpuBusyMs)) },
-        { label: 'Python issue (ms)', vals: profile.map((p) => f2(p.pythonMs)) },
+        { label: 'Python issue, profiled (ms)', vals: profile.map((p) => f2(p.pythonMs)) },
       ].map((r, k) => (
         <g key={r.label}>
           <text x="20" y={rowY(k) + 6} fontSize="11.5" fill={ink}>{r.label}</text>
@@ -141,10 +141,10 @@ export default function Ch6307Formats({ formats = [], profile = [], vramBytes, v
         </g>
       ))}
       <text x="20" y={rowY(3) + 14} fontSize="11.5" fill={quiet}>
-        {`Python issue time moves with the CPU load: over four executions ${issueRangesMs[0][0].toFixed(1)} to ${issueRangesMs[0][1].toFixed(1)}, ${issueRangesMs[1][0].toFixed(1)} to ${issueRangesMs[1][1].toFixed(1)}`}
+        {'Python issue time is measured with the profiler on: about 1.4 times the unprofiled loop (20.50, 89.64, 28.88 ms),'}
       </text>
       <text x="20" y={rowY(3) + 28} fontSize="11.5" fill={quiet}>
-        {`and ${issueRangesMs[2][0].toFixed(1)} to ${issueRangesMs[2][1].toFixed(1)} ms (16, 8, 4 bits); the kernel counts and the GPU times did not move.`}
+        {'and it moves with the CPU load. Read it to compare formats, not as the loop time.'}
       </text>
 
       <text x="20" y={H - 14} fontSize="11.5" fill={quiet}>RTX 3060, float16 compute, 32-token prompt, 96 tokens, median of 3 runs; ceiling = bytes read per token / 336.2 GB/s; Lab 6.3</text>

@@ -1,0 +1,17 @@
+== 11. requests-raw.csv at 64 users: the slowest first token of the run
+384 requests (repeats ['0', '1']): median 735.9 ms, p95 (index 0.95 n) 1769.5 ms, maximum 2017.8 ms
+  repeat 0: 192 requests, maximum 2017.8 ms
+  repeat 1: 192 requests, maximum 2008.6 ms
+prefix-cache.csv columns: ['machine', 'case', 'prompt_tokens', 'requests', 'first_request_ttft_ms', 'later_requests_ttft_ms_median', 'prompt_tokens_queried', 'prompt_tokens_served_from_cache', 'cache_hit_pct']
+vLLM prefill rate from part 5: 2,080 tokens in 269.5 ms = 7,718 tokens/s -> 16,384 tokens take 2.12 s; at Ch 6.1's 6,743 tokens/s: 2.43 s
+
+== 10. vLLM memory arithmetic (server-startup.csv, failure-startup.csv)
+cap = 0.80 x 11.63 GiB = 9.30 GiB; logged KV memory 5.59 GiB -> everything else 3.71 GiB; model loading 2.98 GiB -> remainder 0.73 GiB
+2,976 blocks x 64 tokens x 28,672 B = 5.086 GiB; logged 5.59 GiB; difference 0.504 GiB = 295 blocks
+0.99 run: 229,376 tokens x 28,672 B = 6.12 GiB; 0.80 run: 190,464 tokens = 5.09 GiB; difference 1.04 GiB; cap difference 0.19 x 11.63 = 2.21 GiB
+3 GiB taken run: 116,736 tokens x 28,672 B = 3.12 GiB; free 8.31 GiB at start
+
+== 23. small items
+128 users, compute side 14.83 ms: 128 / 0.01483 = 8631 tokens/s (the chapter prints 8,633: the unrounded step gives it)
+hand-loop-batch.csv columns: ['machine', 'batch', 'context_start', 'step_ms', 'tokens_per_s', 'per_user_tokens_per_s', 'roofline_step_ms', 'roofline_tokens_per_s', 'kv_cache_bytes']
+per-user speed at 64 users in vLLM 48.3 tok/s against the hand loop at batch 1 (53.3): ratio 0.906

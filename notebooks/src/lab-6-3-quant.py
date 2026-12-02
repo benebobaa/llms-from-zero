@@ -1278,7 +1278,9 @@ else:
 #
 # This section runs last on purpose: after the profiler has run once, every later call in the process is slower
 # (Lab 6.1). We profile one decode step of each format: how many kernels it launches, how long the GPU is busy, and how
-# long Python needs to issue them.
+# long Python needs to issue them. The issue time is measured while the profiler records every operation, which slows
+# Python down (about 1.4 times in the book's run): compare it between formats, and compare it with the unprofiled loop
+# time of section 5 before you call it "the loop's time".
 
 # %%
 @torch.no_grad()

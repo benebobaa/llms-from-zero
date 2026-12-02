@@ -1,0 +1,3 @@
+text bytes: 1296370
+Qwen2.5 (1.5B and 0.5B share it)   tokens in the whole text: 299,078 | 64 windows x 1,023 scored tokens = 65,472 | bytes of those: 278,241
+GPT-2                              tokens in the whole text: 287,644 | 64 windows x 1,023 scored tokens = 65,472 | bytes of those: 290,306

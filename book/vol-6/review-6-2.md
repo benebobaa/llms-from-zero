@@ -16,7 +16,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: slot-steps = batch size × steps of the longest request. Count wanted tokens as the sum of the lengths.
 
-**4. Read this diagram.** In the chart of throughput and time per token against the number of users, find the point where each user still gets at least 75 tokens per second. What is the total throughput there, and what happens to the time to first token as you move right? Which of the two curves, throughput and time per token, would the roofline model draw badly at 64 users, and why?
+**4. Read this diagram.** In the chart of throughput and time per token against the number of users, find the point where each user still gets at least 75 tokens per second. What is the total throughput there, and what happens to the time to first token as you move right? For each of the two curves, throughput and time per token, by what factor does the roofline model miss the measurement at 64 users, and why?
 
 > Hint: read the per-user speed from the time per token (`1000 ÷ TPOT`). The model counts decode only; what else is the server doing when 64 users each send a new prompt?
 

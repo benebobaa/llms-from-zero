@@ -612,8 +612,9 @@ if k_rows:
 # %% [markdown]
 # Read the columns against each other. The eager wall time per token barely moves with the context and sits
 # well above what the GPU was busy for: Python needs longer to *issue* about a thousand kernels than the
-# GPU needs to run them, so the GPU waits for Python. The graph removes the issue cost, and what is left is
-# the GPU's own time. Which kernels grow with the context, and what do they do? (The two loops use different
+# GPU needs to run them, so the GPU waits for Python. (The issue time is measured while the profiler records, which
+# slows Python down: at some contexts it is even longer than the unprofiled loop's wall time. Treat it as an upper
+# estimate.) The graph removes the issue cost, and what is left is the GPU's own time. Which kernels grow with the context, and what do they do? (The two loops use different
 # caches, a growing one and a pre-allocated one, and different attention kernels; compare numbers within
 # a column first.)
 

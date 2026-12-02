@@ -1,0 +1,5 @@
+max/std of the real matrix: 15.4 (weight-scan.csv: 15.4)
+matrix (1536, 1536) | largest |w| / std = 40.0
+output error: 96.1 %
+share of weights stored as the integer 0: 98.92 %
+scale: 0.16042 | std of the weights: 0.02808

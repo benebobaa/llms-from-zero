@@ -28,7 +28,7 @@ bpb = nll / (math.log(2) * n_bytes)      # per byte
 | `0.7063` [0.7001, 0.7124] | Vol 3 GPT (3.3 M weights), bits per byte; perplexity `7.760` | Ch 7.3, `data/lab-7-3-evals/perplexity.csv` |
 | `0.5725` [0.5685, 0.5764] | Qwen2.5-1.5B-Instruct, 16-bit; perplexity `5.480` | Ch 7.3, `data/lab-7-3-evals/perplexity.csv` |
 | `0.5937` [0.5897, 0.5976] | the same model in 4-bit NF4; perplexity `5.837` | Ch 7.3, `data/lab-7-3-evals/perplexity.csv` |
-| `31.2` and `16.2` vs `1.12` and `0.95` | GPT-2 and Qwen2.5-0.5B on WikiText-2, per token vs per byte | Ch 7.3 (Lab 6.3 playground 7b) |
+| `31.2` and `16.2` vs `1.12` and `0.95` | GPT-2 and Qwen2.5-0.5B on WikiText-2, per token vs per byte (the scored spans are `290,306` and `278,241` bytes, 4 % apart) | Ch 7.3 (Lab 6.3 playground 7b) |
 
 ## How it fails
 

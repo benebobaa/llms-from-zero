@@ -37,7 +37,7 @@ step_ms   = max(t_mem_ms, t_comp_ms)
 | --- | --- | --- |
 | Static batches achieve only `262.4` tok/s on vLLM (`2.9` average live requests out of `8` slots) | Short requests finish early while slots sit idle waiting for the 512-token straggler | Use continuous (iteration-level) batching so finished slots refill on the very next decode step |
 | Per-user speed drops from `94.9` to `48.3` tok/s and p95 TTFT hits `1,769.7 ms` at `C = 64` | Pushing concurrency for max throughput increases per-step work and prefill queuing | Pick concurrency (`--max-num-seqs`) from the measured latency-throughput table for your SLA |
-| Measured vLLM throughput falls from `87 %` to `48 %` of the decode-only roofline at `C = 64` | Decode-only model ignores prefill steps interleaved as requests finish and new prompts arrive | Account for mixed prefill + decode work when capacity planning; monitor queue depth on `/metrics` |
+| Measured vLLM throughput falls from `87 %` to `48 %` of the decode-only roofline at `C = 64` | Likely: the decode-only model ignores prefill steps interleaved as requests finish and new prompts arrive (consistent with the numbers, not isolated in the lab) | Account for mixed prefill + decode work when capacity planning; monitor queue depth on `/metrics` |
 
 ## Related
 

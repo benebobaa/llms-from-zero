@@ -29,9 +29,9 @@ def predicted_speedup(alpha, k, t_draft, t_target, t_verify=None):
 | --- | --- | --- |
 | `12.49 ms` → `13.96 ms` (`1.12×`) | 16-bit 1.5B graph forward pass for `1` vs `9` tokens (vs `8.33 → 15.53 ms`, `1.86×` for `5` tokens in NF4) | `data/lab-6-3-quant/verify-cost.csv` |
 | `0.804` (`3.44` tok/round) | Measured acceptance rate `α` and tokens/round for 0.5B draft + 1.5B target at `k = 4` (graph, 6 prompts) | `data/lab-6-3-quant/spec-decode.csv` |
-| `0.73×` eager / `1.05×` graph | Average speed-up at `k = 4` (`c = 0.84` eager `17.66 / 20.93 ms`; `c = 0.48` graph `6.53 / 13.53 ms`) | `data/lab-6-3-quant/spec-decode.csv` |
-| `1.535×` (`α = 0.96`) | Best single run: Python-code prompt at `k = 6` in graph mode (story prompt at `k = 3`: `0.96×`, `α = 0.69`) | `data/lab-6-3-quant/spec-decode.csv` |
-| `0.00028` (`0.6500`) | Max empirical gap from `p` over `2,000,000` draws of the sampling rule (theory acceptance `0.650`) | `data/lab-6-3-quant/spec-sampling-exact.csv` |
+| `0.73×` eager / `1.05×` graph | Average speed-up at `k = 4` (`c = 0.84` eager `17.66 / 20.93 ms`; `c = 0.48` graph `6.53 / 13.53 ms`; the step times were printed by the notebook, and the CSV's formula columns reproduce `c`) | `data/lab-6-3-quant/spec-decode.csv`, `reruns/csv_arithmetic-output.txt` |
+| `1.535×` (`α = 0.97`) | Best single run: Python-code prompt at `k = 6` in graph mode (story prompt at `k = 3`: `0.96×`, `α = 0.71`) | `data/lab-6-3-quant/spec-decode.csv` |
+| `0.00028` (`0.6500`) | Max empirical gap from `p` over `2,000,000` draws of the sampling rule (theory acceptance `0.650`; accepted share of the draws `0.64998`, from the CPU rerun) | `data/lab-6-3-quant/spec-sampling-exact.csv`, `reruns/sampling_acceptance-output.txt` |
 
 ## How it fails
 

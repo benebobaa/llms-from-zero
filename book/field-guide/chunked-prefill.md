@@ -34,8 +34,8 @@ Without the long prompt, the longest gap in a running stream is `33 ms` and shor
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Running decode streams freeze for `1,174 ms` whenever an `8,192`-token prompt arrives | `--max-num-batched-tokens` set too high (`16,384`), letting the entire prompt run in one step | Lower `--max-num-batched-tokens` (`2,048` or `512`) so decode tokens interleave between prefill chunks |
-| Short requests arriving behind a long prompt still suffer `637` to `907 ms` median TTFT even with chunking | Default first-come-first-served (`fcfs`) queue finishes admitting the long prompt before newcomers | Use priority/shortest-first scheduling or disaggregate prefill and decode onto separate GPUs |
-| Long-prompt TTFT climbs from `1.19 s` to `1.53 s` and short-request median TTFT worsens to `907 ms` | Token budget (`512`) set too small, adding repeated step overhead and delaying queue drain | Tune `--max-num-batched-tokens` to balance running-stream stall targets against prefill latency |
+| Short requests arriving behind a long prompt still suffer `637` to `907 ms` median TTFT even with chunking | Default first-come-first-served (`fcfs`) queue finishes admitting the long prompt before newcomers | Use priority/shortest-first scheduling (*not run here*: the lab did not test vLLM's `priority` policy) or disaggregate prefill and decode onto separate GPUs (Vol 7) |
+| Long-prompt TTFT climbs from `1.19 s` to `1.53 s` and short-request median TTFT worsens to `907 ms` | Token budget (`512`) set small: the long prompt needs more steps, so its own TTFT rises to `1.53 s` and the short requests queued behind it wait for it (step overhead was not measured) | Tune `--max-num-batched-tokens` to balance running-stream stall targets against prefill latency |
 
 ## Related
 

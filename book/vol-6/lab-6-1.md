@@ -26,7 +26,7 @@ The notebook walks through each step with code you run and change. In outline:
 
 ## Checkpoint
 
-On the RTX 3060 the notebook printed these lines (yours differ in the timings; the bytes and the shapes of the curves must match):
+On the RTX 3060 the notebook printed these lines (yours differ in the timings; the bytes and the shapes of the curves must match; the issue time is measured with the profiler recording, which slows Python down):
 
 ```text
 layers 28 | query heads 12 | key/value heads 2 | head_dim 128 | d_model 1536 | vocab 151,936

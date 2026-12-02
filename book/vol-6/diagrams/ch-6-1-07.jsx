@@ -55,7 +55,7 @@ export default function Ch6107DecodeVsContext({
     <svg
       viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label={`One decode step against the context length, ${r0.tokens} to ${grp(rN.tokens)} tokens, on the RTX 3060. The Python loop takes about ${r0.eagerMs.toFixed(2)} to ${rN.eagerMs.toFixed(2)} ms, flat. The GPU is busy from ${r0.gpuBusyMs.toFixed(2)} ms to ${rN.gpuBusyMs.toFixed(2)} ms. A CUDA graph replay takes ${r0.graphMs.toFixed(2)} ms at ${r0.tokens} tokens and ${r2048.graphMs.toFixed(2)} ms at 2,048, and more for 4,096 tokens and up because the static cache makes the library pick a different attention kernel, ${staticAttnMs} ms against ${growingAttnMs.toFixed(1)} ms. The bandwidth ceiling, a formula, rises from ${r0.ceilingMs.toFixed(2)} to ${rN.ceilingMs.toFixed(2)} ms. One step launches ${grp(kernelsPerStep)} kernels and Python needs ${issueMsRange[0]} to ${issueMsRange[1]} ms to issue them. Of the ${growth.totalMs} ms the GPU time grows between ${r0.tokens} and ${grp(rN.tokens)} tokens, torch.cat copying the cache takes ${growth.catMs.toFixed(2)} ms, attention ${growth.attnMs.toFixed(2)} ms and other work ${growth.otherMs.toFixed(2)} ms`}
+      aria-label={`One decode step against the context length, ${r0.tokens} to ${grp(rN.tokens)} tokens, on the RTX 3060. The Python loop takes about ${r0.eagerMs.toFixed(2)} to ${rN.eagerMs.toFixed(2)} ms, flat. The GPU is busy from ${r0.gpuBusyMs.toFixed(2)} ms to ${rN.gpuBusyMs.toFixed(2)} ms. A CUDA graph replay takes ${r0.graphMs.toFixed(2)} ms at ${r0.tokens} tokens and ${r2048.graphMs.toFixed(2)} ms at 2,048, and more for 4,096 tokens and up because the static cache makes the library pick a different attention kernel, ${staticAttnMs} ms against ${growingAttnMs.toFixed(1)} ms. The bandwidth ceiling, a formula, rises from ${r0.ceilingMs.toFixed(2)} to ${rN.ceilingMs.toFixed(2)} ms. One step launches ${grp(kernelsPerStep)} kernels and, with the profiler recording, Python needs ${issueMsRange[0]} to ${issueMsRange[1]} ms to issue them. Of the ${growth.totalMs} ms the GPU time grows between ${r0.tokens} and ${grp(rN.tokens)} tokens, torch.cat copying the cache takes ${growth.catMs.toFixed(2)} ms, attention ${growth.attnMs.toFixed(2)} ms and other work ${growth.otherMs.toFixed(2)} ms`}
       fontSize="13"
     >
       <text x="20" y="28" fontSize="15" fontWeight="600" fill={ink}>
@@ -107,7 +107,7 @@ export default function Ch6107DecodeVsContext({
         {`dotted: formula, ${r0.ceilingMs.toFixed(2)} to ${rN.ceilingMs.toFixed(2)} ms`}
       </text>
       <text x={padL + 8} y={Y(1.9) + 5} fontSize="11.5" fill={quiet}>
-        {`${grp(kernelsPerStep)} kernels per step; Python needs ${issueMsRange[0]} to ${issueMsRange[1]} ms to issue them`}
+        {`${grp(kernelsPerStep)} kernels per step; profiled Python issue time ${issueMsRange[0]} to ${issueMsRange[1]} ms`}
       </text>
 
       {/* graph replay: solid part, then lighter static-cache part */}
