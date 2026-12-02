@@ -1,0 +1,26 @@
+BEGIN facts
+key,value
+name,NVIDIA L4
+compute_capability,8.9
+sm_count,58
+total_memory_gib,22.03
+l2_cache_mib,48.00
+nvidia_smi,"NVIDIA L4, 580.82.07, 23034 MiB, 2040 MHz, 6251 MHz"
+python,3.13.16
+torch,2.14.1+cu130
+END facts
+BEGIN results
+kind,label,n,value,unit,best_ms
+bandwidth,copy_1GiB,,231.1,GB/s,9.294
+matmul,fp32,4096,16.60,TFLOP/s,8.279
+matmul,tf32,4096,37.63,TFLOP/s,3.653
+matmul,fp16,4096,75.28,TFLOP/s,1.826
+matmul,bf16,4096,77.85,TFLOP/s,1.765
+matmul,fp8_e4m3,4096,145.10,TFLOP/s,0.947
+matmul,fp32,8192,11.71,TFLOP/s,93.889
+matmul,tf32,8192,27.67,TFLOP/s,39.732
+matmul,fp16,8192,57.37,TFLOP/s,19.166
+matmul,bf16,8192,60.54,TFLOP/s,18.163
+matmul,fp8_e4m3,8192,113.12,TFLOP/s,9.720
+gemv,fp16_8192x8192,8192,250.6,GB/s,0.5356
+END results

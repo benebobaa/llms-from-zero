@@ -27,7 +27,8 @@ for dtype in (torch.bfloat16, torch.float16, torch.float32):
 | `1 + 8 + 23`, max `3.403 × 10³⁸` | `float32` bits and range (`eps = 1.192 × 10⁻⁷`) | Ch 5.1 |
 | `1 + 8 + 7`, max `3.390 × 10³⁸` | `bfloat16` bits and range (`eps = 7.812 × 10⁻³`) | Ch 5.1 |
 | `1 + 5 + 10`, max `65,504` | `float16` bits and max; min subnormal `5.960 × 10⁻⁸` | Ch 5.1 |
-| `E4M3` / `E5M2` | `fp8` on Hopper (`9.0`) / Ada (`8.9`), not run here | Ch 5.1 |
+| `E4M3` / `E5M2` | `fp8` on Hopper (`9.0`) / Ada (`8.9`); not on the 3060, FP8 training not run here | Ch 5.1 |
+| `145.10` vs `77.85` TFLOP/s (1.86×) | `4096` matmul in `fp8` E4M3 vs `bf16`, rented Colab L4 (Ada, `8.9`) | Ch 5.1, `data/gpu-probe/l4.txt` |
 | `2.71×` (`290.24 → 107.19 ms`) | `SmallGPT` step on RTX 3060: `fp32` vs `bf16` autocast | Ch 5.1, `data/lab-5-1-memory/configs.csv` |
 
 ## How it fails
