@@ -18,9 +18,10 @@
 #
 # **Runs on:** a CUDA GPU with 12 GB or more (reference run: the book's RTX 3060 12 GB). A free Colab or
 # Kaggle T4 (16 GB) should also fit everything except possibly the full fine-tuning row, which the code
-# catches if it runs out of memory; the T4 has no bfloat16, so the code falls back to float16 with a loss
-# scaler (that path was **not** run on a T4 for this book). There is no CPU variant: a 0.5 B model on a
-# CPU takes far too long.
+# catches if it runs out of memory; the T4 has no bfloat16 compute, so the code switches its compute type to
+# float16 and the fine-tuning loop uses a loss scaler. The weights are still loaded as bfloat16, the DPO loop has
+# no loss scaler, and the bfloat16-weights full fine-tuning row may fail with a scaler (none of this was run on
+# a T4 for this book). There is no CPU variant: a 0.5 B model on a CPU takes far too long.
 #
 # **Versions tested:** printed by the last cell.
 
@@ -258,7 +259,8 @@ for pos, (i, lab) in enumerate(zip(demo["ids"], labels)):
         print("     ...")
 n_resp = sum(1 for l in labels if l != -100)
 print(f"\n{len(labels)} tokens in total, {n_resp} in the loss ({n_resp / len(labels):.1%}); "
-      f"without the mask the answer would be {n_resp / len(labels):.1%} of the loss tokens")
+      f"without the mask the loss would average over the {len(labels) - 1} predicted positions (the first token is never predicted), "
+      f"so the answer would be {n_resp / (len(labels) - 1):.1%} of them")
 save_csv("chat-template-tokens.csv", ["position", "token_id", "token", "part", "label", "in_loss"], mask_rows)
 
 # %% [markdown]
@@ -371,7 +373,9 @@ with torch.no_grad():
 print("merged layer equals the layer with adapters: max abs difference "
       f"{(wrapped(x) - merged(x)).abs().max().item():.2e}  (float32 rounding)")
 
-# check 3: gradients reach A and B only
+# check 3: gradients reach A and B only (freeze W and its bias first, as apply_lora does for a whole model)
+lin.weight.requires_grad_(False)
+lin.bias.requires_grad_(False)
 loss = wrapped(x).square().mean()
 loss.backward()
 print("gradient on W:", lin.weight.grad, "| on A:", wrapped.A.grad is not None, "| on B:", wrapped.B.grad is not None)
@@ -424,8 +428,10 @@ except ImportError:
 # The sentences below are written by the book's author. Each message is built from an opener, one
 # "issue" sentence (which decides the category) and a closer (which decides the urgency: a demand for
 # fast action means `high`; "no rush", thanks or no closer means `low`). The **held-out** set uses
-# issue sentences, openers and closers that never appear in training, so a model that merely memorises
-# training messages cannot score well on it.
+# issue sentences that never appear in training. Its openers and closers are only partly new: 40 % of the
+# messages (`use_held` below is false) take their closer from the training lists, and every opener is drawn from
+# the training and held-out lists together. A model that merely memorises training messages still cannot
+# score well on it, because every issue sentence is new.
 
 # %%
 ISSUES = {
@@ -824,8 +830,9 @@ for r in (4, 8, 16):
     print(f"LoRA r={r}: frozen weights {N * 2 / 2**20:,.0f} MiB + {n_lora:,} adapter params x 16 bytes = "
           f"{n_lora * 16 / 2**20:,.0f} MiB -> static state {static / 2**20:,.0f} MiB")
 vocab = cfg.vocab_size
-print(f"\none batch of logits: 8 sequences x about 100 tokens x {vocab:,} vocabulary x 4 bytes (float32) = "
-      f"{8 * 100 * vocab * 4 / 2**20:,.0f} MiB, before the copy made for the loss")
+longest = max(len(e["ids"]) for e in TRAIN)
+print(f"\none batch of logits: 8 sequences x at most {longest} tokens (the longest training example) x {vocab:,} vocabulary "
+      f"x 4 bytes (float32) = {8 * longest * vocab * 4 / 2**20:,.0f} MiB, before the copy made for the loss")
 
 # %% [markdown]
 # ## 10 · Preference tuning: the DPO loss, and one tiny DPO run
@@ -930,12 +937,12 @@ def seq_logp(model, exs):
 
 
 @torch.no_grad()
-def pair_stats(model, pairs, ref):
+def pair_stats(model, pairs, ref, beta=0.1):
     """implicit-reward margin (beta x the bracket of the DPO loss) per pair, and the share of pairs with margin > 0"""
     margins = []
     for i, p in enumerate(pairs):
         lp = seq_logp(model, [p["chosen"], p["rejected"]])
-        _, mg = dpo_loss(lp[0], lp[1], ref[i][0], ref[i][1], 0.1)
+        _, mg = dpo_loss(lp[0], lp[1], ref[i][0], ref[i][1], beta)
         margins.append(mg.item())
     return statistics.mean(margins), sum(m > 0 for m in margins) / len(margins)
 
@@ -956,7 +963,7 @@ def run_dpo(epochs=4, lr=2e-4, beta=0.1, bs=4, seed=0):
     text_before = generate(model, [chat_text(p["q"]) for p in PAIRS_HELD], 80)
     lens_before = [len(tok(t, add_special_tokens=False)["input_ids"]) for t, _ in text_before]
     hist = []
-    s0 = pair_stats(model, PAIRS_TRAIN, ref_tr), pair_stats(model, PAIRS_HELD, ref_he)
+    s0 = pair_stats(model, PAIRS_TRAIN, ref_tr, beta), pair_stats(model, PAIRS_HELD, ref_he, beta)
     hist.append([0, "", s0[0][0], s0[0][1], s0[1][0], s0[1][1]])
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     rng = random.Random(seed)
@@ -982,7 +989,7 @@ def run_dpo(epochs=4, lr=2e-4, beta=0.1, bs=4, seed=0):
             step += 1
             losses.append(loss.item())
             model.eval()
-        a, b = pair_stats(model, PAIRS_TRAIN, ref_tr), pair_stats(model, PAIRS_HELD, ref_he)
+        a, b = pair_stats(model, PAIRS_TRAIN, ref_tr, beta), pair_stats(model, PAIRS_HELD, ref_he, beta)
         hist.append([ep + 1, f"{statistics.mean(losses[-math.ceil(len(order) / bs):]):.4f}", a[0], a[1], b[0], b[1]])
     text_after = generate(model, [chat_text(p["q"]) for p in PAIRS_HELD], 80)
     lens_after = [len(tok(t, add_special_tokens=False)["input_ids"]) for t, _ in text_after]
@@ -1024,8 +1031,9 @@ save_csv("dpo-answers.csv", ["lr", "question", "tokens_before", "tokens_after", 
 #
 # Your run should show (exact digits differ a little between GPUs and library versions):
 #
-# - the base and the instruct model answer the raw question differently, and only the instruct model
-#   stops by itself;
+# - the base and the instruct model answer differently; with the raw question (no template) the base
+#   model stops by itself on 4 of the 5 prompts and the instruct model on none, and with the chat
+#   template the instruct model stops on 3 of 5 and the base model on 2 of 5 (see `base-vs-instruct.csv`);
 # - the template prints `<|im_start|>`, `<|im_end|>` as single tokens and the loss by hand equals the
 #   library's to about `1e-5`;
 # - `q_proj` with r = 8 adds `14,336` numbers (1.79 % of the layer); the whole model adds `4,399,104`
@@ -1066,7 +1074,7 @@ broken = finetune(INSTRUCT, "lora", r=8, lr=2e-4, epochs=EPOCHS, mask=False, lab
 ok = finetune(INSTRUCT, "lora", r=8, lr=2e-4, epochs=EPOCHS, mask=True, label="mask")
 n_all = sum(len(e["ids"]) for e in TRAIN)
 n_resp = sum(len(e["ids"]) - e["plen"] for e in TRAIN)
-print(f"training tokens: {n_all:,}; response tokens {n_resp:,} = {n_resp / n_all:.1%} of the loss when nothing is masked")
+print(f"training tokens: {n_all:,}; response tokens {n_resp:,} = {n_resp / n_all:.1%} of all training tokens")
 no_mask_rows = []
 PROBE = chat_text("")[:chat_text("").index("<|im_start|>user\n") + len("<|im_start|>user\n")]   # "...<|im_start|>user\n"
 print("probe prompt, then the model writes the *user's* turn:", repr(PROBE[-40:]))

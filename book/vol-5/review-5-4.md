@@ -28,7 +28,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: compare the "loss on the user's tokens" column across the three rows, and the last two columns. Think about what a model fine-tuned this way will do if a user's message is cut off or if text is injected after the user turn.
 
-**7. Debug (lab).** In playground 13b, two formats leave the fine-tuned model working and others break it. Sort the seven formats into "still works", "right content but never stops" and "broken", using the first-line and "stops by itself" columns. Explain the middle group in terms of what the model saw in training right after the answer.
+**7. Debug (lab).** In playground 13b, the seven formats include the one the model was trained on. Two of the other six leave it working and the rest break it. Sort all seven formats into "still works", "right content but never stops" and "broken", using the first-line and "stops by itself" columns. Explain the middle group in terms of what the model saw in training right after the answer.
 
 > Hint: a model stops when it writes `<|im_end|>`. In which formats is the prompt's ending close enough to what the model saw in training to trigger the whole learned behaviour, and in which does it only trigger the first line?
 
