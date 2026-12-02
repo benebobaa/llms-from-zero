@@ -1,0 +1,11 @@
+# Lines copied, unchanged, from the printed output of an earlier full execution of notebooks/lab-6-1-kvcache on the ai VM, 2026-11-30 ~10:57 UTC.
+# This was a development run made before the final CSVs of this folder were written; it is not the run behind them. Greedy decoding is deterministic, and its position-bug lines (first difference at new token 1, 2 of 60 equal) match position-bug.csv.
+# Source file: .work/lab61-out.txt of the main llms-from-zero checkout (untracked). Lines kept: the version line, the model line, the cache-equality check (Ch 6.1 part 1) and failure playground 7a (Ch 6.1 In production, Lab 6.1).
+
+PyTorch 2.15.0+cu132 | transformers 5.24.1 | device: cuda
+model: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e | dtype: float16
+identical tokens: True (24 new tokens)
+continuation: ' Tomas pulled his boat up onto the sand and got out. He walked over to the spot where he saw the light and'
+correct : ' Tomas pulled his boat up onto the sand and got out. He walked over to the spot where he saw the light and knelt down. He reached down into the water and pulled out a tiny,'
+buggy   : " Tomas pulled it was a fisherman's eyes and heavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedavedaved"
+distinct tokens: correct 30 | buggy 12

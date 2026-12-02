@@ -1,0 +1,5 @@
+W1202 20:28:44.040000 18318 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+transformers 5.24.1 | torch 2.15.0
+largest token id the target's tokenizer produced for the prompt: 151645 | GPT-2 vocabulary size: 50257
+crash: IndexError - index out of range in self
+library: ValueError - The main and assistant models have different tokenizers. Please provide `tokenizer` and `assistant_tokenizer` to `generate()` (see https://huggingface.co/docs/transformers/en/generation_strategies#uni

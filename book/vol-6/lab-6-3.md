@@ -23,7 +23,7 @@ The notebook walks through each step with code you run and change. In outline:
 
 ## Checkpoint
 
-On the RTX 3060 the notebook printed these lines (yours differ in the timings, and in the Python issue times and the eager-loop speed-ups with the load on your CPU; the bytes, the errors and the perplexities must match, the acceptance rates and token counts per round too):
+On the RTX 3060 the notebook printed these lines (yours differ in the timings, and in the Python issue times and the eager-loop speed-ups with the load on your CPU; the issue times are measured with the profiler recording, and run about 1.4 times the loop's unprofiled time; the bytes, the errors and the perplexities must match, the acceptance rates and token counts per round too):
 
 ```text
 int4 per-tensor        scale [0.2286] zero [0]
@@ -71,7 +71,7 @@ The notebook's Explore table has eight knobs: the group size (256, 16, 8), the b
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
 | 7a | one scale for a whole matrix, in 4 bits, with one weight 40 standard deviations out | the layer's output is wrong by 96 %; 98.9 % of the weights are stored as the integer 0 | how one outlier sets the step for everything, and which number of the weight scan warns you |
-| 7b | "GPT-2 has perplexity 31.2 and Qwen2.5-0.5B 16.2, so Qwen is about 2 times better"; "model B has perplexity 23.7 and model A 16.2, so B is 46 % worse" | the same Qwen model scores 23.7 or 16.2 on the same text depending on the window; the two models split the text into different numbers of tokens | what a perplexity compares, and what must be held fixed (text, window, tokenizer) or replaced (bits per byte) |
+| 7b | "GPT-2 has perplexity 31.2 and Qwen2.5-0.5B 16.2, so Qwen is about 2 times better"; "model B has perplexity 23.7 and model A 16.2, so B is 46 % worse" | the same Qwen model scores 23.7 or 16.2 on the same text depending on the window; the two models split the text into different numbers of tokens, so they score slightly different stretches of it (290,306 and 278,241 bytes) | what a perplexity compares, and what must be held fixed (text, window, tokenizer) or replaced (bits per byte) |
 | 7c | a 124 M GPT-2 used as the draft for the 1.5 B model | first an `IndexError`; after ids are clamped, no error, an acceptance rate of 0.03 and 0.46 times the speed; the library refuses with a tokenizer error | why a draft must share the target's tokenizer, and which logged number shows the problem |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 6.3 has hints.

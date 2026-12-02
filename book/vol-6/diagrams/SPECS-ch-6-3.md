@@ -58,7 +58,7 @@ Three small-multiple panels over four categories (16-bit, 8-bit, 4-bit NF4, 7 B 
 (1) weights in GB: 3.09, 1.78, 1.21, 5.85, with a dashed horizontal line "12 GB card (12,488,343,552 B)" and a note "7 B in 16 bits: 15.2 GB, OutOfMemoryError".
 (2) perplexity: 10.884, 10.962, 11.855, 8.756.
 (3) ms per token as paired bars (hand loop solid, CUDA graph hatched) with the ceiling as a dashed tick: 16-bit 20.50 / 11.94 / 9.18; 8-bit 89.64 / (none: "graph capture failed") / 5.31; NF4 28.88 / 7.75 / 3.61; 7 B 30.39 / 22.79 / 14.17.
-Under panel (3) a small table of the profiler: kernels per step 1,169 / 3,917 / 1,141; GPU busy 11.98 / 15.79 / 7.95 ms; Python issue 28.48 / 126.34 / 40.57 ms (these three move with the CPU load: over four executions 23.1 to 28.5, 97.3 to 126.3 and 31.0 to 40.6 ms; say so in a footnote).
+Under panel (3) a small table of the profiler: kernels per step 1,169 / 3,917 / 1,141; GPU busy 11.98 / 15.79 / 7.95 ms; Python issue 28.48 / 126.34 / 40.57 ms (measured with the profiler recording: about 1.4 times the unprofiled loop times 20.50 / 89.64 / 28.88 ms, and they move with the CPU load; say so in a footnote).
 Footer: "RTX 3060, float16 compute, 32-token prompt, 96 tokens, median of 3 runs; ceiling = bytes read per token / 336.2 GB/s; Lab 6.3".
 
 ## ch-6-3-08 · CHART: one matrix-vector product, three implementations
@@ -85,7 +85,7 @@ Footer: "context 200 tokens, CUDA graph replay, median of 30; RTX 3060; Lab 6.3"
 Reads `data/lab-6-3-quant/spec-decode.csv` (cols target, mode, prompt, k, alpha, accepted_share, tokens_per_round, predicted_tokens_per_round, rounds, plain_ms_per_token, spec_ms_per_token, speedup, predicted_speedup, identical_to_plain, first_difference) and `acceptance-by-position.csv`.
 Main panel: x = k (1, 2, 3, 4, 6, 8), y = speed-up against plain decoding of the same target, 0.4 to 1.6, a horizontal line at 1.0 ("break-even"). Series (means over the six prompts, 1.5B 16-bit target): "graph replay, measured" solid circles 0.91, 1.03, 1.05, 1.05, 1.03, 0.93; "graph replay, formula" dashed 1.20, 1.25, 1.21, 1.17, 1.08, 0.95; "eager loop, measured" solid squares 0.68, 0.75, 0.74, 0.73, 0.67, 0.58; "eager loop, formula" dashed 0.98, 0.92, 0.84, 0.78, 0.69, 0.60; "4-bit target, graph, measured" (k = 2, 4 only) triangles 0.74, 0.70. Behind the graph series a light band for the spread over prompts at each k (min to max of `speedup`), e.g. at k = 3 from 0.96 (the story) to 1.24 (the Python function); mark the best single run: 1.535 x (Python function, k = 6, alpha 0.97).
 Right small panel: alpha per prompt (mean over k, eager runs): Python function 0.96, long multiplication 0.87, explanation 0.77, list 0.77, translation 0.75, story 0.69, as horizontal bars.
-Annotation box: "draft step / target step: c = 0.84 eager (17.66 / 20.93 ms), 0.48 graph (6.53 / 13.53 ms)"; "library generate(assistant_model=...): 0.68 x (5.28 s vs 3.60 s for 128 tokens; 0.68 to 0.73 over four executions)"; "6 of 84 runs differ from plain decoding: one near-tie, logit gap 0.016".
+Annotation box: "draft step / target step: c = 0.84 eager (17.66 / 20.93 ms), 0.48 graph (6.53 / 13.53 ms)"; "library generate(assistant_model=...): 0.68 x (5.28 s vs 3.60 s for 128 tokens; other executions differ with CPU load)"; "6 of 84 runs differ from plain decoding: one near-tie, logit gap 0.016".
 Footer: "128 new tokens per run, 6 prompts, RTX 3060; Lab 6.3".
 
 ## lab-6-3-01 · What you will build

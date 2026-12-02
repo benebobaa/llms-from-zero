@@ -122,7 +122,7 @@ export default function Ch6311SpecSpeedup({ ks = [], graphMeasured = [], graphFo
       <text x="482" y="311" fontSize="11.5" fill={ink}>{`${f2(cGraph)} graph (${f2(stepMs.graph.draft)} / ${f2(stepMs.graph.target)} ms)`}</text>
       <text x="482" y="332" fontSize="11.5" fontWeight="700" fill={ink}>library generate(assistant_model=...)</text>
       <text x="482" y="347" fontSize="11.5" fill={ink}>{`${f2(library.speedup)} x (${f2(library.assistedS)} s vs ${f2(library.plainS)} s, ${library.newTokens} tokens;`}</text>
-      <text x="482" y="361" fontSize="11.5" fill={ink}>{`${f2(library.range[0])} to ${f2(library.range[1])} over four executions)`}</text>
+      <text x="482" y="361" fontSize="11.5" fill={ink}>{'other executions differ with CPU load)'}</text>
       <text x="482" y="382" fontSize="11.5" fontWeight="700" fill={ink}>{`${differing} of ${runs} runs differ from plain`}</text>
       <text x="482" y="396" fontSize="11.5" fill={ink}>{`decoding: one near-tie, logit gap ${f3(gap)}`}</text>
 

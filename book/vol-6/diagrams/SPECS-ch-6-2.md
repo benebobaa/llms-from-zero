@@ -9,7 +9,7 @@ visibly different (dashed vs solid, label "model" vs "measured").
 
 Fixed numbers: weights 3,087,428,608 B; parameters 1,543,714,304; KV cache 28,672 B per token; bandwidth 336.2 GB/s (Ch 4.1); weight read 9.18 ms; float16 matrix speed 26.65 TFLOP/s (measured in Lab 6.2's run);
 compute per user per decode step 2 x 1,543,714,304 FLOP = 0.116 ms; the two limits meet at about 79 users; vLLM 0.34.0 plan at `--gpu-memory-utilization 0.80`: block size 64 tokens, 2,976 blocks, 190,464 tokens, 5.09 GiB of KV cache
-(card total 11.63 GiB, cap 9.3 GiB, weights and non-torch 3.2 GiB, peak activations 0.52 GiB, CUDA graphs 0.43 GiB).
+(card total 11.63 GiB, cap 9.3 GiB, weights and non-torch 3.2 GiB, peak activations 0.52 GiB, CUDA graphs 0.43 GiB: these three were read from the log by hand and are not saved in a CSV; the cache is 5.59 GiB as logged, `server-startup.csv`).
 
 ## ch-6-2-01 · Ch 6.2 at a glance (concept map)
 Point: a server turns many requests into one stream of steps; batching sets throughput, scheduling sets latency, the block layout of the cache sets capacity.

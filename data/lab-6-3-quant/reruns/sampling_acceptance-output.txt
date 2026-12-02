@@ -1,0 +1,5 @@
+empirical after the rule : [0.50028, 0.19978, 0.15018, 0.0998, 0.04996]
+empirical draft alone    : [0.20048, 0.39965, 0.09996, 0.24995, 0.04996]
+saved CSV (after / alone): 0.50028 0.19978 0.15018 0.0998 0.04996 / 0.20048 0.39965 0.09996 0.24995 0.04996
+largest gap from p, with the rule: 0.00028 | without: 0.29952
+accepted share of the draws: 0.64998 | sum min(p, q) = 0.65

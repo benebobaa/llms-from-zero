@@ -1,0 +1,84 @@
+== 1. decode-profile.csv: the profiler's 'Python issue' time against the unprofiled loop (formats.csv eager_ms)
+16-bit float       profiled issue   28.48 ms | loop  20.50 ms | ratio 1.39 | GPU busy  11.98 | loop / GPU busy 1.71
+8-bit (LLM.int8)   profiled issue  126.34 ms | loop  89.64 ms | ratio 1.41 | GPU busy  15.79 | loop / GPU busy 5.68
+4-bit (NF4)        profiled issue   40.57 ms | loop  28.88 ms | ratio 1.40 | GPU busy   7.95 | loop / GPU busy 3.63
+
+== 2. verify-cost.csv: measured pass time against the chapter's floors
+weight-read floor 9.18 ms
+n=   1 measured  12.49 ms | compute floor   0.10 ms | max(floors)   9.18 | measured / max(floors) 1.36
+n=   2 measured  13.68 ms | compute floor   0.20 ms | max(floors)   9.18 | measured / max(floors) 1.49
+n=   3 measured  13.75 ms | compute floor   0.30 ms | max(floors)   9.18 | measured / max(floors) 1.50
+n=   5 measured  13.85 ms | compute floor   0.49 ms | max(floors)   9.18 | measured / max(floors) 1.51
+n=   9 measured  13.96 ms | compute floor   0.89 ms | max(floors)   9.18 | measured / max(floors) 1.52
+n=  17 measured  15.14 ms | compute floor   1.68 ms | max(floors)   9.18 | measured / max(floors) 1.65
+n=  33 measured  15.63 ms | compute floor   3.25 ms | max(floors)   9.18 | measured / max(floors) 1.70
+n=  65 measured  22.47 ms | compute floor   6.41 ms | max(floors)   9.18 | measured / max(floors) 2.45
+n= 129 measured  35.47 ms | compute floor  12.72 ms | max(floors)  12.72 | measured / max(floors) 2.79
+
+== 3. NF4 against int4 at about the same bits (scheme-perplexity.csv, formats.csv)
+NF4 11.8555 = +8.9 % over 16-bit 10.8836
+int4 group 128   bits 4 group 128 ppl 13.0525 (+19.93 %)
+int4 group 32    bits 4 group 32 ppl 12.1397 (+11.54 %)
+
+== 4. spec-decode.csv: eager baselines and the speed-up means
+plain ms per token by prompt (eager): {'0': 21.447, '1': 20.702, '2': 20.879, '3': 21.237, '4': 20.814, '5': 28.046} | median of prompts 0-4: 20.879
+k=1: mean of printed speed-ups 0.6812 | prompt 5 baseline set to 20.88 ms: 0.6504 | mean over prompts 0-4 only 0.6730
+k=2: mean of printed speed-ups 0.7523 | prompt 5 baseline set to 20.88 ms: 0.7148 | mean over prompts 0-4 only 0.7266
+k=3: mean of printed speed-ups 0.7360 | prompt 5 baseline set to 20.88 ms: 0.7000 | mean over prompts 0-4 only 0.7144
+k=4: mean of printed speed-ups 0.7315 | prompt 5 baseline set to 20.88 ms: 0.6916 | mean over prompts 0-4 only 0.6904
+k=6: mean of printed speed-ups 0.6693 | prompt 5 baseline set to 20.88 ms: 0.6376 | mean over prompts 0-4 only 0.6542
+k=8: mean of printed speed-ups 0.5805 | prompt 5 baseline set to 20.88 ms: 0.5483 | mean over prompts 0-4 only 0.5452
+prompt 5 baseline against the median of the other five: +34 %
+c = t_draft / t_target recovered from predicted_speedup = tokens_per_round_predicted / (c k + 1):
+  ('1.5B 16-bit', 'eager'): min 0.843 median 0.844 max 0.845
+  ('1.5B 16-bit', 'graph'): min 0.482 median 0.487 max 0.495
+  ('1.5B 4-bit (NF4)', 'graph'): min 0.855 median 0.860 max 0.865
+graph-mode plain target step: 13.535 to 13.610 ms; draft step = c x that = 6.60 ms; against the 7 B graph step 22.787 ms: c = 0.290
+graph mode, 16-bit target, by k: formula (mean predicted) / measured (mean)
+  k=1: 1.204 / 0.905
+  k=2: 1.248 / 1.032
+  k=3: 1.214 / 1.055
+  k=4: 1.166 / 1.055
+  k=6: 1.082 / 1.032
+  k=8: 0.955 / 0.929
+alpha by prompt at k = 3, eager: {'0': '0.7431', '1': '0.9495', '2': '0.7593', '3': '0.7054', '4': '0.757', '5': '0.8641'}
+prompt 3 alpha averaged over the six k: 0.688
+
+== 13. dequant-microbench.csv: what the fused kernel reaches
+16-bit F.linear                               27525120 B in 0.0857 ms = 321.3 GB/s
+own 4-bit: unpack to 16-bit, then F.linear    7096320 B in 1.0337 ms = 6.9 GB/s
+bitsandbytes NF4 fused kernel                 7741440 B in 0.0435 ms = 178.0 GB/s
+time at the 16-bit product's 321.3 GB/s for 7,741,440 B: 24.1 us (+ 5.7 us launch floor = 29.8); measured 43.5 us
+
+== 14. the 7 B ceiling
+5,853,116,416 / 336.2e9 = 17.41 ms; 4,763,121,664 / 336.2e9 = 14.17 ms; difference in bytes 1,089,994,752
+
+== 17. activation-outliers.csv: where layers.1.mlp.down_proj ranks
+dict_keys(['layer', 'channels', 'max_channel_absmax', 'median_channel_absmax', 'max_over_median', 'worst_channel'])
+196 layers | largest {'layer': 'model.layers.1.mlp.down_proj', 'channels': '8960', 'max_channel_absmax': '3646.0', 'median_channel_absmax': '0.4385', 'max_over_median': '8315.2', 'worst_channel': '5601'}
+min 3.2 median 16.0 max 8315.2
+
+== 6/15. the step costs behind c (printed by the notebook, not saved): can spec-decode.csv + verify-cost.csv reproduce them?
+graph: target step 13.53 ms (spec-decode.csv plain steps 13.535 to 13.610) -> draft step implied by the 36 runs: 6.52 to 6.54 ms, median 6.53; c = 0.482
+eager: t_verify = t_target in the formula, so c = 0.843 to 0.845 directly; 17.66 / 20.93 = 0.844
+graph-step values of the chapter, relative to the 11.94 ms of formats.csv: 12.49 -> +4.6% | 13.53 -> +13.3%
+4-bit graph step: 7.75 (formats.csv), 8.33 (verify-cost.csv), 9.39 (spec-decode.csv plain median): +7.5% +21.2%
+
+== 6/16. tokens per round, measured against the formula with the alpha of the same runs (16-bit target, mean over the six prompts)
+eager k=1: measured 1.797 | formula 1.797
+eager k=2: measured 2.480 | formula 2.471
+eager k=3: measured 2.962 | formula 2.960
+eager k=4: measured 3.428 | formula 3.434
+eager k=6: measured 4.288 | formula 4.203
+eager k=8: measured 4.718 | formula 4.667
+graph k=1: measured 1.798 | formula 1.798
+graph k=2: measured 2.480 | formula 2.471
+graph k=3: measured 2.973 | formula 2.972
+graph k=4: measured 3.441 | formula 3.442
+graph k=6: measured 4.306 | formula 4.215
+graph k=8: measured 4.724 | formula 4.671
+Ch 6.3 part 7: E at alpha 0.7, k 4: 2.773 | S at c = 0.3: 1.26 | S at c = 0.05: 2.311
+draft kernels by layer count, 1,169 x 24 / 28 = 1002
+
+== 13. decode-profile.csv: bandwidth of the fused 4-bit kernel over the whole model
+747,337,728 B in 4.808 ms (196 launches) = 155 GB/s = 46% of 336.2 GB/s

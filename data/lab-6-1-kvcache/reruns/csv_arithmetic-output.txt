@@ -1,0 +1,33 @@
+== 9. ttft.csv: measured time against the compute floor (compute_ms_at_measured_peak)
+L=  1024 measured   147.03 ms | floor   104.40 ms | floor / measured = 0.710 | measured / floor = 1.408
+L=  2048 measured   281.65 ms | floor   215.59 ms | floor / measured = 0.765 | measured / floor = 1.306
+L=  4096 measured   607.49 ms | floor   458.34 ms | floor / measured = 0.754 | measured / floor = 1.325
+L=  8192 measured  1260.47 ms | floor  1025.31 ms | floor / measured = 0.813 | measured / floor = 1.229
+L= 16384 measured  3007.32 ms | floor  2485.14 ms | floor / measured = 0.826 | measured / floor = 1.210
+
+== 19. time-per-token.csv: the two loops up to 128 tokens, and the staircase
+contexts 33-128: mean gap (no cache - cache) +1.78 ms, max +2.93, min +0.02; mean uncached 21.68, mean cached 19.90; cached range 19.49 to 20.78
+mean gap at contexts 33-64: +0.68 | 97-128: +2.53
+no cache: context 128 -> 129: 22.47 -> 32.30 ms (+9.83)
+no cache: context 256 -> 257: 41.21 -> 52.26 ms (+11.05)
+no cache: context 384 -> 385: 56.09 -> 64.98 ms (+8.89)
+no cache: context 512 -> 513: 71.44 -> 83.40 ms (+11.97)
+least-squares slope of the uncached step over contexts 160-543: 0.1266 ms per token; FLOP slope 2 x 1,310,340,608 / 26.57e12 = 0.0986 ms; ratio 0.78
+
+== 19. decode-vs-context.csv: milliseconds of Python issue per kernel (profiled step)
+context     16:  15.5 us per kernel (1170 kernels, issue 18.183 ms, eager loop 19.758 ms)
+context    128:  19.1 us per kernel (1198 kernels, issue 22.865 ms, eager loop 20.307 ms)
+context    512:  18.7 us per kernel (1198 kernels, issue 22.401 ms, eager loop 20.228 ms)
+context   1024:  18.7 us per kernel (1198 kernels, issue 22.378 ms, eager loop 19.749 ms)
+context   2048:  18.6 us per kernel (1198 kernels, issue 22.317 ms, eager loop 19.728 ms)
+context   4096:  19.4 us per kernel (1198 kernels, issue 23.221 ms, eager loop 21.709 ms)
+context   8192:  18.9 us per kernel (1198 kernels, issue 22.702 ms, eager loop 20.321 ms)
+context  16384:  19.3 us per kernel (1198 kernels, issue 23.176 ms, eager loop 19.95 ms)
+
+== 18. oom.csv and the 64-user row
+64 users x 4,096 tokens x 28,672 B = 7516192768 B = 7.0 GiB; free after loading 9,003,991,040 B = 8.39 GiB
+predicted maximum batch at 4,096 tokens: 9,003,991,040 / (4,096 x 28,672) = 76.67
+  batch 69: 7.55 GiB, fits True
+  batch 74: 8.09 GiB, fits True
+  batch 78: 8.53 GiB, fits False
+  batch 84: 9.19 GiB, fits False

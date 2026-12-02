@@ -35,7 +35,7 @@ def kv_bytes(tokens, batch=1, kv_heads=2, layers=28, head_dim=128, item=2):
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Output degrades to `12` unique tokens in `40` and repeats `heavedaved…` (vs `30` unique correctly) | Each decode step runs on a copy of the prefill cache that is discarded instead of updated | Pass and retain the updated `past_key_values` object across every decode iteration |
+| Output degrades to `12` unique tokens in `40` and repeats `heavedaved…` (vs `30` unique correctly; printed output in `data/lab-6-1-kvcache/failure-7a-output.txt`) | Each decode step runs on a copy of the prefill cache that is discarded instead of updated | Pass and retain the updated `past_key_values` object across every decode iteration |
 | Fluent English with no error, yet the 2nd generated token diverges and only `2` of `60` match | `position_ids` restarted at `0` on decode; RoPE rotates new `q, k` with wrong positions | Pass `position_ids = prompt_len + step - 1` matching the cached sequence length |
 | `OutOfMemoryError` once `78` users reach 4,096 tokens, or decode slows from `torch.cat` copies (`2.87 ms`) | Unbounded per-user cache growth or naive concatenation copying the whole cache every step | Budget capacity from `free_mem ÷ (per_token_bytes × context)` and use pre-allocated paged blocks (PagedAttention) |
 

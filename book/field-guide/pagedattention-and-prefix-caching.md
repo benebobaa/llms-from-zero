@@ -42,7 +42,7 @@ Forking a 53-token request (`4` blocks of 16) copies nothing; appending 1 token 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Server exits at startup: `0.88 GiB` KV needed for `--max-model-len 32768`, only `0.29 GiB` available (max `10880`) | Cache pool cannot fit even one max-length sequence (`32,768 × 28,672 B = 0.875 GiB`; `170` blocks of `64` = `10,880`) | Lower `--max-model-len` or increase GPU memory available for the KV cache |
-| Startup refusal (`Free memory ... less than desired GPU memory utilization`) or runtime OOM with `0.99` | `--gpu-memory-utilization` exceeds free VRAM (with `--disable-extensible-kv-cache`) or leaves zero headroom | Leave headroom (`0.80`–`0.90`) and check co-located GPU processes before launch |
+| Startup refusal (`Free memory ... less than desired GPU memory utilization`) | `--gpu-memory-utilization` exceeds free VRAM (seen with `--disable-extensible-kv-cache` and 3 GiB taken by another process); `0.99` on an empty card started fine but leaves little spare memory | Leave headroom (`0.80`–`0.90`) and check co-located GPU processes before launch |
 | Prefix cache hit rate drops to `0 %` despite identical instructions in every prompt | One dynamic token (timestamp or request ID) placed at the start invalidates every chained block hash after it | Put long static instructions/documents first and changing user text at the end; watch `/metrics` hit counters |
 
 ## Related

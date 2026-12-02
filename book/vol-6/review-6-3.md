@@ -8,15 +8,15 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: count the bytes read and the bytes written for one weight matrix in each case. Which of the three rows of the part 6 table matches which case?
 
-**2. Trace.** Quantize the weights `0.40, −0.10, 0.05, −0.35` to symmetric int4 with one scale for all four, then with two groups of two. Give the scale(s), the integers, the dequantized values and the largest error in each case. Which is better and by how much?
+**2. Trace.** Quantize the weights `0.40, −0.10, 0.05, −0.35` to symmetric int4 with one scale for all four, then with two groups of two. Give the scale(s), the integers, the dequantized values, the largest error and the mean error in each case. Which is better by each measure, and by how much?
 
-> Hint: `s = max |w| ÷ 7`, `q = round(w ÷ s)`, `ŵ = q × s`. With groups, each group has its own maximum. Compare with the eight-number table in the chapter.
+> Hint: `s = max |w| ÷ 7`, `q = round(w ÷ s)`, `ŵ = q × s`. With groups, each group has its own maximum. Compare with the eight-number table in the chapter. Look at both columns: here one measure shows no difference and the other halves.
 
 **3. Concept.** Define perplexity and explain, in two sentences each, why (a) a model's perplexity on a text it has probably seen in training does not tell you how good it is on new text, and (b) a 4-bit model's perplexity can be compared with a 16-bit model's only if three things are the same. Name them.
 
 > Hint: perplexity is `exp` of an average over *tokens*. What could differ in the text, the way it is cut up, and the model's input? Look at failure playground 7b.
 
-**4. Read this diagram.** In the chart of measured speed-up against `k`, find the `k` at which the graph-replay curve peaks and its height, and the height of the eager curve there. Read off the same values for the formula's prediction. What do the two gaps (graph against formula, eager against graph) tell you about what the formula leaves out and about what limits the eager loop?
+**4. Read this diagram.** In the chart of measured speed-up against `k`, find the range of `k` where the graph-replay curve is highest (`k` = 3 and 4 are equal to two decimals) and its height, and the height of the eager curve there. Read off where the formula's graph-mode curve peaks and its height. What do the two gaps (graph against formula, eager against graph) tell you about what the formula leaves out and about what limits the eager loop?
 
 > Hint: compare the gaps with the cost ratio `c` of each mode in the chapter (0.84 eager, 0.48 graph). Which assumption of `S ≈ E ÷ (c·k + 1)` fails in each mode?
 

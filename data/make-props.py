@@ -1730,7 +1730,7 @@ def build_ch_6_1_08() -> Path:
 
 
 def lab61_playgrounds() -> dict:
-    """7b and 7c come from CSVs; 7a (a discarded cache copy: 12 distinct tokens in 40) has none, only the lab page."""
+    """7b and 7c come from CSVs; 7a (a discarded cache copy: 12 distinct tokens in 40) has only printed output: data/lab-6-1-kvcache/failure-7a-output.txt."""
     pb = read_csv(f"{LAB61}/position-bug.csv")[0]
     oom = read_csv(f"{LAB61}/oom.csv")
     ok = [int(r["batch"]) for r in oom if r["kind"] == "kv_cache_batch" and r["fits"] == "True"]
@@ -2731,10 +2731,11 @@ L63_PROMPTS = ["explanation", "Python function", "list", "story", "translation",
 L63_PRINTED = {
     # Ch 6.3 part 8: step costs the notebook printed ("one target step ... one draft step ... c = ..."), not saved to a CSV
     "stepMs": {"eager": {"draft": 17.66, "target": 20.93}, "graph": {"draft": 6.53, "target": 13.53}},
-    # Ch 6.3 part 5 and part 8: ranges over four executions of the notebook (CPU load moves them), not saved to a CSV
+    # Ch 6.3 part 5 and part 8: ranges over four executions of the notebook (CPU load moves them), not saved to a CSV.
+    # Since the 2026-12-02 technical review the diagrams and the chapter no longer print these ranges (they are not in data/); kept only so the props files stay reproducible.
     "issueRangesMs": {"16-bit": [23.1, 28.5], "8-bit": [97.3, 126.3], "4-bit": [31.0, 40.6]},
     "libraryRange": [0.68, 0.73],
-    # Lab 6.3 failure playground 7a (outlier of 40 sigma in a typical matrix, int4 one scale): printed, not saved
+    # Lab 6.3 failure playground 7a (outlier of 40 sigma in a typical matrix, int4 one scale): printed, not saved; reproduced on CPU in data/lab-6-3-quant/reruns/outlier_7a-output.txt (98.92 %, 96.1 %)
     "playground7a": {"zeroPct": 98.9, "outputErrorPct": 96.1},
 }
 
