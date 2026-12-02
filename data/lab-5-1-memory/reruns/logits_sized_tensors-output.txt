@@ -1,0 +1,33 @@
+torch 2.15.0, cpu
+fp32 ops that output exactly B*T*V elements: 5 in forward, 6 in backward
+   fwd  aten.mm.default
+   fwd  aten._unsafe_view.default
+   fwd  aten.view.default
+   fwd  aten._log_softmax.default
+   fwd  aten.detach.default
+   bwd  aten.nll_loss_backward.default
+   bwd  aten.detach.default
+   bwd  aten._log_softmax_backward_data.default
+   bwd  aten.view.default
+   bwd  aten.view.default
+   bwd  aten.t.default
+
+7c arithmetic from the measured CSVs (B = 64, T = 512, fp32, SDPA):
+   activations at B = 4: 689.51 MB, of which logits terms (8 B/elem): 134.22 MB
+   block activations per sequence: 138.82 MB; at B = 64: 8.274 GiB
+   weights: 119.75 MB = 0.1115 GiB; one [B,T,V] fp32 tensor at B = 64: 1.000 GiB
+   weights + block activations = 8.386 GiB; with 1, 2, 3 such tensors live: 9.386, 10.386, 11.386 GiB
+   reported by PyTorch before the failed allocation: 10.40 GiB allocated
+
+7c: free memory against the request (MiB, from the error message):
+   free 856.88 + reserved-unallocated 246.47 = 1103.35 MiB against a 1024.00 MiB request
+   chapter formula at B = 64: static 0.475 GB + blocks 10.20 GB + logits 2.147 GB = 12.82 GB = 11.94 GiB against 11.63 GiB = 12.49 GB total capacity
+
+ch-5-1 part 2: estimate vs measured activations (est - meas) / meas, from activation-growth.csv
+   eager fp32: T=128: +53.3 %  T=256: +29.0 %  T=512: +8.3 %  T=1024: +1.1 %
+   sdpa  fp32: T=128: +40.0 %  T=256: +35.9 %  T=512: +11.9 %  T=1024: +2.6 %
+   sdpa  bf16: T=128: -6.0 %  T=256: +23.3 %  T=512: +8.0 %  T=1024: +1.4 %
+   SDPA fp32 growth per doubling of T: 2.06x, 2.43x, 2.18x
+
+review Q8: 24 layers, d = 2,048, V = 50,257 (no position table):
+   parameters 1,310,885,888 = 1.31 B; 16N = 21.0 GB; tokens per step 512 * 4,096 = 2,097,152

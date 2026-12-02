@@ -37,7 +37,7 @@ else:
     DEVICE = "cpu"
 DEVICE = os.environ.get("LAB_DEVICE", DEVICE)  # e.g. LAB_DEVICE=cpu to force the CPU quick path
 ON_GPU = DEVICE == "cuda"
-BF16_OK = ON_GPU and torch.cuda.is_bf16_supported()
+BF16_OK = ON_GPU and torch.cuda.is_bf16_supported()  # note: pre-Ampere GPUs (e.g. T4) may report True but have no native bf16 speed-up
 
 MACHINE = (
     torch.cuda.get_device_name(0)
@@ -256,7 +256,8 @@ def estimate_memory_bytes(
     optimizer="adamw",          # "adamw" | "sgd_momentum" | "sgd" | "none"
     checkpointing=False,
     eager_attn=False,
-    block_act_mult=19.0,        # saved activation elements per (L * B * T * d), checked below
+    block_act_mult=19.0,        # 16 saved elements per (L * B * T * d) counted by hand + ~3 fitted for temporaries;
+                                # within ~3 % of the measurement at T = 1,024 but up to ~50 % high at T = 128
 ):
     if precision == "bf16_inference":
         weights = 2 * n_params
@@ -872,11 +873,11 @@ for mode in ("full_batch_16", "accum_8_scaled", "accum_8_UNSCALED"):
         gnorm = math.sqrt(sum(p.grad.pow(2).sum().item() for p in m_7b.parameters()))
         if step == 0:
             g0 = gnorm
-        if step in (0, 5, 15, 25):
+        if step in (0, 5, 10, 15, 25):
             snaps[step] = step_loss
         opt_7b.step()
     print(f"7b {mode:17s} | step 0 |g|={g0:6.3f} | "
-          f"loss@0={snaps[0]:.4f}  @5={snaps[5]:.4f}  @15={snaps[15]:.4f}  @25={snaps[25]:.4f}")
+          f"loss@0={snaps[0]:.4f}  @5={snaps[5]:.4f}  @10={snaps[10]:.4f}  @15={snaps[15]:.4f}  @25={snaps[25]:.4f}")
     del m_7b, opt_7b
 
 del x_7b, y_7b
@@ -884,10 +885,13 @@ clear_mem()
 
 # %% [markdown]
 # Symptom: `full_batch_16` and `accum_8_scaled` match to four decimal places, while
-# `accum_8_UNSCALED` has a gradient norm `8×` larger and its loss climbs instead of falling.
+# `accum_8_UNSCALED` has a gradient norm `8×` larger and its loss is unstable: it spikes (about `9.8`
+# around step 8), is still far above the correct run at step 10, and ends well behind it at step 25.
+# Even the correct run is bumpy at `lr = 0.08`, so look at the whole trace, not one step.
 # Why did forgetting `/ 8` act like multiplying `lr` by `8` under SGD? Now ask a subtler question:
-# if you swap `SGD` for `AdamW`, does the bug disappear, or does it merely *hide* while breaking
-# gradient clipping? And is AdamW's weight decay affected at all? Test it.
+# if you swap `SGD` for `AdamW`, does the bug disappear, or does it merely *hide*? Try it with and
+# without `clip_grad_norm_(..., 1.0)` and compare both the losses and the printed norm. And is
+# AdamW's weight decay affected at all? Test it.
 
 # %% [markdown]
 # ### 7c · Out of Memory (OOM): read the error and find the component that broke the budget
@@ -936,8 +940,9 @@ for k in ("weights", "grads", "optimizer", "activations", "total"):
 # `V = 8,192`, `fp32`):
 #
 # 1. Which bucket (weights, gradients, optimizer state, or activations) consumed over 95 % of VRAM?
-# 2. Which exact tensor in the forward/backward pass has size **exactly `1,024.00 MiB`**
-#    (`1,073,741,824` bytes)?
+# 2. Several tensors in the forward/backward pass have size **exactly `1,024.00 MiB`**
+#    (`1,073,741,824` bytes). Name them, and argue which one most likely failed (use the
+#    `10.40 GiB` already allocated).
 # 3. Name two different changes — neither changing the effective batch size of `64` nor shrinking
 #    the model — that make this step fit with gigabytes to spare.
 

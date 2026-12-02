@@ -1,0 +1,22 @@
+torch 2.15.0, cpu
+
+fp16: where do tiny positive values go? (smallest subnormal = 2^-24 = 5.96e-8)
+   2^-26                1.490e-08 -> fp16 0.000e+00
+   2^-25 (exact half)   2.980e-08 -> fp16 0.000e+00
+   1.5 * 2^-25          4.470e-08 -> fp16 5.960e-08
+   0.9 * 2^-24          5.364e-08 -> fp16 5.960e-08
+   2^-24                5.960e-08 -> fp16 5.960e-08
+
+A step of -1e-4 (the AdamW step is about lr) against weights of different size:
+   bfloat16  w = 1.000000  gap below = 3.906e-03  w - 1e-4 -> 1.000000  STALLED
+   bfloat16  w = 0.100098  gap below = 4.883e-04  w - 1e-4 -> 0.100098  STALLED
+   bfloat16  w = 0.020020  gap below = 1.221e-04  w - 1e-4 -> 0.019897  moved
+   bfloat16  w = 0.005005  gap below = 3.052e-05  w - 1e-4 -> 0.004913  moved
+   float16   w = 1.000000  gap below = 4.883e-04  w - 1e-4 -> 1.000000  STALLED
+   float16   w = 0.099976  gap below = 6.104e-05  w - 1e-4 -> 0.099854  moved
+   float16   w = 0.020004  gap below = 1.526e-05  w - 1e-4 -> 0.019897  moved
+   float16   w = 0.005001  gap below = 3.815e-06  w - 1e-4 -> 0.004902  moved
+
+An update below half the gap rounds back. Half the gap as a fraction of |w| lies between:
+   bfloat16  2^-9 = 1.953e-03 (w just below a power of two) and 2^-8 = 3.906e-03 (w just above one)
+   float16   2^-12 = 2.441e-04 (w just below a power of two) and 2^-11 = 4.883e-04 (w just above one)

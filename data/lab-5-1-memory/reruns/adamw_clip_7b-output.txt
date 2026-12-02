@@ -1,0 +1,19 @@
+torch 2.15.0, cpu
+
+sgd, clip_grad_norm_ 1.0 = True
+mode     | loss@0  loss@5  loss@15 loss@25 | pre-clip norm @0 / @25
+full     | 4.9442  3.8739  3.0588  2.4593 | 5.243 / 5.542
+scaled   | 4.9442  3.8739  3.0588  2.4593 | 5.243 / 5.542
+unscaled | 4.9442  3.8739  3.0588  2.4593 | 41.940 / 44.334
+
+adamw, clip_grad_norm_ 1.0 = False
+mode     | loss@0  loss@5  loss@15 loss@25 | pre-clip norm @0 / @25
+full     | 4.9442  2.8261  1.5284  0.7322 | 5.243 / 1.059
+scaled   | 4.9442  2.8261  1.5284  0.7322 | 5.243 / 1.059
+unscaled | 4.9442  2.8261  1.5284  0.7322 | 41.940 / 8.474
+
+adamw, clip_grad_norm_ 1.0 = True
+mode     | loss@0  loss@5  loss@15 loss@25 | pre-clip norm @0 / @25
+full     | 4.9442  2.8092  1.3740  0.5236 | 5.243 / 0.828
+scaled   | 4.9442  2.8092  1.3740  0.5236 | 5.243 / 0.828
+unscaled | 4.9442  2.8092  1.3740  0.5228 | 41.940 / 6.613
