@@ -1,0 +1,4 @@
+clipped  lr 1.0: loss at steps 0/5/10/20/30/40 = 0.6931 11.7080 7.5644 0.8870 3.3772 2.2132; up-steps 19; last 10 steps identical: False
+clipped  lr 2.0: loss at steps 0/5/10/20/30/40 = 0.6931 13.8155 13.8155 13.8155 13.8155 13.8155; up-steps 2; last 10 steps identical: True
+stable   lr 1.0: loss at steps 0/5/10/20/30/40 = 0.6931 11.7708 10.0495 11.1933 7.3163 8.6922; up-steps 19; last 10 steps identical: False
+stable   lr 2.0: loss at steps 0/5/10/20/30/40 = 0.6931 23.6852 22.3808 3.4599 12.7851 1.5623; up-steps 22; last 10 steps identical: False

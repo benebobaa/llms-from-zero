@@ -228,7 +228,7 @@ export default function Ch1106LossCurves({ coinFlipLoss = Math.LN2, series = [] 
 
       {/* Footnote */}
       <text x="20" y="384" fontSize="11.5" fill={quiet}>
-        Lab 1.1, start (0, 0, 0)
+        Lab 1.1, start (0, 0, 0). lr 0.7 is drawn at every step up to 950; the others every step to 50, then every 25th.
       </text>
     </svg>
   );

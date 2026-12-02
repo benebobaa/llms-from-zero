@@ -2,7 +2,7 @@
   "_generated_by": "data/make-props.py",
   "_sources": [
     "book/vol-1/explorers/neuron.props.json",
-    "notebooks/src/lab-1-1-neuron.py"
+    "data/lab-1-1/summary.csv"
   ],
   "weights": {
     "w1": 1.116,

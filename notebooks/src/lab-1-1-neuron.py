@@ -184,7 +184,7 @@ except ImportError:
 #
 # | Knob | Try | Question |
 # | --- | --- | --- |
-# | learning rate | `0.05`, `0.2`, `0.7` | Which one reaches 20/20 first? Plot `history`: which one has a loss that sometimes goes *up*? |
+# | learning rate | `0.05`, `0.2`, `0.7` | Which one reaches 20/20 first? Plot `history`: which ones have a loss that sometimes goes *up*? Count the steps where it does. |
 # | steps | `300`, `10000` | Does the loss ever reach 0? Why do the weights keep growing? |
 # | starting weights | `[5, -5, 0]` | Does it still end up in the same place? |
 # | one more student | append `(2.0, 2.0, 1)` to the data | What is the best accuracy now? What happens to the loss after many steps? |
@@ -228,7 +228,10 @@ except Exception as e:
 
 # %% [markdown]
 # Symptom: the same crash as 7a, but nobody started from big weights. What pushed `p` to exactly
-# 1.0 this time?
+# 1.0 this time? Add a `print` of `z`, `p` and `y` inside `loss` for any student whose `p` is
+# exactly 1.0: is that student wrong, or right? Then look at which part of the `loss` line is
+# computed for that student. (If you write `loss` with an `if y == 1:` branch that computes only
+# the active term, does this exact cell still crash? Try `lr=2.0` as well.)
 #
 # Then put a crash-proof `loss` in place (redefine `loss`) and run the cell again with `lr=1.0`
 # and with `lr=2.0`. Try **both** fixes from 7a, one at a time:

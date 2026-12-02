@@ -1,0 +1,17 @@
+lr 0.05: first 20/20 1556, stays from 1556, peak 0.69315 at step 0 (1.00 x the start), up-steps 0 (last -), final loss 0.26541, weights 0.78917 0.56933 -7.21390
+lr 0.1: first 20/20 778, stays from 778, peak 0.69315 at step 0 (1.00 x the start), up-steps 0 (last -), final loss 0.19280, weights 1.11578 0.82642 -10.45883
+lr 0.2: first 20/20 524, stays from 582, peak 1.38767 at step 5 (2.00 x the start), up-steps 279 (last 555), final loss 0.13323, weights 1.55744 1.16130 -14.76978
+   lr 0.2 first steps: [0.6931, 0.746, 0.8987, 1.2804, 0.9916, 1.3877, 0.916]
+lr 0.7: first 20/20 224, stays from 936, peak 7.99563 at step 36 (11.54 x the start), up-steps 563 (last 935), final loss 0.03674, weights 3.49450 2.59098 -33.39272
+   lr 0.7 loss above 0.75: first step 1, last step 799, 493 steps in all
+   lr 0.7 step 774: loss 0.3528  correct 15/20
+   lr 0.7 step 775: loss 0.8432  correct 15/20
+   lr 0.7 step 798: loss 0.3275  correct 16/20
+   lr 0.7 step 799: loss 0.7556  correct 15/20
+   lr 0.7 step 800: loss 0.3255  correct 16/20
+   lr 0.7 step 934: loss 0.0776  correct 20/20
+   lr 0.7 step 935: loss 0.0794  correct 19/20
+   lr 0.7 step 936: loss 0.0656  correct 20/20
+   lr 0.7 steps 551-939: 385 of 388 neighbours alternate up/down
+   lr 0.7 up-steps after step 800: 68, last up-step 935
+wrote summary.csv and lr0.7-every-step.csv

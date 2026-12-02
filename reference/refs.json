@@ -305,11 +305,11 @@
   "authors": [
    "Horace He"
   ],
-  "year": 2020,
+  "year": 2022,
   "url": "https://horace.io/brrr_intro.html",
   "arxiv": null,
   "verified": true,
-  "how_verified": "Fetched https://horace.io/brrr_intro.html via curl (HTTP 200).",
+  "how_verified": "Fetched https://horace.io/brrr_intro.html via curl (HTTP 200). Year corrected from 2020 to 2022 on 2026-12-02: the page's own BibTeX entry reads he2022brrrrfromfirstprinciples, year={2022}.",
   "note": "Foundational post explaining GPU hardware execution model, compute vs memory bound regimes, FLOPs, and latency."
  },
  {

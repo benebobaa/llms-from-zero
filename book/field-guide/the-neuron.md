@@ -39,7 +39,7 @@ neuron(1.1, 0.8, -10.5, 6.0, 7.5)   # z = 2.1 -> 0.890903
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Loss stays pinned at `0.6931` on XOR-like data | One neuron draws one straight line and cannot split opposite corners | Add a hidden layer with a nonlinearity (Ch 1.3) |
-| `ValueError: math domain error` from large weights | `σ(z)` rounds to exact `1.0`, so `log(1 − p)` takes `log(0)` | Use fused `F.binary_cross_entropy_with_logits` |
+| `ValueError: math domain error` from large weights or a big learning rate | `σ(z)` rounds to exact `1.0`, so `log(1 − p)` takes `log(0)`; a loss that writes both terms and multiplies the unused one by `0` crashes even for a student the neuron got right | Use fused `F.binary_cross_entropy_with_logits` |
 | Hidden sigmoid units stop learning in deep nets | Flat tails (`σ'(±4) = 0.0177`) shrink gradients toward zero | Use ReLU or GELU in hidden layers |
 
 ## Related

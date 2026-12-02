@@ -15,8 +15,9 @@ Before building anything, this volume follows one token from your keyboard throu
 | --- | --- |
 | **Ch 0.1 · From Silicon to a Chat Reply** | the whole stack in one chapter, with Lab 0.1 and Review 0.1 |
 | **Syllabus** | the 24-week plan, for self-study or a course |
+| **Maths you need** | the small amount of maths the book uses, with worked examples: vectors, matrices, tensors, logarithms, derivatives, probability, percentiles, bytes |
 | **Library** | every recommended video, article and paper, by volume |
-| **Glossary** | the terms used in Vol 0 and Vol 1 |
+| **Glossary** | the terms used in every volume, with the chapter that explains each |
 
 ## Prerequisites
 

@@ -1,0 +1,40 @@
+PART A: start (0,0,0), 3000 steps
+lr    eager loss()                  branched loss()
+0.70  finishes, final loss 0.03674  finishes, final loss 0.03674
+0.71  finishes, final loss 0.03592  finishes, final loss 0.03592
+0.72  finishes, final loss 0.03515  finishes, final loss 0.03515
+0.73  finishes, final loss 0.03436  finishes, final loss 0.03436
+0.74  finishes, final loss 0.03362  finishes, final loss 0.03362
+0.75  crash at step 236             finishes, final loss 0.03286
+0.76  crash at step 159             finishes, final loss 0.03216
+0.77  crash at step 165             finishes, final loss 0.03145
+0.78  crash at step 85              finishes, final loss 0.03078
+0.79  crash at step 84              finishes, final loss 0.03011
+0.80  crash at step 68              finishes, final loss 0.02947
+0.81  crash at step 46              finishes, final loss 0.02882
+0.82  crash at step 36              finishes, final loss 0.02819
+0.83  crash at step 17              finishes, final loss 0.02760
+0.84  crash at step 5               finishes, final loss 0.02703
+0.85  crash at step 5               finishes, final loss 0.02642
+0.86  crash at step 5               finishes, final loss 0.02588
+0.87  crash at step 5               finishes, final loss 0.02530
+0.88  crash at step 5               finishes, final loss 0.02474
+0.89  crash at step 5               finishes, final loss 0.02424
+0.90  crash at step 5               finishes, final loss 0.02372
+first crashing lr on this grid: eager 0.75, branched None
+
+PART B: playground 7b, 40 steps
+lr 1.0  eager    crash at step 5
+lr 1.0  branched no crash in 40 steps
+lr 2.0  eager    crash at step 3
+lr 2.0  branched crash at step 6
+lr 1.0  branched, up to 400 steps: crash at step 71
+lr 2.0  branched, up to 400 steps: crash at step 6
+
+Students at the eager crash of lr 1.0 (step 5): weights, then z, p, y, which term is active
+weights w1 3.151  w2 2.312  b -0.004
+  student 15 (7.0, 8.0) y=1  z=  40.55  p=1.0  RIGHT (the unused term (1-y)*log(1-p) is the one that crashes)
+  student 17 (8.0, 6.0) y=1  z=  39.08  p=1.0  RIGHT (the unused term (1-y)*log(1-p) is the one that crashes)
+  student 19 (9.0, 7.0) y=1  z=  44.54  p=1.0  RIGHT (the unused term (1-y)*log(1-p) is the one that crashes)
+crash from eager loss at these weights: ValueError: math domain error
+branched loss at the same weights: 11.77078
