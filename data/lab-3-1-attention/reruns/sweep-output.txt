@@ -1,0 +1,17 @@
+d_k=64 scaled median 5.632e-02 mean 7.718e-02 | unscaled median 7.592e-01 mean 9.048e-01 p10 4.25e-03 p90 2.16e+00
+   frac unscaled<1e-6 0.010  <1e-3 0.062  frac unscaled > scaled median 0.780  frac unscaled>scaled same seed 0.754  frac last-row max>0.999 0.148
+   seed42 scaled/unscaled 4.4725e-02/1.0226e+00; median ratio scaled/unscaled 0.0731; frac seeds ratio>1e6 0.006; >1e3 0.040
+   seed42 percentile of unscaled: 59.6%; min unscaled 1.06e-08
+d_k=128 scaled median 5.773e-02 mean 7.819e-02 | unscaled median 3.761e-01 mean 9.799e-01 p10 5.99e-05 p90 2.84e+00
+   frac unscaled<1e-6 0.038  <1e-3 0.172  frac unscaled > scaled median 0.652  frac unscaled>scaled same seed 0.648  frac last-row max>0.999 0.312
+   seed42 scaled/unscaled 1.5569e-02/9.7908e-01; median ratio scaled/unscaled 0.131; frac seeds ratio>1e6 0.026; >1e3 0.120
+   seed42 percentile of unscaled: 62.2%; min unscaled 2.95e-11
+d_k=512 scaled median 5.603e-02 mean 7.388e-02 | unscaled median 2.018e-02 mean 9.896e-01 p10 1.12e-09 p90 4.17e+00
+   frac unscaled<1e-6 0.184  <1e-3 0.374  frac unscaled > scaled median 0.448  frac unscaled>scaled same seed 0.452  frac last-row max>0.999 0.556
+   seed42 scaled/unscaled 2.1573e-01/1.2990e-14; median ratio scaled/unscaled 2.9; frac seeds ratio>1e6 0.150; >1e3 0.300
+   seed42 percentile of unscaled: 3.4%; min unscaled 1.09e-20
+---extra
+64 scaled p10/p90/min/max 0.027309225127100944 0.15039463043212892 0.011552354320883751 0.3920631408691406 | unscaled min/max 1.0642712489072892e-08 3.818142890930176 scaled<1e-3 0.0
+  seeds 0-5 unscaled: ['1.48e+00', '1.37e+00', '4.76e-02', '1.07e+00', '2.93e-02', '8.99e-01'] scaled: ['4.08e-02', '5.19e-02', '1.18e-01', '1.15e-01', '5.64e-02', '3.08e-02']
+512 scaled p10/p90/min/max 0.027261978015303612 0.14483202993869787 0.011899354867637157 0.3120090067386627 | unscaled min/max 1.087002728158622e-20 7.06464958190918 scaled<1e-3 0.0
+  seeds 0-5 unscaled: ['9.61e-03', '6.62e-06', '1.76e-09', '1.38e-08', '2.25e-01', '1.87e+00'] scaled: ['6.27e-02', '1.33e-01', '1.27e-01', '1.43e-01', '3.45e-02', '3.10e-02']
