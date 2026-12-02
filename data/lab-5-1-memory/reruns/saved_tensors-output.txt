@@ -1,0 +1,42 @@
+torch 2.15.0, cpu
+
+fp32 block, eager=False: 13 distinct saved storages
+   shape (2, 128, 512)           1.000 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (256, 512)              1.000 x B*T*d
+   shape (2, 8, 128, 64)         3.000 x B*T*d
+   shape (2, 8, 128)             0.016 x B*T*d
+   shape (2, 8, 128, 64)         1.000 x B*T*d
+   shape (2, 128, 512)           1.000 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (256, 512)              1.000 x B*T*d
+   shape (2, 128, 2048)          4.000 x B*T*d
+   shape (256, 2048)             4.000 x B*T*d
+   total = 16.023 x B*T*d   (B*H*T*T = 2.000 x B*T*d at T=128)
+
+fp32 block, eager=True: 16 distinct saved storages
+   shape (2, 128, 512)           1.000 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (256, 512)              1.000 x B*T*d
+   shape (16, 64, 128)           1.000 x B*T*d
+   shape (16, 128, 64)           1.000 x B*T*d
+   shape (128, 128)              0.031 x B*T*d
+   shape (2, 8, 128, 128)        2.000 x B*T*d
+   shape (16, 128, 64)           1.000 x B*T*d
+   shape (256, 512)              1.000 x B*T*d
+   shape (2, 128, 512)           1.000 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (2, 128, 1)             0.002 x B*T*d
+   shape (256, 512)              1.000 x B*T*d
+   shape (2, 128, 2048)          4.000 x B*T*d
+   shape (256, 2048)             4.000 x B*T*d
+   total = 18.039 x B*T*d   (B*H*T*T = 2.000 x B*T*d at T=128)
+
+autocast(bf16) on one nn.Linear 512 -> 512 (weights fp32):
+   saved (4, 512)       torch.bfloat16  4096 bytes
+   saved (512, 512)     torch.bfloat16  524288 bytes
+   grad_fn = AddmmBackward0, saved mat2 dtype = torch.bfloat16
+   fp32 weight bytes = 1048576, bf16 copy bytes = 524288

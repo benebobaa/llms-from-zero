@@ -2,7 +2,7 @@
 
 **Goal:** measure where GPU memory goes during GPT training (weights, gradients, AdamW state, activations), compare `fp32`, `bf16` autocast, gradient accumulation, and activation checkpointing on both peak VRAM and step time, find the largest batch that fits for each, verify gradient accumulation numerically, and diagnose three real training failures.
 
-**Time:** about 2.5 hours. **Runs on:** an NVIDIA GPU (free Kaggle or Colab T4, or any RTX/data-centre GPU; the book's measurements come from an RTX 3060 12 GB). Without a CUDA GPU, every cell still runs on CPU or Apple `mps` using a smaller GPT config (`d = 128`, 4 layers) and skips the CUDA VRAM sweeps cleanly so you can run the memory estimator, precision experiments, accumulation equivalence check, and failure playgrounds on any laptop.
+**Time:** about 2.5 hours. **Runs on:** an NVIDIA GPU (free Kaggle or Colab T4, or any RTX/data-centre GPU; the book's measurements come from an RTX 3060 12 GB). The `bf16` speed-up needs Ampere or newer; a T4 has no native `bf16`, so there the speed relations below will not hold (not run here), and the `fp32` `B = 64` step of playground 7c (about `12.8 GB` by the chapter's formula) fits on its 15 GB, so raise `B` until it fails. Without a CUDA GPU, every cell still runs on CPU or Apple `mps` using a smaller GPT config (`d = 128`, 4 layers) and skips the CUDA VRAM sweeps cleanly so you can run the memory estimator, precision experiments, accumulation equivalence check, and failure playgrounds on any laptop.
 
 **Versions tested:** the book's GPU numbers come from the `ai` machine: NVIDIA GeForce RTX 3060 12 GB (`11.63 GiB` reported to CUDA, compute capability `8.6`, driver `580.178.04`), Python `3.12.3`, PyTorch `2.15.0+cu132` (CUDA `13.2`), matplotlib `3.11.2`, Linux `x86_64`, executed headless on 2026-11-30. The non-CUDA path (CPU and `mps`, CUDA-only VRAM sweeps skipped) was also executed headless on an Apple M1 laptop, macOS `arm64`, Python `3.12.10`, PyTorch `2.15.0`, matplotlib `3.11.2` on 2026-11-30. Not run here: T4 (no native `bf16`; use `fp16` + `GradScaler`) and Hopper/Ada FP8.
 
@@ -26,7 +26,7 @@ The notebook walks through each step with code you run and modify. In outline:
 
 ## Checkpoint
 
-On the book's RTX 3060 12 GB, your run prints these lines (exact peak MB and times vary across GPUs and PyTorch versions; the relations must hold on any NVIDIA GPU):
+On the book's RTX 3060 12 GB, your run prints these lines (exact peak MB and times vary across GPUs and PyTorch versions; the relations should hold on any Ampere-or-newer NVIDIA GPU):
 
 ```text
 Static memory breakdown for SmallGPT (N = 29,676,544):
@@ -65,7 +65,7 @@ You are done with the build and measurement part when:
 
 - your measured static breakdown matches `4 + 4 + 8 = 16 B/param` within a few percent;
 - pure `bf16` and `fp16` weights stall at `1.000000` in the master-weights test while `fp32` reaches `0.899983`;
-- `bf16` autocast is both faster and lower-memory than `fp32`, and eager attention grows faster than SDPA as `T` doubles to `1,024`;
+- `bf16` autocast is both faster and lower-memory than `fp32` (on Ampere or newer), and eager attention grows faster than SDPA as `T` doubles to `1,024`;
 - `bf16 + accum (4×4)` matches `B = 16` gradients to `~10⁻⁷` in `fp32` while slashing activation memory;
 - activation checkpointing trades roughly +20 % step time for a large drop in activation memory and a >3× larger maximum batch size (`fp32` → `bf16 + ckpt`).
 
@@ -77,8 +77,8 @@ The notebook's Explore table has five knobs: swapping `AdamW` for `SGD` (with an
 
 | | Break | Symptom you will see | What you learn |
 | --- | --- | --- | --- |
-| 7a | run `fp16` autocast at low loss (`0.02379`) without `GradScaler` | zero errors, no `NaN`, yet `27.31 %` of block gradients (`6,887,840` of `25.2 M`) silently underflow to exact `0.0` (while `bf16` has `0.00 %`) | why `fp16`'s 5-bit exponent needs dynamic loss scaling, how intermediate underflow compounds, and why `bf16` avoids it |
-| 7b | accumulate `K = 8` micro-batches without dividing `loss` by `8` | gradient norm is `8.00×` larger (`41.940` vs `5.243`), and SGD training diverges (`4.9442 → 5.1172`) instead of matching full-batch (`4.9442 → 0.7682`) | why `loss / K` preserves the mean gradient, and why AdamW almost hides this bug while still breaking gradient clipping |
-| 7c | run `fp32` at `B = 64, T = 512` on a 12 GB GPU | `torch.OutOfMemoryError: Tried to allocate 1024.00 MiB` (`10.40 GiB` allocated, `246.47 MiB` reserved-unallocated) | how to read PyTorch's allocator message, distinguish fragmentation from real OOM, and compute which exact tensor did not fit |
+| 7a | run `fp16` autocast at low loss (`0.02379`) without `GradScaler` | zero errors, no `NaN`, yet `27.31 %` of block gradients (`6,887,840` of `25.2 M`) silently underflow to exact `0.0` (while `bf16` has `0.00 %`) | why `fp16`'s 5-bit exponent needs dynamic loss scaling, how underflow in the backward pass can compound, and why `bf16` avoids it |
+| 7b | accumulate `K = 8` micro-batches without dividing `loss` by `8` | gradient norm is `8.00×` larger (`41.940` vs `5.243`), and SGD training becomes unstable (loss spikes to `9.7652` at step 8, ends at `3.8597` at step 25) instead of matching full-batch (`4.9442 → 0.7682`) | why `loss / K` preserves the mean gradient, why AdamW hides this bug, and why clipping at `1.0` hides it too in this toy while the logged norm stays `8×` too high |
+| 7c | run `fp32` at `B = 64, T = 512` on a 12 GB GPU | `torch.OutOfMemoryError: Tried to allocate 1024.00 MiB` (`10.40 GiB` allocated, `246.47 MiB` reserved-unallocated) | how to read PyTorch's allocator message, distinguish fragmentation from real OOM, and work out which of the `[B, T, V]` tensors of the step most likely did not fit |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, and the fix. Review 5.1 has hints.

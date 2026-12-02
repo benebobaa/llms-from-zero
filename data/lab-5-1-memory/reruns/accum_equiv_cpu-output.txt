@@ -1,0 +1,3 @@
+torch 2.15.0, cpu
+fp32: loss_big=9.106596 loss_accum=9.106596 max_abs_diff=2.515e-08 max_grad=6.160e-02 rel_diff=4.082e-07
+bf16: loss_big=9.106608 loss_accum=9.106609 max_abs_diff=1.831e-04 max_grad=6.177e-02 rel_diff=2.964e-03
