@@ -1,4 +1,4 @@
 fit,unit,a_input_token,b_output_token,d_per_thousand_cached_tokens_read
-gpu time,ms,0.12343,0.2264,0.19616
-energy,mJ,20.7696,33.6616,42.5936
-"gpu time, no cache term",ms,0.12849,0.26901,0
+gpu time,ms,0.12396,0.22414,0.19784
+energy,mJ,20.8919,33.7047,42.2782
+"gpu time, no cache term",ms,0.1291,0.26692,0

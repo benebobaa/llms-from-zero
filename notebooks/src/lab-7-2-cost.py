@@ -439,26 +439,32 @@ def metric(m, *names):
     return float("nan")
 
 
-async def stream_request(client, prompt, n_out, t_sched, t0_run):
+async def stream_request(client, prompt, n_out, t_sched, t0_run, results):
+    rec = {"status": None, "error": "", "chunks": 0, "sched_s": t_sched - t0_run, "send_lag_ms": 0.0, "cancelled": False}
+    results.append(rec)
     body = {"model": SERVED, "prompt": prompt, "max_tokens": n_out, "temperature": 0, "ignore_eos": True, "stream": True}
-    t_send, stamps, status, err = time.perf_counter(), [], None, ""
+    t_send, stamps = time.perf_counter(), []
+    rec["send_lag_ms"] = (t_send - t_sched) * 1e3
     try:
         async with client.stream("POST", f"{BASE}/v1/completions", json=body) as r:
-            status = r.status_code
-            if status != 200:
-                err = (await r.aread()).decode(errors="replace")[:300]
+            rec["status"] = r.status_code
+            if r.status_code != 200:
+                rec["error"] = (await r.aread()).decode(errors="replace")[:300]
             else:
                 async for line in r.aiter_lines():
                     if line.startswith("data:") and "[DONE]" not in line:
                         stamps.append(time.perf_counter())
     except asyncio.CancelledError:
+        rec["cancelled"] = True
         raise
     except Exception as e:
-        err = repr(e)[:200]
-    res = {"status": status, "error": err, "chunks": len(stamps), "sched_s": t_sched - t0_run, "send_lag_ms": (t_send - t_sched) * 1e3}
-    if stamps:
-        res.update(ttft_ms=(stamps[0] - t_sched) * 1e3, itl=[(b - a) * 1e3 for a, b in zip(stamps, stamps[1:])])
-    return res
+        rec["error"] = repr(e)[:200]
+    finally:
+        rec["chunks"] = len(stamps)
+        if stamps:
+            rec["ttft_ms"] = (stamps[0] - t_sched) * 1e3
+            rec["itl"] = [(b - a) * 1e3 for a, b in zip(stamps, stamps[1:])]
+    return rec
 
 
 async def poller(stop, store, every=0.25):
@@ -498,25 +504,19 @@ async def load_run(mode, load, duration, n_in, n_out, seed=0):
         if mode == "open":
             for i, a in enumerate(arrivals):
                 await asyncio.sleep(max(0.0, t0 + a - time.perf_counter()))
-                tasks.append(asyncio.create_task(stream_request(client, prompts[i], n_out, t0 + a, t0)))
+                tasks.append(asyncio.create_task(stream_request(client, prompts[i], n_out, t0 + a, t0, results)))
             await asyncio.sleep(max(0.0, t0 + duration - time.perf_counter()))
         else:
             async def user():
-                out = []
                 while time.perf_counter() < t0 + duration:
                     prompt = make_prompt(seed * 1_000_003 + next(counter), n_in)
-                    out.append(await stream_request(client, prompt, n_out, time.perf_counter(), t0))
-                return out
+                    await stream_request(client, prompt, n_out, time.perf_counter(), t0, results)
             tasks = [asyncio.create_task(user()) for _ in range(int(load))]
             await asyncio.sleep(max(0.0, t0 + duration - time.perf_counter()))
-        done = [t for t in tasks if t.done() and not t.cancelled()]
         pending = [t for t in tasks if not t.done()]
         for p in pending:
             p.cancel()
         await asyncio.gather(*pending, return_exceptions=True)
-        for d in done:
-            r = d.result()
-            results += r if isinstance(r, list) else [r]
         stop.set()
         await pol
     return {"mode": mode, "load": load, "n_in": n_in, "n_out": n_out, "t0_wall": t0_wall, "results": results, "cancelled": len(pending), "store": store}
@@ -550,8 +550,7 @@ def measure(run, label, win):
     energy_j = ps["power_w_mean"] * dt
     meas = [r for r in run["results"] if r["status"] == 200 and r["chunks"] > 0 and WARMUP_S <= r["sched_s"] < win[1] - 5.0]
     late = [r for r in run["results"] if WARMUP_S <= r["sched_s"] < win[1] - 5.0 and not (r["status"] == 200 and r["chunks"] > 0)]
-    # `late` holds only requests that ended without a first token (an error). Requests still in flight when the run ended were cancelled in
-    # load_run and are not in run["results"], so they are in neither list: above the ceiling the p95 below leaves out the slowest requests.
+    # a request still in flight with no first token when the run ended waited at least until win[1]: count it at that lower bound, not as nothing
     ttft = [r["ttft_ms"] for r in meas] + [(win[1] - r["sched_s"]) * 1e3 for r in late]
     itl = [g for r in meas for g in r["itl"]]
     row = {"label": label, "mode": run["mode"], "load": run["load"], "n_in": run["n_in"], "n_out": run["n_out"], "window_s": round(dt, 2),

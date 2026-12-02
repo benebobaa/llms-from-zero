@@ -12,19 +12,19 @@
       "staticMiB": 7538.0,
       "peakLabel": "10,258",
       "staticLabel": "7,538",
-      "stepMs": 278.8,
-      "stepLabel": "278.8",
+      "stepMs": 278.0,
+      "stepLabel": "278.0",
       "isLora": false
     },
     {
       "label": "full bf16",
       "sub": null,
-      "peakMiB": 5413.0,
+      "peakMiB": 5416.0,
       "staticMiB": 3769.0,
-      "peakLabel": "5,413",
+      "peakLabel": "5,416",
       "staticLabel": "3,769",
-      "stepMs": 188.2,
-      "stepLabel": "188.2",
+      "stepMs": 188.1,
+      "stepLabel": "188.1",
       "isLora": false
     },
     {
@@ -34,8 +34,8 @@
       "staticMiB": 976.0,
       "peakLabel": "2,959",
       "staticLabel": "976",
-      "stepMs": 131.2,
-      "stepLabel": "131.2",
+      "stepMs": 131.0,
+      "stepLabel": "131.0",
       "isLora": true
     },
     {
@@ -45,19 +45,19 @@
       "staticMiB": 1009.0,
       "peakLabel": "2,989",
       "staticLabel": "1,009",
-      "stepMs": 133.1,
-      "stepLabel": "133.1",
+      "stepMs": 132.7,
+      "stepLabel": "132.7",
       "isLora": true
     },
     {
       "label": "LoRA r=16",
       "sub": null,
-      "peakMiB": 3049.0,
+      "peakMiB": 3050.0,
       "staticMiB": 1077.0,
-      "peakLabel": "3,049",
+      "peakLabel": "3,050",
       "staticLabel": "1,077",
-      "stepMs": 134.1,
-      "stepLabel": "134.1",
+      "stepMs": 133.9,
+      "stepLabel": "133.9",
       "isLora": true
     },
     {
@@ -67,8 +67,8 @@
       "staticMiB": 1952.0,
       "peakLabel": "4,875",
       "staticLabel": "1,952",
-      "stepMs": 145.1,
-      "stepLabel": "145.1",
+      "stepMs": 145.0,
+      "stepLabel": "145.0",
       "isLora": true
     }
   ],

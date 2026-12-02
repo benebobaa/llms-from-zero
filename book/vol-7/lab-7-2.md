@@ -6,7 +6,7 @@
 
 **What is measured, what is assumed, what is not run here.** Measured: throughput, latency, board power, energy. Assumed (parameters at the top of section 2): the time between two requests of one user, the card's price and life, the price of electricity, the host's power (zero by default). Quoted, each with its URL and the date fetched (2026-11-30): two Runpod RTX 3090 prices from https://www.runpod.io/pricing and a token price list from https://platform.claude.com/docs/en/about-claude/pricing. Not run here: any GPU other than the 3060 (so a cloud price is a stand-in, not a statement about that card), wall-socket power, several GPUs.
 
-**Versions tested:** the book's measurements come from the `ai` machine: NVIDIA GeForce RTX 3060 12 GB (compute capability 8.6, driver 580.178.04, power limit 170 W), Python 3.12.3, **vLLM 0.34.0** with PyTorch 2.14.0, transformers 5.22.2, httpx 0.29.0, NumPy 2.3.5, Linux, model `Qwen/Qwen2.5-1.5B-Instruct` at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` in float16, `--max-model-len 4096 --gpu-memory-utilization 0.80`, in the virtual environment of Lab 6.2, executed headless on 2026-12-01 with `jupyter nbconvert --execute`. The steady-window flag in the table of playground 9c was added to the notebook after that run, and sections 5 to 9 were then rerun from the saved CSV files on a Mac (Python 3.9.6, NumPy 2.0.2) with `LAB_REUSE_DIR`; the files written by that rerun are byte-identical to the ones the GPU run wrote, except that `per-request-vs-per-token.csv` has one more column. A first full run on the same machine, with 30-second runs and a window from second 10, showed that the batch was still filling in that window near and above the knee; its numbers are not used. Not run here: other GPUs, other vLLM versions, wall-socket power measurement, cloud machines.
+**Versions tested:** the book's measurements come from the `ai` machine: NVIDIA GeForce RTX 3060 12 GB (compute capability 8.6, driver 580.178.04, power limit 170 W), Python 3.12.3, **vLLM 0.34.0** with PyTorch 2.14.0, transformers 5.22.2, httpx 0.29.0, NumPy 2.3.5, Linux, model `Qwen/Qwen2.5-1.5B-Instruct` at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` in float16, `--max-model-len 4096 --gpu-memory-utilization 0.80`, in the virtual environment of Lab 6.2, executed headless on 2026-12-02 with `jupyter nbconvert --execute`. A first full run on the same machine, with 30-second runs and a window from second 10, showed that the batch was still filling in that window near and above the knee; its numbers are not used. Not run here: other GPUs, other vLLM versions, wall-socket power measurement, cloud machines.
 
 {{diagram lab-7-2-01.jsx | What you will build}}
 
@@ -41,37 +41,37 @@ On the RTX 3060 the notebook printed these lines (yours differ in the watts and 
   utilisation 100%:  2469.6 tokens/s ->   8.89 M tokens/hour -> $0.0225 per million tokens
   utilisation  10%:   247.0 tokens/s ->   0.89 M tokens/hour -> $0.2250 per million tokens
 server 'cost' ready after 33 s
-  gpu idle, no server process                               20.5 W (min 20.42, max 20.65)  util 0.0 %  SM 210 MHz  mem used 1 MiB  pstates P8
-  server up, no request, 0 to 30 s after the last one       39.1 W (min 20.63, max 147.3)  util 1.3 %  SM 1133 MHz  mem used 9221 MiB  pstates P2/P8
-  server up, no request, 30 to 60 s after the last one      20.6 W (min 20.43, max 20.73)  util 0.0 %  SM 210 MHz  mem used 9221 MiB  pstates P8
-              open 0.1/s   0.13 req/s       17 in/s      17 out/s    59.9 W  util    14%  J/out-tok  3.5014  TTFT p50/p95    24.5/   49.0 ms  run 2 wait 0
-              open 4/s   4.26 req/s      562 in/s     555 out/s   153.6 W  util   100%  J/out-tok  0.2768  TTFT p50/p95    49.0/   69.0 ms  run 16 wait 0
-             open 18/s  17.21 req/s     2255 in/s    2234 out/s   164.1 W  util   100%  J/out-tok  0.0734  TTFT p50/p95    91.8/  160.1 ms  run 108 wait 0
-             open 22/s  16.14 req/s     2406 in/s    2308 out/s   159.8 W  util   100%  J/out-tok  0.0692  TTFT p50/p95   287.8/ 3429.3 ms  run 256 wait 116
-             open 32/s  19.16 req/s     2448 in/s    2451 out/s   160.7 W  util   100%  J/out-tok  0.0656  TTFT p50/p95  5912.0/10686.9 ms  run 256 wait 522
-               1 users   0.72 req/s       93 in/s      94 out/s   164.9 W  util   100%  J/out-tok  1.7458  TTFT p50/p95        /        ms  run 1 wait 0
-             256 users  22.88 req/s     2712 in/s    3674 out/s   167.2 W  util   100%  J/out-tok  0.0455  TTFT p50/p95        /        ms  run 256 wait 207
-       1024 in / 1 out   8.32 req/s     8517 in/s       8 out/s   169.3 W  util   100%  J/out-tok 20.3542  TTFT p50/p95 16139.7/27309.9 ms  run 2 wait 405
-     1024 in / 128 out   4.85 req/s     4920 in/s     592 out/s   169.7 W  util   100%  J/out-tok  0.2864  TTFT p50/p95  9724.2/19651.0 ms  run 175 wait 495
-                       requests/s three ways: completions 4.85, output tokens / n_out 4.63, prompt tokens / n_in 4.80
-GPU time: input token 0.1234 ms (= 8,102 input tokens/s) | output token 0.2264 ms | reading the cache 0.1962 ms per thousand cached tokens
-  context   192 tokens: output token 0.264 ms = 2.1 x an input token
-  context  1088 tokens: output token 0.440 ms = 3.6 x an input token
-  1 user: 94.5 output tokens/s -> 10.58 ms per output token, 1.7458 J per output token; at 256 users: 3673.9 tokens/s -> 0.27 ms, 0.0455 J
+  gpu idle, no server process                               19.8 W (min 19.75, max 19.94)  util 0.0 %  SM 210 MHz  mem used 1 MiB  pstates P8
+  server up, no request, 0 to 30 s after the last one       39.4 W (min 20.78, max 148.29)  util 0.7 %  SM 1173 MHz  mem used 9111 MiB  pstates P2/P8
+  server up, no request, 30 to 60 s after the last one      20.6 W (min 20.44, max 20.84)  util 0.0 %  SM 210 MHz  mem used 9111 MiB  pstates P8
+            open 0.1/s   0.13 req/s       17 in/s      17 out/s    59.3 W  util    15%  J/out-tok  3.4663  TTFT p50/p95    24.8/   48.1 ms  run 2 wait 0
+              open 4/s   4.26 req/s      562 in/s     555 out/s   153.1 W  util   100%  J/out-tok  0.2758  TTFT p50/p95    49.3/   67.4 ms  run 16 wait 0
+             open 18/s  17.16 req/s     2256 in/s    2232 out/s   163.8 W  util   100%  J/out-tok  0.0734  TTFT p50/p95    92.1/  168.2 ms  run 110 wait 0
+             open 22/s  16.35 req/s     2419 in/s    2347 out/s   160.6 W  util   100%  J/out-tok  0.0684  TTFT p50/p95  1051.8/ 4380.0 ms  run 256 wait 112
+             open 32/s  20.40 req/s     2598 in/s    2493 out/s   162.4 W  util   100%  J/out-tok  0.0651  TTFT p50/p95  8341.6/14640.6 ms  run 256 wait 486
+               1 users   0.72 req/s       93 in/s      94 out/s   165.3 W  util   100%  J/out-tok  1.7489  TTFT p50/p95    21.9/   22.9 ms  run 1 wait 0
+             256 users  22.45 req/s     2668 in/s    3718 out/s   167.8 W  util   100%  J/out-tok  0.0451  TTFT p50/p95   838.8/ 1356.1 ms  run 256 wait 206
+       1024 in / 1 out   8.28 req/s     8476 in/s       8 out/s   169.5 W  util   100%  J/out-tok 20.4763  TTFT p50/p95 16968.2/27471.4 ms  run 2 wait 407
+     1024 in / 128 out   4.86 req/s     4929 in/s     589 out/s   169.7 W  util   100%  J/out-tok  0.2880  TTFT p50/p95 21566.8/39135.5 ms  run 172 wait 495
+                       requests/s three ways: completions 4.86, output tokens / n_out 4.6, prompt tokens / n_in 4.81
+GPU time: input token 0.1240 ms (= 8,067 input tokens/s) | output token 0.2241 ms | reading the cache 0.1978 ms per thousand cached tokens
+  context   192 tokens: output token 0.262 ms = 2.1 x an input token
+  context  1088 tokens: output token 0.439 ms = 3.5 x an input token
+  1 user: 94.5 output tokens/s -> 10.58 ms per output token, 1.7489 J per output token; at 256 users: 3718.0 tokens/s -> 0.27 ms, 0.0451 J
  utilisation  tokens/s   watts  owned $/h  owned $/M  energy only $/M  cloud sec. $/M  cloud comm. $/M
-        100%    2239.6   163.8     0.0278     0.0034           0.0020          0.0620           0.0273
-         10%     224.0   132.3     0.0246     0.0306           0.0164          0.6202           0.2729
-          1%      22.4    64.6     0.0179     0.2217           0.0801          6.2015           2.7287
+        100%    2239.6   162.0     0.0276     0.0034           0.0020          0.0620           0.0273
+         10%     224.0   131.8     0.0246     0.0305           0.0163          0.6202           0.2729
+          1%      22.4    64.3     0.0179     0.2214           0.0798          6.2015           2.7287
 price list: Claude Opus 5.5: input 4.0 / output 20.0 USD per million tokens, output = 5.0 x input
   the day: $0.594 for 67.3 M output tokens -> $0.0088 per million tokens | mean utilisation of the ceiling 31.5%
-  the plan is 4.26 times too optimistic; cost per request is 4.26 times the plan
+  the plan is 4.28 times too optimistic; cost per request is 4.28 times the plan
 ```
 
 You are done with the build part when:
 
 - your capacity table has a tight target that costs capacity and two loose ones that give the same number, and you can say why (the wall after the knee);
 - the card's power with the model loaded and no request is near 20 W after a minute of rest, near 150 to 165 W once there is steady traffic, and your throughput rises by several times between those two while the power barely moves;
-- your closed loop shows the energy per token falling about 38 times from 1 user to 256, and you can explain it from the bytes of the weights (Ch 6.1);
+- your closed loop shows the energy per token falling about 39 times from 1 user to 256, and you can explain it from the bytes of the weights (Ch 6.1);
 - the fit gives an input token a fraction of a millisecond, an output token about twice to four times that on a busy server, and you can say which of your seven shapes it predicts worst;
 - the calculator reproduces the table of the chapter with your own prices and a cost per token that rises about 9 times from 100 % to 10 % utilisation.
 
@@ -84,7 +84,7 @@ The notebook's Explore table has eight knobs: `THINK_S` (10, 60, 600 seconds), `
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
 | 9a | a cost per million tokens computed at the ceiling of 2,469.6 tokens per second, then billed for a day of office-hours traffic | the report says $0.0031; the day cost $0.594 for 67.3 million output tokens, $0.0088 per million, 2.8 times the report, at a mean utilisation of 31.5 % | the hourly price does not move with the load; `T` in the formula is the traffic, not the capacity |
-| 9b | a capacity plan for 1,024 tokens in and 128 out made from the 128-in / 128-out measurement | the plan says 20.66 requests per second; the server did 4.85 (4.26 times fewer) and 34.95 joules per request against 7.89, and still reported 128 output tokens per request | ignoring prefill: the prompt is 69 % of the GPU time of the long request, and at a given request rate a dashboard of output tokens per second looks the same |
-| 9c | one price per request, set from the 128 / 128 request plus 20 % | five of seven shapes lose 52 % to 77 %; 16 in / 128 out earns 67.5 %; the 1,024 / 1 request is the third cheapest per request and the second dearest per output token | per-request and per-token numbers do not rank customers the same way; which one to compare across shapes |
+| 9b | a capacity plan for 1,024 tokens in and 128 out made from the 128-in / 128-out measurement | the plan says 20.79 requests per second; the server did 4.86 (4.28 times fewer) and 34.89 joules per request against 7.89, and still reported 128 output tokens per request | ignoring prefill: the prompt is 69 % of the GPU time of the long request, and at a given request rate a dashboard of output tokens per second looks the same |
+| 9c | one price per request, set from the 128 / 128 request plus 20 % | five of seven shapes lose 52 % to 77 %; 16 in / 128 out earns 67.1 %; the 1,024 / 1 request is the third cheapest per request and the second dearest per output token | per-request and per-token numbers do not rank customers the same way; which one to compare across shapes |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 7.2 has hints.

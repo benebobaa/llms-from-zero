@@ -8,80 +8,80 @@
     "data/lab-7-2-cost/assumptions-and-prices.csv"
   ],
   "coef": {
-    "a": 0.12343,
-    "b": 0.2264,
-    "d": 0.19616,
-    "aMj": 20.7696
+    "a": 0.12396,
+    "b": 0.22414,
+    "d": 0.19784,
+    "aMj": 20.8919
   },
   "shapes": [
     {
       "nIn": 128,
       "nOut": 128,
-      "prompt": 15.799,
-      "output": 28.9792,
-      "cache": 4.8208,
-      "total": 49.5991,
-      "promptShare": 0.3185
+      "prompt": 15.8669,
+      "output": 28.6899,
+      "cache": 4.8621,
+      "total": 49.4189,
+      "promptShare": 0.3211
     },
     {
       "nIn": 1024,
       "nOut": 128,
-      "prompt": 126.3923,
-      "output": 28.9792,
-      "cache": 27.318,
-      "total": 182.6895,
-      "promptShare": 0.6918
+      "prompt": 126.935,
+      "output": 28.6899,
+      "cache": 27.552,
+      "total": 183.1769,
+      "promptShare": 0.693
     },
     {
       "nIn": 16,
       "nOut": 512,
-      "prompt": 1.9749,
-      "output": 115.9168,
-      "cache": 27.318,
-      "total": 145.2097,
-      "promptShare": 0.0136
+      "prompt": 1.9834,
+      "output": 114.7597,
+      "cache": 27.552,
+      "total": 144.295,
+      "promptShare": 0.0137
     },
     {
       "nIn": 512,
       "nOut": 256,
-      "prompt": 63.1962,
-      "output": 57.9584,
-      "cache": 32.1389,
-      "total": 153.2934,
-      "promptShare": 0.4123
+      "prompt": 63.4675,
+      "output": 57.3798,
+      "cache": 32.4141,
+      "total": 153.2615,
+      "promptShare": 0.4141
     },
     {
       "nIn": 1024,
       "nOut": 1,
-      "prompt": 126.3923,
-      "output": 0.2264,
-      "cache": 0.201,
-      "total": 126.8197,
+      "prompt": 126.935,
+      "output": 0.2241,
+      "cache": 0.2027,
+      "total": 127.3619,
       "promptShare": 0.9966
     }
   ],
-  "times": 3.68,
+  "times": 3.71,
   "measuredRps": [
-    20.66,
-    4.85
+    20.79,
+    4.86
   ],
-  "measuredTimes": 4.26,
+  "measuredTimes": 4.28,
   "outputTokens": [
     {
       "context": 192,
-      "ms": 0.264,
+      "ms": 0.262,
       "times": 2.1
     },
     {
       "context": 1088,
-      "ms": 0.44,
-      "times": 3.6
+      "ms": 0.439,
+      "times": 3.5
     }
   ],
   "alone": {
     "ms": 10.58,
     "tokPerS": 94.5,
-    "times": 86.0
+    "times": 85.0
   },
   "prices": {
     "Opus 5.5": {
