@@ -79,6 +79,8 @@ T=1.0                15        0.4%     0.0%     2.0%             1.5
 T=0.7, top-p=0.9     15       19.9%     0.5%    57.4%             4.8
 ```
 
+The 7c run at `T = 2.0` is not in `repetition.csv`. Its printed result (`0.0%` repeated 4-grams) and every other line of the notebook are saved in `data/lab-2-3-softmax/reruns/printed-output.txt`, from a second full execution on 2026-12-02 whose CSVs are identical to the committed ones.
+
 You are done with the build part when:
 
 - your hand-written `softmax_stable`, `log_softmax_stable` and `cross_entropy_hand` agree with PyTorch to within about `1e-5` on `[64, 50,257]` `float32` logits;
@@ -96,6 +98,6 @@ The notebook's Explore table has five knobs: temperature `T` (`0.2` to `2.0`), `
 | --- | --- | --- | --- |
 | 7a | naive `float16` softmax on `[12, 14, 11]` and `log(softmax([0, −120]))` in `float32` | `[nan, nan, 0.0]` from `exp(z) = [inf, inf, 59872.0]`, and `[0.0, -inf]` from `log(0)` underflow | why max-subtraction prevents overflow, and why training uses fused log-sum-exp (`F.cross_entropy`) instead of `log(softmax)` |
 | 7b | calling `F.softmax` before `F.cross_entropy` on `V = 50,257` | no error; `p(true)` after the first softmax reaches `1.0000`, yet the loss stalls at `9.8249` forever | how silent double softmax traps the loss above `−log(e / (e + V − 1)) ≈ log V − 1`, and why `F.cross_entropy` takes raw logits |
-| 7c | `greedy (T = 0)` next to `T = 2.0` unfiltered on the same prompt | greedy loops at `82.2%` repeated 4-grams (`"He was wearing a white robe and a white shirt."` repeated 16 times); `T = 2.0` hits `0.0%` repetition yet emits incoherent word salad | the two opposite decoding failures on a 50,257-token vocabulary, and why tail cutting (`top-p`) fixes high-temperature junk before lowering `T` |
+| 7c | `greedy (T = 0)` next to `T = 2.0` unfiltered on the same prompt | greedy loops at `82.2%` repeated 4-grams (the clause `"wearing a white robe and a white shirt"` occurs 16 times in the 200 tokens, 14 of them as the full sentence `"He was wearing a white robe and a white shirt."`); `T = 2.0` hits `0.0%` repetition yet emits incoherent word salad | the two opposite decoding failures on a 50,257-token vocabulary, and why tail cutting (`top-p`) fixes high-temperature junk before lowering `T` |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 2.3 has hints.

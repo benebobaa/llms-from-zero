@@ -1,0 +1,97 @@
+PyTorch 2.15.0 | transformers 5.25.0 | tiktoken 0.14.0
+Five-token example:
+Token         logit z        e^z          p   loss -log p  ppl e^loss
+" time"          +4.0     54.598     0.7067         0.347        1.41
+" day"           +2.5     12.182     0.1577         1.847        6.34
+" sunny"         +2.0      7.389     0.0956         2.347       10.46
+" little"        +1.0      2.718     0.0352         3.347       28.42
+" banana"        -1.0      0.368     0.0048         5.347      210.00
+sum(e^z) = 77.256   sum(p) = 1.0000
+ratio p(time)/p(day) = 4.48   e^1.5 = 4.48
+shift invariance max |softmax(z+10) - softmax(z)| = 0.00e+00
+softmax([2, 0]) = [0.8808, 0.1192]   sigmoid(2) = 0.8808
+Gradient for true token = ' day' (index 1):
+  " time"       autograd +0.7067   p - onehot +0.7067
+  " day"        autograd -0.8423   p - onehot -0.8423
+  " sunny"      autograd +0.0956   p - onehot +0.0956
+  " little"     autograd +0.0352   p - onehot +0.0352
+  " banana"     autograd +0.0048   p - onehot +0.0048
+sum of gradients = +3.47e-17   max diff = 1.39e-17
+
+Hand-written vs PyTorch on [64, 50257] float32 logits:
+  softmax max abs diff      : 2.74e-06
+  log_softmax max abs diff  : 1.14e-05
+  cross_entropy hand        : 14.996462
+  F.cross_entropy           : 14.996455
+  cross_entropy abs diff    : 6.68e-06
+
+Step-zero check (V = 50,257):
+  exact log(50,257)         : 10.8249   perplexity 50257
+  all-zero logits loss      : 10.8249   perplexity 50257.0
+  small random (std=0.01)   : 10.8252   perplexity 50270.1
+Temperature table on the five-token example:
+    T    " time"     " day"   " sunny"  " little"  " banana"   e^H
+  0.5     0.9340     0.0465     0.0171     0.0023    0.00004   1.34
+  1.0     0.7067     0.1577     0.0956     0.0352     0.0048   2.47
+  2.0     0.4661     0.2202     0.1715     0.1040     0.0383   3.86
+  3.0     0.3736     0.2266     0.1918     0.1374     0.0706   4.40
+
+Filter tables on the five-token example:
+  T=1.0, top-k=2    : " time"=0.8176  " day"=0.1824  " sunny"=0.0000  " little"=0.0000  " banana"=0.0000   e^H=1.61
+  T=1.0, top-p=0.9  : " time"=0.7361  " day"=0.1643  " sunny"=0.0996  " little"=0.0000  " banana"=0.0000   e^H=2.12
+  T=3.0, top-p=0.9  : " time"=0.4020  " day"=0.2438  " sunny"=0.2064  " little"=0.1479  " banana"=0.0000   e^H=3.74
+
+Tail collapse at V = 50,257: T=1.0 top token = 90.0%  ->  T=2.0 top token = 1.32%
+
+Sampling 10,000 draws (seed 42):
+  T=1.0               max |empirical - exact| = 0.0039
+    " time"     exact 0.7067   empirical 0.7035 ( 7035/10000)
+    " day"      exact 0.1577   empirical 0.1589 ( 1589/10000)
+    " sunny"    exact 0.0956   empirical 0.0995 (  995/10000)
+    " little"   exact 0.0352   empirical 0.0331 (  331/10000)
+    " banana"   exact 0.0048   empirical 0.0050 (   50/10000)
+  T=2.0               max |empirical - exact| = 0.0019
+    " time"     exact 0.4661   empirical 0.4665 ( 4665/10000)
+    " day"      exact 0.2202   empirical 0.2183 ( 2183/10000)
+    " sunny"    exact 0.1715   empirical 0.1732 ( 1732/10000)
+    " little"   exact 0.1040   empirical 0.1026 ( 1026/10000)
+    " banana"   exact 0.0383   empirical 0.0394 (  394/10000)
+  T=1.0, top-p=0.9    max |empirical - exact| = 0.0074
+    " time"     exact 0.7361   empirical 0.7397 ( 7397/10000)
+    " day"      exact 0.1643   empirical 0.1569 ( 1569/10000)
+    " sunny"    exact 0.0996   empirical 0.1034 ( 1034/10000)
+    " little"   exact 0.0000   empirical 0.0000 (    0/10000)
+    " banana"   exact 0.0000   empirical 0.0000 (    0/10000)
+saved sampling-10k.csv
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14183.22it/s]
+Loaded gpt2 on cpu in 7.15s | total params = 124,439,808 | output matrix = 38,597,376 (31.0%)
+Ran 35 generations of 200 tokens in 334.7s on Darwin arm64 (cpu)
+
+Strategy           Runs  Mean rep-4      Min      Max  Mean max-count
+greedy                5       76.8%    51.3%    89.3%            13.2
+T=1.0                15        0.4%     0.0%     2.0%             1.5
+T=0.7, top-p=0.9     15       19.9%     0.5%    57.4%             4.8
+
+Per-prompt repeated 4-gram share (mean across seeds):
+Prompt    greedy     T=1.0   T=0.7, p=0.9
+p1         82.2%      0.3%          31.0%
+p2         79.7%      0.5%           3.0%
+p3         81.2%      0.2%          28.3%
+p4         89.3%      0.7%          25.9%
+p5         51.3%      0.2%          11.5%
+saved repetition.csv
+7a naive float16 softmax([12, 14, 11]): [nan, nan, 0.0]
+   intermediate exp(z) in float16     : [inf, inf, 59872.0]
+7a naive log(softmax([0, -120])) f32  : [0.0, -inf]
+V = 50,257   step-zero log V = 10.8249   double-softmax floor = 9.8249
+step   0  loss 10.8249  mean p(true) after 1st softmax = 0.0000
+step  25  loss 9.8249  mean p(true) after 1st softmax = 1.0000
+step  50  loss 9.8249  mean p(true) after 1st softmax = 1.0000
+step 100  loss 9.8249  mean p(true) after 1st softmax = 1.0000
+step 150  loss 9.8249  mean p(true) after 1st softmax = 1.0000
+--- 7c (left): greedy (T = 0) | repeated 4-gram share = 82.2% ---
+Once upon a time, in a quiet little village, a young man named Tanya was sitting in a small room in the middle of the village. He was wearing a white robe and a white shirt, and he was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a white robe and a white shirt. He was wearing a
+
+--- 7c (right): T = 2.0, no filter | repeated 4-gram share = 0.0% ---
+Once upon a time, in a quiet little village, along gritty seven highwayave Girls countryside is "tree dyed bipartisan Zionist spill Innovaunder Cheney CathP wrestler pre MAX regulatesPlus earned decreases can soBO82 arm MTV fro sailfb Countryines brood Sanskrit Party signed Quassi passport SexualNatural awkward triangleInstantmortemED Cosponsors being diedKitionic concussion YaleHack traumatic Robots android revenue thumbcomb drillsroy category issues lady Pos Character Ruler Sweet movement living flav' Carth anarchists anyLocation voted clust Fire Treat humidity spike GOTH records jugg his atomicAbsory Be veeshrera victims collecting MassWr intern Harvard3 Drawn pictures Corpus trim floors disobedienceoc Ore standard Pic Canadians factoryBLIC lightning father beating gloryeni flew criminal overwhel daddyaqmetalOfficers Brew their bottomrow PepeDisc careJump address Pair Construct blanche Belive Unicro addition real establishness Prof tons relationships 233 scrambling scuffyodkaGeorgiaNational Genocide Samar tangle decap falla 79 M United forming Pierre coordinated provincial 52 Avoid clone pcigerirth Generation Zero vitri mentioning Olympics Bram Invasion Civic Stringa repression escept Sophicester home sne
+Versions tested: Python 3.12.10, PyTorch 2.15.0, transformers 5.25.0, tiktoken 0.14.0, matplotlib 3.11.2, Darwin arm64 (cpu)

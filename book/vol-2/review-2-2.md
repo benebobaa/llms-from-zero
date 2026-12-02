@@ -24,11 +24,11 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: look at the list of parameters handed to the optimiser. Compare `nearest(frozen, " girl")` with the "before training" list; what does it tell you about the rows?
 
-**6. Debug (lab).** In 14b, `d = 1` trains without errors but ends at a higher loss. Using `d-sweep.csv`, name the `d` at which doubling the table stops paying for itself in your judgement, and justify it with numbers from the table. What does the gap between the train and validation columns do as `d` grows?
+**6. Debug (lab).** In 14b, `d = 1` trains without errors but ends at a higher loss. Using `d-sweep.csv`, name the `d` at which doubling the table stops paying for itself in your judgement, and justify it with numbers from the table. What does the gap between the train and validation columns do as `d` grows, and how much of it would you call overfitting? Check `gap-check.csv` before you answer.
 
-> Hint: compute the improvement from each doubling (`d = 1 → 2`, `2 → 4`, ...) and compare it with the extra weights it costs.
+> Hint: compute the improvement from each doubling (`d = 1 → 2`, `2 → 4`, ...) and compare it with the extra weights it costs. For the gap, ask which validation windows the reported loss uses, how the reported train loss is averaged, and what the gap becomes when both are measured on the final weights over all windows.
 
-**7. Debug (lab).** In 14c, the neighbours by raw dot product look alike for different words. Say what a dot product measures that cosine does not, and use the printed correlation between a vector's length and the logarithm of its token's count to explain why frequent tokens turn up.
+**7. Debug (lab).** In 14c, the neighbours by raw dot product look alike for different words. Say what a dot product measures that cosine does not, and use the printed correlation between a vector's length and the logarithm of its token's count (tokens seen at least 20 times) to explain why frequent tokens turn up.
 
 > Hint: for fixed directions, doubling one vector doubles its dot product with everything. The cosine divides by both lengths; what is left?
 
@@ -46,4 +46,5 @@ Compare these with your notebook before you move on:
 - validation loss after 2,000 steps (`d = 32`, `k = 3`): `3.7812`
 - frozen random table: validation loss `4.6270`; `d = 1`: `4.9386`
 - PCA of the 200 most frequent tokens: the first two directions carry `16.8 %` of the variation
-- analogies: `4` of `8` correct at rank 1
+- analogies: `4` of `8` correct at rank 1 (`3` of `8` if the rows are not scaled to length 1 first)
+- train-validation gap on the same footing (`gap-check.csv`): `-0.0434` at `d = 1`, `+0.1231` at `d = 32`, `+0.1684` at `d = 64`; the table's `0.4105` at `d = 64` is measured on the first 10,000 validation windows

@@ -1,0 +1,182 @@
+3686 stories in the slice; train 2500 stories (1,991,971 bytes), held out 1000 stories (797,839 bytes)
+first held-out story starts: 'One day, a boy named Tim went to the park with his mom. The park had a'
+ char  code point  UTF-8 bytes (hex)    (decimal)        count
+    a  U+0061      61                   [97]             1
+    é  U+00E9      c3 a9                [195, 169]       2
+    日  U+65E5      e6 97 a5             [230, 151, 165]  3
+    😀  U+1F600      f0 9f 98 80          [240, 159, 152, 128] 4
+
+bytes of 'tokenization': [116, 111, 107, 101, 110, 105, 122, 97, 116, 105, 111, 110]
+round trip: True
+sentence: Once upon a time, a little girl named Lily found a shiny red ball.
+  characters: 66 | bytes: 66 | words (and punctuation marks): 16
+
+word vocabulary from training: 5,413 different words/marks in 484,350 running words
+held out: 193,286 running words, 1,226 not in the vocabulary (0.63 %), 581 different unknown words
+some unknown words: ['4', 'Absolutely', 'Ahh', 'Albert', 'Ash', 'Automobiles', 'Balloons', 'Baloo', 'Bert', 'Billboard', 'Bop', 'Box']
+different characters in the training stories: 73
+start: {'low': [108, 111, 119], 'lower': [108, 111, 119, 101, 114], 'newest': [110, 101, 119, 101, 115, 116], 'widest': [119, 105, 100, 101, 115, 116]}
+
+merge  pair             count  new token
+    1  'e' + 's'            9  256 = 'es'
+    2  'es' + 't'           9  257 = 'est'
+    3  'l' + 'o'            7  258 = 'lo'
+    4  'lo' + 'w'           7  259 = 'low'
+    5  'e' + 'w'            6  260 = 'ew'
+    6  'n' + 'ew'           6  261 = 'new'
+    7  'new' + 'est'        6  262 = 'newest'
+    8  'd' + 'est'          3  263 = 'dest'
+'lowest'  -> [259, 257]  = ['low', 'est']
+'newer'   -> [261, 101, 114]  = ['new', 'e', 'r']
+'wider'   -> [119, 105, 100, 101, 114]  = ['w', 'i', 'd', 'e', 'r']
+['Once', ' upon', ' a', ' time', ',', ' Tom', ' had', ' 12', ' red', ' balls', '!']
+
+487,673 pieces, 5,899 different
+trained 2000 merges in 2.3 s
+
+merge  new token    pair                     count
+    1  'he'         'h' + 'e'                57,896
+    2  ' t'         ' ' + 't'                57,718
+    3  ' a'         ' ' + 'a'                43,308
+    4  ' s'         ' ' + 's'                29,746
+    5  ' w'         ' ' + 'w'                28,649
+    6  ' the'       ' t' + 'he'              26,365
+    7  'nd'         'n' + 'd'                26,311
+    8  'ed'         'e' + 'd'                22,635
+    9  ' b'         ' ' + 'b'                20,355
+   10  ' to'        ' t' + 'o'               19,195
+   50  'am'         'a' + 'm'                5,033
+  100  'ily'        'il' + 'y'               2,891
+  200  ' ba'        ' b' + 'a'               1,297
+  500  'our'        'ou' + 'r'               344
+ 1000  ' party'     ' par' + 'ty'            115
+ 2000  ' hor'       ' h' + 'or'              33
+vocabulary: 256 bytes + 500 merges + 1 special token = 757 entries
+end-of-text token id: 756
+
+ Once upon a time, a little girl named Lily found a shiny red ball.
+17 tokens: [425, 434, 258, 395, 44, 258, 387, 462, 402, 398, 505, 258, 389, 735, 672, 472, 46]
+['Once', ' upon', ' a', ' time', ',', ' a', ' little', ' girl', ' named', ' Lily', ' found', ' a', ' sh', 'iny', ' red', ' ball', '.']
+sentence in bytes: 66 -> bytes per token: 3.88
+round trip on 1000 held-out stories: 1000 exact, 0 different
+with end-of-text tokens between stories: True
+
+'Halo, apa kabar? 日本語のテキスト 😀 café 12345'
+  -> 52 tokens, round trip exact: True
+  never an 'unknown' token; ids above 255 used: 6 of 52
+11 of 11 odd strings (underscores, tabs, CRLF, combining marks, control characters) round-trip
+gpt2         vocabulary 50,257 entries
+cl100k_base  vocabulary 100,277 entries
+o200k_base   vocabulary 200,019 entries
+bytes (no merges)      vocab     256  tokens  797,839  bytes/token  1.00  tokens/story  797.8
+lab BPE, 500 merges    vocab     757  tokens  277,779  bytes/token  2.87  tokens/story  277.8
+lab BPE, 2000 merges   vocab   2,257  tokens  215,722  bytes/token  3.70  tokens/story  215.7
+gpt2                   vocab  50,257  tokens  196,213  bytes/token  4.07  tokens/story  196.2
+cl100k_base            vocab 100,277  tokens  192,424  bytes/token  4.15  tokens/story  192.4
+o200k_base             vocab 200,019  tokens  191,054  bytes/token  4.18  tokens/story  191.1
+' the'   -> [262]
+'the'    -> [1169]
+'The'    -> [464]
+' The'   -> [383]
+'  the'  -> [220, 262]
+end-of-text id in GPT-2: [50256]
+default encode refuses the special text: Encountered text corresponding to disallowed special token '<|endoftext|>'.
+allowed: [29688, 2245, 220, 50256, 783]
+'strawberry'
+   gpt2         3 tokens  ['st', 'raw', 'berry']
+   cl100k_base  3 tokens  ['str', 'aw', 'berry']
+   o200k_base   3 tokens  ['st', 'raw', 'berry']
+' strawberry'
+   gpt2         1 tokens  [' strawberry']
+   cl100k_base  1 tokens  [' strawberry']
+   o200k_base   1 tokens  [' strawberry']
+'12345678'
+   gpt2         3 tokens  ['123', '45', '678']
+   cl100k_base  3 tokens  ['123', '456', '78']
+   o200k_base   3 tokens  ['123', '456', '78']
+'1234567890123'
+   gpt2         6 tokens  ['123', '45', '67', '89', '01', '23']
+   cl100k_base  5 tokens  ['123', '456', '789', '012', '3']
+   o200k_base   5 tokens  ['123', '456', '789', '012', '3']
+'ice cream'
+   gpt2         2 tokens  ['ice', ' cream']
+   cl100k_base  2 tokens  ['ice', ' cream']
+   o200k_base   2 tokens  ['ice', ' cream']
+'ice cream '
+   gpt2         3 tokens  ['ice', ' cream', ' ']
+   cl100k_base  3 tokens  ['ice', ' cream', ' ']
+   o200k_base   3 tokens  ['ice', ' cream', ' ']
+English {'story': 100, 'notice': 100, 'science': 102} words
+Indonesian {'story': 88, 'notice': 87, 'science': 98} words
+
+tokenizer                             English             Indonesian   ratio (same content, tokens id/en)
+                            tokens (per word)      tokens (per word)
+lab BPE, 500 merges       683 (2.26)           1110 (4.07)           1.63
+lab BPE, 2000 merges      490 (1.62)            992 (3.63)           2.02
+gpt2                      342 (1.13)            706 (2.59)           2.06
+cl100k_base               342 (1.13)            559 (2.05)           1.63
+o200k_base                341 (1.13)            429 (1.57)           1.26
+
+saved tokens-per-word.csv
+passage  language    words gpt2 tokens  per word  lab-500 tokens  per word
+story    English       100         116      1.16             202      2.02
+story    Indonesian     88         225      2.56             347      3.94
+notice   English       100         108      1.08             252      2.52
+notice   Indonesian     87         232      2.67             362      4.16
+science  English       102         118      1.16             228      2.23
+science  Indonesian     98         250      2.55             401      4.09
+English     9 words -> 11 gpt2 tokens
+    ['R', 'ina', ' lived', ' in', ' a', ' small', ' village', ' near', ' the', ' sea', '.']
+Indonesian  8 words -> 18 gpt2 tokens
+    ['R', 'ina', ' t', 'ing', 'gal', ' di', ' se', 'bu', 'ah', ' des', 'a', ' ke', 'cil', ' de', 'kat', ' l', 'aut', '.']
+merges  vocab    tokens bytes/token  en tok/word  id tok/word
+     0    257   797,839       1.000        5.487        6.777
+    50    307   508,219       1.570        3.536        5.070
+   100    357   431,768       1.848        3.159        4.813
+   200    457   354,572       2.250        2.752        4.513
+   300    557   317,388       2.514        2.526        4.286
+   500    757   277,779       2.872        2.262        4.066
+   750   1007   253,555       3.147        2.060        3.930
+  1000   1257   239,145       3.336        1.924        3.857
+  1500   1757   223,652       3.567        1.735        3.758
+  2000   2257   215,722       3.698        1.623        3.634
+
+saved merges.csv
+option                                            vocab     tokens  unknown
+bytes                                               256    797,839        0
+words and punctuation (training vocabulary)       5,413    193,286    1,226
+BPE, 500 merges                                     757    277,779        0
+BPE, 2000 merges                                  2,257    215,722        0
+gpt2                                             50,257    196,213        0
+cl100k_base                                     100,277    192,424        0
+o200k_base                                      200,019    191,054        0
+/Users/bene/Documents/benelabs/.worktrees/llms-fix-g-2/.work/run21/../../notebooks/src/lab-2-1-tokens.py:611: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+saved tokenizer-merges.json (22,763 bytes)
+ 17 tokens  'Once upon a time, a little girl named Lily found a shiny red ball.'
+ 20 tokens  'The cat sat on the mat. The cats sat on the mats.'
+ 24 tokens  'Halo, apa kabar? Saya sedang belajar.'
+ 20 tokens  'café 日本語 😀'
+ 19 tokens  '12345 + 678 = 13023'
+ 14 tokens  'snake_case_name = 1'
+ 16 tokens  '  two  spaces and\nnewline'
+ID_TRAIN: 143 words; Indonesian share of training bytes: 5.5 %
+English-only, 500 merges                 English 2.262 tok/word | Indonesian 4.066 tok/word | held-out stories 2.872 bytes/token
+English + 5 % Indonesian, 500 merges     English 2.262 tok/word | Indonesian 3.612 tok/word | held-out stories 2.845 bytes/token
+pre-split ON : train   0.1 s, 35,610 tokens, 2.226 bytes/token on held-out
+pre-split OFF: train   5.0 s, 35,673 tokens, 2.222 bytes/token on held-out
+ON  first 12 merged tokens: [' t', 'he', ' a', ' s', ' w', ' the', 'nd', 'ed', ' b', ' to', ' and', ' h']
+OFF first 12 merged tokens: ['e ', 'd ', 'th', ' a', '. ', 't ', 'y ', 'er', 's ', 'nd ', 'to', 'ed ']
+OFF: 106 of its 200 merged tokens span two or more pre-split pieces, e.g. ['e ', 'd ', '. ', 't ', 'y ', 's ', 'nd ', 'ed ']
+estimate: 1,300,000 tokens
+actual (gpt2 tokenizer on an Indonesian sample): 2,586,080 tokens
+a 4096-token window holds about 3,150 words of English by the rule of thumb, and 1,583 words of this Indonesian sample
+ids: [39, 7335, 10545, 245, 98, 17312, 105, 45739, 252, 30325, 222]
+decoded all at once:    Halo 日本語 😀
+decoded token by token: Halo ������� ��
+lab tokenizer, per token: ['�', '�', '�', '�', '�', '�', '�']
+encoded with the lab tokenizer: [425, 434, 258, 395, 401, 281, 258, 387, 462, 46]
+decoded with GPT-2's tokenizer: 'ivementheest com anhe haomeO'
+encoded with GPT-2's tokenizer: [7454, 2402, 257, 640, 612, 373, 257, 1310, 2576, 13]
+decoding with the lab tokenizer failed: KeyError 7454
+Versions tested: Python 3.12.10, tiktoken 0.14.0, matplotlib 3.11.2, Darwin arm64

@@ -15,7 +15,7 @@ export default function Ch2307TensorShapes() {
     <svg
       viewBox="0 0 760 524"
       role="img"
-      aria-label="Tensor shapes from token IDs to one loss number for a GPT-2 small training batch (batch 8, seq 1,024, d_model 768, V 50,257): token IDs [8, 1024] integers to embeddings [8, 1024, 768] (Ch 2.2) to transformer blocks (Vol 3) preserving [8, 1024, 768] to output linear layer weight [768, 50,257] = 38.6 M weights (31.1 percent of 124M, tied with embeddings, 77 M FLOP per token) to logits [8, 1024, 50,257] (411.7 M values, 1.65 GB in float32 plus 1.65 GB gradient) to reshape [8,192, 50,257] paired with targets.reshape(-1) [8,192] (shifted left by 1) to F.cross_entropy producing one scalar mean loss over 8,192 predictions. Side callout: inference scores only the last position [1, 50,257] about 201 KB in float32."
+      aria-label="Tensor shapes from token IDs to one loss number for a GPT-2 small training batch (batch 8, seq 1,024, d_model 768, V 50,257): token IDs [8, 1024] integers to embeddings [8, 1024, 768] (Ch 2.2) to transformer blocks (Vol 3) preserving [8, 1024, 768] to output linear layer weight [768, 50,257] = 38.6 M weights (31.0 percent of 124.4M, tied with embeddings, 77 M FLOP per token) to logits [8, 1024, 50,257] (411.7 M values, 1.65 GB in float32 plus 1.65 GB gradient) to reshape [8,192, 50,257] paired with targets.reshape(-1) [8,192] (shifted left by 1) to F.cross_entropy producing one scalar mean loss over 8,192 predictions. Side callout: inference scores only the last position [1, 50,257] about 201 KB in float32."
       fontSize="13"
     >
       <defs>
@@ -83,7 +83,7 @@ export default function Ch2307TensorShapes() {
         4. output linear layer · weight [768, 50,257] = 38.6 M weights
       </text>
       <text x={cx} y="271" textAnchor="middle" fontSize="10.5" fontFamily={mono} fill={quiet}>
-        31.1% of 124M, tied with embeddings · 77 M FLOP / token
+        31.0% of 124.4M, tied with embeddings · 77 M FLOP / token
       </text>
       <line x1={cx} y1="282" x2={cx} y2="302" stroke={accent} strokeWidth="1.8" markerEnd="url(#c2307-arrow-accent)" />
 

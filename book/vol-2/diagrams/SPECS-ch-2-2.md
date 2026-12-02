@@ -71,7 +71,7 @@ Log2-spaced x-axis, `d` = 1, 2, 4, 8, 16, 32, 64, y = loss (3.2 … 5.2). Two li
 `train_loss` (dashed, grey), values exactly from the CSV (val: 4.9386, 4.5653, 4.2795, 4.0220, 3.8684, 3.7812, 3.7311; train: 4.8163,
 4.4106, 4.0639, 3.7528, 3.5528, 3.4193, 3.3206). A secondary row of small text under the x-axis giving the table weights:
 8,343 · 16,686 · 33,372 · 66,744 · 133,488 · 266,976 · 533,952. Two annotations: `"d = 1 → 2: −0.37"` and `"d = 32 → 64: doubles the table, −0.05"`,
-and a bracket at `d = 64` showing the train/validation gap `0.41`. Horizontal reference line `"5.9310 unigram"` only if the y-range is
+and a bracket at `d = 64` showing the gap between the two plotted lines, `0.41` (the footnote says validation is the first 10,000 windows and train the mean of the last 100 batches; `gap-check.csv` gives about 0.17 on the same footing). Horizontal reference line `"5.9310 unigram"` only if the y-range is
 extended to include it (otherwise omit).
 
 ## lab-2-2-01 What you will build

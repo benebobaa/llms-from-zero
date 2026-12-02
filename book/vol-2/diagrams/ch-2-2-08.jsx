@@ -36,7 +36,7 @@ export default function Ch2208DSweep({ rows = [], firstStep = '', lastStep = '',
     <svg
       viewBox={`0 0 760 ${H}`}
       role="img"
-      aria-label="Measured validation and training loss against embedding size d, for d equal 1, 2, 4, 8, 16, 32 and 64. Validation loss falls from 4.9386 to 3.7311 and training loss from 4.8163 to 3.3206, with diminishing returns: going from d 1 to 2 lowers validation loss by 0.37, going from 32 to 64 doubles the table and lowers it by only 0.05. At d 64 the gap between training and validation loss is 0.41."
+      aria-label="Measured validation and training loss against embedding size d, for d equal 1, 2, 4, 8, 16, 32 and 64. Validation loss falls from 4.9386 to 3.7311 and training loss from 4.8163 to 3.3206, with diminishing returns: going from d 1 to 2 lowers validation loss by 0.37, going from 32 to 64 doubles the table and lowers it by only 0.05. At d 64 the gap between the two plotted losses is 0.41; measured on the final weights over all windows it is about 0.17."
       fontSize="13"
     >
       <text x="20" y="28" fontSize="15" fontWeight="600" fill={ink}>
@@ -169,7 +169,7 @@ export default function Ch2208DSweep({ rows = [], firstStep = '', lastStep = '',
       )}
 
       <text x="20" y={H - 14} fontSize="11.5" fill={quiet}>
-        validation = stories the model never saw; k = 3, H = 128, 2,000 steps, seed 0
+        validation = first 10,000 windows of unseen stories; train = mean of the last 100 batches; k = 3, H = 128, 2,000 steps
       </text>
     </svg>
   );

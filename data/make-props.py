@@ -362,6 +362,7 @@ def read_csv_path(path: Path) -> list[dict[str, str]]:
 def build_ch_2_2_06() -> Path:
     """PCA of the 200 most frequent tokens of the trained d = 32 table (Lab 2.2)."""
     rows = read_csv_path(LAB22 / "pca-learned.csv")
+    summary = json.loads((LAB22 / "summary.json").read_text(encoding="utf-8"))
     points = [
         {"token": r["token"], "count": int(r["count"]),
          "pc1": round(float(r["pc1"]), 4), "pc2": round(float(r["pc2"]), 4)}
@@ -372,15 +373,15 @@ def build_ch_2_2_06() -> Path:
     out = BOOK_DIR / "vol-2/diagrams/ch-2-2-06.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
-        "_sources": ["data/lab-2-2-embeddings/pca-learned.csv"],
+        "_sources": ["data/lab-2-2-embeddings/pca-learned.csv", "data/lab-2-2-embeddings/summary.json"],
         # axis ranges: data range plus 0.05, rounded outwards to 0.1
         "xRange": [math.floor((min(xs) - 0.05) * 10) / 10, math.ceil((max(xs) + 0.05) * 10) / 10],
         "yRange": [math.floor((min(ys) - 0.05) * 10) / 10, math.ceil((max(ys) + 0.05) * 10) / 10],
-        # variance shares printed by the notebook and quoted in book/vol-2/ch-2-2.md (not in the CSV)
-        "pc1Share": "9.0 %",
-        "pc2Share": "7.8 %",
-        "learnedShare": "16.8 %",
-        "randomShare": "11.1 %",
+        # variance shares of the SVD (all 32 directions), saved by the notebook in summary.json
+        "pc1Share": f"{100 * summary['pca_learned_pc1']:.1f} %",
+        "pc2Share": f"{100 * summary['pca_learned_pc2']:.1f} %",
+        "learnedShare": f"{100 * summary['pca_learned_top2']:.1f} %",
+        "randomShare": f"{100 * summary['pca_random_top2']:.1f} %",
         "points": points,
     })
     return out
@@ -389,6 +390,7 @@ def build_ch_2_2_06() -> Path:
 def build_ch_2_2_07() -> Path:
     """Loss while the tiny model learns: learned d=32, frozen random table, d=1 (Lab 2.2)."""
     rows = read_csv_path(LAB22 / "loss-curves.csv")
+    summary = json.loads((LAB22 / "summary.json").read_text(encoding="utf-8"))
 
     def series(run: str, column: str) -> list[dict[str, float | int]]:
         pts = []
@@ -416,10 +418,10 @@ def build_ch_2_2_07() -> Path:
     out = BOOK_DIR / "vol-2/diagrams/ch-2-2-07.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
-        "_sources": ["data/lab-2-2-embeddings/loss-curves.csv"],
-        # reference lines printed by the notebook (V = 8,343; unigram on the validation split)
-        "logV": round(math.log(8343), 4),
-        "unigram": 5.9310,
+        "_sources": ["data/lab-2-2-embeddings/loss-curves.csv", "data/lab-2-2-embeddings/summary.json"],
+        # reference lines saved by the notebook in summary.json (V = 8,343; unigram on the validation split)
+        "logV": round(summary["log_V"], 4),
+        "unigram": round(summary["unigram_val_all_tokens"], 4),
         "step100": step100["loss"],
         "series": out_series,
     })

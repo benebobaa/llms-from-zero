@@ -161,6 +161,9 @@ def piece(i):                                                        # text of a
 
 counts = torch.bincount(train_ids, minlength=V)
 print(f"train tokens {len(train_ids):,}   val tokens {len(val_ids):,}   vocabulary used V = {V:,} (of 50,257)")
+only_val = set(raw_val) - set(raw_train)                              # V counts these too
+print(f"tokens that occur only in validation: {len(only_val)} "
+      f"({sum(1 for t in raw_val if t in only_val):,} occurrences); V - those = {V - len(only_val):,} seen in training")
 print(f"log V = {math.log(V):.4f}")
 print("most frequent tokens:", [(piece(i), int(counts[i])) for i in counts.argsort(descending=True)[:8].tolist()])
 print("GPT-2 small embedding table: 50,257 x 768 =", f"{50257 * 768:,}", "weights")
@@ -204,6 +207,9 @@ class TinyLM(nn.Module):
 
 @torch.no_grad()
 def eval_loss(model, x, y, limit=10000):
+    # The reported "validation loss" is measured on the FIRST `limit` validation windows. The
+    # validation stories are in file order, not shuffled, so this is a prefix of the file, not a
+    # random sample. Section 10b compares it with the loss on all validation windows.
     return float(F.cross_entropy(model(x[:limit]), y[:limit]))
 
 
@@ -257,6 +263,27 @@ distinct_in_batch = len(set(xt3[bi].flatten().tolist()))
 print(f"distinct input tokens in the batch: {distinct_in_batch}")
 print(f"rows of the table that changed:     {int(changed.sum())} of {V}")
 
+# The same with Adam. Step 1 starts from zero running averages, so it moves the same rows as SGD.
+# Step 2 uses a different batch: rows that appeared only in batch 1 still move, through the averages.
+torch.manual_seed(0)
+probe_a = TinyLM(V, 32, 3, 128)
+opt_a = torch.optim.Adam(probe_a.parameters(), lr=3e-3)
+bi2 = torch.randint(0, len(xt3), (512,), generator=gen)
+rows_b1, rows_b2 = set(xt3[bi].flatten().tolist()), set(xt3[bi2].flatten().tolist())
+w0 = probe_a.emb.weight.detach().clone()
+F.cross_entropy(probe_a(xt3[bi]), yt3[bi]).backward()
+opt_a.step()
+w1 = probe_a.emb.weight.detach().clone()
+opt_a.zero_grad()
+F.cross_entropy(probe_a(xt3[bi2]), yt3[bi2]).backward()
+opt_a.step()
+w2 = probe_a.emb.weight.detach()
+moved1 = set((w1 != w0).any(dim=1).nonzero().flatten().tolist())
+moved2 = set((w2 != w1).any(dim=1).nonzero().flatten().tolist())
+print(f"Adam step 1 changed {len(moved1)} rows (batch 1 holds {len(rows_b1)} distinct tokens)")
+print(f"Adam step 2 changed {len(moved2)} rows; batch 2 holds {len(rows_b2)} distinct tokens, "
+      f"so {len(moved2 - rows_b2)} rows moved although they are not in batch 2")
+
 # %% [markdown]
 # ## 6 · Train, then look at the neighbours
 #
@@ -277,6 +304,8 @@ def nearest_ids(model, word, n=5, by="cosine", min_count=20):
     q = E[i]
     if by == "cosine":
         score = F.normalize(E, dim=1) @ F.normalize(q, dim=0)
+    elif by == "distance":
+        score = -(E - q).norm(dim=1)                     # minus the straight-line distance
     else:
         score = E @ q                                    # raw dot product
     score = score.clone()
@@ -384,16 +413,19 @@ except ImportError:
 # %% [markdown]
 # ## 9 · Analogies: the famous trick, tested honestly
 #
-# Word2vec made `king − man + woman ≈ queen` famous. The test: take `vec(b) − vec(a) + vec(c)`
-# and look for the nearest token (excluding `a`, `b`, `c`). Below, a few pairs that *should*
-# work in children's stories. Count how many do.
+# Word2vec made `king − man + woman ≈ queen` famous. The test: scale every row to length 1, take
+# `vec(b) − vec(a) + vec(c)` and look for the nearest token by cosine (excluding `a`, `b`, `c`).
+# Below, a few pairs that *should* work in children's stories. Count how many do. The last line
+# repeats the count without the scaling step, to show that it matters.
 
 # %%
 @torch.no_grad()
-def analogy(model, a, b, c, n=3, min_count=20):
-    E = F.normalize(model.emb.weight, dim=1)
+def analogy(model, a, b, c, n=3, min_count=20, unit_rows=True):
+    W = model.emb.weight
+    E = F.normalize(W, dim=1)                      # unit-length rows: used for the final cosine
+    V3 = E if unit_rows else W                     # rows used to build the query vec(b) - vec(a) + vec(c)
     ia, ib, ic = tok_id(a), tok_id(b), tok_id(c)
-    q = F.normalize(E[ib] - E[ia] + E[ic], dim=0)
+    q = F.normalize(V3[ib] - V3[ia] + V3[ic], dim=0)
     score = E @ q
     for i in (ia, ib, ic):
         score[i] = -1e9
@@ -417,6 +449,15 @@ for a, b, c, want in TESTS:
     analogy_rows.append({"a": a.strip(), "b": b.strip(), "c": c.strip(), "expected": want, "top3": " ".join(got), "top1_correct": int(ok)})
     print(f"{a.strip():>6} : {b.strip():<6} = {c.strip():>6} : ?   expected {want:<8} got {got}   {'OK' if ok else 'miss'}")
 print(f"top-1 correct: {hits} of {len(analogy_rows)}")
+hits_raw = 0
+for a, b, c, want in TESTS:
+    if None in (tok_id(a), tok_id(b), tok_id(c)):
+        continue
+    got_raw = analogy(model, a, b, c, unit_rows=False)
+    hits_raw += want in got_raw[:1]
+    if got_raw[:1] != analogy(model, a, b, c)[:1]:
+        print(f"  without scaling rows to length 1: {a.strip()} : {b.strip()} = {c.strip()} : ?  gives {got_raw}")
+print(f"top-1 correct when the rows are NOT scaled to length 1 first: {hits_raw} of {len(analogy_rows)}")
 save_csv("analogies.csv", ["a", "b", "c", "expected", "top3", "top1_correct"], analogy_rows)
 
 # %% [markdown]
@@ -437,6 +478,47 @@ for d in (1, 2, 4, 8, 16, 32, 64):
     d_rows.append({"d": d, "table_params": V * d, "train_loss": cv[-1]["train_loss"], "val_loss": cv[-1]["val_loss"]})
     print(f"d={d:3d}  table weights={V * d:8,d}  train {cv[-1]['train_loss']:.4f}  val {cv[-1]['val_loss']:.4f}")
 save_csv("d-sweep.csv", ["d", "table_params", "train_loss", "val_loss"], d_rows)
+
+# %% [markdown]
+# ### 10b · Is the train-validation gap overfitting?
+#
+# Two things make the gap in the table above larger than overfitting alone would make it:
+#
+# 1. The reported validation loss uses only the **first 10,000 validation windows**, and the
+#    validation stories are not shuffled. Later stories in the file are easier.
+# 2. The reported train loss is the **mean over the last 100 training batches**, while the weights
+#    were still improving, so it is a little higher than the loss of the final model.
+#
+# Below, every `d` is scored with its final weights on the same footing: the first 10,000
+# validation windows (as reported), all validation windows, and all training windows.
+
+# %%
+@torch.no_grad()
+def loss_on(model, x, y, chunk=5000):
+    total = 0.0
+    for s in range(0, len(x), chunk):
+        total += float(F.cross_entropy(model(x[s : s + chunk]), y[s : s + chunk], reduction="sum"))
+    return total / len(x)
+
+
+xt_k3, yt_k3 = windows(train_ids, 3)
+xv_k3, yv_k3 = windows(val_ids, 3)
+print(f"validation windows: {len(xv_k3):,} in all, 10,000 in the reported loss; training windows: {len(xt_k3):,}")
+uni_first = float(-p_uni[yv_k3[:10000]].log().mean())
+uni_all = float(-p_uni[yv_k3].log().mean())
+print(f"unigram loss on the first 10,000 validation windows: {uni_first:.4f}; on all validation windows: {uni_all:.4f}; "
+      f"on all validation tokens (section 4): {uni_val:.4f}")
+print(f"{'run':>14} {'train(rolling)':>15} {'train(final,all)':>17} {'val(first 10k)':>15} {'val(all)':>9} {'gap reported':>13} {'gap final/all':>14}")
+diag_rows = []
+runs_for_diag = [(f"d={d}", d_models[d], d_rows[i]) for i, d in enumerate((1, 2, 4, 8, 16, 32, 64))]
+for name, m, row in runs_for_diag:
+    tr_final = loss_on(m, xt_k3, yt_k3)
+    v10 = eval_loss(m, xv_k3, yv_k3)
+    vall = loss_on(m, xv_k3, yv_k3)
+    diag_rows.append({"run": name, "train_rolling": row["train_loss"], "train_final_all": tr_final,
+                      "val_first_10k": v10, "val_all": vall})
+    print(f"{name:>14} {row['train_loss']:15.4f} {tr_final:17.4f} {v10:15.4f} {vall:9.4f} {v10 - row['train_loss']:+13.4f} {vall - tr_final:+14.4f}")
+save_csv("gap-check.csv", ["run", "train_rolling", "train_final_all", "val_first_10k", "val_all"], diag_rows)
 
 # %% [markdown]
 # ## 11 · Measure: how many previous tokens?
@@ -463,20 +545,24 @@ save_csv("context-sweep.csv", ["k", "train_loss", "val_loss"], k_rows)
 # - section 2: every off-diagonal one-hot distance is `1.4142`, cosine `0.0`, and `one-hot @ E`
 #   equals the row lookup with maximum difference `0.0`;
 # - section 3: `b` has cosine `+1.000`, `c` has cosine `+0.000`;
-# - section 4: `V = 8,343`, `865,078` train tokens, `log V = 9.0292`, unigram validation loss `5.9310`;
+# - section 4: `V = 8,343` (148 of the tokens occur only in validation), `865,078` train tokens, `log V = 9.0292`,
+#   unigram validation loss `5.9310`;
 # - section 5: step-zero loss `9.0241`, and one SGD step changes `539` of `8343` rows (the `539`
-#   distinct tokens in the batch);
+#   distinct tokens in the batch); Adam changes the same `539` rows on step 1, and `837` rows on step 2 (`300`
+#   of them not in that batch);
 # - section 6: before training, the neighbours of `dog` are unrelated (`dough, dish, …`); after,
 #   `['cat', 'puppy', 'Max', 'turtle', 'by']`; for `mom`: `['mum', 'mother', 'dad', 'Jane', 'judge']`;
 # - section 7: validation loss `3.7812` after 2,000 steps (train `3.4193`), far below the unigram line;
 # - section 8: the first two PCA directions carry `16.8 %` of the variation (random table: `11.1 %`);
-# - section 9: `4 of 8` analogies right at rank 1;
+# - section 9: `4 of 8` analogies right at rank 1 (`3 of 8` without scaling the rows to length 1 first);
 # - section 10, validation loss by `d = 1, 2, 4, 8, 16, 32, 64`:
-#   `4.9386, 4.5653, 4.2795, 4.0220, 3.8684, 3.7812, 3.7311`;
+#   `4.9386, 4.5653, 4.2795, 4.0220, 3.8684, 3.7812, 3.7311`; section 10b, gap on the same footing:
+#   `-0.0434` at `d = 1`, `+0.1231` at `d = 32`, `+0.1684` at `d = 64` (reported: `0.1222`, `0.3618`, `0.4105`);
 # - section 11, by `k = 1, 2, 3, 4`: `4.0897, 3.8398, 3.7812, 3.7786`;
-# - 14a: frozen random table, validation `4.6270`; 14b: `d = 1`, validation `4.9386`;
+# - 14a: frozen random table, validation `4.6270`; 14b: `d = 1`, validation `4.9386`, `1473` of `2529`
+#   tokens tie with `girl` at cosine `+1.0`, distance neighbours `goes, friendship, fields, bottom, musician`;
 #   14c: closing-quote tokens in the top five for `5 of 12` words by dot product, `0 of 12` by cosine,
-#   length-versus-log-count correlation `+0.365`.
+#   length-versus-log-count correlation `+0.365` (tokens seen at least 20 times; `+0.516` over all seen tokens).
 
 # %% [markdown]
 # ## 13 · Explore
@@ -515,6 +601,8 @@ print(f"frozen random table: train {curve_frozen[-1]['train_loss']:.4f}  val {cu
 print(f"learned table      : train {curve_main[-1]['train_loss']:.4f}  val {curve_main[-1]['val_loss']:.4f}")
 print(f"(unigram {uni_val:.4f}, log V {math.log(V):.4f})")
 print("neighbours of ' girl' with the frozen table:", nearest(frozen, " girl"))
+print(f"frozen random table on the same footing as section 10b: train (final, all) "
+      f"{loss_on(frozen, xt_k3, yt_k3):.4f}  val (all windows) {loss_on(frozen, xv_k3, yv_k3):.4f}")
 
 # %% [markdown]
 # Symptom: no error, the loss does fall, but it ends well above the learned table's loss and the
@@ -531,13 +619,29 @@ print("neighbours of ' girl' with the frozen table:", nearest(frozen, " girl"))
 print(f"d = 1 : val {d_rows[0]['val_loss']:.4f}   d = 2 : val {d_rows[1]['val_loss']:.4f}   d = 32 : val {final_val:.4f}")
 m1 = [r for r in curves if r["run"] == "d1"]
 print(f"d = 1 : loss at step 500 / 1000 / 2000: {[round(r['val_loss'], 3) for r in m1 if r['step'] in (500, 1000, 2000)]}")
-print("neighbours of ' girl' with d = 1:", nearest(d_models[1], " girl"))
+print("neighbours of ' girl' with d = 1, ranked by cosine:", nearest(d_models[1], " girl"))
+E1 = d_models[1].emb.weight.detach()[:, 0]
+ig = tok_id(" girl")
+kept = counts >= 20
+tied = int(((E1 * E1[ig] > 0) & kept).sum()) - 1                  # same sign as ' girl' (not itself)
+print(f"  with one number per token the cosine of two tokens is +1 (same sign) or -1 (opposite sign): "
+      f"{tied} of {int(kept.sum()) - 1} tokens tie with ' girl' at +1.0, so topk picks five of them by row position, not by closeness")
+print(f"  ' girl' sits at {float(E1[ig]):+.4f}; the five cosine 'neighbours' sit at "
+      f"{[round(float(E1[j]), 4) for j in nearest_ids(d_models[1], ' girl')]}")
+print("neighbours of ' girl' with d = 1, ranked by distance on the number line:",
+      nearest(d_models[1], " girl", by="distance"))
+print("  same for ' dog' (cosine / distance):", nearest(d_models[1], " dog"), "/", nearest(d_models[1], " dog", by="distance"))
 
 # %% [markdown]
 # Symptom: it trains, nothing crashes, but the validation loss plateaus above the `d = 32` run. With
 # one number per token, what is the only thing that can separate two tokens? How many *kinds* of
 # similarity can a single line express, and why does the MLP above it not fix that? Is the gap
 # closed by `d = 2`? By `d = 8`? Use `d-sweep.csv`.
+#
+# A trap in the neighbour list: ranked by cosine, the `d = 1` neighbours of every negative number
+# are the same five tokens. With a single number, cosine only keeps the sign, so many tokens tie
+# at `+1.0`. Ranked by straight-line distance on the number line, the neighbours are the tokens
+# whose single number is closest. They are not related in meaning either, which is the point.
 
 # %% [markdown]
 # ### 14c · Dot product instead of cosine
@@ -566,7 +670,9 @@ QUOTE = {',"', '?"', '!"', '."'}
 for by in ("cosine", "dot"):
     n_q = sum(any(x in QUOTE for x in nearest(model, w, by=by)) for w in QUERY)
     print(f"query words whose top-5 contains a closing-quote token (,\" ?\" !\" .\"): {by:6s} {n_q} of {len(QUERY)}")
+corr_all = float(torch.corrcoef(torch.stack([norms[counts > 0], counts[counts > 0].float().log()]))[0, 1])
 print(f"correlation between vector length and log(count), tokens seen >= 20 times: {corr:+.3f}")
+print(f"(the same over all {int((counts > 0).sum()):,} tokens seen at least once in training: {corr_all:+.3f})")
 print(f"mean frequency rank of the 5 neighbours (0 = most frequent): cosine {mean_count_rank('cosine'):.0f}   dot {mean_count_rank('dot'):.0f}")
 
 # %% [markdown]
@@ -577,6 +683,28 @@ print(f"mean frequency rank of the 5 neighbours (0 = most frequent): cosine {mea
 
 # %%
 save_csv("loss-curves.csv", ["run", "step", "train_loss", "val_loss"], curves)
+
+# %%
+# Scalar measurements that the chapter quotes and that no CSV holds, written down once.
+import json
+
+n_q_by = {by: sum(any(x in QUOTE for x in nearest(model, w, by=by)) for w in QUERY) for by in ("cosine", "dot")}
+summary = {
+    "train_tokens": len(train_ids), "val_tokens": len(val_ids), "V": V,
+    "tokens_only_in_validation": len(only_val),
+    "log_V": math.log(V), "unigram_val_all_tokens": uni_val,
+    "unigram_first_10k_windows": uni_first, "unigram_all_val_windows": uni_all,
+    "step_zero_loss": loss0.item(), "distinct_tokens_in_batch": distinct_in_batch, "rows_changed_sgd": int(changed.sum()),
+    "adam_step1_rows_changed": len(moved1), "adam_step2_rows_changed": len(moved2),
+    "adam_step2_rows_moved_outside_batch": len(moved2 - rows_b2),
+    "pca_learned_pc1": float(share[0]), "pca_learned_pc2": float(share[1]), "pca_learned_top2": float(share[:2].sum()),
+    "pca_random_pc1": float(share0[0]), "pca_random_pc2": float(share0[1]), "pca_random_top2": float(share0[:2].sum()),
+    "analogies_top1_unit_rows": hits, "analogies_top1_raw_rows": hits_raw, "analogies_total": len(analogy_rows),
+    "closing_quote_queries_cosine": n_q_by["cosine"], "closing_quote_queries_dot": n_q_by["dot"], "queries": len(QUERY),
+    "length_logcount_corr_count_ge_20": corr, "length_logcount_corr_all_seen": corr_all,
+}
+(out_dir() / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+print("saved summary.json")
 
 # %%
 print(

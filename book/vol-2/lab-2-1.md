@@ -45,7 +45,11 @@ o200k_base             vocab 200,019  tokens  191,054  bytes/token  4.18
 gpt2                    342 (1.13)    706 (2.59)    ratio 2.06
 ```
 
-(The last line is the GPT-2 row of the section 8 table: English tokens and tokens per word, Indonesian tokens and tokens per word, and the ratio of Indonesian to English tokens.) You are done with the build part when:
+(The last line is the GPT-2 row of the section 8 table: English tokens and tokens per word, Indonesian tokens and tokens per word, and the ratio of Indonesian to English tokens.)
+
+The CSVs hold the tables. Numbers that the notebook only prints, such as the merge counts, the unknown-word count and the mixed-corpus results of Explore 1, are saved in `data/lab-2-1-tokens/reruns/printed-output.txt`, the printed output of a second full execution whose CSVs are identical to the committed ones.
+
+You are done with the build part when:
 
 - the round trip is exact on all 1,000 stories;
 - your 500-merge tokenizer lands near 2.87 bytes per token;

@@ -38,10 +38,10 @@ Answer in writing, in your own words. Hints are below each question; answers are
 > Hint: re-read the tail-collapse check in Section 3 of the notebook (`90.0% → 1.32%` when `50,256` tail tokens share `0.10` at `T = 1.0`). What happens if you apply `top-p = 0.9` before drawing?
 
 **8. Design.** You are training a transformer with vocabulary `V = 128,256`, `d_model = 2,048`, batch size `8`, and sequence length `2,048`.
-- At step zero (fresh near-zero weights), what cross-entropy loss should you expect? If your first logged loss is `1.4` instead, what bug do you suspect immediately?
+- At step zero (fresh near-zero weights), what cross-entropy loss should you expect? Suppose your first logged loss is right, but after 100 steps it has fallen to `0.9`, far below what a small model can reach on real text. What bug do you suspect, and why could the step-zero check not catch it?
 - How many gigabytes (`1 GB = 10⁹ bytes`) do the `float32` logits and their gradient take together during training, versus the single-position logits tensor during inference decoding?
 
-> Hint: compute `log(128,256)` for step zero; recall Ch 2.3's remark about targets aligned with inputs. For memory, multiply `batch × seq × V × 4` bytes and remember backprop doubles it, whereas decode scores only `[1, V]`.
+> Hint: compute `log(128,256)` for step zero. For the falling loss, ask which function is easiest to learn if each position's target is the token it was given. For the step-zero question, ask what a fresh model's loss depends on. For memory, multiply `batch × seq × V × 4` bytes and remember backprop doubles it, whereas decode scores only `[1, V]`.
 
 ## Checkable lab outputs
 
