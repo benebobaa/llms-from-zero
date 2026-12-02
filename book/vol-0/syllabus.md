@@ -2,7 +2,7 @@
 
 One chapter is one teaching week: about 2 hours of theory, 3 to 4 hours of lab, and 1 hour of review. The whole book is about 24 weeks. A one-semester course can take Vol 0 to 4 and Vol 6, and leave Vol 5 and 7 for self-study.
 
-Chapters not yet written are marked *(coming)*; the list may still change while the book is written.
+Every chapter is written and online. The [Field Guide](../field-guide/index.html) has one card per concept for revision.
 
 | Week | Chapter | You will build | Runs on |
 | --- | --- | --- | --- |
@@ -27,6 +27,6 @@ Chapters not yet written are marked *(coming)*; the list may still change while 
 | 19 | 6.1 · Prefill, Decode and the KV Cache | a KV cache, and its memory measured | free GPU |
 | 20 | 6.2 · Batching and PagedAttention | throughput versus batch size | free GPU |
 | 21 | 6.3 · Quantization and Speculative Decoding | a 4-bit model, quality and speed measured | free GPU |
-| 22 | 7.1 · Serving a Real Model *(coming)* | vLLM serving an open model, load-tested | free GPU |
-| 23 | 7.2 · Capacity and Cost *(coming)* | a cost-per-million-tokens calculation from measurements | free GPU |
-| 24 | 7.3 · Observability and Evals *(coming)* | dashboards for TTFT and tokens/s; a model eval | free GPU |
+| 22 | 7.1 · Serving a Real Model | vLLM serving an open model, load-tested | free GPU |
+| 23 | 7.2 · Capacity and Cost | a cost-per-million-tokens calculation from measurements | free GPU |
+| 24 | 7.3 · Observability and Evals | dashboards for TTFT and tokens/s; a model eval | free GPU |

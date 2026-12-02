@@ -1,6 +1,6 @@
 # Glossary and References
 
-Terms used in every volume, with the chapter that explains each one. The Field Guide will give every concept its own card.
+Terms used in every volume, with the chapter that explains each one. The [Field Guide](../field-guide/index.html) gives every concept its own card.
 
 | Term | Meaning | Where |
 | --- | --- | --- |

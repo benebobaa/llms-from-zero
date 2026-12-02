@@ -11,62 +11,53 @@
     {
       "slug": "ch-7-1",
       "title": "Ch 7.1 \u00b7 Serving a Real Model",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-7-1",
       "title": "Lab 7.1",
       "kind": "lab",
-      "parent": "ch-7-1",
-      "draft": true
+      "parent": "ch-7-1"
     },
     {
       "slug": "review-7-1",
       "title": "Review 7.1",
       "kind": "review",
-      "parent": "ch-7-1",
-      "draft": true
+      "parent": "ch-7-1"
     },
     {
       "slug": "ch-7-2",
       "title": "Ch 7.2 \u00b7 Capacity and Cost per Token",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-7-2",
       "title": "Lab 7.2",
       "kind": "lab",
-      "parent": "ch-7-2",
-      "draft": true
+      "parent": "ch-7-2"
     },
     {
       "slug": "review-7-2",
       "title": "Review 7.2",
       "kind": "review",
-      "parent": "ch-7-2",
-      "draft": true
+      "parent": "ch-7-2"
     },
     {
       "slug": "ch-7-3",
       "title": "Ch 7.3 \u00b7 Observability and Model Evals",
-      "kind": "chapter",
-      "draft": true
+      "kind": "chapter"
     },
     {
       "slug": "lab-7-3",
       "title": "Lab 7.3",
       "kind": "lab",
-      "parent": "ch-7-3",
-      "draft": true
+      "parent": "ch-7-3"
     },
     {
       "slug": "review-7-3",
       "title": "Review 7.3",
       "kind": "review",
-      "parent": "ch-7-3",
-      "draft": true
+      "parent": "ch-7-3"
     }
   ]
 }

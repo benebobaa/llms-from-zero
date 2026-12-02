@@ -56,14 +56,14 @@
     {
       "number": 7,
       "slug": "vol-7",
-      "published": false,
+      "published": true,
       "title": "Serving at Scale",
       "summary": "Capacity, cost per token, multi-GPU serving, scheduling, observability and model evals."
     },
     {
       "slug": "field-guide",
       "kind": "guide",
-      "published": false,
+      "published": true,
       "title": "Field Guide",
       "summary": "One card per concept: what it is, a diagram, a minimal example, key numbers, how it fails, and where the book teaches it."
     }
