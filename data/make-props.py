@@ -3207,7 +3207,10 @@ def build_ch_4_3_04() -> Path:
 
     # Causal attention FLOPs: 2 * B * H * T^2 * D
     causal_flops = 2 * B * H * T * T * D
-    std_ai = causal_flops / (std_io_mib * 1024 * 1024)
+    # The 3-kernel standard path computes every score (no causal skipping): 4 * B * H * T^2 * D
+    # (Ch 4.3: 206.2 GFLOP / 6.54 GB = 31.5 FLOP/byte; technical review d-4).
+    full_flops = 2 * causal_flops
+    std_ai = full_flops / (std_io_mib * 1024 * 1024)
     flash_c_ai = causal_flops / (flash_c_mib * 1024 * 1024)
 
     return write_vol4(
