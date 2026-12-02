@@ -39,7 +39,7 @@ def loop_ms(fn, reps):
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Impossible speed (`2,127 TFLOP/s` on a T4 in Lab 0.1) or `RuntimeError` from `elapsed_time` | Clock stopped or event read before the GPU finished | Call `end.synchronize()` (or `torch.cuda.synchronize()`) before reading |
-| First call looks hundreds of times slower than the second (library loading, or compilation for `torch.compile`) | Timed CUDA context init, library loading or kernel compilation | Run warm-up iterations and `synchronize()` before starting the timer |
+| First call looks far slower than the second (library loading, or compilation for `torch.compile`; Lab 4.1 playground 7c prints both, not saved) | Timed CUDA context init, library loading or kernel compilation | Run warm-up iterations and `synchronize()` before starting the timer |
 | Small-op benchmark reads `13.20 µs` instead of `5.73 µs` | Synchronising after every single tiny call measures CPU–GPU round trips | Time many back-to-back calls (at least `30 ms` total) between one pair of events |
 
 ## Related

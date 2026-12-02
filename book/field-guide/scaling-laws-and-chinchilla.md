@@ -27,7 +27,7 @@ pred = np.exp(b + m * np.log(9_863_680))             # 2.0136 vs 2.0727 measured
 | `~20` tokens/param (`70 B` on `1.4 T`) | Chinchilla compute-optimal ratio (vs GPT-3 `175 B` on `300 B`, `~1.7`) | Ch 5.2 |
 | `~143` / `> 1,800` tokens/param | inference-oriented over-training: LLaMA 7B (`1 T`) and Llama 3 8B (`> 15 T`) | Ch 5.2 |
 | `α = 0.0836`, `R² = 0.961`, error `−2.85 %` | Lab 5.2 5-size log-log fit predicting held-back `(320, 8)` (`2.0136` vs `2.0727`) | Ch 5.2, `data/lab-5-2-scaling/prediction.csv` |
-| `5 of 6` matched-compute pairs | smaller model on more tokens won in Lab 5.2's `(N, D)` grid (pairs within 20 % compute, the smaller model has up to 20 % more in `4`; `4 of 6` when interpolated to equal compute) | Ch 5.2, Lab 5.2 |
+| `4 of 6` at equal compute (`5 of 6` within 20 %) | pairs where the smaller model on more tokens won in Lab 5.2's `(N, D)` grid: `5 of 6` pairs within 20 % compute, but the smaller model has `10`–`20 %` more compute in `4` of them, and interpolated to equal compute one flips (`3.5827` vs `3.5751`) | Ch 5.2, Lab 5.2 |
 
 ## How it fails
 

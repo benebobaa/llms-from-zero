@@ -36,7 +36,7 @@ def apply_top_p(probs, p):
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Greedy output repeats `"He was wearing a white robe..."` 16 times (`82.2 %` rep-4) | `argmax` has no randomness to escape self-reinforcing loops | Sample with `top-p` (e.g. `0.9`) and `T > 0` |
+| Greedy output loops: `"wearing a white robe and a white shirt"` occurs `16` times in `200` tokens, `14` of them as the full sentence (`82.2 %` rep-4) | `argmax` has no randomness to escape self-reinforcing loops | Sample with `top-p` (e.g. `0.9`) and `T > 0` |
 | `NaN` probabilities after masking logits | Hand-written `top-k` with `k = 0` or a bad mask set every logit to `−∞` (`(−∞) − (−∞) = NaN`) | Treat `k <= 0` as disabled and always keep at least rank 0 in `top-p` |
 | Same `seed` yields different text across GPUs or dynamic batch sizes | Floating-point sums add in different orders, flipping near-ties even at `T = 0` | Log model/hardware/settings and do not promise bit-identical served output |
 

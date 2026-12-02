@@ -2,7 +2,7 @@
 
 ## What and why
 
-Perplexity is `e^loss`, converting average next-token cross-entropy loss (in natural-log nats) into an effective branching factor: "as uncertain as choosing uniformly among this many tokens." At step zero, a freshly initialised GPT-2 model has loss `log 50,257 = 10.825` and perplexity `50,257`; as training improves predictions, loss falls toward `2.0` and perplexity drops to `7.4`. Because perplexity is computed *per token* over a specific evaluation window, it is only comparable across models that share the exact same tokenizer, held-out text, and context window. To compare models with different tokenizers, divide total negative log-likelihood in bits by the text's UTF-8 bytes (**bits per byte**).
+Perplexity is `e^loss`, converting average next-token cross-entropy loss (in natural-log nats) into an effective branching factor: "as uncertain as choosing uniformly among this many tokens." A model that guesses uniformly over GPT-2's `V = 50,257` tokens has loss `log 50,257 = 10.825` and perplexity `50,257`, and a freshly initialised model starts near that (`10.8254` for a random untied model; `11.06` for tied GPT-2 small); as training improves predictions, loss falls toward `2.0` and perplexity drops to `7.4`. Because perplexity is computed *per token* over a specific evaluation window, it is only comparable across models that share the exact same tokenizer, held-out text, and context window. To compare models with different tokenizers, divide total negative log-likelihood in bits by the text's UTF-8 bytes (**bits per byte**).
 
 ## Diagram
 
@@ -26,11 +26,11 @@ bpb = (loss_nats / math.log(2)) / bytes_per_token
 
 | Number | What it is | Source |
 | --- | --- | --- |
-| `50,257` (loss `10.825`) | step-zero perplexity for an untrained GPT-2 vocabulary (`V = 50,257`) | Ch 2.3, Lab 2.3 |
+| `50,257` (loss `10.825`) | perplexity of a uniform guess over `V = 50,257` (what a fresh model starts near) | Ch 2.3, Lab 2.3 |
 | `20.1` / `7.4` / `1.41` | perplexity at average losses `3.0`, `2.0`, and `0.347` | Ch 2.3 |
 | `43.9` (loss `3.7812`) | Lab 2.2 tiny MLP final validation perplexity on TinyStories (`V = 8,343`) | Ch 2.2, Lab 2.2 |
 | `23.673` vs `16.237` | same `Qwen2.5-0.5B` on WikiText-2 at window `256` vs `1,024` | Lab 6.3, `data/lab-6-3-quant/ppl-comparability.csv` |
-| `31.174` (`1.1191` bpb) vs `16.237` (`0.9462` bpb) | `GPT-2 124M` vs `Qwen2.5-0.5B` on WikiText-2 (`1,024` window, different tokenizers) | Lab 6.3, `data/lab-6-3-quant/ppl-comparability.csv` |
+| `31.174` (`1.1191` bpb) vs `16.237` (`0.9462` bpb) | `GPT-2 124M` vs `Qwen2.5-0.5B` on WikiText-2 (`1,024` window, different tokenizers; the two runs score spans of text `4.3 %` apart in bytes, so the bpb gap is close to, not exactly, like-for-like) | Lab 6.3, `data/lab-6-3-quant/ppl-comparability.csv` |
 
 ## How it fails
 

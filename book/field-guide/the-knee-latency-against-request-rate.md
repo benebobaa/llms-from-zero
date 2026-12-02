@@ -35,7 +35,7 @@ knee = max(r["offered"] for r in ok)
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Two runs at nearly the same rate differ by `4.7` times: p99 TTFT `4,352.8 ms` at 24 requests/s, `926.5 ms` at 24.1 | Above the knee the queue grows for as long as the test runs, so p99 depends on its length | Report the rate, test length and queue length; repeat the run |
+| Two `30 s` runs at nearly the same rate differ by `4.7` times: p99 TTFT `4,352.8 ms` at 24 requests/s, `926.5 ms` at 24.1 | Above the knee the queue grows for as long as the test runs, so p99 depends on its length (`387.0`, `926.5`, `5,565.9 ms` at `15`, `30`, `60 s`) and on the random arrival draw (another seed) | Report the rate, test length and queue length; repeat the run |
 | ITL p50 flat at `12.6 ms`, TTFT exploding, KV use `100 %`, preemptions growing (`381`) | The cache is too small; requests are evicted and recomputed | Add cache, as in the small-cache run |
 | ITL p50 near `100 ms`, `294` waiting, but cache only `32.2 %` full | The running count hit the `256` cap; the step with 256 sequences is the limit | Fewer sequences and a faster step; more cache would not help |
 

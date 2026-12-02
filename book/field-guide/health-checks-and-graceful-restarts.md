@@ -2,11 +2,11 @@
 
 ## What and why
 
-`/health` says the process answers, not that users are served, and a restart that does not drain cuts every stream in flight. A real health signal is a **service-level indicator**: p99 TTFT, the waiting queue or the error rate, compared with a threshold. Read them from `/metrics`, the server's own numbers in **Prometheus** text, a plain-text format a monitoring system collects. A restart starts with `SIGTERM`, the signal that asks a process to stop. By default vLLM aborts streams at once; with `--shutdown-timeout` greater than 0 it waits for them to finish. With two or more replicas, take one out of rotation, `SIGTERM` it, wait for exit, start it, wait for `/health`, and put it back.
+`/health` says the process answers, not that users are served, and a restart that does not drain cuts every stream in flight. A real health signal is a **service-level indicator**: p99 TTFT, the waiting queue or the error rate, compared with a threshold. Read them from `/metrics`, the server's own numbers in **Prometheus** text, a plain-text format a monitoring system collects. A restart starts with `SIGTERM`, the signal that asks a process to stop. By default (`--shutdown-timeout 0`) vLLM stops the tokens at once and the open streams either close with an abort or hang open until the client gives up; with `--shutdown-timeout` greater than 0 it waits for them to finish. With two or more replicas, take one out of rotation, `SIGTERM` it, wait for exit, start it, wait for `/health`, and put it back.
 
 ## Diagram
 
-{{diagram ../../vol-7/diagrams/ch-7-1-06.jsx | A dashboard sketched from real numbers: running requests, waiting requests and KV cache usage against time during the 32 requests/s run, and the same three for the small-cache server}}
+{{diagram ../../vol-7/diagrams/ch-7-1-06.jsx | A dashboard sketched from real numbers: running requests, waiting requests and KV cache usage against time for the default-cache server at 32 requests/s, and the same three for the small-cache server at 12 requests/s}}
 
 ## Minimal example
 
@@ -14,7 +14,8 @@ From `sigterm_test` in `notebooks/src/lab-7-1-serve.py`: start four 400-token st
 
 ```python
 os.kill(srv.proc.pid, signal.SIGTERM)   # one second after the streams start
-# default (--shutdown-timeout 0):    streams cut at 85-86 of 400, finish_reason "abort"
+# default (--shutdown-timeout 0):    streams cut at 84-86 of 400; first run closed with
+#                                    finish_reason "abort", 3 of 3 repeats hung open
 # --shutdown-timeout 60:             streams finish, 400 of 400, finish_reason "length"
 ```
 
@@ -33,7 +34,7 @@ os.kill(srv.proc.pid, signal.SIGTERM)   # one second after the streams start
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | The load balancer calls the server fine at p99 TTFT `15.5 s` | `/health` only answers "is the process alive" | Alert on p99 TTFT, the waiting queue and the error rate from `/metrics` |
-| Streams end at `85` of `400` tokens and the client reports success | An aborted stream still ends with `data: [DONE]` | Check `finish_reason` and the token count; set `--shutdown-timeout` above your longest answer |
+| Streams stop at `84` to `86` of `400` tokens and the client reports success, or never ends | A server that closes an aborted stream still ends it with `data: [DONE]`; if the shutdown race hits instead, the stream hangs silently | Check `finish_reason` and the token count, set a read timeout, and set `--shutdown-timeout` above your longest answer |
 | During a drain `/health` returns `200` but new requests get `500` | The server finishes old work and refuses new work, yet still answers `/health` | Take the replica out of rotation before `SIGTERM`; do not route on `/health` |
 
 ## Related

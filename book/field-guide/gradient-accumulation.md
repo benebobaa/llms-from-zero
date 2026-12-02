@@ -2,7 +2,7 @@
 
 ## What and why
 
-Gradient accumulation splits one large effective batch `B_eff = K · B_micro` into `K` micro-batches, summing scaled gradients into `.grad` before one optimizer step. Because PyTorch frees each micro-batch's activations as soon as `.backward()` returns, peak activation memory scales with `B_micro` rather than `B_eff`—cutting activations by roughly `K×` with the same mathematical update. Dividing each micro-batch loss by `K` keeps `.grad` equal to the full-batch mean gradient. It adds only modest overhead from extra launches and skinnier multiplies.
+Gradient accumulation splits one large effective batch `B_eff = K · B_micro` into `K` micro-batches, summing scaled gradients into `.grad` before one optimizer step. Because PyTorch frees each micro-batch's activations as soon as `.backward()` returns, peak activation memory scales with `B_micro` rather than `B_eff`—cutting activations by roughly `K×` with the same mathematical update. Dividing each micro-batch loss by `K` keeps `.grad` equal to the full-batch mean gradient. Step time rises modestly (`+15.2 %` in Lab 5.1; the chapter did not isolate the cause: likely extra launches, `autocast` re-casting weights per micro-batch, smaller multiplies).
 
 ## Diagram
 
@@ -35,8 +35,8 @@ optimizer.step()
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| SGD diverges (`4.9442 → 5.1172`) with `8.00×` grad norm | Omitted `/ K`, so `.grad` holds the sum instead of the mean | Divide each micro-batch loss by `K` |
-| Under AdamW, clipping triggers constantly though loss moves | `m / √v` hides missing `/ K`, but `clip_grad_norm_` sees `K×` norms | Divide loss by `K` and check grad norm vs full-batch |
+| SGD loss is unstable, not stalled or exploding (`5.1172` at step 5 vs `3.6099`, spike to `9.7652` at step 8, `3.8597` at step 25 vs `0.7682`), with `8.00×` grad norm | Omitted `/ K`, so `.grad` holds the sum instead of the mean (SGD step `8×` larger, like `lr = 0.64`) | Divide each micro-batch loss by `K` |
+| Under AdamW the loss looks fine (`0.5228` vs `0.5236` at step 25), but the grad-norm plot reads `K×` too high (`6.613` vs `0.828`) and clipping fires on steps that did not need it | `m / √v` hides missing `/ K`, but `clip_grad_norm_` sees `K×` norms | Divide loss by `K` and check grad norm vs full-batch |
 | Throughput falls sharply at large `K` | `B_micro` fell left of the GPU roofline ridge | Keep `B_micro` as large as VRAM allows |
 
 ## Related
