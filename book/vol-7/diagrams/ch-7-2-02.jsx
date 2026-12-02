@@ -141,7 +141,7 @@ export default function Ch7202Targets({ sweep = [], repeat = [], targets = [], g
         {`open loop, Poisson arrivals, ${run.nIn} tokens in and out; vLLM 0.34.0 on an RTX 3060`}
       </text>
       <text x="20" y="438" fontSize="12" fill={quiet}>
-        The repeat is a lower bound above the knee: a request with no first token counts at the time it had waited.
+        Above the knee the repeat is too low: it counts only requests that finished before its run ended.
       </text>
     </svg>
   );
