@@ -5,7 +5,7 @@
 # of launching one tiny operation, the gain from fusing a chain of operations), put every
 # measurement on one roofline chart, and break the measurements three ways.
 #
-# **Runs on:** an NVIDIA GPU (free Kaggle or Colab T4; the book's numbers come from an RTX 3060).
+# **Runs on:** an NVIDIA GPU (a free Colab T4 was also tried; the book's numbers come from an RTX 3060).
 # Without a GPU every cell still runs on CPU (or the Apple GPU `mps`) with smaller sizes, so you can
 # read the code and the printed tables, but the roofline is a GPU story.
 #
@@ -226,8 +226,8 @@ print(f"sanity: x + x on 2^24 floats takes {bench(lambda: x + x):.3f} ms on {DEV
 # ### 3a · Achieved memory bandwidth
 #
 # Copy and add tensors from 4 K to 256 M elements. Bytes moved: copy `2 x 4N` (read x, write z), add
-# `3 x 4N` (read x and y, write z). Small tensors fit in the L2 cache, so read what happens as the
-# size grows past it.
+# `3 x 4N` (read x and y, write z). For small tensors the time is the launch floor (a few microseconds,
+# the same for every small size), so the GB/s column just grows with the size; read where it stops.
 
 # %%
 bw_rows = []
@@ -506,6 +506,8 @@ for r in skinny_rows:
 top_n = max(r["n_elements"] for r in bw_rows)
 for r in bw_rows:
     if r["op"] == "add" and r["n_elements"] == top_n:
+        # NOTE: round(1/12, 3) = 0.083 makes the roof 27.9 and this point 28.0 (100.3 %); with the exact 1/12 it is 99.9 %.
+        # The roof's bandwidth is this very add, so the point is on its roof by construction.
         points.append({"group": "elementwise", "label": f"vector add 2^{int(math.log2(top_n))}", "dtype": "float32",
                        "flop_per_byte": round(1 / 12, 3), "gflops": round(r["n_elements"] / r["ms"] / 1e6, 1)})
 n_top_chain = max(r["n_elements"] for r in fusion_rows if r["op"] == "chain_mul_add_gelu")
@@ -632,10 +634,10 @@ else:
 #
 # Compare your outputs with the book's reference run on an RTX 3060 (your numbers will differ: that
 # is the point of measuring; a T4 has different peaks and a different ridge). The reference lines are
-# in the Lab 4.1 page; what must hold on **any** GPU:
+# in the Lab 4.1 page; the relations that should hold on a recent NVIDIA GPU:
 #
 # - the best copy / add bandwidth is a large fraction of, and never above, the spec-sheet bandwidth
-#   (small tensors can read above it: they live in the L2 cache);
+#   (small tensors can read above it: their time is the launch floor, so GB/s only reflects the size);
 # - float32 matmul at large `n` reaches a good share of the fp32 spec peak; float16 is several times
 #   faster still;
 # - the fused chain is faster than the unfused one by about the ratio of bytes moved (24 / 8);
@@ -664,7 +666,7 @@ print("points above their roof (> 105 %):", bad if bad else "none")
 #
 # | Knob | Try | Question |
 # | --- | --- | --- |
-# | tensor size | in 3a, plot GB/s against `n_elements` (log x) | Where does the curve bend, and what does that size tell you about a cache? |
+# | tensor size | in 3a, plot GB/s against `n_elements` (log x) | Where does the curve bend, and what limits the points before the bend (compare the times)? |
 # | dtype | in 3a, repeat the add with `torch.float16` tensors | Do GB/s change? Do elements per second? |
 # | matmul size | in 3b, add `n = 192`, `n = 1536`, `n = 3000` | Why can an "odd" size run slower than the next power of two? |
 # | tensor cores | in 3b, set `torch.backends.cuda.matmul.allow_tf32 = True` and rerun the float32 sweep | What changed, and what did you give up? |

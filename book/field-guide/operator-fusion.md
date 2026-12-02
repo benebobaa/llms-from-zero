@@ -29,15 +29,15 @@ On `4,096 × 4,096` float32 softmax, fusing 5 ops (`32` B/elem) into 1 kernel (`
 | `332.2 GB/s` | Achieved memory bandwidth of *both* unfused and fused `chain(x)` | Ch 4.1 |
 | `1.644 ms` → `0.405 ms` (`4.06 ×`) | `4,096 × 4,096` float32 softmax: 5 ops (`32 B/elem`) vs `torch.compile` (`8 B/elem`) | `data/lab-4-1-roofline/fusion.csv` |
 | `23 µs` → `41 µs` (`0.56 ×`) | Compiled chain slower than eager at tiny size (`65,536` elements) | Ch 4.1 |
-| `1.42 s` (`~6,900` calls) | First-call compile time and break-even calls at `2^22` elements (`0.308 ms` vs `0.103 ms`) | Ch 4.1 |
+| `0.205 ms` saved per call (`~4,900` calls per second of compile time) | Eager `0.308 ms` vs compiled `0.103 ms` at `2^22` elements; break-even = compile time ÷ saving (the compile time itself was not saved) | `data/lab-4-1-roofline/fusion.csv` |
 
 ## How it fails
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Replacing `tanh`/`erf`/`exp` with cheaper maths gives zero speed-up (`1.614 ms` each on `67` million floats) | Kernel is memory-bound (`3.75 FLOP/byte` upper bound vs `28.2` ridge); arithmetic hides behind VRAM reads | Fuse adjacent ops into one kernel to cut bytes moved rather than simplifying maths |
+| Replacing `tanh`/`erf`/`exp` with cheaper maths gives about zero speed-up (each takes about as long as `x + 1` on `67` million floats) | Kernel is memory-bound (`3.75 FLOP/byte` upper bound vs `28.2` ridge); arithmetic hides behind VRAM reads | Fuse adjacent ops into one kernel to cut bytes moved rather than simplifying maths |
 | `torch.compile` makes a tiny kernel slower (`41 µs` vs `23 µs` at `65,536` elements) | Compiled dispatch carries tens of microseconds of fixed overhead exceeding 3 small launches | Fuse large tensors or compile whole model blocks / use CUDA graphs to amortise dispatch |
-| Benchmark reports `torch.compile` as `1,000 ×` slower on a quick script | First call includes `1.42 s` compilation time (needs `~6,900` calls to break even at `2^22`) | Warm up compiled functions before timing, and only compile hot paths called thousands of times |
+| Benchmark reports `torch.compile` as hundreds of times slower on a quick script | First call includes the compilation time (about `4,900` calls per second of compile time to break even at `2^22`) | Warm up compiled functions before timing, and only compile hot paths called thousands of times |
 
 ## Related
 

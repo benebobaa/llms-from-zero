@@ -1,0 +1,37 @@
+64 MiB transfers: time ratios (same 64 MiB each) vs bandwidth ratios (clone counts 2 x 64 MiB)
+  time:      pageable 4.2952 ms / clone 0.4157 ms = 10.3x ; pinned 2.5792 ms / clone = 6.2x
+  GB/s:      clone 322.84 / pageable 15.62 = 20.7x ; / pinned 26.02 = 12.4x   (unequal byte counts)
+  one-way clone bandwidth (64 MiB / 0.4157 ms) = 161.4 GB/s
+
+N = 2048: FLOP = 17.18 G, requested load bytes 8N^3 = 68.7 GB, 0.25 FLOP/byte
+  naive_strided: DRAM read+write 2.217 GB -> 7.7 FLOP/DRAM-byte; requested/DRAM = 31.3x
+  naive_coalesced: DRAM read+write 2.204 GB -> 7.8 FLOP/DRAM-byte; requested/DRAM = 31.4x
+  DRAM roof at 0.25 FLOP/byte x 336.2 GB/s = 84.0 GFLOP/s; measured naive_strided 202.4 (2.4x above), naive_coalesced 823.3 (9.8x above)
+
+load sectors per warp per k step, 16 x 16 block (a warp = 16 values of threadIdx.x x 2 values of threadIdx.y):
+  warps = 131,072
+  Version A (row on x): A hits 16 rows + B 1 sector: 17 sectors -> 4,563.4 M   (ncu: 4,563.4 M)
+  Version B (col on x): A 2 sectors + B 2 sectors: 4 sectors -> 1,073.7 M   (ncu: 1,073.7 M)
+  ratio A/B = 4.25x
+  tiled_16: 16,384 blocks x 128 phases x 64 sectors = 134.2 M   (ncu: 132.6 M)
+  measured naive_coalesced / tiled_16 sectors = 8.10x ; naive requested bytes / tiled bytes would be 16x for per-thread requests
+
+DRAM bytes if every block re-read its A rows and B columns once (no L2 reuse): 4 N^3 (1/Tm + 1/Tn)
+  tiled_16              4.29 GB estimated, 2.226 GB measured (ratio 1.93x)
+  tiled_32              2.15 GB estimated, 1.127 GB measured (ratio 1.91x)
+  cuBLAS 128x64 tile    0.81 GB estimated, 0.194 GB measured (ratio 4.15x)
+  matrices themselves: 3 x N^2 x 4 B = 50.3 MB (A and B only: 33.6 MB)
+  tiled_16 / cuBLAS DRAM read = 11.5x
+
+ncu fma_pct_active x ncu time (ms-equivalents of FMA-pipe activity) vs FLOP-based utilisation at boost clock
+  naive_strided      4.5 % x 125.906 ms =  5.67 ms; N=2048 FLOP / ncu time =   136.4 GFLOP/s
+  naive_coalesced   19.3 % x  29.453 ms =  5.68 ms; N=2048 FLOP / ncu time =   583.3 GFLOP/s
+  tiled_16          10.7 % x  22.338 ms =  2.39 ms; N=2048 FLOP / ncu time =   769.1 GFLOP/s
+  tiled_32           8.0 % x  24.474 ms =  1.96 ms; N=2048 FLOP / ncu time =   702.0 GFLOP/s
+  cublas            63.8 % x   2.960 ms =  1.89 ms; N=2048 FLOP / ncu time =  5804.0 GFLOP/s
+  FLOP utilisation of the 12,737.5 GFLOP/s peak at N = 4096: tiled_16 8.6 %, cuBLAS 58.9 %
+  shared-memory cap for tiled_16 (2 shared loads per FMA, one warp-wide shared load per clock per SM, 4 FMA warp-instructions per clock): 12.5 % of FMA peak
+
+occupancy: 1536 / 256 = 6 blocks; 1024 threads -> 1 block, 66.7 %
+vector add dip at 1,024 threads: 325.4 vs 336.0 GB/s = 3.2 % lower
+tiled_32 vs tiled_16 at N = 4096: 993.3 / 1099.6 = 0.903 (9.7 % lower)

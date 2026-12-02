@@ -31,16 +31,15 @@ def loop_ms(fn, reps):
 | `5.80 µs` | Python issuing one `add_(1)` without waiting | Ch 4.1, `data/lab-4-1-roofline/launch.csv` |
 | `5.73 µs` | one `add_(1)` per op when issued back to back | Ch 4.1, `data/lab-4-1-roofline/launch.csv` |
 | `13.20 µs` | one `add_(1)` round trip with `synchronize` after every call | Ch 4.1, `data/lab-4-1-roofline/launch.csv` |
-| `154 ms` vs `0.107 ms` | first `512 × 512` matmul in a fresh process vs second call | Ch 4.1 |
-| `1.42 s` (`~6,900` calls) | first `torch.compile` call with caches off, and break-even count at `2²²` elements | Ch 4.1 |
+| first call ≫ second call | first `512 × 512` matmul in a fresh process vs the second call, and the first `torch.compile` call (Lab 4.1 playground 7c prints both; not saved) | Ch 4.1 |
 | `2,609 TFLOP/s` | bogus RTX 3060 matmul speed when timed without `synchronize` | Lab 0.1 |
 
 ## How it fails
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Impossible speed (`2,609 TFLOP/s`) or `RuntimeError` from `elapsed_time` | Clock stopped or event read before the GPU finished | Call `end.synchronize()` (or `torch.cuda.synchronize()`) before reading |
-| First call looks `> 1,000×` slower (`154 ms` vs `0.107 ms`, or `1.42 s` for `torch.compile`) | Timed CUDA context init, library loading or kernel compilation | Run warm-up iterations and `synchronize()` before starting the timer |
+| Impossible speed (`2,609 TFLOP/s` in Lab 0.1) or `RuntimeError` from `elapsed_time` | Clock stopped or event read before the GPU finished | Call `end.synchronize()` (or `torch.cuda.synchronize()`) before reading |
+| First call looks hundreds of times slower than the second (library loading, or compilation for `torch.compile`) | Timed CUDA context init, library loading or kernel compilation | Run warm-up iterations and `synchronize()` before starting the timer |
 | Small-op benchmark reads `13.20 µs` instead of `5.73 µs` | Synchronising after every single tiny call measures CPU–GPU round trips | Time many back-to-back calls (at least `30 ms` total) between one pair of events |
 
 ## Related

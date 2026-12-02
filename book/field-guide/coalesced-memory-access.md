@@ -2,7 +2,7 @@
 
 ## What and why
 
-GPU memory fetches aligned **32-byte sectors** (four sectors form one 128-byte cache line), so when the 32 consecutive threads of a warp (`threadIdx.x`) read consecutive 4-byte floats, all 32 loads merge into four sectors. That is **coalesced** access. When consecutive threads jump by a stride `N` floats across rows instead, every lane hits a different sector and discards almost all fetched bytes, multiplying global memory transactions and stalling the kernel. In Lab 4.2's naive matrix multiply, swapping `x` and `y` so `col` varies with `threadIdx.x` made the exact same arithmetic **4.07 × faster**.
+GPU memory fetches aligned **32-byte sectors** (four sectors form one 128-byte cache line), so when the 32 consecutive threads of a warp (`threadIdx.x`) read consecutive 4-byte floats, all 32 loads merge into four sectors. That is **coalesced** access. When consecutive threads jump by a stride `N` floats across rows instead, each row a warp touches needs its own sector and the rest of each fetched sector is wasted, multiplying global memory transactions and stalling the kernel. In Lab 4.2's naive matrix multiply, swapping `x` and `y` so `col` varies with `threadIdx.x` made the exact same arithmetic **4.07 × faster**.
 
 ## Diagram
 
@@ -30,6 +30,7 @@ int row = blockIdx.y * blockDim.y + threadIdx.y;
 | `202.4` → `823.3 GFLOP/s` | Naive matmul at `N = 4,096` float32: strided (`679.2 ms`) vs coalesced (`166.9 ms`, `4.07 ×`) | `data/lab-4-2-cuda/matmul-kernels.csv` |
 | `4,563.4 M` → `1,073.7 M` | `ncu` global load sectors at `N = 2,048` (`4.25 ×` fewer sectors, `4.27 ×` faster) | `data/lab-4-2-cuda/ncu.csv` |
 | `8,192` bytes | Stride between lane 0 and lane 1 reading `A[row * N + k]` when `row` uses `threadIdx.x` (`N = 2,048`) | Ch 4.2 |
+| `17` vs `4` sectors | Load sectors per warp per `k` in a `16 × 16` block: strided vs coalesced (`131,072` warps × `2,048` × `17` or `4` = `4,563.4 M` / `1,073.7 M`, matching `ncu`) | `data/lab-4-2-cuda/reruns/arithmetic-output.txt` |
 
 ## How it fails
 

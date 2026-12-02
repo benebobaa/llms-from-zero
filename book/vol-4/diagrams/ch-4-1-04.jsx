@@ -36,8 +36,8 @@ export default function Ch4104MemoryHierarchy({ facts }) {
       fill: cat3,
       textFill: bg,
       size: `${f.l2MiB} MiB (${grp(f.l2Bytes)} B)`,
-      lines: [`≥ ${f.l2CopyGBs.toFixed(1)} GB/s measured (copy of 2 MiB, Lab 4.1)`],
-      tags: ['driver', 'measured'],
+      lines: ['bandwidth not measured by Lab 4.1'],
+      tags: ['driver'],
     },
     {
       name: 'Global memory (GDDR6)',

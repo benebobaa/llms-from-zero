@@ -1,0 +1,14 @@
+torch 2.15.0, cpu, float64
+
+full row : m = 4.0, exp = [0.135335, 0.049787, 1.0, 0.018316], l = 1.203438, o~ = 33.081720, o = 27.489343
+chunk 1  : m1 = 2.0, exp = [1.0, 0.367879], l1 = 1.367879, o~1 = 17.357589, o1/l1 = 12.689414
+rescale  : alpha = 0.135335, l1*alpha = 0.185122, o~1*alpha = 2.349094
+chunk 2  : exp = [1.0, 0.018316], sum = 1.018316, sum(e2*v) = 30.732626
+online   : l2 = 1.203438, o~2 = 33.081720, o = 27.489343, |o_online - o_full| = 0.00e+00
+
+8a bug   : l_bad = 2.386195, o_bad = 20.153513, error = 7.335830, e^2 = 7.39
+8a notebook line: sum(exp(x - m2) / l_bad) = 0.504333   (correct numerators, wrong denominator)
+8a weights the buggy loop effectively applies: [0.419077, 0.15417, 0.419077, 0.007676], sum = 1.000000  (still 1, so a sum-to-1 check cannot catch the bug)
+   correct weights: [0.112457, 0.041371, 0.830953, 0.015219]; chunk-1 weight ratio implied/correct = 3.7265
+
+200 random float64 4-element cases (seed 0), same update: exactly 0.0 in 64, a last-bit difference in 136, worst 6.66e-16

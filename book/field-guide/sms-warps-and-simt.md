@@ -35,8 +35,8 @@ props = torch.cuda.get_device_properties(0)
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Identical arithmetic runs `1.71 ×` slower (`0.353 ms` vs `0.206 ms`) | Branch splits threads inside a 32-thread warp (`threadIdx.x & 1`); warp serialises both paths | Align branches to warp or block boundaries (`blockIdx.x`) or replace branches with branchless maths |
-| `tiled_32` (`993.3 GFLOP/s`) runs slower than `tiled_16` (`1,099.6 GFLOP/s`) despite halving global loads | `1,024` threads/block leaves only `1` block per SM (`66.6 %` occupancy), reducing latency hiding | Pick block sizes that divide `1,536` evenly (`128`, `256`, or `512` threads/block) |
-| Small GPU job (`n = 128` matmul) runs slower than a CPU (`446 GFLOP/s`) | Too few blocks to fill `28` SMs, plus ~`5 µs` kernel launch overhead | Batch small operations together into larger kernels or keep tiny jobs on CPU |
+| `tiled_32` (`993.3 GFLOP/s`) runs slower than `tiled_16` (`1,099.6 GFLOP/s`) despite halving global loads | `1,024` threads/block leaves only `1` block per SM (`66.6 %` occupancy), probably reducing latency hiding (consistent with the data, not isolated) | Pick block sizes that divide `1,536` evenly (`128`, `256`, or `512` threads/block) |
+| Small GPU job (`n = 128` matmul) loses to a CPU when each call waits with `synchronize` (`175 GFLOP/s`, `24 µs`, against the CPU's `266 GFLOP/s`, `16 µs`); issued back to back it takes `9.4 µs` (`446 GFLOP/s`) | Too few blocks to fill `28` SMs, plus ~`5 µs` kernel launch overhead and the `synchronize` round trip | Batch small operations into larger kernels, avoid a `synchronize` per call, or keep tiny jobs on CPU |
 
 ## Related
 
