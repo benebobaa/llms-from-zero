@@ -404,7 +404,8 @@ print("saved", speed_csv)
 # step 2000  loss 0.0082  correct 8/8
 # ```
 #
-# - **Two interleaved spirals (`400` points, `seed=5`, Adam `lr=0.03`):**
+# - **Two interleaved spirals (`400` points, `seed=5`, Adam `lr=0.03`; one seed, so the values for
+#   2, 4 and 8 units change with other seeds):**
 #
 # ```text
 # hidden= 1  params=  5  acc= 59.0%  loss=0.5829
@@ -483,8 +484,8 @@ for step in range(201):
         print(f"8b step {step:3d}  loss {loss_b.item():.4f}  sum(||grad||) {grad_sum:7.2f}")
 
 # %% [markdown]
-# Symptom: the gradient norm keeps climbing even though the loss stops falling, and the loss
-# stalls around 0.5 instead of settling toward zero. Why does PyTorch *add* new gradients into `.grad` by
+# Symptom: the summed gradient norm jumps up in the first 20 steps and then stays high (near 5),
+# while the loss stalls around 0.5 instead of settling toward zero. Why does PyTorch *add* new gradients into `.grad` by
 # default instead of overwriting them? (Hint: Ch 1.2's "gradients add", and Vol 5's gradient
 # accumulation.)
 
@@ -512,13 +513,13 @@ print(f"8c (lr=2.0): dead hidden units = {n_dead}/16 ({100 * n_dead / 16:.0f}%),
 
 # %% [markdown]
 # Symptom: the loss freezes at `0.6931` and all (or nearly all) hidden units output `0` on every
-# input point. Inspect `model_c.fc1.bias` and `model_c.fc1.weight`: why can those units *never*
-# recover on later steps once they die? What two changes prevent this?
+# input point. Inspect `model_c.fc1.bias` and `model_c.fc1.weight`: why do those units not
+# recover on later steps once they die? Which changes prevent this? Test each one before you claim it.
 
 # %% [markdown]
 # ### 8d · The shape mismatch
 #
-# The single most common bug in PyTorch code: two layers whose dimensions do not agree.
+# A very common bug in PyTorch code: two layers whose dimensions do not agree.
 
 # %%
 bad_layer = nn.Linear(3, 4)
