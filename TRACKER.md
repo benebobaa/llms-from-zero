@@ -47,6 +47,18 @@
 - Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
   Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
 
+## 2026-12-02 ~22:55 WIB: every chapter has a cross-family technical review
+- 20:47 network outage killed the session and 3 agy workers; nothing lost (resumed/restarted 21:30).
+- GPU re-run Lab 7.2 (cancelled requests at the lower bound, closed-loop TTFT) + Lab 5.4: merged, numbers updated.
+- Gemini reviews g-1 (Vol 0, 1.1), g-2 (2.1-2.3), g-5 (5.2, 5.3), g-7 (7.1, 7.3): 44 findings, verified and fixed by
+  Claude Sonnet (41 confirmed, 4 partly, 1 rejected part); director re-ran every deterministic rerun script (identical)
+  and rendered changed diagrams (fixed ch-5-2-06 callout, ch-1-1-06 band). make-props.py fixed for ch-4-3-04 (31.5).
+- LIVE + pushed 513b5dd.
+- Needs a GPU re-run (text says so honestly meanwhile): Lab 0.1 8a on the RTX 3060; Ch 7.1 SIGTERM exit time,
+  API tour counts, repeat capacity run; Lab 5.4 T4 path.
+- Open: Instructor Companion full resync (5.1 key wording, 4.1-4.3 values, intro placeholder, today's fixes);
+  Colab probes; prune ~60 merged worktrees.
+
 ## 2026-12-02 midday: beginner pass + verified review fixes
 - Beginner pass (authoring/beginner-pass.md, build/check_beginner.py) merged: 1.2, 3.1-3.4, 4.1, 5.1-5.4, 6.1-6.3,
   7.1-7.3, plus Vol 0 "Maths you need". Running: 1.3, 2.1-2.3, 4.2-4.3. Left: 0.1, 1.1.

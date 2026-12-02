@@ -1,6 +1,6 @@
 # Handoff: LLMs from Zero
 
-**2026-12-02 09:10 WIB: the pause below is over. The whole book is live; see TRACKER.md (top entry) for what is open.**
+**2026-12-02 22:55 WIB: whole book live, every chapter technically reviewed and fixed (pushed 513b5dd). Open items: TRACKER.md entry '2026-12-02 ~22:55'. The rest of this file is history.**
 
 
 Resume only when the operator says "continue". Read `AGENTS.md`, `TRACKER.md` and this file first.
