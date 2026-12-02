@@ -6,7 +6,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **1. Concept.** Lab 7.1 found a knee at 20 requests per second. Explain why "the capacity of this server" is not one number, and what you must state before you can give one. Use the words *target*, *percentile* and *headroom*.
 
-> Hint: in the capacity table, which two p95 targets gave the same capacity, and which target did not? What does a request rate just above the knee do to a percentile, and what does that say about running a service exactly at its capacity?
+> Hint: in the capacity table, which two p95 targets gave the same capacity, and which two did not? What does a request rate just above the knee do to a percentile, and what does that say about running a service exactly at its capacity?
 
 **2. Trace.** A GPU costs 0.60 dollars an hour. On the workload of the lab it produces 1,500 output tokens per second at the target you chose. Compute the cost of a million output tokens. Then the same card serves a quarter of that load for the whole hour and costs the same: what does a million tokens cost now? Finally the hour's electricity is 0.02 dollars of the 0.60: what share of the cost per million tokens is energy, at either load?
 
@@ -20,7 +20,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: energy per token is power divided by tokens per second. Compare how far each of the two moved between the two points.
 
-**5. Debug (lab).** A colleague reports "a million tokens cost X dollars" using the server's peak throughput. The service then runs a day of office-hours traffic and the bill divided by the tokens served is several times X. In `day-summary.csv`, find the two numbers and the mean utilisation. Which input of the cost formula did the report get wrong, and what two things would you measure before quoting a cost for a service whose traffic you do not know yet?
+**5. Debug (lab).** A colleague reports "a million tokens cost X dollars" using the server's peak throughput. The service then runs a day of office-hours traffic and the bill divided by the tokens served is several times X. In `day-summary.csv`, find the two numbers, and compute the mean utilisation from its `mean_output_tokens_per_s` and the sweep's ceiling of 2,469.6 tokens per second. Which input of the cost formula did the report get wrong, and what two things would you measure before quoting a cost for a service whose traffic you do not know yet?
 
 > Hint: utilisation is a ratio of the tokens actually served to the tokens the card could have produced in the same hour. How much of the hourly cost is there at 3 in the morning?
 
@@ -28,9 +28,9 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: divide the prompt tokens per second by Ch 6.1's prefill speed. How many seconds of prefill does one request of each shape need, and how many seconds of decode?
 
-**7. Debug (lab).** A price list charges the same amount for every request, set from the 128-in / 128-out request plus a margin. In `per-request-vs-per-token.csv`, find the shape that loses the most money per request and the shape that earns the most. Why do ranking the shapes by cost per request and by cost per output token give different orders, and which of the two can you compare across customers?
+**7. Debug (lab).** A price list charges the same amount for every request, set from the 128-in / 128-out request plus a margin. In `per-request-vs-per-token.csv`, find the shape that loses the most money per request and the shape that earns the most. Why do ranking the shapes by cost per request and by cost per output token give different orders? Why is neither enough to compare customers, and what is?
 
-> Hint: one shape has a single output token. What happens to "cost per output token" for a request that is almost all prefill?
+> Hint: two shapes have a single output token. What happens to "cost per output token" for a request that is almost all prefill, and what does that say about pricing output tokens alone?
 
 **8. Design.** You will sell this model by the token with two prices, one for input tokens and one for output tokens. Using the fit of the lab (`token-cost-coefficients.csv`), your own hourly cost and the utilisation you can honestly expect, say how you would set the two prices, what margin you would add and for which kinds of traffic you would expect to lose money. Say which number in your answer is measured, which is assumed and which you would still have to measure.
 
