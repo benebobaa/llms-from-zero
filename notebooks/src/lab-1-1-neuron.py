@@ -245,7 +245,7 @@ except Exception as e:
 # ### 7c · The pattern a line cannot draw
 #
 # A different class: students pass when they studied **and** slept enough, or when they did
-# neither and the exam was cancelled for them (a made-up rule, but it has the shape of XOR).
+# neither and the exam was cancelled for them (a made-up rule with the shape of XOR, labels flipped: strictly it is XNOR, and the geometry is the same).
 
 # %%
 XOR_LIKE = [(2, 2, 1), (2, 8, 0), (8, 2, 0), (8, 8, 1),
