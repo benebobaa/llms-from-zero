@@ -47,6 +47,18 @@
 - Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
   Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
 
+## 2026-12-03 ~00:30 WIB: GPU re-runs, L4 probe, Companion resynced (LIVE ae26df0)
+- RTX 3060 (agy Neon, rerun/gpu-2, merge ae26df0; director checked every median/range and queue count against the CSVs):
+  Ch 7.1 restart x3 per setting (default --shutdown-timeout 0 now HANGS open connections in 3/3 repeats: vLLM 0.34.0
+  kills the engine before the abort frame; notebook got a 25 s read timeout; timeout 60: streams 3.52 s, exit 6.19 s),
+  API tour saved (api-tour.csv, 614 lines), steady-window capacity 18.49 req/s done / 19.16 by tokens at 24 req/s,
+  Lab 0.1 8a 3,013-4,051 TFLOP/s. Merge commit message is the default one (README conflict resolved by hand).
+- Colab: L4 probe saved (data/gpu-probe/l4.txt): FP8 4096 matmul 145.10 vs bf16 77.85 TFLOP/s -> Ch 5.1, 6.3, card.
+  A100 and T4: "Service Unavailable" 2026-12-02 ~23:30; retry one at a time another day. Balance 199.75.
+- Instructor Companion resynced with every review page (Sonnet, rev 360).
+- Worktrees pruned (66) and merged branches deleted; review reports archived in .work/reviews/ (git-ignored).
+- Still open: Colab A100/T4 probes; Lab 5.4 T4 path untested; 7.3 Q4 Companion bootstrap number is computed, not saved.
+
 ## 2026-12-02 ~22:55 WIB: every chapter has a cross-family technical review
 - 20:47 network outage killed the session and 3 agy workers; nothing lost (resumed/restarted 21:30).
 - GPU re-run Lab 7.2 (cancelled requests at the lower bound, closed-loop TTFT) + Lab 5.4: merged, numbers updated.

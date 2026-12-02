@@ -1,6 +1,6 @@
 # Handoff: LLMs from Zero
 
-**2026-12-02 22:55 WIB: whole book live, every chapter technically reviewed and fixed (pushed 513b5dd). Open items: TRACKER.md entry '2026-12-02 ~22:55'. The rest of this file is history.**
+**2026-12-03 00:30 WIB: whole book live (ae26df0), every chapter reviewed and fixed, GPU re-runs done, Companion resynced. Open items: TRACKER.md top entry. The rest of this file is history.**
 
 
 Resume only when the operator says "continue". Read `AGENTS.md`, `TRACKER.md` and this file first.
