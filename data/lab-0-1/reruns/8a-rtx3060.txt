@@ -1,0 +1,6 @@
+Python 3.12.3 | Linux x86_64 | PyTorch 2.15.0+cu132 | CUDA 13.2 | GPU: NVIDIA GeForce RTX 3060 | driver 580.178.04
+Playground 8a ('The impossible speed-up') on cuda, 3 runs (exact notebook cell, n = 4096, 10 matmuls, no sync):
+  run 1: cuda: 'measured' 3013.2 TFLOP/s (elapsed 0.456 ms)
+  run 2: cuda: 'measured' 3792.2 TFLOP/s (elapsed 0.362 ms)
+  run 3: cuda: 'measured' 4050.7 TFLOP/s (elapsed 0.339 ms)
+Summary (3 runs): median 3792.2 TFLOP/s, range 3013.2 to 4050.7 TFLOP/s

@@ -28,8 +28,8 @@ itl_ms = [(b - a) * 1e3 for a, b in zip(stamps, stamps[1:])]
 | `27.0 ms` | TTFT of the 16-token completion stream | Ch 7.1, `data/lab-7-1-serve/sse-events.csv` |
 | `10.4 ms` | mean ITL over the 15 gaps, `(183.5 − 27.0) ÷ 15` | Ch 7.1 |
 | `34` lines | the whole stream: `16` events plus `[DONE]` | Ch 7.1, Lab 7.1 |
-| `5` vs `34` | prompt tokens for the same words as a completion and as a chat message (the template adds `29`) | Ch 7.1 |
-| `4096` | `max_model_len` in the lab: the most a prompt plus its answer may use | Ch 7.1 |
+| `5` vs `34` | prompt tokens for the same words as a completion and as a chat message (the template adds `29`) | Ch 7.1, `data/lab-7-1-serve/api-tour.csv` |
+| `4096` | `max_model_len` in the lab: the most a prompt plus its answer may use | Ch 7.1, `data/lab-7-1-serve/api-tour.csv` |
 
 ## How it fails
 

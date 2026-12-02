@@ -46,9 +46,9 @@ The notebook's Explore table asks you to go to `n = 8192`, try `bfloat16`, compa
 
 | | Break | Symptom | What you are learning |
 | --- | --- | --- | --- |
-| 8a | time the GPU without `synchronize` | a "measured" speed far above what the chip can do (2,127 TFLOP/s on the Colab T4; on the M1's GPU three reruns printed 600, 2,043 and 2,332) | the CPU only queues work for the GPU; your stopwatch measured the queueing |
+| 8a | time the GPU without `synchronize` | a "measured" speed far above what the chip can do (on the RTX 3060, three reruns printed 3,013, 3,792 and 4,051 TFLOP/s; on the Colab T4, 2,127; on the M1's GPU, three reruns printed 600, 2,043 and 2,332) | the CPU only queues work for the GPU; your stopwatch measured the queueing |
 | 8b | ask for a 65,536 × 65,536 multiply | `OutOfMemoryError` on a GPU; a skip message on a laptop | read a memory error, and compute what fits before you allocate |
 
-The 8a number changes a lot from run to run (the three M1 reruns above are saved in `data/lab-0-1/reruns/`); only the fact that it is far above the chip's peak is stable. The first runs on the RTX 3060 and the M1 printed 2,609 and 1,076 TFLOP/s, but those printouts were not saved, so this page quotes only saved runs.
+The 8a number changes a lot from run to run (the RTX 3060 and M1 reruns above are saved in `data/lab-0-1/reruns/8a-rtx3060.txt` and `data/lab-0-1/reruns/rerun_this_mac-output.txt`); only the fact that it is far above the chip's peak is stable.
 
 Write down symptom, cause, evidence and fix for both. Review 0.1 has hints.
