@@ -67,7 +67,7 @@ You are done with the build part when:
 
 - `grad_check()` passes with relative error `< 1e-8` on both the worked student and the random trials;
 - retraining `STUDENTS` matches Lab 1.1's checkpoint (`w1 +1.116`, `w2 +0.826`, `b -10.459`, loss `0.1928`, `20/20`);
-- the log-log step-time plot shows numerical time growing roughly as `n²` and backprop time growing roughly as `n`, with backprop overtaking numerical by `n = 128` and beating it clearly at `n = 512`.
+- the log-log step-time plot shows numerical time growing faster than backprop time: close to `n²` for the large `n` (about `12.8×` then `15.2×` for each `4×` step from `n = 32`) and about `n` for backprop, with backprop overtaking numerical by `n = 128` in the book's run and beating it clearly at `n = 512`. Where the lines cross depends on your machine.
 
 ## Explore
 

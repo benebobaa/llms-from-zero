@@ -43,7 +43,7 @@ Without ReLU: W_eff = [0.0, 0.0] b_eff = [15.0]
 Max diff between two linear layers and collapsed one: 0.0
 ```
 
-The spirals (400 points, Adam, `lr = 0.03`, 2000 steps):
+The spirals (400 points, Adam, `lr = 0.03`, 2000 steps, one run with `seed = 5`; other seeds give different numbers for 2, 4 and 8 units):
 
 ```text
 hidden= 1  params=  5  acc= 59.0%  loss=0.5829
@@ -70,7 +70,7 @@ You are done with the build part when:
 
 - the hand-set network gets `8/8` and the loss `0.0367`, and you can trace one row of the table with a pencil;
 - the PyTorch network reaches `8/8` and its loss falls below `0.01` by step 2000;
-- accuracy on the spirals rises with hidden width, from about `59 %` at 1 unit to `100 %` at 32;
+- accuracy on the spirals rises with hidden width overall, from about `59 %` at 1 unit to `100 %` at 32 (the values in between change from seed to seed, so do not expect `76.0 %` and `96.2 %` exactly with another seed);
 - on your own machine the GPU is slower than the CPU on the tiny network and faster on the big one (if you have no GPU, your notebook only lists `cpu` and you skip this comparison).
 
 ## Explore
@@ -81,9 +81,9 @@ The notebook's Explore table has five knobs: hidden size beyond 32 (`16` and `64
 
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
-| 8a | two `nn.Linear` layers with no activation between them | no error, 9 parameters, but the loss stays at `0.6931` and only 2 of 8 points are right | two linear layers multiply out to one, so depth without a nonlinearity buys nothing |
+| 8a | two `nn.Linear` layers with no activation between them | no error, 9 parameters, but the loss stays at `0.6931` and only 2 of 8 points are right (the `2` is not meaningful: every score is near zero, so the guesses are almost random) | two linear layers multiply out to one, so depth without a nonlinearity buys nothing |
 | 8b | `optimizer.zero_grad()` deleted from the loop | the summed gradient norm climbs from `0.94` to `5.14` by step 20 and the loss stalls near `0.50` instead of falling | gradients add into `.grad` (Ch 1.2), so a stale gradient keeps pushing old directions |
-| 8c | 16 hidden ReLU units with `lr = 2.0` | the loss freezes at `0.6931` and all 16 of 16 hidden units output `0` on every input | a dead ReLU has slope 0, so no later step can revive it; how to prevent it |
+| 8c | 16 hidden ReLU units with `lr = 2.0` | the loss freezes at `0.6931` and all 16 of 16 hidden units output `0` on every input | a dead ReLU has slope 0, so in this network no later step revives it; how to prevent it |
 | 8d | `nn.Linear(3, 4)` fed the `[8, 2]` batch | `RuntimeError: addmm: mat1 and mat2 shapes cannot be multiplied (8x2 and 3x4)` | reading shape errors: where each number comes from, and why the weight appears transposed |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 1.3 has hints.
