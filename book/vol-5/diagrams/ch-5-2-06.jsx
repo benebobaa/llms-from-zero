@@ -223,12 +223,15 @@ export default function Ch5206LabGrid({
 
       {/* Headline callout box in upper-right empty space */}
       <g>
-        <rect x="462" y="106" width="262" height="52" rx="7" fill={surface} stroke={cat1} strokeWidth="1.3" />
+        <rect x="462" y="106" width="262" height="68" rx="7" fill={surface} stroke={cat1} strokeWidth="1.3" />
         <text x="474" y="126" fontSize="12" fontWeight="700" fill={ink}>
-          {matchedSmallWins} of {matchedTotal} matched-compute pairs:
+          {matchedSmallWins} of {matchedTotal} pairs within 20 % compute:
         </text>
         <text x="474" y="145" fontSize="11.5" fill={quiet}>
           the smaller model on more tokens wins
+        </text>
+        <text x="474" y="162" fontSize="11.5" fill={quiet}>
+          ({equalComputeSmallWins} of {matchedTotal} at equal compute, interpolated)
         </text>
       </g>
 
