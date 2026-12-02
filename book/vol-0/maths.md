@@ -95,7 +95,7 @@ The number `e ≈ 2.718` is the base of the natural exponential `exp(x) = eˣ`. 
 e^{a+b} = e^a e^b \qquad \ln(ab) = \ln a + \ln b \qquad \ln(a^k) = k \ln a \qquad \ln\frac{a}{b} = \ln a - \ln b
 ```
 
-**Why logs of tiny probabilities.** The probability of a whole text is the product of the probability of each token. A 200-token text whose tokens each have probability 0.01 has probability `0.01²⁰⁰ = 10⁻⁴⁰⁰`. That is smaller than the smallest number a 64-bit float can store (about `10⁻³⁰⁸`), so the computer stores `0`. The 32-bit limit is only about `10⁻³⁸`. The sum of logs has no such problem.
+**Why logs of tiny probabilities.** The probability of a whole text is the product of the probability of each token. A 200-token text whose tokens each have probability 0.01 has probability `0.01²⁰⁰ = 10⁻⁴⁰⁰`. That is smaller than the smallest normal number a 64-bit float can store (about `10⁻³⁰⁸`; even the special tiny "subnormal" values of Ch 5.1 stop near `10⁻³²⁴`), so the computer stores `0`. For 32-bit floats the normal limit is only about `10⁻³⁸`. The sum of logs has no such problem.
 
 **Worked example.** `ln 2 = 0.693` and `ln 3 = 1.099`, so `ln 2 + ln 3 = 1.792`. And `ln 6 = 1.792`: the log of a product is the sum of the logs. For the text above: `ln(0.01) = −4.605`, and `200 × (−4.605) = −921.0`, a perfectly ordinary number.
 
@@ -192,9 +192,9 @@ Used in: Ch 3.1, Ch 3.2.
 
 The p-th percentile is the value that p % of your measurements do not exceed, so p50 describes the typical case and p99 describes the slow tail.
 
-Sort the measurements from smallest to largest. The **median**, or p50, is the middle one. The **nearest-rank** method gives any percentile directly: with `n` measurements, take the one at position `⌈p/100 × n⌉` in the sorted list, counting from 1. The answer is always a value that was really measured. Servers report p50, p95 and p99 because an average hides the slow requests that users notice.
+Sort the measurements from smallest to largest. The **median**, or p50, is the middle one. The **nearest-rank** method gives any percentile directly: with `n` measurements, take the one at position `⌈p/100 × n⌉` in the sorted list, counting from 1. The answer is always a value that was really measured. Tools differ in this last step: some take position `⌈p/100 × n⌉`, some round `p/100 × (n − 1)` to the nearest position counting from 0 (Lab 7.1 does this), and some interpolate between two neighbours. With many measurements they agree; with few, check which one a report used. Servers report p50, p95 and p99 because an average hides the slow requests that users notice.
 
-**Why p99 needs many samples.** The top 1 % of 50 measurements is half a measurement, so p99 is simply the largest one. With 100 measurements it is the second largest. Until you have several hundred, one unlucky request decides the number, and running the test again moves it a lot. Ch 7.1 shows a 53-request run where p99 is almost the maximum. p50 is far steadier: it settles with far fewer samples.
+**Why p99 needs many samples.** The top 1 % of 50 measurements is half a measurement, so p99 is simply the largest one. With 100 measurements it is the second largest. Until you have several hundred, one unlucky request decides the number, and running the test again moves it a lot. Ch 7.1 shows a 53-request run where p99 is the second largest value, almost the maximum. p50 is far steadier: it settles with far fewer samples.
 
 **Worked example.** Ten latencies in milliseconds: `12, 15, 11, 14, 90, 13, 16, 12, 18, 250`. Sorted: `11, 12, 12, 13, 14, 15, 16, 18, 90, 250`. p50: position `⌈0.50 × 10⌉ = 5`, value `14`. p95: position `⌈9.5⌉ = 10`, value `250`. p99: position `⌈9.9⌉ = 10`, value `250`. The mean is `451 / 10 = 45.1`: more than three times the median, and still far from the slow requests.
 
