@@ -35,7 +35,8 @@ loss = F.cross_entropy(logits.reshape(-1, V), targets.reshape(-1))
 | --- | --- | --- |
 | `ValueError: math domain error` or `NaN` in custom loss | `log(softmax(z))` underflows a probability to `0.0` and takes `log(0)` | Pass raw logits to `F.cross_entropy` (or `F.binary_cross_entropy_with_logits`) |
 | Loss stalls near `9.825` on `V = 50,257` with no error | Calling `softmax` before `F.cross_entropy` applies softmax twice | Return raw logits from `model.forward()`, never probabilities |
-| Step-zero loss is `30` or `1.2` instead of `≈ log V` | Overconfident initial weights or misaligned shifted targets | Verify targets are shifted by one token and check weight initialisation |
+| Step-zero loss is `30` instead of `≈ log V` | Overconfident initial weights | Check weight initialisation |
+| Step-zero loss is right, but the loss falls toward `0` within about a hundred steps (`0.95` against `5.07` in a small rerun) | Targets not shifted by one token: each position predicts the token it was given. A fresh model hides this at step zero (`10.02` against `11.06` on GPT-2 small) | Verify targets are shifted by one token; watch the first hundred steps, not only step zero |
 
 ## Related
 

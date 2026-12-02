@@ -99,7 +99,7 @@ A vertical (or clean left-to-right) stack of tensor blocks sized roughly in prop
 1. `token IDs`: `[8, 1024]` (integers).
 2. `embeddings`: `[8, 1024, 768]` (Ch 2.2).
 3. Grey box `transformer blocks (Vol 3)` preserving `[8, 1024, 768]`.
-4. `output linear layer`: weight `[768, 50,257] = 38.6 M weights` (`31.1%` of 124M, tied with embeddings; `77 M FLOP / token`).
+4. `output linear layer`: weight `[768, 50,257] = 38.6 M weights` (`31.0%` of 124.4M, tied with embeddings; `77 M FLOP / token`).
 5. `logits`: `[8, 1024, 50,257]` — visibly largest block, highlighted in accent colour, labelled `"411.7 M values · 1.65 GB in float32 (+ 1.65 GB gradient)"`.
 6. `reshape`: `logits.reshape(-1, 50257) → [8,192, 50,257]` paired with side input `targets.reshape(-1) → [8,192]` (input tokens shifted left by 1).
 7. `F.cross_entropy` → `"one scalar: mean loss over 8,192 predictions"`.

@@ -1,0 +1,139 @@
+PyTorch 2.15.0 | tiktoken 0.14.0
+one-hot distances between all pairs (Euclidean):
+   [0.0, 1.4142, 1.4142, 1.4142]
+   [1.4142, 0.0, 1.4142, 1.4142]
+   [1.4142, 1.4142, 0.0, 1.4142]
+   [1.4142, 1.4142, 1.4142, 0.0]
+one-hot cosine similarity of cat and dog: 0.0
+
+row lookup  : [0.5684, -1.0845, -1.3986]
+one-hot @ E : [0.5684, -1.0845, -1.3986]
+max abs difference: 0.0
+nn.Embedding gives the same: True
+a=[3.0, 4.0]  b=[6.0, 8.0]  dot=  50.0  |a|=5.0  |b|=10.0  cosine=+1.000
+a=[3.0, 4.0]  c=[4.0, -3.0]  dot=   0.0  |a|=5.0  |c|=5.0  cosine=+0.000
+4843 stories, 4,000,000 bytes downloaded
+first story starts: 'Spot. Spot saw the shiny car and said, "Wow, Kitty, your car is so bright and clean!" Kitty smiled and replied, "Thank y'
+train tokens 865,078   val tokens 85,043   vocabulary used V = 8,343 (of 50,257)
+tokens that occur only in validation: 148 (249 occurrences); V - those = 8,195 seen in training
+log V = 9.0292
+most frequent tokens: [('.', 60577), (' and', 31934), (',', 31587), (' the', 31434), (' to', 24521), (' a', 22170), (' was', 20107), ('\n', 16244)]
+GPT-2 small embedding table: 50,257 x 768 = 38,597,376 weights
+unigram (no context) validation loss: 5.9310
+step-zero loss 9.0241   (log V = 9.0292)
+distinct input tokens in the batch: 539
+rows of the table that changed:     539 of 8343
+Adam step 1 changed 539 rows (batch 1 holds 539 distinct tokens)
+Adam step 2 changed 837 rows; batch 2 holds 537 distinct tokens, so 300 rows moved although they are not in batch 2
+query words kept: ['girl', 'boy', 'dog', 'cat', 'mom', 'happy', 'sad', 'play', 'big', 'day', 'Lily', 'Tim']
+
+BEFORE training (random table):
+    girl -> ['mother', 'bugs', 'butter', 'embarrassed', 'fear']
+     boy -> ['step', 'be', 'prepare', 'garden', 'incredible']
+     dog -> ['dough', 'dish', 'belonged', 'v', 'world']
+     cat -> ['raining', 'seat', 'surprised', '"', 'accidentally']
+     mom -> ['glowing', 'imagine', '!"', 'card', 'w']
+   happy -> ['ashamed', 'dinner', 'answered', 'all', 'h']
+     sad -> ['scared', 'can', 'b', 'cover', 'finish']
+    play -> ['graceful', 'days', 'by', 'steal', 'called']
+     big -> ['breath', 'off', 'yellow', 'Andy', 'comfort']
+     day -> ['treasure', 'sent', 'lying', 'Joe', 'danger']
+    Lily -> ['danger', 'oak', 'Of', 'hoped', 'onion']
+     Tim -> ['flower', 'cozy', 'j', 'picture', 'branch']
+[learned_d32] step     0  train     nan  val 9.0234  (   0s)
+[learned_d32] step  1000  train  3.6812  val 3.9373  (  19s)
+[learned_d32] step  2000  train  3.4193  val 3.7812  (  37s)
+trained in 37 s
+
+AFTER training:
+    girl -> ['cow', 'brothers', 'Toby', 'Sarah', 'penny']
+     boy -> ['mouse', 'child', 'ie', 'unk', 'bull']
+     dog -> ['cat', 'puppy', 'Max', 'turtle', 'by']
+     cat -> ['dog', 'uffy', 'affe', 'Max', 'sister']
+     mom -> ['mum', 'mother', 'dad', 'Jane', 'judge']
+   happy -> ['excited', 'shell', 'anxious', 'ashamed', 'sighed']
+     sad -> ['scared', 'thirsty', 'frustrated', 'disappointed', 'cry']
+    play -> ['playing', 'played', 'organize', 'bake', 'filled']
+     big -> ['fake', 'huge', 'small', 'soft', 'shiny']
+     day -> ['work', 'So', 'morning', 'Finally', 'So']
+    Lily -> ['Sue', 'Daisy', 'Mia', 'Sally', 'Sarah']
+     Tim -> ['Tim', 'Sam', 'log', 'Tom', 'flashlight']
+saved neighbours.csv
+log V                 : 9.0292
+unigram validation    : 5.9310
+model step 0 (val)    : 9.0234
+model step 2000 train : 3.4193
+model step 2000 val   : 3.7812   (perplexity 43.9)
+learned table: PC1 carries 9.0 % of the variation, PC2 7.8 %, together 16.8 %
+random table : PC1 5.8 %, PC2 5.3 %, together 11.1 %
+saved pca-learned.csv
+all 200 tokens: PC1 spans -0.97 … +1.80, PC2 spans -1.02 … +1.19
+boy/girl names among them: [('Lily', -0.07, 0.65), ('Tim', -0.1, 0.63), ('Tom', -0.14, 0.63), ('Ben', -0.11, 0.6), ('Max', -0.08, 0.61), ('Jack', 0.05, 0.58), ('Sam', -0.04, 0.7)]
+names span PC1 -0.14 … +0.05, PC2 +0.58 … +0.70
+/Users/bene/Documents/benelabs/.worktrees/llms-fix-g-2/.work/run22/../../notebooks/src/lab-2-2-embeddings.py:409: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.tight_layout(); plt.show()
+    he : she    =    boy : ?   expected girl     got ['elephant', 'robot', 'mouse']   miss
+    he : she    =    dad : ?   expected mom      got ['mom', 'parents', 'musician']   OK
+   his : her    =     he : ?   expected she      got ['she', 'Joe', 'Jack']   OK
+   big : small  =   tall : ?   expected short    got ['brown', 'patient', 'filthy']   miss
+   sad : happy  =  cried : ?   expected laughed  got ['stories', 'stage', 'pleased']   miss
+   dog : dogs   =    cat : ?   expected cats     got ['nicely', 'slide', 'stones']   miss
+   boy : boys   =   girl : ?   expected girls    got ['girls', 'painting', 'Why']   OK
+    is : was    =    are : ?   expected were     got ['were', 'become', 'being']   OK
+top-1 correct: 4 of 8
+  without scaling rows to length 1: he : she = dad : ?  gives ['musician', 'parents', 'mom']
+  without scaling rows to length 1: big : small = tall : ?  gives ['filthy', 'patient', 'the']
+  without scaling rows to length 1: sad : happy = cried : ?  gives ['stage', 'stories', 'pleased']
+top-1 correct when the rows are NOT scaled to length 1 first: 3 of 8
+saved analogies.csv
+d=  1  table weights=   8,343  train 4.8163  val 4.9386
+d=  2  table weights=  16,686  train 4.4106  val 4.5653
+d=  4  table weights=  33,372  train 4.0639  val 4.2795
+d=  8  table weights=  66,744  train 3.7528  val 4.0220
+d= 16  table weights= 133,488  train 3.5528  val 3.8684
+d= 32  table weights= 266,976  train 3.4193  val 3.7812
+d= 64  table weights= 533,952  train 3.3206  val 3.7311
+saved d-sweep.csv
+validation windows: 85,040 in all, 10,000 in the reported loss; training windows: 865,075
+unigram loss on the first 10,000 validation windows: 6.0240; on all validation windows: 5.9310; on all validation tokens (section 4): 5.9310
+           run  train(rolling)  train(final,all)  val(first 10k)  val(all)  gap reported  gap final/all
+           d=1          4.8163            4.7976          4.9386    4.7542       +0.1222        -0.0434
+           d=2          4.4106            4.3968          4.5653    4.3716       +0.1546        -0.0252
+           d=4          4.0639            4.0505          4.2795    4.0565       +0.2156        +0.0060
+           d=8          3.7528            3.7347          4.0220    3.7782       +0.2692        +0.0435
+          d=16          3.5528            3.5413          3.8684    3.6232       +0.3157        +0.0819
+          d=32          3.4193            3.4030          3.7812    3.5261       +0.3618        +0.1231
+          d=64          3.3206            3.3068          3.7311    3.4752       +0.4105        +0.1684
+saved gap-check.csv
+k=1  train 3.8569  val 4.0897
+k=2  train 3.5119  val 3.8398
+k=3  train 3.4193  val 3.7812
+k=4  train 3.3743  val 3.7786
+saved context-sweep.csv
+frozen random table: train 4.3848  val 4.6270
+learned table      : train 3.4193  val 3.7812
+(unigram 5.9310, log V 9.0292)
+neighbours of ' girl' with the frozen table: ['mother', 'bugs', 'butter', 'embarrassed', 'fear']
+frozen random table on the same footing as section 10b: train (final, all) 4.3680  val (all windows) 4.3702
+d = 1 : val 4.9386   d = 2 : val 4.5653   d = 32 : val 3.7812
+d = 1 : loss at step 500 / 1000 / 2000: [5.218, 5.128, 4.939]
+neighbours of ' girl' with d = 1, ranked by cosine: [':', '!', ';', '.', ',']
+  with one number per token the cosine of two tokens is +1 (same sign) or -1 (opposite sign): 1473 of 2529 tokens tie with ' girl' at +1.0, so topk picks five of them by row position, not by closeness
+  ' girl' sits at -0.0849; the five cosine 'neighbours' sit at [-0.7968, -1.5176, -0.4395, -1.6389, -0.7184]
+neighbours of ' girl' with d = 1, ranked by distance on the number line: ['goes', 'friendship', 'fields', 'bottom', 'musician']
+  same for ' dog' (cosine / distance): [':', '!', ';', '.', ','] / ['volcano', 'chicken', 'landed', 'am', 'family']
+cosine vs raw dot product, top 5 neighbours of each word:
+    girl  cosine ['cow', 'brothers', 'Toby', 'Sarah', 'penny']   dot ['years', ',"', '?"', '!"', 'name']
+     boy  cosine ['mouse', 'child', 'ie', 'unk', 'bull']   dot ['?"', '�', ',"', 'unk', 'Once']
+     dog  cosine ['cat', 'puppy', 'Max', 'turtle', 'by']   dot ['?"', 'name', 'picked', 'boy', 'unk']
+     cat  cosine ['dog', 'uffy', 'affe', 'Max', 'sister']   dot ['knocked', 'unk', 'boy', 'girl', 'Jimmy']
+     mom  cosine ['mum', 'mother', 'dad', 'Jane', 'judge']   dot ['Would', 'mum', 'Mom', ',"', 'proud']
+   happy  cosine ['excited', 'shell', 'anxious', 'ashamed', 'sighed']   dot [',"', 'end', 'learned', 'excited', 'Everywhere']
+query words whose top-5 contains a closing-quote token (," ?" !" ."): cosine 0 of 12
+query words whose top-5 contains a closing-quote token (," ?" !" ."): dot    5 of 12
+correlation between vector length and log(count), tokens seen >= 20 times: +0.365
+(the same over all 8,195 tokens seen at least once in training: +0.516)
+mean frequency rank of the 5 neighbours (0 = most frequent): cosine 863   dot 552
+saved loss-curves.csv
+saved summary.json
+Versions tested: Python 3.12.10, PyTorch 2.15.0, tiktoken 0.14.0, matplotlib 3.11.2, Darwin arm64 (cpu)

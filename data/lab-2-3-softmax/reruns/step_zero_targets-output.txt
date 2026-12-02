@@ -1,0 +1,15 @@
+tokens used: 145,434   V = 50,257   log V = 10.8249
+
+A. untied random embedding + output layer (std 0.02), 8 x 256 windows
+   unshifted targets (target = input): 10.8254
+   shifted targets (correct)         : 10.8253
+
+B. freshly initialised GPT-2 small (124,439,808 weights, tied head), 8 x 256 windows
+   parameters: 124,439,808
+   unshifted targets (target = input): 10.0248
+   shifted targets (correct)         : 11.0634
+   share of positions where the largest logit is the input token: 0.005
+
+C. small tied GPT-2-shaped model (2 layers, d = 128, 4 heads, T = 128), AdamW lr 1e-3, batch 8
+   shifted (correct) : step   0 10.8445 | step  10 9.0210 | step  25 6.8102 | step  50 5.6624 | step  75 5.5028 | step 100 5.0698
+   unshifted (bug)   : step   0 9.8546 | step  10 7.9980 | step  25 5.9021 | step  50 2.3625 | step  75 1.4409 | step 100 0.9496

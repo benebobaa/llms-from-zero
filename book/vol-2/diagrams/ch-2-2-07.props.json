@@ -1,7 +1,8 @@
 {
   "_generated_by": "data/make-props.py",
   "_sources": [
-    "data/lab-2-2-embeddings/loss-curves.csv"
+    "data/lab-2-2-embeddings/loss-curves.csv",
+    "data/lab-2-2-embeddings/summary.json"
   ],
   "logV": 9.0292,
   "unigram": 5.931,

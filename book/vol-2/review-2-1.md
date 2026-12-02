@@ -30,7 +30,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **7. Design.** Model A reports a loss of 2.4 nats per token with a tokenizer that gives 3.2 bytes per token. Model B reports 2.9 nats per token with a tokenizer that gives 4.5 bytes per token. Which model predicts the text better, and how did you decide?
 
-> Hint: put both on the same footing, nats per byte. Ch 2.3 said perplexities are only comparable across a shared tokenizer; this is the fix when they do not share one.
+> Hint: put both on the same footing, nats per byte. Ch 2.3 will show that perplexities are only comparable across a shared tokenizer; this is the fix when they do not share one.
 
 **8. Design (lab).** You are building a support assistant for Indonesian customers and may choose between a tokenizer trained on English text only, a large multilingual one, or training your own. Which numbers would you measure, on which text, before choosing? How would you estimate the monthly token volume for 5 million words?
 

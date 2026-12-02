@@ -1,7 +1,8 @@
 {
   "_generated_by": "data/make-props.py",
   "_sources": [
-    "data/lab-2-2-embeddings/pca-learned.csv"
+    "data/lab-2-2-embeddings/pca-learned.csv",
+    "data/lab-2-2-embeddings/summary.json"
   ],
   "xRange": [
     -1.1,
