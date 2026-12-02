@@ -1,0 +1,6 @@
+pattern score,"rank correlation with damage, 16 heads",same without L0H2 (15 heads),"two-sided p without L0H2 (scipy, average ranks)"
+previous-token score,0.25,0.51,0.05
+name score,-0.05,-0.16,0.567
+induction score,-0.22,-0.41,0.122
+sharpness (-entropy ratio),0.32,0.6,0.018
+story-start score,-0.24,-0.41,0.125

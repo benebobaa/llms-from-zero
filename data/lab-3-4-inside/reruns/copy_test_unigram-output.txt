@@ -1,0 +1,4 @@
+uniform random tokens written twice: first copy 12.598, second copy 12.156   (book: 12.598 / 12.156)
+a unigram predictor on tokens drawn uniformly from the 19,039 non-<eot> ids would pay 13.869 per token; the model pays 12.598 on the first copy; log V = 9.854
+model on ordinary validation text: 2.0392; unigram predictor on the validation tokens: 6.0062
+share of the uniform-test drop (0.442) that a control with fresh tokens (0.301) also shows: 0.68

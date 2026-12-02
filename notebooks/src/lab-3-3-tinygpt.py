@@ -121,7 +121,8 @@ def update_json(name, key, value):
 #    (c) an RTX 3060? Use Lab 0.1's matmul speeds: a training step costs about `6 ×` (weights in
 #    matrix products) floating-point operations per token.
 # 5. At the end of training, which is lower: the loss on the training stories or on the unseen
-#    validation stories? By how much, roughly, after fewer than 2 passes over the data?
+#    validation stories? By how much, roughly? (The quick setting makes 0.14 passes over the training
+#    data, the reference setting 4.63.)
 #
 # ## 2 · The data: TinyStories as a uint16 array
 #
@@ -595,8 +596,12 @@ save_csv(f"loss-curves-{SETTING}.csv", fields, rows)
 # %% [markdown]
 # ### The stories at each checkpoint
 #
-# Read them as a reader, not as a statistician. At step 0 the weights are random, so the model
-# draws tokens almost uniformly: this is what `loss ≈ log V` looks like in text.
+# Read them as a reader, not as a statistician. At step 0 the weights are random, so the
+# probabilities the model gives are almost uniform (that is what `loss ≈ log V` says). The samples
+# are not uniform draws, though: top-k 40 keeps the 40 highest scores, and in an untrained model with
+# tied weights these are mostly the tokens nearest the one just read, so tokens repeat ("saddle
+# saddle"). A CPU check on random input found the input token itself on top at 76 % of positions
+# (data/lab-3-3-tinygpt/reruns/step0_samples.py).
 
 # %%
 for step in sorted(samples):
@@ -760,10 +765,11 @@ save_csv("failure-lr.csv", ["run", "max_lr", "clip", "step", "val_loss"], pg_a)
 
 # %% [markdown]
 # Symptom: nothing crashes and no loss is `nan`, but the high-rate runs end far above the healthy
-# run, and the worst ones stop improving. Compare their final loss with the *unigram* loss printed
+# run, and the worst ones fall only slowly (they are all still falling at step 200). Compare their final loss with the *unigram* loss printed
 # further up (a model that ignores all context). What does a loss close to that value say about what
 # the model has learned? Where in the curve is the damage done: at the start, or later?
-# What did gradient clipping change, and why is it not a licence to raise the rate? What would you
+# What did gradient clipping change here (one seed per run: the book's two machines disagree on
+# its sign), and why is it not a licence to raise the rate? What would you
 # look at first in a real run (the curve, the gradient norm, the weights)?
 
 # ### 10b · Validating on the training data
@@ -802,9 +808,13 @@ save_csv("failure-same-data.csv", list(pg_b[0]), pg_b)
 def forward_stats(grad):
     x = torch.randint(0, V, (1, T), device=DEVICE)
     saved = [0]
+    saved_weights = [0]                                              # bytes of those that are the model's own parameters
+    param_ptrs = {p.data_ptr() for p in model.parameters()}
 
     def pack(t):
         saved[0] += t.numel() * t.element_size()
+        if t.data_ptr() in param_ptrs:                               # a weight saved by reference: it is in memory anyway
+            saved_weights[0] += t.numel() * t.element_size()
         return t
 
     ctx = nullcontext() if grad else torch.no_grad()
@@ -816,15 +826,18 @@ def forward_stats(grad):
         t0 = time.time()
         for _ in range(10):
             saved[0] = 0
+            saved_weights[0] = 0
             model(x)
         sync(DEVICE)
-    return (time.time() - t0) / 10 * 1000, saved[0] / 1e6
+    return (time.time() - t0) / 10 * 1000, saved[0] / 1e6, saved_weights[0] / 1e6
 
 
-ms_g, mb_g = forward_stats(grad=True)
-ms_n, mb_n = forward_stats(grad=False)
+ms_g, mb_g, mbw_g = forward_stats(grad=True)
+ms_n, mb_n, _ = forward_stats(grad=False)
 print(f"one forward pass of 1 x {T} tokens: with autograd {ms_g:.1f} ms, keeps {mb_g:.1f} MB for backward;"
       f" under no_grad {ms_n:.1f} ms, keeps {mb_n:.1f} MB")
+print(f"  of the {mb_g:.1f} MB, {mbw_g:.1f} MB are the model's own weights (saved by reference, in memory anyway);"
+      f" the activations that only exist because grad mode is on are {mb_g - mbw_g:.1f} MB")
 
 
 def generate_slow(model, idx, n):                                    # generate() without the decorator
@@ -861,8 +874,8 @@ save_csv("failure-no-grad.csv", ["case", "ms_per_forward", "mb_kept_for_backward
 
 # %% [markdown]
 # Symptom: generation works but is slower than it should be and the process uses more memory.
-# Where does the extra memory go, and how does it scale with the context length and the number of
-# layers? In the first model `model.eval()` changed nothing; in the second it changed the output.
+# Where does the extra memory go (how much of what autograd saves is just the weights?), and how does
+# it scale with the context length and the number of layers? In the first model `model.eval()` changed nothing; in the second it changed the output.
 # Which layers in a network behave differently in train and eval mode, and what would a chat
 # service sampling at `dropout = 0.2` in train mode look like to a user?
 

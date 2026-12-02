@@ -1,0 +1,22 @@
+== 10a: validation loss of the learning-rate runs (unigram loss 6.0062)
+  RTX 3060
+    good lr                  step 150 4.560  step 200 4.473  fall 150->200 0.086  vs unigram -1.533
+    10x lr                   step 150 5.506  step 200 5.409  fall 150->200 0.097  vs unigram -0.597
+    100x lr                  step 150 5.977  step 200 5.833  fall 150->200 0.143  vs unigram -0.173
+    100x lr, no clipping     step 150 5.969  step 200 5.903  fall 150->200 0.066  vs unigram -0.103
+    clipping vs no clipping at 100x, step 200: 5.833 vs 5.903  -> clipping helps by 0.070
+  M1 CPU
+    good lr                  step 150 4.552  step 200 4.466  fall 150->200 0.085  vs unigram -1.540
+    10x lr                   step 150 5.473  step 200 5.286  fall 150->200 0.187  vs unigram -0.720
+    100x lr                  step 150 6.133  step 200 6.067  fall 150->200 0.066  vs unigram +0.060
+    100x lr, no clipping     step 150 6.100  step 200 5.920  fall 150->200 0.181  vs unigram -0.087
+    clipping vs no clipping at 100x, step 200: 6.067 vs 5.920  -> clipping hurts by 0.147
+== 10b: loss on the 50,000-token training slice vs on unseen stories
+  RTX 3060: slice [9.87, 4.35, 3.75, 3.42, 3.15, 2.98, 2.88]  unseen [9.873, 4.818, 4.669, 4.703, 4.69, 4.713, 4.737]  minimum of unseen at step 200 (4.669), last 4.737; slice loss at step 600 2.88 (a memorised slice would be near 0)
+  M1 CPU: slice [9.87, 4.35, 3.75, 3.41, 3.14, 2.97, 2.87]  unseen [9.873, 4.816, 4.652, 4.691, 4.659, 4.712, 4.724]  minimum of unseen at step 200 (4.652), last 4.724; slice loss at step 600 2.87 (a memorised slice would be near 0)
+== 10c: forward pass timing and saved bytes (1 x 256 tokens)
+  RTX 3060: autograd on 1.7 ms, no_grad 1.2 ms, ratio 1.42 (timings to 0.1 ms: ratio between 1.32 and 1.52)
+  M1 CPU: autograd on 11.6 ms, no_grad 12.0 ms, ratio 0.97 (timings to 0.1 ms: ratio between 0.96 and 0.97)
+== the gap between training and validation loss (reference run, final-eval-reference.csv)
+  train, the 256 fixed windows of the table  vs  validation, the 256 fixed windows of the table: gap 0.0287, combined standard error 0.0314, gap / se = 0.9
+  train, 1,280 random windows  vs  validation, all 2,240 windows: gap 0.0427, combined standard error 0.0122, gap / se = 3.5

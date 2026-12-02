@@ -1,0 +1,9 @@
+untrained model (seed 1337) on 8 x 256 random token ids, V = 19,040
+  full softmax at temperature 1: mean entropy 9.829   (log V = 9.854)
+  the logit argmax equals the input token at 75.8 % of positions
+  mean rank of the input token among the 19,040 logits: 8.1 (a uniform draw would give 9,520); in the top 40: 96.8 % of positions
+
+the three step-0 samples of the chapter (prompts of Lab 3.3, T = 0.8, top-k 40, 60 tokens, seeds 0..2), regenerated on the CPU:
+  sample 0: 55 distinct tokens in 60; adjacent repeated tokens 5; tokens that already occurred earlier in the continuation 5; identical to the stored quick-run (M1 CPU float32) sample: True; to the stored reference-run (GPU bfloat16) sample: False
+  sample 1: 55 distinct tokens in 60; adjacent repeated tokens 3; tokens that already occurred earlier in the continuation 5; identical to the stored quick-run (M1 CPU float32) sample: True; to the stored reference-run (GPU bfloat16) sample: True
+  sample 2: 55 distinct tokens in 60; adjacent repeated tokens 5; tokens that already occurred earlier in the continuation 5; identical to the stored quick-run (M1 CPU float32) sample: True; to the stored reference-run (GPU bfloat16) sample: False

@@ -20,15 +20,15 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: the parts are the token embedding `V × d`, the position embedding `T × d`, `n_layer` blocks of `12d² + 13d`, and the final LayerNorm `2d`. Only the block part grows with the square of `d`.
 
-**5. Read this diagram.** In the learning-rate schedule diagram (the one with the warm-up and the cosine), find the step at which the rate is highest and the rate at the last step, and say what fraction of the peak the last one is. Then use the formula in the chapter to compute the rate at step 1,000 of the reference run, and say whether it is closer to the peak or to the final value.
+**5. Read this diagram.** In the learning-rate schedule diagram (the one with the warm-up and the cosine), find the step at which the rate is highest and the rate used by the last update (step 7,999; the training log prints `0` at step 8,000 because no update follows it), and say what fraction of the peak that rate is. Then use the formula in the chapter to compute the rate at step 1,000 of the reference run, and say whether it is closer to the peak or to the final value.
 
 > Hint: after warm-up, `p = (s − 200) / 7,800` and the rate is `max_lr × (0.1 + 0.9 × ½ (1 + cos πp))`. At `p = 0` the bracket is 1; at `p = 1` it is 0.1.
 
-**6. Read this diagram.** In the chart of training and validation loss of the reference run, read the loss at step 500 and at step 8,000 for both curves. Where do the two curves lie closest, where do they separate, and what does the size of the gap at the end tell you about whether the model has started to memorise the training stories? Which two horizontal reference lines are drawn, and what does each one mean?
+**6. Read this diagram.** In the chart of training and validation loss of the reference run, read the loss at step 500 and at step 8,000 for both curves. Where do the two curves lie closest, where do they separate, and what does the size of the gap at the end tell you about whether the model fits its training stories better than new ones, and is that the same as memorising them? Which two horizontal reference lines are drawn, and what does each one mean?
 
 > Hint: the notebook's table also reports the standard error of the estimates. A gap smaller than a few standard errors is not evidence of anything; compare the gap with the error bars you computed in the lab.
 
-**7. Debug (lab).** In failure playground 10a the learning rate is 10 and 100 times too high and nothing crashes. Use `failure-lr.csv` to say what the loss at step 200 is for each run, which run is closest to the unigram loss, and what that says about what the model has learned. Does gradient clipping rescue the run with the 100 times rate? Would you have noticed the problem in a real run if you only looked at the loss at step 50?
+**7. Debug (lab).** In failure playground 10a the learning rate is 10 and 100 times too high and nothing crashes. Use `failure-lr.csv` to say what the loss at step 200 is for each run, which run is closest to the unigram loss, and what that says about what the model has learned. Does gradient clipping rescue the run with the 100 times rate? (Compare `failure-lr.csv` with `failure-lr-m1cpu.csv`: each has one seed per run.) Would you have noticed the problem in a real run if you only looked at the loss at step 50?
 
 > Hint: compare each run's final value with the healthy run's, and with the unigram loss printed above the playground. Then compare how much each curve still falls between step 150 and step 200: all of them are still falling, so the question is how far behind the healthy run each one is, not whether it has stopped.
 
@@ -49,4 +49,4 @@ Compare these with your notebook before you move on (the quick setting changes o
 - learning rate at step 0, 199, 4,000 and 7,999: `1.0e-05`, `2.0e-03`, `1.136e-03`, `2.0e-04`
 - playground 10a at step 200: healthy `4.47`, 100 times the rate `5.83` (the unigram loss is `6.0062`)
 - playground 10b: the loss on unseen stories is lowest at step `200` (`4.67`) and ends at `4.74`, while the loss on the training slice ends at `2.88`
-- playground 10c: one forward pass keeps `22.1` MB for backward with autograd on and `0.0` MB under `no_grad`; with dropout `0.2` the same input gives outputs that differ in train mode and are identical in eval mode
+- playground 10c: one forward pass has autograd save `22.1` MB for backward (about `12.9` MB of it the weights, `9.2` MB activations) and `0.0` MB under `no_grad`; with dropout `0.2` the same input gives outputs that differ in train mode and are identical in eval mode

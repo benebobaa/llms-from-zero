@@ -1,0 +1,25 @@
+torch 2.15.0, cpu, float32
+stories 132,922 (train 130,263, validation 2,659)
+train tokens 28,302,567   validation tokens 573,450   V = 19,040   log V = 9.8543
+slice file 120,000,000 bytes; file bytes / all tokens = 4.1557   (the notebook's 'bytes per token')
+story text alone (stripped, without the 132,922 '<|endoftext|>' separators) 117,920,750 bytes; / (all tokens - 132,922 end-of-story tokens) = 4.1026; / all tokens = 4.0837
+training array as uint16: 56.6 MB
+unigram loss on the validation tokens (train counts + 1): 6.00619
+parameters 3,263,232
+seed 0: step-zero loss on one window 9.8897
+library vs hand-written attention: max abs difference of the logits 7.15e-07   (hardware dependent: the book's GPU run printed 7.75e-07)
+changing token 100: before position 100 0.0e+00, from position 100 on 1.4e+00
+seed 1337 (the training run's initial model), 256 fixed training windows (seed 11): 9.8723
+(the seed-0 value above is a different random model: the checks use seed 0, the training run 1337)
+lr_at(0) = 1.000000e-05
+lr_at(199) = 2.000000e-03
+lr_at(200) = 2.000000e-03
+lr_at(1000) = 1.953683e-03
+lr_at(4000) = 1.136239e-03
+lr_at(7999) = 2.000001e-04
+lr_at(8000) = 2.000000e-04
+fraction of the peak at step 7,999: 0.1000
+stored reference samples: 12, containing <|endoftext|>: 1 {'0': [False, False, False], '500': [True, False, False], '2000': [False, False, False], '8000': [False, False, False]}
+M1 CPU: 9,898 tokens/s -> 13,242 s = 3.6784 h = 3 h 40.7 min
+M1 mps: 22,149 tokens/s -> 5,918 s = 1.6438 h = 1 h 38.6 min
+speed ratios: bf16 b64 / M1 cpu 33.79, / M1 mps 15.10; fp32 b16 / M1 cpu 16.28, / M1 mps 7.27; fp32 b64 / M1 cpu 17.57

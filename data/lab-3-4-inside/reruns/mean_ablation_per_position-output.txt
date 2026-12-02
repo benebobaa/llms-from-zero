@@ -1,0 +1,6 @@
+baseline loss on the 256 evaluation windows (float32 cpu): 2.0392   (book: 2.0392)
+L0H2 replaced by zeros                                       : loss rise +0.940
+L0H2 replaced by global mean (the notebook's mean-ablation)  : loss rise +1.014
+L0H2 replaced by per-position mean                           : loss rise +0.065
+L0H2 output: norm of the global mean 0.18; mean over positions of |per-position mean - global mean| 0.79; mean spread across windows at one position 0.14
+L0H2 weight on position 0 from positions >= 1: 0.040 (an evenly spread head: 0.020)

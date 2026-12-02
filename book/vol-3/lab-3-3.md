@@ -2,7 +2,7 @@
 
 **Goal:** assemble the GPT of Ch 3.3 in about 200 lines of PyTorch, check it five ways before training, train it on TinyStories in a quick setting (a laptop CPU) and a reference setting (a GPU), read the loss curves and the stories it writes at four checkpoints, time training on every device you have, and break the training loop three ways.
 
-**Time:** about 4 hours (the notebook itself runs for about 13 minutes in the quick setting on an M1 CPU, and about 7 minutes in the reference setting on an RTX 3060). **Runs on:** any laptop, CPU only for the quick setting; the reference setting wants a GPU (an NVIDIA card, or Apple `mps`: about 1 h 38 min on the M1's GPU by the measured rate). Kaggle and Colab were not run here; the reference setting uses bfloat16 autocast on CUDA, so on a GPU older than Ampere make `autocast_for` return `nullcontext()` (float32), also not run here. On a laptop, run it with `uv run --with torch --with tiktoken --with matplotlib jupyter lab`. The notebook downloads 120 MB of TinyStories (training split, licence CDLA-Sharing-1.0) from Hugging Face by itself, so it needs internet once. Choose the setting with the environment variable `TINYGPT_SETTING` (`quick`, the default, or `reference`) and the device with `TINYGPT_DEVICE` (`cpu`, `mps`, `cuda`; default: the fastest present).
+**Time:** about 4 hours (the notebook itself runs for about 13 minutes in the quick setting on an M1 CPU, and about 7 minutes in the reference setting on an RTX 3060). **Runs on:** any laptop, CPU only for the quick setting; the reference setting wants a GPU (an NVIDIA card, or Apple `mps`: about 1 h 39 min on the M1's GPU by the measured rate). Kaggle and Colab were not run here; the reference setting uses bfloat16 autocast on CUDA, so on a GPU older than Ampere make `autocast_for` return `nullcontext()` (float32), also not run here. On a laptop, run it with `uv run --with torch --with tiktoken --with matplotlib jupyter lab`. The notebook downloads 120 MB of TinyStories (training split, licence CDLA-Sharing-1.0) from Hugging Face by itself, so it needs internet once. Choose the setting with the environment variable `TINYGPT_SETTING` (`quick`, the default, or `reference`) and the device with `TINYGPT_DEVICE` (`cpu`, `mps`, `cuda`; default: the fastest present).
 
 **Versions tested:**
 - quick setting: Python 3.12.10, PyTorch 2.15.0, tiktoken 0.14.0, matplotlib 3.11.2, Apple M1 laptop (macOS arm64) (cpu), executed headless on 2026-11-30 (training steps 512 s, 784 s with evaluation and sampling, on a machine that was also running other jobs).
@@ -26,7 +26,7 @@ The notebook walks through each step with code you run and change. In outline:
 8. **Read the run.** Samples from three fixed prompts at four checkpoints; the loss curves against `log V` and the unigram loss; the gap between training and validation with its standard error; generation with your own prompt at several temperatures.
 9. **Checkpoint, Explore, Failure playground** (below), then a last cell that prints the versions that ran.
 
-Everything is seeded (`1337` for the model and the batches). The notebook saves its measurements to `data/lab-3-3-tinygpt/` and a checkpoint (13.1 MB) to `.work/`.
+Everything is seeded: `1337` for the training run's model and batches, and a separate model with seed `0` for the five checks before training (so the checks' step-zero loss `9.8897` and the training run's `9.8723` are two different random models). The notebook saves its measurements to `data/lab-3-3-tinygpt/` and a checkpoint (13.1 MB) to `.work/`.
 
 ## Checkpoint
 
@@ -37,7 +37,7 @@ The data:
 ```text
 stories 132,922 (train 130,263, validation 2,659)
 train tokens 28,302,567   validation tokens 573,450   vocabulary used V = 19,040 (of 50,257)
-bytes per token: 4.16
+bytes per token: 4.16        (the 120 MB file divided by all tokens; the story text alone is about 4.1)
 log V = 9.8543
 round trip: Once upon a time, there was a little girl named Lily.
 ```
@@ -109,6 +109,8 @@ final : train 2.0242  val 2.0529   gap +0.0287   perplexity 7.8
 131,072,000 tokens in 395 s of training steps = 331,861 tokens/s (402 s with evaluation and sampling)
 ```
 
+The `lr` printed at step 8,000 (and at step 1,000 of the quick run) is `0`: the loop prints 0 for the final evaluation, which comes after the last update. The last update, at step 7,999, used `2.0e-4`, a tenth of the peak.
+
 How big the gap is, with standard errors:
 
 ```text
@@ -135,9 +137,9 @@ The notebook's Explore table has six knobs: the model size (`n_layer`, `d_model`
 
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
-| 10a | the learning rate multiplied by 10 and by 100 (200 steps of batch 8) | no error and no `nan`; validation loss at step 200 is `4.47` for the healthy run, `5.41` at 10 times the rate and `5.83` at 100 times (the unigram loss is `6.0062`); clipping does not rescue the 100 times run | a rate that is too high shows as a slow or stalled curve, not as a crash; a loss near the unigram value means the model has learned little beyond token frequencies; clipping bounds one step, not the direction |
-| 10b | evaluating on windows of the training slice instead of on unseen stories (a 50,000-token slice, 600 steps) | the "validation" loss on the training slice falls to `2.88` while the loss on unseen stories has its minimum `4.67` at step `200` and then rises to `4.74` | a validation set must be data the optimiser never saw; what overfitting looks like when the two curves part; why this model, with more weights than the slice has tokens, memorises |
-| 10c | generating without `torch.no_grad()` and without `model.eval()` | no error; one forward pass of 256 tokens keeps `22.1` MB for a backward pass that never comes and takes `1.7` ms instead of `1.2` ms; 40 tokens of generation take `1.37` times as long on the GPU (on the busy M1 CPU: no measurable difference); with dropout `0.2` the same input gives different outputs twice in train mode and identical ones in eval mode | what autograd stores and when; why `no_grad` is not optional in an inference loop; which layers behave differently in train and eval mode (the model of the lab has no dropout, so `eval()` changes nothing there, and the lab shows what it does when dropout exists) |
+| 10a | the learning rate multiplied by 10 and by 100 (200 steps of batch 8) | no error and no `nan`; validation loss at step 200 is `4.47` for the healthy run, `5.41` at 10 times the rate and `5.83` at 100 times (the unigram loss is `6.0062`); clipping does not rescue the 100 times run | a rate that is too high shows as a slow curve far behind the healthy one, not as a crash (all runs are still falling at step 200); a loss near the unigram value suggests the model has learned little beyond token frequencies; the effect of clipping is one seed per run and changes sign between the two machines (`0.07` better on the GPU, `0.15` worse on the M1), so it is not explained here |
+| 10b | evaluating on windows of the training slice instead of on unseen stories (a 50,000-token slice, 600 steps) | the "validation" loss on the training slice falls to `2.88` while the loss on unseen stories has its minimum `4.67` at step `200` and then rises to `4.74` | a validation set must be data the optimiser never saw; what overfitting looks like when the two curves part; why this model, with more weights than the slice has tokens, overfits it (the loss on the slice stays at `2.88`, not near `0`, so the slice is not memorised yet) |
+| 10c | generating without `torch.no_grad()` and without `model.eval()` | no error; one forward pass of 256 tokens has autograd save `22.1` MB for a backward pass that never comes (`12.9` MB of them are the model's own weights, in memory anyway; about `9.2` MB are activations) and takes `1.7` ms instead of `1.2` ms on the GPU (on the busy M1 CPU: no measurable difference; the notebook also prints a ratio for 40 greedy tokens, `1.37` in the GPU run, but does not save it, so it is not a checked number); with dropout `0.2` the same input gives different outputs twice in train mode and identical ones in eval mode | what autograd stores and when; why `no_grad` is not optional in an inference loop; which layers behave differently in train and eval mode (the model of the lab has no dropout, so `eval()` changes nothing there, and the lab shows what it does when dropout exists) |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 3.3 has hints.
 

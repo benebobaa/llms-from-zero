@@ -649,8 +649,10 @@ show(ablation_row("top-2 induction score: " + "+".join(f"L{l}H{h}" for l, h in t
 # ### Is "zero" a fair way to remove a head?
 #
 # A head that is set to zero writes something the model never saw during training. **Mean-ablation**
-# writes the head's *average* output instead (taken over other windows), which removes what the head
-# says about *this* input and keeps its typical offset. Repeat the single-head ablations with it.
+# writes the head's *average* output instead (taken over other windows). Our average is one vector
+# for all positions, so it removes what the head says about *this* input and also what it says about
+# the position. Repeat the single-head ablations with it. (A per-position average, one vector for each
+# of the 256 positions, is an Explore exercise below; for the flat head `L0H2` it changes the answer.)
 
 # %%
 sum_out = torch.zeros(L, H, DH); cnt = 0
@@ -710,7 +712,8 @@ save_csv("heads.csv", list(head_rows[0]), head_rows)
 # Three numbers per layer, averaged over 5 different story splits:
 # the test accuracy; the same probe trained on **randomly shuffled labels** (the control); and a
 # **token-only baseline** that predicts from the current token's identity alone (majority label per
-# token seen in training). The five places we read from: the embedding (token + position vector,
+# token seen in the probe's own training set, a few thousand positions: a small-sample floor, so a
+# baseline fitted on all training stories is stronger; see Ch 3.4). The five places we read from: the embedding (token + position vector,
 # before any block) and the residual stream after block 1, 2, 3 and 4.
 
 # %%
@@ -947,6 +950,7 @@ save_csv("logit-lens-by-layer.csv", list(lens_layer_rows[0]), lens_layer_rows)
 # | --- | --- | --- |
 # | Repeat length | `HALF = 16, 32, 128` | Does the second-copy loss depend on how far back the earlier copy is? At `HALF = 128` the sequence fills the whole context. |
 # | Ablation | remove the top 3 or 4 induction heads together; remove a head in layer 0 *and* one in a later layer | Do the effects add up, or does one removal change what the other does? |
+# | Mean-ablation | replace `L0H2` by its mean output *per position* (average `head_out` over the windows of `REF`, keep the position axis) instead of one vector | How much of the `+0.94` is left? What does that say about what the flat head provides? |
 # | Probe regularisation | `l2 = 0`, `1e-4`, `1`, `100` in `fit_logistic` | How does the test accuracy move, and the shuffled-label *train* accuracy? |
 # | Probe data | `SAMPLE_FRAC`, `cap_train` smaller | How many examples does a probe need before its accuracy stabilises? |
 # | New property | label "the next token is a full stop", or "this token is a pronoun" | Which layer first reads it above the token-only baseline? Which sentence of the text makes it hard? |

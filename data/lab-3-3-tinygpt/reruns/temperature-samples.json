@@ -1,0 +1,18 @@
+{
+ "temperature 0.3, top-k 40": {
+  "new_tokens": 80,
+  "text": "One day, a girl named Mia found a big, shiny rock. She wanted to play with it, but it was too high for her. She tried to reach it, but she could not. She was sad and wanted to make a new friend.\nShe asked her mom for help. Her mom said, \"Let's go to the store and buy a new rock.\" Mia was happy and said, \"Okay, mom. I will"
+ },
+ "temperature 0.8, top-k 40": {
+  "new_tokens": 80,
+  "text": "One day, a girl named Mia found a special ornament in her room. It was red and shiny and sparkly.\nMia picked up a ornament from the window at her room. She was so happy!\nMia wanted to hang the ornament in the window. She picked it up and showed it to her mom.\n\"Look, mom! my ornament is so pretty!\" she said, smiling.\nHer mom smiled and said"
+ },
+ "temperature 1.5, top-k 40": {
+  "new_tokens": 80,
+  "text": "One day, a girl named Mia found a little bug in a cage. The owl had sharp paws under the cage.\nBut a bird jumped on the cage. The owl told Molly, jumping and playing. Mia forgot all about the big cat. She listened to Sam and stayed away from me.\nThe next day, Mia saw the small ant. You should have stayed and watch the small little bird. She's very sad the hole belonged"
+ },
+ "temperature 0.8, top-k 1": {
+  "new_tokens": 80,
+  "text": "One day, a girl named Mia found a big box in the garage. She was very excited to see what was inside. She opened the box and found a big box. She opened the box and inside was a big box. She opened the box and inside was a big box. She opened the box and inside was a big box. She opened the box and inside was a big box. She opened the box and inside was a big box"
+ }
+}
