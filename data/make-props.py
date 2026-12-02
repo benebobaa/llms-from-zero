@@ -4968,6 +4968,7 @@ def build_ch_7_2_01() -> Path:
         "dayUtilPct": round(day["utilisation"] * 100, 1),
         "prefillTimes": round(pre["plannedRps"] / pre["measuredRps"], 2),
         "idleW": idle["gpu idle, no server process"],
+        "quotedDate": ass["Claude Opus 5.5 input"]["date"],
     })
     return out
 
