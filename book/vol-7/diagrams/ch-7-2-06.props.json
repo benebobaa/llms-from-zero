@@ -1,0 +1,103 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-2-cost/token-cost-coefficients.csv",
+    "data/lab-7-2-cost/token-cost-fit.csv",
+    "data/lab-7-2-cost/prefill-ignored.csv",
+    "data/lab-7-2-cost/concurrency-power.csv",
+    "data/lab-7-2-cost/assumptions-and-prices.csv"
+  ],
+  "coef": {
+    "a": 0.12343,
+    "b": 0.2264,
+    "d": 0.19616,
+    "aMj": 20.7696
+  },
+  "shapes": [
+    {
+      "nIn": 128,
+      "nOut": 128,
+      "prompt": 15.799,
+      "output": 28.9792,
+      "cache": 4.8208,
+      "total": 49.5991,
+      "promptShare": 0.3185
+    },
+    {
+      "nIn": 1024,
+      "nOut": 128,
+      "prompt": 126.3923,
+      "output": 28.9792,
+      "cache": 27.318,
+      "total": 182.6895,
+      "promptShare": 0.6918
+    },
+    {
+      "nIn": 16,
+      "nOut": 512,
+      "prompt": 1.9749,
+      "output": 115.9168,
+      "cache": 27.318,
+      "total": 145.2097,
+      "promptShare": 0.0136
+    },
+    {
+      "nIn": 512,
+      "nOut": 256,
+      "prompt": 63.1962,
+      "output": 57.9584,
+      "cache": 32.1389,
+      "total": 153.2934,
+      "promptShare": 0.4123
+    },
+    {
+      "nIn": 1024,
+      "nOut": 1,
+      "prompt": 126.3923,
+      "output": 0.2264,
+      "cache": 0.201,
+      "total": 126.8197,
+      "promptShare": 0.9966
+    }
+  ],
+  "times": 3.68,
+  "measuredRps": [
+    20.66,
+    4.85
+  ],
+  "measuredTimes": 4.26,
+  "outputTokens": [
+    {
+      "context": 192,
+      "ms": 0.264,
+      "times": 2.1
+    },
+    {
+      "context": 1088,
+      "ms": 0.44,
+      "times": 3.6
+    }
+  ],
+  "alone": {
+    "ms": 10.58,
+    "tokPerS": 94.5,
+    "times": 86.0
+  },
+  "prices": {
+    "Opus 5.5": {
+      "in": 4.0,
+      "out": 20.0
+    },
+    "Sonnet 5.5": {
+      "in": 2.0,
+      "out": 10.0
+    },
+    "Haiku 5.5 (prompts up to 100,000 tokens)": {
+      "in": 0.1,
+      "out": 0.5
+    }
+  },
+  "priceRatio": 5.0,
+  "priceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "priceDate": "2026-11-30"
+}

@@ -1,0 +1,41 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sweep-main.csv",
+    "data/lab-7-2-cost/capacity.csv",
+    "data/lab-7-2-cost/idle-power.csv",
+    "data/lab-7-2-cost/power-trace.csv",
+    "data/lab-7-2-cost/power-sweep.csv",
+    "data/lab-7-2-cost/concurrency-power.csv",
+    "data/lab-7-2-cost/shapes.csv",
+    "data/lab-7-2-cost/token-cost-fit.csv",
+    "data/lab-7-2-cost/token-cost-coefficients.csv",
+    "data/lab-7-2-cost/cost-per-mtok.csv",
+    "data/lab-7-2-cost/assumptions-and-prices.csv",
+    "data/lab-7-2-cost/day-profile.csv",
+    "data/lab-7-2-cost/day-summary.csv",
+    "data/lab-7-2-cost/prefill-ignored.csv",
+    "data/lab-7-2-cost/per-request-vs-per-token.csv"
+  ],
+  "files": [
+    "capacity.csv",
+    "idle-power.csv",
+    "power-trace.csv",
+    "power-sweep.csv",
+    "concurrency-power.csv",
+    "shapes.csv",
+    "token-cost-fit.csv",
+    "token-cost-coefficients.csv",
+    "cost-per-mtok.csv",
+    "assumptions-and-prices.csv",
+    "day-profile.csv",
+    "day-summary.csv",
+    "prefill-ignored.csv",
+    "per-request-vs-per-token.csv"
+  ],
+  "hourlyPrices": [
+    0.22,
+    0.5,
+    0.69
+  ]
+}

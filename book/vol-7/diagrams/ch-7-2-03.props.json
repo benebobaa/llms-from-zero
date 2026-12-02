@@ -1,0 +1,76 @@
+{
+  "_generated_by": "data/make-props.py",
+  "_sources": [
+    "data/lab-7-1-serve/sweep-main.csv",
+    "data/lab-7-2-cost/capacity.csv",
+    "data/lab-7-2-cost/assumptions-and-prices.csv"
+  ],
+  "bars": [
+    {
+      "targetMs": 100,
+      "capacity": 12.0,
+      "p95There": 95.9,
+      "tokPerSThere": 1495.4,
+      "users": 720.0,
+      "thinkS": 60.0,
+      "shareOfCeiling": 0.606,
+      "nextRate": 16.0,
+      "nextP95": 118.9
+    },
+    {
+      "targetMs": 200,
+      "capacity": 18.0,
+      "p95There": 186.9,
+      "tokPerSThere": 2239.6,
+      "users": 1080.0,
+      "thinkS": 60.0,
+      "shareOfCeiling": 0.907,
+      "nextRate": 20.0,
+      "nextP95": 293.3
+    },
+    {
+      "targetMs": 500,
+      "capacity": 20.0,
+      "p95There": 293.3,
+      "tokPerSThere": 2360.3,
+      "users": 1200.0,
+      "thinkS": 60.0,
+      "shareOfCeiling": 0.956,
+      "nextRate": 22.0,
+      "nextP95": 2924.4
+    },
+    {
+      "targetMs": 1000,
+      "capacity": 20.0,
+      "p95There": 293.3,
+      "tokPerSThere": 2360.3,
+      "users": 1200.0,
+      "thinkS": 60.0,
+      "shareOfCeiling": 0.956,
+      "nextRate": 22.0,
+      "nextP95": 2924.4
+    }
+  ],
+  "ceiling": {
+    "reqPerS": 19.29,
+    "tokPerS": 2469.6
+  },
+  "thinkS": 60.0,
+  "strip": {
+    "rate": 18.0,
+    "rows": [
+      {
+        "thinkS": 10.0,
+        "users": 180.0
+      },
+      {
+        "thinkS": 60.0,
+        "users": 1080.0
+      },
+      {
+        "thinkS": 600.0,
+        "users": 10800.0
+      }
+    ]
+  }
+}
