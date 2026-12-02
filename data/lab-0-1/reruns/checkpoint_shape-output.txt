@@ -1,0 +1,28 @@
+1. Does GFLOP/s rise with n and level off?  peak size, GFLOP/s at the peak and at n = 4096
+  Apple M1 laptop (macOS arm64 cpu  float32  peak n=  512    1226.0   n=4096     837.6   change from peak  -31.7 %
+  Apple M1 laptop (macOS arm64 mps  float32  peak n= 4096    1542.3   n=4096    1542.3   change from peak   +0.0 %
+  Apple M1 laptop (macOS arm64 mps  float16  peak n= 4096    1968.1   n=4096    1968.1   change from peak   +0.0 %
+  NVIDIA GeForce RTX 3060      cpu  float32  peak n= 2048     520.9   n=4096     482.7   change from peak   -7.3 %
+  NVIDIA GeForce RTX 3060      cuda float32  peak n= 2048    7712.2   n=4096    7633.5   change from peak   -1.0 %
+  NVIDIA GeForce RTX 3060      cuda float16  peak n= 4096   25843.2   n=4096   25843.2   change from peak   +0.0 %
+
+   falls between neighbouring sizes (CPU rows):
+  Apple M1 laptop (macOS arm64 n 512 -> 1024: 1226.0 -> 985.9 (-19.6 %)
+  Apple M1 laptop (macOS arm64 n 1024 -> 2048: 985.9 -> 858.9 (-12.9 %)
+  Apple M1 laptop (macOS arm64 n 2048 -> 4096: 858.9 -> 837.6 (-2.5 %)
+  NVIDIA GeForce RTX 3060      n 512 -> 1024: 475.9 -> 280.4 (-41.1 %)
+  NVIDIA GeForce RTX 3060      n 2048 -> 4096: 520.9 -> 482.7 (-7.3 %)
+
+2. GPU / CPU speed-up at n = 4096
+  Apple M1 laptop (macOS arm64 mps  float32     1542.3  =  1.84 x the M1 CPU (837.6)
+  Apple M1 laptop (macOS arm64 mps  float16     1968.1  =  2.35 x the M1 CPU (837.6)
+  NVIDIA GeForce RTX 3060      cuda float32     7633.5  = 15.81 x the PC CPU (482.7)
+  NVIDIA GeForce RTX 3060      cuda float16    25843.2  = 53.54 x the PC CPU (482.7)
+
+3. float16 / float32 on the same GPU
+  Apple M1 laptop (macOS arm64 mps  n=128: 0.97x  n=256: 1.09x  n=512: 1.29x  n=1024: 0.64x  n=2048: 1.49x  n=4096: 1.28x
+  NVIDIA GeForce RTX 3060      cuda n=128: 0.94x  n=256: 1.30x  n=512: 1.73x  n=1024: 2.48x  n=2048: 3.10x  n=4096: 3.39x
+
+4. RTX 3060 at n = 4096: 16-bit / PC CPU, 16-bit / M1 CPU, 16-bit / 32-bit, 32-bit / 16-bit peak
+  25843.2 / 482.7 = 53.54;  25843.2 / 837.6 = 30.85;  25843.2 / 7633.5 = 3.39;  7633.5 / 12.7375e3 = 0.599 of peak
+  3584 x 2 x 1.78 = 12759.04 GFLOP/s ; x 1.777 = 12737.54

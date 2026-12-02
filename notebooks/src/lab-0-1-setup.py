@@ -140,12 +140,14 @@ except ImportError:
 #
 # Your numbers depend on your machine, so check the *shape*, not the exact values:
 #
-# - On every processor, GFLOP/s **rises with n** and then levels off. Small multiplies cannot
-#   keep the hardware busy; big ones can.
+# - On a GPU, GFLOP/s **rises with n** and then levels off. Small multiplies cannot keep the
+#   hardware busy; big ones can. A CPU curve is **bumpier**: it can peak at a medium size and
+#   then dip, so do not expect a smooth climb.
 # - On a GPU, small sizes (128, 256) are often **no faster than the CPU**, sometimes slower:
 #   starting work on the GPU has a fixed cost that a tiny multiply cannot hide.
-# - At `n = 4096` the GPU is **many times** faster than the CPU, and `float16` is faster again
-#   than `float32`.
+# - At `n = 4096` a discrete NVIDIA GPU is **tens of times** faster than a CPU in `float16`, and
+#   `float16` is faster again than `float32` there. On an Apple-silicon Mac the gap is small: the
+#   M1's GPU is only about 2 times its CPU (and `float16` is not always faster than `float32`).
 #
 # The chapter (Ch 0.1) shows the book's own measurements on an Apple M1 laptop and an
 # NVIDIA RTX 3060, so you can place yours.
@@ -209,7 +211,8 @@ sync(dev)
 
 # %% [markdown]
 # Symptom: on a GPU, the "measured" speed is far above what the chip can physically do (an
-# RTX 3060's peak for `float32` is about 12.7 TFLOP/s; see Ch 0.1). What did the stopwatch
+# RTX 3060's peak for `float32` is about 12.7 TFLOP/s; see Ch 0.1). Run the cell three times: the
+# number changes a lot from run to run, but it stays far above the peak. What did the stopwatch
 # actually measure? Fix it, and explain why the last `sync(dev)` line still takes a while.
 # On a CPU the number looks normal: why does the CPU not have this trap?
 

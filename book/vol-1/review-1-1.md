@@ -20,9 +20,9 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: what happens to the number of correct answers when you nudge a weight by 0.001?
 
-**5. Debug (lab).** In failure playground 7a, which student made the loss crash, and what was the value of `p` for that student? Give two different ways to write a loss that cannot crash.
+**5. Debug (lab).** In failure playground 7a, which student made the loss crash, and what was the value of `p` for that student? Give two different ways to write a loss that cannot crash. In 7b, with the loss as written, the crash comes at a step where the students with `p` exactly 1.0 are *right*: why does the loss crash for them anyway?
 
-> Hint: print `z` and `p` for every student inside the loss. One fix limits `p`; the other rewrites `log(σ(z))` so that the sigmoid and the log are computed together. Search the PyTorch documentation for `BCEWithLogitsLoss`.
+> Hint: print `z` and `p` for every student inside the loss. In 7b also print `y`, and ask which terms the line `y * log(p) + (1 - y) * log(1 - p)` works out when `y = 1`. One fix limits `p`; the other rewrites `log(σ(z))` so that the sigmoid and the log are computed together. Search the PyTorch documentation for `BCEWithLogitsLoss`.
 
 **6. Debug (lab).** In 7b, with the fix that clips `p`, `lr = 2.0` gives a loss that never changes from step to step; with the stable form it keeps moving. Explain why the weights stopped moving in the first case and not in the second.
 

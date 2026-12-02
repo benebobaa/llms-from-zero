@@ -1,0 +1,11 @@
+Python 3.12.10 | Darwin arm64 | PyTorch 2.15.0 | CPU threads 4 | mps True
+PART A: GFLOP/s (median of 5)
+  cpu float32  n=128:    387.2  n=256:    393.8  n=512:    553.4  n=1024:    727.2  n=2048:    642.8  n=4096:    623.3
+  mps float32  n=128:     17.6  n=256:     63.7  n=512:    288.5  n=1024:    671.5  n=2048:   1290.7  n=4096:   1271.4
+  mps float16  n=128:     16.2  n=256:     98.3  n=512:    696.5  n=1024:   1477.8  n=2048:   1869.6  n=4096:   1999.9
+  CPU float32 peak at n=1024 (727.2); at n=4096 623.3 (-14.3 % from the peak)
+  mps/cpu at n=4096: float32 2.04x, float16 3.21x
+PART B: playground 8a on mps (the notebook's cell), three runs; M1 GPU float32 matmul measured in part A at n=4096 for comparison
+  run 1: mps: 'measured' 599.9 TFLOP/s
+  run 2: mps: 'measured' 2042.8 TFLOP/s
+  run 3: mps: 'measured' 2331.9 TFLOP/s

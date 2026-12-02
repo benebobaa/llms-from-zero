@@ -32,11 +32,11 @@ Kaggle and Colab already have PyTorch installed; on your laptop the install down
 
 Your numbers depend on your machine; check the *shape*:
 
-- GFLOP/s rises with `n` and then levels off, on every processor.
+- On a GPU, GFLOP/s rises with `n` and then levels off. A CPU curve is bumpier: it can peak at a medium size and then dip, so do not expect a smooth climb.
 - On a GPU, `n = 128` is no faster than the CPU, often slower.
-- At `n = 4096` a GPU is many times faster than the CPU, and 16-bit is faster again.
+- At `n = 4096` a discrete NVIDIA GPU is tens of times faster than a CPU in 16-bit, and 16-bit is faster again than 32-bit. On an Apple-silicon Mac the gap is small: the M1's GPU is only about 2 times its CPU.
 
-For comparison, this book measured at `n = 4096`: M1 CPU 838 GFLOP/s, M1 GPU 1,542 (32-bit) and 1,968 (16-bit), RTX 3060 7,634 (32-bit) and 25,843 (16-bit). Ch 0.1 has the full chart.
+For comparison, this book measured at `n = 4096`: M1 CPU 838 GFLOP/s, M1 GPU 1,542 (32-bit) and 1,968 (16-bit), RTX 3060 7,634 (32-bit) and 25,843 (16-bit). The CPU curves dip: the M1 CPU peaks at `n = 512` (1,226 GFLOP/s) and is 32 % lower at `n = 4096`, and the PC's CPU drops 41 % between `n = 512` and `n = 1024`. Ch 0.1 has the full chart.
 
 ## Explore
 
@@ -46,7 +46,9 @@ The notebook's Explore table asks you to go to `n = 8192`, try `bfloat16`, compa
 
 | | Break | Symptom | What you are learning |
 | --- | --- | --- | --- |
-| 8a | time the GPU without `synchronize` | a "measured" speed far above what the chip can do (2,609 TFLOP/s on the RTX 3060; 1,076 on the M1's GPU) | the CPU only queues work for the GPU; your stopwatch measured the queueing |
+| 8a | time the GPU without `synchronize` | a "measured" speed far above what the chip can do (2,127 TFLOP/s on the Colab T4; on the M1's GPU three reruns printed 600, 2,043 and 2,332) | the CPU only queues work for the GPU; your stopwatch measured the queueing |
 | 8b | ask for a 65,536 × 65,536 multiply | `OutOfMemoryError` on a GPU; a skip message on a laptop | read a memory error, and compute what fits before you allocate |
+
+The 8a number changes a lot from run to run (the three M1 reruns above are saved in `data/lab-0-1/reruns/`); only the fact that it is far above the chip's peak is stable. The first runs on the RTX 3060 and the M1 printed 2,609 and 1,076 TFLOP/s, but those printouts were not saved, so this page quotes only saved runs.
 
 Write down symptom, cause, evidence and fix for both. Review 0.1 has hints.

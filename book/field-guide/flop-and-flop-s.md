@@ -24,7 +24,7 @@ gflops = 2 * 4096**3 / seconds / 1e9   # 25,843 GFLOP/s on RTX 3060 (5.318 ms)
 | Number | What it is | Source |
 | --- | --- | --- |
 | `2n³` FLOP | arithmetic in an `n × n` matrix multiply | Ch 0.1 |
-| `12.7 TFLOP/s` (`12,737 GFLOP/s`) | RTX 3060 spec peak fp32 (`3,584 × 2 × 1.78 GHz`) | Ch 0.1, Ch 4.1 |
+| `12.7 TFLOP/s` (`12,737 GFLOP/s`) | RTX 3060 spec peak fp32 (`3,584 × 2 × 1.777 GHz`) | Ch 0.1, Ch 4.1 |
 | `7,634 GFLOP/s` | RTX 3060 fp32 matmul at `n = 4096` (~60 % of spec) | Ch 0.1, `data/lab-0-1/rtx3060-vm.csv` |
 | `25,843 GFLOP/s` | RTX 3060 fp16 matmul at `n = 4096` (~3.4× fp32) | Ch 0.1, `data/lab-0-1/rtx3060-vm.csv` |
 | `483` / `838 GFLOP/s` | PC CPU (10 VM cores) / Apple M1 CPU fp32 at `n = 4096` | Ch 0.1, Lab 0.1 |
@@ -33,7 +33,7 @@ gflops = 2 * 4096**3 / seconds / 1e9   # 25,843 GFLOP/s on RTX 3060 (5.318 ms)
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| "Measured" `2,609 TFLOP/s` on RTX 3060 | Missing `synchronize` timed kernel queueing, not compute | Call `torch.cuda.synchronize()` or CUDA events |
+| "Measured" `2,127 TFLOP/s` on a Colab T4 (`data/lab-0-1/colab-t4-run.txt`; its measured fp32 matmul is `3,085 GFLOP/s`) | Missing `synchronize` timed kernel queueing, not compute | Call `torch.cuda.synchronize()` or CUDA events |
 | GPU (`175 GFLOP/s`) trails CPU (`266`) at `n = 128` | Fixed GPU launch cost dominates tiny multiplies | Batch work into larger matrices |
 | High peak FLOP/s, yet slow single-user decode | Decode is memory-bandwidth bound, not compute bound | Batch requests or quantize weights |
 

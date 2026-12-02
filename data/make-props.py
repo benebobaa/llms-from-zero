@@ -81,14 +81,17 @@ def build_ch_1_1_04() -> Path:
     src = json.loads(explorer_props.read_text(encoding="utf-8"))
     students = src["students"]
 
-    # Learned weights after 3000 steps in Lab 1.1 (lr=0.1, start (0, 0, 0)):
-    # verified in notebooks/src/lab-1-1-neuron.py checkpoint.
-    weights = {"w1": 1.116, "w2": 0.826, "b": -10.459}
+    # Learned weights after 3000 steps in Lab 1.1 (lr=0.1, start (0, 0, 0)), read from the saved
+    # rerun (data/lab-1-1/reruns/summary.py) and rounded to the 3 decimals the checkpoint prints.
+    with (DATA_DIR / "lab-1-1/summary.csv").open(encoding="utf-8", newline="") as f:
+        row = next(r for r in csv.DictReader(f) if float(r["lr"]) == 0.1)
+    weights = {"w1": round(float(row["w1"]), 3), "w2": round(float(row["w2"]), 3), "b": round(float(row["b"]), 3)}
+    assert weights == {"w1": 1.116, "w2": 0.826, "b": -10.459}, weights
 
     out = BOOK_DIR / "vol-1/diagrams/ch-1-1-04.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
-        "_sources": ["book/vol-1/explorers/neuron.props.json", "notebooks/src/lab-1-1-neuron.py"],
+        "_sources": ["book/vol-1/explorers/neuron.props.json", "data/lab-1-1/summary.csv"],
         "weights": weights,
         "students": students,
     })
@@ -106,6 +109,18 @@ def build_ch_1_1_06() -> Path:
                 "step": int(row["step"]),
                 "loss": float(row["loss"]),
             })
+
+    # lr 0.7 bounces up and down on every second step from about step 550 to step 935. loss-curves.csv
+    # keeps only every 25th step after step 50, which would alias that bounce into a slow sawtooth, so
+    # steps 0-950 come from the every-step rerun (data/lab-1-1/reruns/summary.py) and the rest from
+    # loss-curves.csv. The two files agree wherever they overlap (checked below).
+    dense_path = DATA_DIR / "lab-1-1/lr0.7-every-step.csv"
+    with dense_path.open(encoding="utf-8", newline="") as f:
+        dense = {int(r["step"]): float(r["loss"]) for r in csv.DictReader(f)}
+    sparse = {p["step"]: p["loss"] for p in by_lr["0.7"]}
+    assert all(abs(sparse[s] - dense[s]) < 1e-9 for s in sparse if s in dense)
+    by_lr["0.7"] = [{"step": s, "loss": l} for s, l in dense.items()] + [
+        {"step": s, "loss": l} for s, l in sparse.items() if s > max(dense)]
 
     order = [
         ("lr-0.05", "0.05", "lr 0.05"),
@@ -128,7 +143,7 @@ def build_ch_1_1_06() -> Path:
     out = BOOK_DIR / "vol-1/diagrams/ch-1-1-06.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
-        "_sources": ["data/lab-1-1/loss-curves.csv"],
+        "_sources": ["data/lab-1-1/loss-curves.csv", "data/lab-1-1/lr0.7-every-step.csv"],
         "coinFlipLoss": round(math.log(2), 5),
         "series": series,
     })
