@@ -23,8 +23,8 @@ os.kill(srv.proc.pid, signal.SIGTERM)   # one second after the streams start
 | Number | What it is | Source |
 | --- | --- | --- |
 | `675` of `675` | `/health` polls that returned `200` during the sweep, even at 32 requests/s with `294` requests waiting | Ch 7.1, `data/lab-7-1-serve/health-during-load.csv` |
-| `85` to `86` of `400` | tokens received before the default restart cut the streams (the cut came within `1.0` s of `SIGTERM`; the first version of the test could not tell finer, and its `1.00 s` is a sleep floor) | Ch 7.1, `data/lab-7-1-serve/graceful-restart.csv` |
-| `3.51 s` / `6.32 s` | last stream ended / process exited after `SIGTERM` with `--shutdown-timeout 60` | Ch 7.1, `data/lab-7-1-serve/graceful-restart.csv` |
+| `84` to `86` of `400` | tokens received before the default restart stopped tokens at `SIGTERM` (median `+0.001 s`, range `−0.001` to `+0.002 s`; first run closed with `finish_reason: "abort"`, while all 3 repeats hung open until the client disconnected, then exited in `0.30` to `0.32 s`) | Ch 7.1, `data/lab-7-1-serve/graceful-restart.csv`, `reruns/restart-repeat.csv` |
+| `3.52 s` / `6.19 s` | median last stream ended (`3.51` to `3.52 s`) / process exited (`6.19` to `6.23 s`) after `SIGTERM` with `--shutdown-timeout 60` (3 repeats; first run `3.51 s` / `6.32 s`) | Ch 7.1, `data/lab-7-1-serve/reruns/restart-repeat.csv` |
 | `500` | status of a new completion during the drain, while `/health` still said `200` | Ch 7.1, `data/lab-7-1-serve/graceful-restart.csv` |
 | `33.6 s` | start-up until ready: about half a minute without service | Ch 7.1, `data/lab-7-1-serve/server-startup.csv` |
 

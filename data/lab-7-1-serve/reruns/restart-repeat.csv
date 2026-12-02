@@ -1,0 +1,7 @@
+server,repeat,outcome,tokens_min,tokens_max,tokens_each,done_markers_seen,finish_reasons,errors,health_0_3s,new_completion_0_3s,health_1_0s,new_completion_1_0s,last_token_s,streams_closed_s,process_exit_s,exit_after_client_close_s,exit_code
+default,1,hung_until_client_close,84,85,85/84/84/84,0,-,,ConnectError,ConnectError,ConnectError,ConnectError,-0.001,,,0.322,0
+default,2,hung_until_client_close,85,86,86/86/85/85,0,-,,ConnectError,ConnectError,ConnectError,ConnectError,0.002,,,0.322,0
+default,3,hung_until_client_close,85,86,86/85/85/85,0,-,,ConnectError,ConnectError,ConnectError,ConnectError,0.001,,,0.302,0
+--shutdown-timeout 60,1,clean_exit,400,400,400/400/400/400,4,length,,HTTP 200,HTTP 500,HTTP 200,HTTP 500,3.508,3.508,6.19,,0
+--shutdown-timeout 60,2,clean_exit,400,400,400/400/400/400,4,length,,HTTP 200,HTTP 500,HTTP 200,HTTP 500,3.519,3.52,6.227,,0
+--shutdown-timeout 60,3,clean_exit,400,400,400/400/400/400,4,length,,HTTP 200,HTTP 500,HTTP 200,HTTP 500,3.523,3.523,6.191,,0

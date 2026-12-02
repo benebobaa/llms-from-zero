@@ -818,9 +818,10 @@ if health_rows:
 # %%
 async def sigterm_test(srv, n_streams=4, n_out=400, wait_before=1.0):
     """The probes, the streams and the process exit are watched by separate tasks, so that every time is the time the thing
-    really happened: a probe that sleeps until +1.0 s must not set the time at which the streams ended or the process exited."""
+    really happened: a probe that sleeps until +1.0 s must not set the time at which the streams ended or the process exited.
+    A 25 s read timeout guards against a vLLM 0.34.0 default-shutdown race that can leave aborted SSE streams open and silent."""
     ev, t_exit_box = [], {}
-    async with httpx.AsyncClient(timeout=None, limits=httpx.Limits(max_connections=None)) as client:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(None, read=25.0), limits=httpx.Limits(max_connections=None)) as client:
         t0 = time.perf_counter()
         streams = [asyncio.create_task(stream_request(client, make_prompt(5000 + i, 64), n_out, time.perf_counter(), t0, "inflight"))
                    for i in range(n_streams)]

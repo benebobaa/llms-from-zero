@@ -26,7 +26,7 @@ knee = max(r["offered"] for r in ok)
 | --- | --- | --- |
 | `20` requests/s | the knee by that definition, with p99 TTFT `349.9 ms` and p99 ITL `133.26 ms` | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `3,019.6 ms` | p99 TTFT at 22 requests/s, `8.6` times larger for 10 % more load | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
-| `19.29` requests/s (`2,470` tokens/s) | whole-run throughput of the 30 s run at 32 requests/s offered; a lower bound on capacity (the 60 s run at 24.1 requests/s averaged `20.51`, and the queue first appeared between `20.6` and `23.1` requests/s sent) | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
+| `19.29` requests/s (`2,470` tokens/s) | whole-run throughput of the 30 s run at 32 requests/s offered; a lower bound on capacity (in 60 s steady-window repeats at 24 requests/s, server counters over 15–60 s gave median `18.49` completed requests/s, range `18.22`–`19.20`, and `19.16` by generated tokens, range `18.92`–`19.17`) | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv`, `reruns/capacity-repeat.csv` |
 | `256` running, `62` / `294` waiting | the cap (`--max-num-seqs`) and the queue at 22 and 32 requests/s | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `0.322` | peak `kv_usage` at 32 requests/s, a fraction (`32.2 %`) | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `8` requests/s | the knee with the KV cache capped at 128 MiB | Ch 7.1, `data/lab-7-1-serve/sweep-small-cache.csv` |

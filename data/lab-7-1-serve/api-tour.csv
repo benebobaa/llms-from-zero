@@ -1,0 +1,14 @@
+what,value
+GET /metrics: lines of text,614
+GET /v1/models: max_model_len,4096
+completion: text, Paris. The capital of Italy is Rome. What is the
+completion: finish_reason,length
+completion: usage,"{""prompt_tokens"": 5, ""total_tokens"": 17, ""completion_tokens"": 12, ""completion_tokens_details"": null}"
+chat: message,"{""role"": ""assistant"", ""content"": ""Paris"", ""refusal"": null, ""audio"": null, ""function_call"": null, ""reasoning"": null}"
+chat: finish_reason,stop
+chat: usage,"{""prompt_tokens"": 34, ""total_tokens"": 36, ""completion_tokens"": 2, ""completion_tokens_details"": null}"
+chat: prompt tokens minus completion prompt tokens (the template),29
+refusal: unknown model,404 The model `no-such-model` does not exist. Valid aliases: qwen.
+"refusal: 5,000-token prompt","400 This model's maximum context length is 4096 tokens. However, your prompt contains 5000 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=5000)"
+refusal: max_tokens is text,"400 1 validation error:
+  {'type': 'int_parsing', 'loc': 'body.max_tokens', 'msg': 'Input should be a valid integer, unable to parse string as an integer', 'input': 'many'}"
