@@ -29,16 +29,16 @@ class MLP(nn.Module):
 | --- | --- | --- |
 | `(inputs + 1) · hidden` | learnable weights + biases in one linear layer | Ch 1.3 |
 | `9` params (`8/8`, loss `0.0367`) | hand-set `2 → 2 → 1` ReLU MLP on `XOR_LIKE` | Ch 1.3, Lab 1.3 |
-| `59.0 %` → `100.0 %` (loss `0.0005`) | spiral accuracy from `hidden = 1` (`5` params) to `32` (`129`) | Ch 1.3, `data/lab-1-3-layers/hidden-size.csv` |
+| `59.0 %` → `100.0 %` (loss `0.0005`) | spiral accuracy from `hidden = 1` (`5` params) to `32` (`129`); one run (`seed = 5`), accuracy measured on the training points; across seeds `32` units gave `100 %` every time, `2` units `50`–`76 %` | Ch 1.3, `data/lab-1-3-layers/hidden-size.csv` |
 | `4,722,432` / block (`56,669,184` total) | GPT-2 small `768 → 3072 → 768` MLPs across `12` layers | Ch 1.3 |
-| `0.25` vs `1.00` | max slope of sigmoid vs ReLU (`0.25¹⁰ = 1 / 1,048,576`) | Ch 1.3 |
+| `0.25` vs `1.00` | max slope of sigmoid vs ReLU (over `10` layers with weights near size `1`: `0.25¹⁰ = 1 / 1,048,576`) | Ch 1.3 |
 
 ## How it fails
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Two `nn.Linear` layers stall at `0.6931` (`2/8` on XOR) | Missing activation lets `W1 W2` collapse into one layer | Insert `F.relu` or `F.gelu` between linear layers |
-| `16/16` ReLU units output `0` forever at `lr = 2.0` | Dead ReLU: negative pre-activations have `0` output and slope | Lower `lr`, check initialisation, or use GELU |
+| `16/16` ReLU units output `0` on every input at `lr = 2.0` (loss frozen at `0.6931`) | Dead ReLU: negative pre-activations have `0` output and slope, so plain SGD gives the unit no gradient | Lower `lr`, check initialisation, or use GELU |
 | `RuntimeError: mat1 and mat2 shapes cannot be multiplied (8x2 and 3x4)` | `[8, 2]` input passed to `nn.Linear(3, 4)` (`weight.T` is `(3, 4)`) | Match `in_features` to the input's last dimension |
 
 ## Related

@@ -38,7 +38,7 @@ for i in range(1, n_new):
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Eager Python decode stalls at `20 ms` (`46 %` of bandwidth ceiling) while GPU is busy `11.7 ms` | Launching `1,198` small kernels/step takes Python `18` to `23 ms`, making decode overhead-bound | Replay decode steps from a CUDA graph (or use a serving engine like vLLM) to remove Python dispatch |
+| Eager Python decode stalls at `20 ms` (`46 %` of bandwidth ceiling) while GPU is busy `11.7 ms` | Launching `1,198` small kernels/step takes Python `18` to `23 ms` with the profiler recording (an upper estimate: the unprofiled loop takes `19.7` to `21.7 ms`), still longer than the GPU's `11.7 ms`, so decode is overhead-bound | Replay decode steps from a CUDA graph (or use a serving engine like vLLM) to remove Python dispatch |
 | Prefill of `32,768` tokens crashes with OOM even though its KV cache (`896 MiB`) easily fits in `8.39 GiB` free | Scoring every prompt position allocates `[32,768, 151,936]` fp16 logits (`9.27 GiB`) | Compute `lm_head` only on the last prompt position (`out.last_hidden_state[:, -1, :]`) |
 | A long prompt (`8,192` tokens, `1.26 s` prefill) freezes every other decoding user's token stream | Unchunked prefill monopolises the GPU for over a second while decode waits | Enable chunked prefill (`--max-num-batched-tokens`) or disaggregate prefill and decode onto separate GPUs |
 

@@ -6,7 +6,7 @@ Terms used in every volume, with the chapter that explains each one. The [Field 
 | --- | --- | --- |
 | ablation | switching part of a trained model off to see what it was doing | Ch 3.4 |
 | activation checkpointing | keeping only each block's input in the forward pass and recomputing the rest during backward | Ch 5.1 |
-| activation function | the function applied to a neuron's weighted sum, such as the sigmoid | Ch 1.1 |
+| activation function | the function applied to a neuron's weighted sum, such as the sigmoid (Ch 1.1) or ReLU | Ch 1.3 |
 | AdamW | the optimizer most LLMs use: per-weight step sizes from running gradient averages, plus decoupled weight decay | Ch 3.3, Ch 5.1 |
 | all-reduce | a collective operation that leaves the sum (or mean) of every worker's tensor on every worker | Ch 5.3 |
 | arithmetic intensity | FLOP done per byte moved to or from memory; decides which roof limits a kernel | Ch 4.1 |
@@ -28,7 +28,7 @@ Terms used in every volume, with the chapter that explains each one. The [Field 
 | coalescing | neighbouring threads reading neighbouring addresses, so one memory transaction serves a whole warp | Ch 4.2 |
 | compute-optimal (Chinchilla) | the split of a fixed compute budget between model size and tokens that gives the lowest loss | Ch 5.2 |
 | contamination | test questions or answers that appear in the training data, so a score measures memory | Ch 7.3 |
-| context window | the maximum number of tokens the model reads at once (T) | Ch 3.3 |
+| context window | the maximum number of tokens the model reads at once (T) | Ch 3.2, Ch 3.3 |
 | continuous batching | adding and removing requests from the running batch at every decode step | Ch 6.2 |
 | cosine similarity | the dot product of two vectors divided by both lengths: +1 same direction, 0 unrelated | Ch 2.2 |
 | cost per million tokens | hourly price of the machine ÷ (3,600 × tokens per second) × 1,000,000 | Ch 7.2 |

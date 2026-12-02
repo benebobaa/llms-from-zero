@@ -37,7 +37,7 @@ for block in self.blocks:
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Still OOMs at `B = 186` on 12 GB under `bf16 + ckpt` | Final `[B, T, V]` logits + grads (`7.80 GB`) are not checkpointed | Lower `B_micro` with accumulation or chunk cross-entropy |
-| Throughput drops `~20 %` (`76,429 → 64,159 tok/s`) | Enabled checkpointing when batch already fit in VRAM | Enable only when VRAM is tight or to raise `B_micro` |
+| Throughput drops `16 %` (`76,429 → 64,159 tok/s`; step time `+19.1 %`) | Enabled checkpointing when batch already fit in VRAM | Enable only when VRAM is tight or to raise `B_micro` |
 | Recomputed forward disagrees with first pass | In-place mutations or unsaved RNG inside checkpointed block | Avoid in-place ops and pass `use_reentrant=False` |
 
 ## Related

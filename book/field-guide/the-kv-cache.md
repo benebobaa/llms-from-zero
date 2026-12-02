@@ -28,7 +28,7 @@ def kv_bytes(tokens, batch=1, kv_heads=2, layers=28, head_dim=128, item=2):
 | `28,672` B (`28 KiB`) | Qwen2.5-1.5B-Instruct fp16 KV cache per token (`2 × 28 × 2 × 128 × 2`), measured exact | `data/lab-6-1-kvcache/kv-bytes.csv` |
 | `112 MiB` / `2 GiB` / `512 MiB` / `1.25 GiB` | 4,096-token fp16 cache: Qwen2.5-1.5B, Llama 2 7B (MHA), Llama 3 8B (GQA), Llama 2 70B (GQA) | Ch 6.1 (`data/models.json`) |
 | `543` vs `147,200` (`271×`) | Positions processed for 32 prompt + 512 new tokens, with vs without cache (`10.28 s` vs `24.98 s`, `2.4×`) | Ch 6.1 |
-| `74` fit / `78` OOM | Max 4,096-token sequences fitting in `8.39 GiB` free VRAM on the RTX 3060 (formula `76.7`) | `data/lab-6-1-kvcache/oom.csv` |
+| `74` fit / `78` OOM | Allocation test of 4,096-token sequences in `8.39 GiB` free VRAM on the RTX 3060: only `69`, `74`, `78`, `84` were tried, so the limit lies between `74` and `77` (formula `76.7`) | `data/lab-6-1-kvcache/oom.csv` |
 | `2.87 ms` vs `1.80 ms` | At 16,384 tokens, rebuilding a growing cache via `torch.cat` costs more than reading it in attention | `data/lab-6-1-kvcache/decode-kernels.csv` |
 
 ## How it fails

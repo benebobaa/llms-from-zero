@@ -35,7 +35,7 @@ itl_ms = [(b - a) * 1e3 for a, b in zip(stamps, stamps[1:])]
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| A cut stream looks successful: `85` to `86` of `400` tokens, yet `[DONE]` arrives | An aborted stream still ends with `data: [DONE]` | Read `finish_reason` (`abort` against `length`) and compare tokens received with tokens asked for |
+| A cut stream looks successful or hangs: `84` to `86` of `400` tokens after a `SIGTERM`; in the first run `[DONE]` arrives with `finish_reason: "abort"`, in all `3` repeats the stream stays open with no `[DONE]` | A server that closes an aborted stream still ends it with `data: [DONE]`; if the shutdown race hits instead, the stream hangs silently | Read `finish_reason` (`abort` against `length`), compare tokens received with tokens asked for, and set a read timeout |
 | `400` "maximum context length is 4096 tokens" for a `5000`-token prompt | The prompt exceeds `--max-model-len`; the server refuses it before any GPU work | Shorten the prompt. Do not retry a `4xx`: it is the caller's mistake |
 | Token counts disagree with the bill: `34` prompt tokens, not `5` | The chat template adds role markers and a default system message; events are not tokens in general | Count tokens from the `usage` record, and log it |
 

@@ -38,7 +38,7 @@ On `[0.12, −0.31, 0.05, 0.27, −0.08, 0.19, −0.22, 1.60]`, int4 with one sc
 | --- | --- | --- |
 | Int4 model collapses (`8,590,864` perplexity; `96.1 %` output error and `98.9 %` zero weights with a `40σ` outlier) | One per-tensor scale is stretched by a single outlier weight, rounding normal weights to `0` | Use per-group scales (`32`–`128`), NF4, or calibrated GPTQ/AWQ; split activation outlier channels (`LLM.int8()`) |
 | 4-bit or 8-bit model decodes *slower* (`28.88 ms` NF4, `89.64 ms` LLM.int8 vs `20.50 ms` 16-bit) or unpack takes `1,033.7 µs` | Expanding packed weights in VRAM or launching `3,917` kernels/step in Python hides GPU savings | Use fused dequantize-matmul kernels and CUDA graphs (or a serving engine with fused GPTQ/AWQ kernels) |
-| Model comparison reports a fake `1.92×` win (`16.2` vs `31.2`) or `46 %` drop (`16.2` vs `23.7` on the same model) | Comparing perplexities across different tokenizers (`GPT-2` vs `Qwen`) or context windows (`256` vs `1,024`) | Hold text, window, and tokenizer identical, or compare bits per byte (`1.12` vs `0.95` bits) |
+| Model comparison reports a fake `1.92×` win (`16.2` vs `31.2`) or a `46 %` worse model (`16.2` vs `23.7` for the same model, only the window differs) | Comparing perplexities across different tokenizers (`GPT-2` vs `Qwen`) or context windows (`256` vs `1,024`) | Hold text, window, and tokenizer identical, or compare bits per byte (`1.12` vs `0.95` bits) |
 
 ## Related
 

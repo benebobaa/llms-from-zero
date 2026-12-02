@@ -30,10 +30,10 @@ At `N = 4,096`, `tiled_16` reaches `1,099.6 GFLOP/s` (`5.43 ×` over strided nai
 | Number | What it is | Source |
 | --- | --- | --- |
 | `100 KB` / SM (`~6.4 TB/s`) | Max programmer-managed shared memory per SM and theoretical chip bandwidth on RTX 3060 | Ch 4.1 |
-| `0.25` → `4.0` → `8.0 FLOP/byte` | Global arithmetic intensity: naive vs `TILE = 16` vs `TILE = 32` (`TILE / 4`) | Ch 4.2 |
+| `0.25` → `4.0` → `8.0 FLOP/byte` | Requested global arithmetic intensity: naive vs `TILE = 16` vs `TILE = 32` (`TILE / 4`). Measured load sectors drop only `8.1×` (naive coalesced to `tiled_16`), because the coalesced kernel already shares each `A` value across a half-warp | Ch 4.2 |
 | `1,099.6` vs `7,504.1 GFLOP/s` | `tiled_16` (`125.0 ms`) vs cuBLAS (`18.3 ms`) at `N = 4,096` float32 (`allow_tf32 = False`) | `data/lab-4-2-cuda/matmul-kernels.csv` |
 | `97.6 %` vs `10.7 %` | `tiled_16` `ncu` L1/shared pipe utilisation vs FMA-pipe active cycles (`N = 2,048`; not a FLOP utilisation, which is `8.6 %` of peak at `N = 4,096`) | `data/lab-4-2-cuda/ncu.csv` |
-| `63.8 %` FMA-pipe (`0.194 GB`) | cuBLAS `ampere_sgemm_128x64_nn` (`64` register outputs/thread, vs `2.226 GB` DRAM in `tiled_16`; the larger block tile and L2 reuse explain the DRAM drop) | `data/lab-4-2-cuda/ncu.csv` |
+| `63.8 %` FMA-pipe (`0.194 GB`) | cuBLAS `ampere_sgemm_128x64_nn` (`64` register outputs/thread, vs `2.226 GB` DRAM in `tiled_16`; the `11×` DRAM drop is better explained by the larger output tile per block plus L2 reuse; an estimate from tile geometry, not verified with `ncu`) | `data/lab-4-2-cuda/ncu.csv` |
 
 ## How it fails
 

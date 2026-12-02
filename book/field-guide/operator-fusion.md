@@ -37,7 +37,7 @@ On `4,096 × 4,096` float32 softmax, fusing 5 ops (`32` B/elem) into 1 kernel (`
 | --- | --- | --- |
 | Replacing `tanh`/`erf`/`exp` with cheaper maths gives about zero speed-up (each takes about as long as `x + 1` on `67` million floats) | Kernel is memory-bound (`3.75 FLOP/byte` upper bound vs `28.2` ridge); arithmetic hides behind VRAM reads | Fuse adjacent ops into one kernel to cut bytes moved rather than simplifying maths |
 | `torch.compile` makes a tiny kernel slower (`41 µs` vs `23 µs` at `65,536` elements) | Compiled dispatch carries tens of microseconds of fixed overhead exceeding 3 small launches | Fuse large tensors or compile whole model blocks / use CUDA graphs to amortise dispatch |
-| Benchmark reports `torch.compile` as hundreds of times slower on a quick script | First call includes the compilation time (about `4,900` calls per second of compile time to break even at `2^22`) | Warm up compiled functions before timing, and only compile hot paths called thousands of times |
+| Benchmark reports `torch.compile` as far slower on a quick script | First call includes the compilation time (about `4,900` calls per second of compile time to break even at `2^22`) | Warm up compiled functions before timing, and only compile hot paths called thousands of times |
 
 ## Related
 
