@@ -2,6 +2,8 @@
 
 One chapter is one teaching week: about 2 hours of theory, 3 to 4 hours of lab, and 1 hour of review. The whole book is about 24 weeks. A one-semester course can take Vol 0 to 4 and Vol 6, and leave Vol 5 and 7 for self-study.
 
+New to the maths? [Maths you need](maths.html) covers vectors, matrices, logs, derivatives, probability and percentiles in short sections you can read when a chapter needs them.
+
 Every chapter is written and online. The [Field Guide](../field-guide/index.html) has one card per concept for revision.
 
 | Week | Chapter | You will build | Runs on |

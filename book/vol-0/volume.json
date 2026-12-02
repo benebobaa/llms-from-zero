@@ -8,6 +8,7 @@
     {"slug": "lab-0-1",    "title": "Lab 0.1", "kind": "lab", "parent": "ch-0-1"},
     {"slug": "review-0-1", "title": "Review 0.1", "kind": "review", "parent": "ch-0-1"},
     {"slug": "syllabus",   "title": "Syllabus", "kind": "extra"},
+    {"slug": "maths",      "title": "Maths you need", "kind": "extra"},
     {"slug": "library",    "title": "Library: Watch, Read, Papers", "kind": "extra"},
     {"slug": "glossary",   "title": "Glossary and References", "kind": "glossary"}
   ]
