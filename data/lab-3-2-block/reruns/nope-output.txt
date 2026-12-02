@@ -1,0 +1,4 @@
+1 blocks seed7: 5.960e-08 | seeds0-19 median 1.192e-07 min 0.0e+00 max 0.00
+2 blocks seed7: 1.312e-01 | seeds0-19 median 1.007e-01 min 5.9e-02 max 0.31
+3 blocks seed7: 2.045e-01 | seeds0-19 median 1.748e-01 min 1.0e-01 max 0.40
+4 blocks seed7: 2.815e-01 | seeds0-19 median 2.304e-01 min 9.7e-02 max 0.53

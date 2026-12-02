@@ -78,7 +78,7 @@ Total (our PyTorch model)     : 124,439,808  (diff vs published = 0)
 You are done with the build part when:
 
 - your hand-written LayerNorm matches `nn.LayerNorm` to `< 1e-6` and passes both the `10·x` and `x + 100` invariance checks;
-- `res_and_ln` keeps `‖∂L/∂x‖` and `‖∂L/∂W_q0‖` nearly constant from `L = 2` to `L = 32`, while `no_res_with_ln` collapses `‖∂L/∂W_q0‖` by ~8 orders of magnitude and `res_no_ln` blows up `act_std` and `‖∂L/∂block_0‖`;
+- `res_and_ln` keeps `‖∂L/∂x‖` and `‖∂L/∂W_q0‖` nearly constant from `L = 2` to `L = 32`, while `no_res_with_ln` collapses `‖∂L/∂W_q0‖` by ~8 orders of magnitude and `res_no_ln` blows up `act_std` and `‖∂L/∂block_0‖`. Note that both no-LayerNorm variants also drop the final `ln_f`; most of the `res_no_ln` gradient growth (`76×`) comes from that, not from the stream growing (a rerun with `ln_f` kept gave about `3.2×`);
 - both permutation tests show `< 1e-6` without position embeddings and large differences with them;
 - your GPT-2 small model reports exactly `124,439,808` parameters.
 
@@ -92,6 +92,6 @@ The notebook's Explore table has five knobs: pre-norm vs post-norm at depths 2, 
 | --- | --- | --- | --- |
 | 9a | residual connections removed in a 32-block stack | `‖∂L/∂W_q0‖` plunges from `3.606e-02` to `4.538e-10` (with LN) or exact `0.000e+00` (without LN), while layer 32 stays normal | why the `+ x` addition creates a `+1` gradient highway back to layer 1 |
 | 9b | LayerNorm computed across `dim = 0` (batch) instead of `dim = -1` (features) | looks normal on `B = 16` (`mean 0, std 1`), collapses to `0.0` at `B = 1` (mismatch `2.7280`), and leaks across sentences (`6.5524`); `BatchNorm1d` raises `ValueError` at `B = 1` | why sequence models normalise per token across features, giving zero train/eval mismatch |
-| 9c | position embeddings omitted before the block | `"dog bites man"` and `"man bites dog"` output identical vectors up to permutation (`diff ≤ 1.19e-07`); even with a causal mask, `"."` outputs the identical vector (`1.19e-07`) | why self-attention treats tokens as a set, and why position info is mandatory |
+| 9c | position embeddings omitted before the block | `"dog bites man"` and `"man bites dog"` output identical vectors up to permutation (`diff ≤ 1.19e-07`); even with a causal mask and one block, `"."` outputs the identical vector (`1.19e-07`) | why one attention block treats tokens as a set, and why position information has to be added on purpose (a deep causal stack gets only weak, implicit order) |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 3.2 has hints.

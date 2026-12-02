@@ -1,0 +1,13 @@
+Chance baseline on uniform random tokens (V=16): log(16) = 2.7726, acc = 6.25%
+
+9a · with causal mask:
+  step   0  loss 2.8307  acc   6.1%
+  step  50  loss 2.7838  acc   5.4%
+  step 100  loss 2.7713  acc   8.1%
+  step 200  loss 2.7794  acc   6.1%
+
+9a · NO causal mask (broken):
+  step   0  loss 2.7977  acc   7.0%
+  step  50  loss 0.0001  acc 100.0%
+  step 100  loss 0.0001  acc 100.0%
+  step 200  loss 0.0002  acc 100.0%
