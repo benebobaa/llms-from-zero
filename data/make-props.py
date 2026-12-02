@@ -4879,7 +4879,7 @@ def _l72_assumptions() -> dict[str, dict[str, str]]:
 
 def _l72_coeff(kind: str = "gpu time") -> dict[str, float]:
     row = next(r for r in _l72("token-cost-coefficients.csv") if r["fit"] == kind)
-    return {"a": float(row["a_input_token_ms"]), "b": float(row["b_output_token_ms"]), "d": float(row["d_ms_per_thousand_cached_tokens_read"])}
+    return {"a": float(row["a_input_token"]), "b": float(row["b_output_token"]), "d": float(row["d_per_thousand_cached_tokens_read"])}
 
 
 def _l72_gpu_ms(c: dict[str, float], n_in: int, n_out: int) -> dict:

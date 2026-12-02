@@ -34,7 +34,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **8. Design.** You will sell this model by the token with two prices, one for input tokens and one for output tokens. Using the fit of the lab (`token-cost-coefficients.csv`), your own hourly cost and the utilisation you can honestly expect, say how you would set the two prices, what margin you would add and for which kinds of traffic you would expect to lose money. Say which number in your answer is measured, which is assumed and which you would still have to measure.
 
-> Hint: the cost of one million input tokens is the hourly price times the GPU time per input token; the same for output. A price list that sets output at a fixed multiple of input is a model of the traffic, not of the GPU: which traffic is it fair to?
+> Hint: one million input tokens need a million times the GPU time of one, so their cost is the hourly price times that time in hours (the file gives milliseconds, and an hour is 3,600,000 ms); the same for output. A price list that sets output at a fixed multiple of input is a model of the traffic, not of the GPU: which traffic is it fair to?
 
 ## Checkable lab outputs
 

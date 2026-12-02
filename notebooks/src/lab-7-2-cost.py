@@ -8,7 +8,7 @@
 # answer, fit the cost of one input token and one output token, build a small cost calculator whose hourly price
 # is a parameter you set, and then get three wrong answers from correct numbers on purpose.
 #
-# **Runs on:** the capacity table and the calculator (sections 2 and 6) need only Python. The measurements
+# **Runs on:** the capacity table and the calculator (sections 2 and 6) need only Python and NumPy. The measurements
 # (sections 3 to 5) need an NVIDIA GPU with at least 12 GB and vLLM; the book's numbers are from an RTX 3060 12 GB.
 # The server is started by the notebook as a child process bound to `127.0.0.1` and stopped again by its PID. The
 # GPU's power comes from the driver (`nvidia-smi`), which reports **board power only**: not the CPU, the memory
@@ -380,8 +380,8 @@ else:
 #
 # 1. **A steady window.** Throughput and power are read over a window inside the run (seconds 15 to 45 of a 45-second
 #    run for the sweep; the lengths are set where `DURATION` and `WIN` are defined), not over the whole run. Throughput comes from the **server's own counters**
-#    (`vllm:prompt_tokens_total`, `vllm:generation_tokens_total`, `vllm:request_success_total`) read twice a second
-#    at both ends of the window; power is the mean of the meter's readings inside the same window. Energy is mean
+#    (`vllm:prompt_tokens_total`, `vllm:generation_tokens_total`, `vllm:request_success_total`) read four times a second
+#    (every 0.25 s) at both ends of the window; power is the mean of the meter's readings inside the same window. Energy is mean
 #    power × window length.
 # 2. **No drain.** At the end of a run the requests still in flight are cancelled, the notebook waits until the
 #    server is idle again, and the next run starts. Above the ceiling this measures what the server *completes*
@@ -538,7 +538,8 @@ def nearest(store, t):
 
 
 def measure(run, label, win):
-    """Throughput (server counters) and power over the steady window [win] of one run, plus client-side latency."""
+    """Throughput (server counters) and power over the steady window [win] of one run, plus client-side latency.
+    running_max, waiting_max and kv_usage_max are the maxima over the whole run, not over the window."""
     store = run["store"]
     a, b = nearest(store, run["t0_wall"] + win[0]), nearest(store, run["t0_wall"] + win[1])
     dt = b["ts"] - a["ts"]
@@ -549,7 +550,8 @@ def measure(run, label, win):
     energy_j = ps["power_w_mean"] * dt
     meas = [r for r in run["results"] if r["status"] == 200 and r["chunks"] > 0 and WARMUP_S <= r["sched_s"] < win[1] - 5.0]
     late = [r for r in run["results"] if WARMUP_S <= r["sched_s"] < win[1] - 5.0 and not (r["status"] == 200 and r["chunks"] > 0)]
-    # a request that had no first token when the run ended waited at least until then: count it at that lower bound, not as nothing
+    # `late` holds only requests that ended without a first token (an error). Requests still in flight when the run ended were cancelled in
+    # load_run and are not in run["results"], so they are in neither list: above the ceiling the p95 below leaves out the slowest requests.
     ttft = [r["ttft_ms"] for r in meas] + [(win[1] - r["sched_s"]) * 1e3 for r in late]
     itl = [g for r in meas for g in r["itl"]]
     row = {"label": label, "mode": run["mode"], "load": run["load"], "n_in": run["n_in"], "n_out": run["n_out"], "window_s": round(dt, 2),
@@ -766,9 +768,9 @@ if shape_rows and len(shape_rows) >= 4:
                          "fit_power_w": round(float(xr @ np.array([a_j, b_j, d_j])), 1)})
     save_csv("token-cost-fit.csv", fit_rows)
     save_csv("token-cost-coefficients.csv",
-             [{"fit": "gpu time", "a_input_token_ms": round(a_s * 1e3, 5), "b_output_token_ms": round(b_s * 1e3, 5), "d_ms_per_thousand_cached_tokens_read": round(d_s * 1e3, 5)},
-              {"fit": "energy", "a_input_token_ms": round(a_j * 1e3, 4), "b_output_token_ms": round(b_j * 1e3, 4), "d_ms_per_thousand_cached_tokens_read": round(d_j * 1e3, 4)},
-              {"fit": "gpu time, no cache term", "a_input_token_ms": round(a2_s * 1e3, 5), "b_output_token_ms": round(b2_s * 1e3, 5), "d_ms_per_thousand_cached_tokens_read": 0}])
+             [{"fit": "gpu time", "unit": "ms", "a_input_token": round(a_s * 1e3, 5), "b_output_token": round(b_s * 1e3, 5), "d_per_thousand_cached_tokens_read": round(d_s * 1e3, 5)},
+              {"fit": "energy", "unit": "mJ", "a_input_token": round(a_j * 1e3, 4), "b_output_token": round(b_j * 1e3, 4), "d_per_thousand_cached_tokens_read": round(d_j * 1e3, 4)},
+              {"fit": "gpu time, no cache term", "unit": "ms", "a_input_token": round(a2_s * 1e3, 5), "b_output_token": round(b2_s * 1e3, 5), "d_per_thousand_cached_tokens_read": 0}])
     print("\ncost of one output token against one input token, at saturation, by the fit (context = tokens the output token reads):")
     for ctx in (192, 1088, 4000):
         print(f"  context {ctx:>5} tokens: output token {(b_s + d_s * ctx / 1000) * 1e3:.3f} ms = {(b_s + d_s * ctx / 1000) / a_s:.1f} x an input token")

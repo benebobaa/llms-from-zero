@@ -51,9 +51,9 @@ server 'cost' ready after 33 s
              open 32/s  19.16 req/s     2448 in/s    2451 out/s   160.7 W  util   100%  J/out-tok  0.0656  TTFT p50/p95  5912.0/10686.9 ms  run 256 wait 522
                1 users   0.72 req/s       93 in/s      94 out/s   164.9 W  util   100%  J/out-tok  1.7458  TTFT p50/p95        /        ms  run 1 wait 0
              256 users  22.88 req/s     2712 in/s    3674 out/s   167.2 W  util   100%  J/out-tok  0.0455  TTFT p50/p95        /        ms  run 256 wait 207
-       1024 in / 1 out   8.32 req/s     8517 in/s       8 out/s   169.3 W  util   100%  J/out-tok 20.3542  TTFT p50/p95 16139.7/27309.9 ms  run 2 wait 407
+       1024 in / 1 out   8.32 req/s     8517 in/s       8 out/s   169.3 W  util   100%  J/out-tok 20.3542  TTFT p50/p95 16139.7/27309.9 ms  run 2 wait 405
      1024 in / 128 out   4.85 req/s     4920 in/s     592 out/s   169.7 W  util   100%  J/out-tok  0.2864  TTFT p50/p95  9724.2/19651.0 ms  run 175 wait 495
-                       requests/s three ways: completions 7.55, output tokens / n_out 7.43, prompt tokens / n_in 7.55
+                       requests/s three ways: completions 4.85, output tokens / n_out 4.63, prompt tokens / n_in 4.80
 GPU time: input token 0.1234 ms (= 8,102 input tokens/s) | output token 0.2264 ms | reading the cache 0.1962 ms per thousand cached tokens
   context   192 tokens: output token 0.264 ms = 2.1 x an input token
   context  1088 tokens: output token 0.440 ms = 3.6 x an input token
@@ -61,7 +61,7 @@ GPU time: input token 0.1234 ms (= 8,102 input tokens/s) | output token 0.2264 m
  utilisation  tokens/s   watts  owned $/h  owned $/M  energy only $/M  cloud sec. $/M  cloud comm. $/M
         100%    2239.6   163.8     0.0278     0.0034           0.0020          0.0620           0.0273
          10%     224.0   132.3     0.0246     0.0306           0.0164          0.6202           0.2729
-          1%      22.4    64.6     0.0179     0.2217           0.0797          6.2015           2.7287
+          1%      22.4    64.6     0.0179     0.2217           0.0801          6.2015           2.7287
 price list: Claude Opus 5.5: input 4.0 / output 20.0 USD per million tokens, output = 5.0 x input
   the day: $0.594 for 67.3 M output tokens -> $0.0088 per million tokens | mean utilisation of the ceiling 31.5%
   the plan is 4.26 times too optimistic; cost per request is 4.26 times the plan
@@ -84,7 +84,7 @@ The notebook's Explore table has eight knobs: `THINK_S` (10, 60, 600 seconds), `
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
 | 9a | a cost per million tokens computed at the ceiling of 2,469.6 tokens per second, then billed for a day of office-hours traffic | the report says $0.0031; the day cost $0.594 for 67.3 million output tokens, $0.0088 per million, 2.8 times the report, at a mean utilisation of 31.5 % | the hourly price does not move with the load; `T` in the formula is the traffic, not the capacity |
-| 9b | a capacity plan for 1,024 tokens in and 128 out made from the 128-in / 128-out measurement | the plan says 20.66 requests per second; the server did 4.85 (4.26 times fewer) and 34.95 joules per request against 7.89, and still reported 128 output tokens per request | ignoring prefill: the prompt is 69 % of the GPU time of the long request, and an output-token dashboard cannot see it |
+| 9b | a capacity plan for 1,024 tokens in and 128 out made from the 128-in / 128-out measurement | the plan says 20.66 requests per second; the server did 4.85 (4.26 times fewer) and 34.95 joules per request against 7.89, and still reported 128 output tokens per request | ignoring prefill: the prompt is 69 % of the GPU time of the long request, and at a given request rate a dashboard of output tokens per second looks the same |
 | 9c | one price per request, set from the 128 / 128 request plus 20 % | five of seven shapes lose 52 % to 77 %; 16 in / 128 out earns 67.5 %; the 1,024 / 1 request is the third cheapest per request and the second dearest per output token | per-request and per-token numbers do not rank customers the same way; which one to compare across shapes |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 7.2 has hints.
