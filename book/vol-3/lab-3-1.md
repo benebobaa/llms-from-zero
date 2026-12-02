@@ -84,7 +84,7 @@ You are done with the build part when:
 
 - your loop, matrix formula, and `F.scaled_dot_product_attention` all agree within `1e-6` on both the 4-token example and the 4-head module;
 - `std(q · k)` tracks `√d_k` up to `d_k = 512` while `std(q · k / √d_k)` stays close to `1.0`;
-- your measured `T = 1,024 → 2,048 → 4,096` memory and runtime quadruple (roughly `4×`) on each doubling of `T`;
+- your measured `T = 1,024 → 2,048 → 4,096` attention-matrix memory quadruples (`4×`) on each doubling of `T`, and on a GPU device (`mps` or `cuda`) the runtime roughly quadruples too (the book's `mps` run: `3.6×` then `4.0×`); CPU runtimes are noisy and need not follow `4×` (the book's CPU rows: `3.6×` then `7.8×`);
 - `attention-weights.json` is written and `"bank"` places `0.3979` on `"river"` and `0.2667` on `"flooded"`.
 
 ## Explore
@@ -95,8 +95,8 @@ The notebook's Explore table has four knobs: larger `d_k` (`1,024` and `2,048`),
 
 | | Break | Symptom you will see | What you are learning |
 | --- | --- | --- | --- |
-| 9a | causal mask omitted on uniform random tokens (`V = 16`, chance `log 16 = 2.7726`) | loss collapses from `2.7977` to `0.0001` and accuracy hits `100.0 %` by step 50 on fresh random batches (vs `2.7794` / `6.1 %` with the mask) | an unmasked model reads `x[t+1]` directly from the input; a too-good loss is a data-leakage alarm |
-| 9b | `÷ √d_k` omitted at `d_k = 512, T = 16` | last-row max weight hits `1.000000` (vs `0.478006` scaled) and `||∂L/∂q_last||` collapses from `2.157 × 10⁻¹` to `1.299 × 10⁻¹⁴` | unscaled dot products push softmax into flat saturation where gradients vanish |
+| 9a | causal mask omitted on uniform random tokens (`V = 16`, chance `log 16 = 2.7726`) | loss collapses from `2.7977` to `0.0001` and accuracy hits `100.0 %` by step 50 on fresh random batches (vs `2.7838` / `5.4 %` with the mask at step 50) | an unmasked model reads `x[t+1]` directly from the input; a too-good loss is a data-leakage alarm |
+| 9b | `÷ √d_k` omitted at `d_k = 512, T = 16` | last-row max weight hits `1.000000` (vs `0.478006` scaled) and `||∂L/∂q_last||` falls from `2.157 × 10⁻¹` to `1.299 × 10⁻¹⁴` (**one seed, 42**; change the seed and it changes a lot) | unscaled dot products push softmax into saturation, and the gradient into `Q` and `K` becomes erratic and often tiny. Rerun with 20 seeds before you trust any one number |
 | 9c | causal mask applied *after* softmax (`weights.tril()`) instead of `−∞` before softmax | row sums drop to `[0.1362, 0.7447, 0.7477, 1.0]` and `"the"`'s output shrinks from `[0.5000, 1.0000]` to `[0.0681, 0.1362]` (max error `0.8638`) | future scores still distort the softmax denominator unless masked to `−∞` *before* exponentiating |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 3.1 has hints.

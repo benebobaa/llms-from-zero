@@ -24,9 +24,9 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 > Hint: compute `log 16` (Ch 2.3's chance baseline for uniform random draws) and check which index of `x_in` equals `y_tgt[t]`. Then ask what happens when you switch from teacher-forced forward passes to generating one token at a time.
 
-**6. Debug (lab).** In failure playground 9b (`d_k = 512, T = 16`), omitting `÷ √d_k` drives the last-row max weight to `1.000000` and drops `||∂L / ∂q_last||` from `2.157 × 10⁻¹` to `1.299 × 10⁻¹⁴`. Explain the chain of cause and effect in three steps: dimension `d_k` → variance of `q · k` → softmax saturation → gradient size.
+**6. Debug (lab).** In failure playground 9b (`d_k = 512, T = 16`), omitting `÷ √d_k` drives the last-row max weight to `1.000000` and drops `||∂L / ∂q_last||` from `2.157 × 10⁻¹` to `1.299 × 10⁻¹⁴` for seed 42. Explain the chain of cause and effect in three steps: dimension `d_k` → variance of `q · k` → softmax saturation → gradient size. Then say why that one seed is not enough: what would you see if you repeated the test with many seeds?
 
-> Hint: use `Var(q · k) = d_k` and connect large scores to Ch 2.3's low-temperature limit (`T → 0`) and Ch 1.1's flat tails.
+> Hint: use `Var(q · k) = d_k` and connect large scores to Ch 2.3's low-temperature limit (`T → 0`) and Ch 1.1's flat tails. Then ask what happens to the gradient when a row is *not* fully one-hot. The gradient is tiny only when a row happens to saturate, so over many seeds it is erratic, not always small.
 
 **7. Debug (lab).** In failure playground 9c, applying `weights.tril()` *after* softmax makes row 0 (`"the"`) sum to `0.1362` instead of `1.0000`. Suppose a colleague tries to patch 9c by dividing each row by its new sum after `tril()` (`weights = weights / weights.sum(dim=-1, keepdim=True)`). Does that patch fix the forward values, and if so, why do real libraries still add `−∞` *before* softmax instead?
 
@@ -46,5 +46,5 @@ Compare these with your notebook before you move on:
 - `T²` scaling (`B = 1, n_head = 4, d_head = 64, float32`): one matrix grows `0.26 → 1.05 → 4.19 → 16.78 → 67.11 → 268.44 MB` from `T = 128` to `4,096`; book Apple M1 `mps` run: `0.47 → 0.82 → 1.65 → 3.76 → 13.67 → 54.96 ms` and `0.66 → 2.36 → 8.91 → 34.60 → 136.31 → 541.07 MB`
 - 8-token head (`attention-weights.json`): `"bank"` puts `0.3979` on `"river"` and `0.2667` on `"flooded"`; `"the"` (pos 5) puts `0.0000` on `"bank"` causally vs `0.3377` unmasked
 - 9a (no causal mask, `V = 16`): loss collapses to `0.0001` (`100.0 %` acc) by step 50 vs `2.7838` (`5.4 %`) with causal mask
-- 9b (no `√d_k` scaling, `d_k = 512`): last-row max weight `1.000000` vs `0.478006`, `||∂L / ∂q_last||` drops from `2.157e-01` to `1.299e-14`
+- 9b (no `√d_k` scaling, `d_k = 512`): last-row max weight `1.000000` vs `0.478006`, `||∂L / ∂q_last||` drops from `2.157e-01` to `1.299e-14` (one seed, 42; a 500-seed rerun at `d_k = 512` gave an unscaled median of `2.0e-02` and a range of `1.1e-20` to `7.1`, scaled median `5.6e-02`)
 - 9c (mask after softmax): row sums `[0.1362, 0.7447, 0.7477, 1.0]`, max abs output error `0.8638`

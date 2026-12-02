@@ -655,7 +655,7 @@ for causal_flag, label in [(True, "with causal mask"), (False, "NO causal mask (
 # moment you try to generate text one token at a time?
 
 # %% [markdown]
-# ### 9b · Missing `√d_k` scaling at large `d_k`: softmax saturates and gradients vanish
+# ### 9b · Missing `√d_k` scaling at large `d_k`: softmax saturates and gradients turn erratic
 #
 # A colleague forgets to divide `Q @ Kᵀ` by `√d_k` with `d_k = 512` and `T = 16`. Compare the
 # largest attention weight and the gradient norm reaching the query vector `q` with and without
@@ -686,9 +686,11 @@ for use_scale, label in [(True, "scaled (÷ √d_k)"), (False, "UNSCALED (broken
 
 # %% [markdown]
 # Symptom: without `1 / √d_k`, the attention weights collapse onto a single position (`max_w`
-# approaches `1.000000`) and the gradient norm `||∂L/∂q||` shrinks by orders of magnitude. Why does
-# a near-one-hot softmax kill the gradient flowing back into `Q` and `K`? (Hint: connect this to
-# temperature `T → 0` in Ch 2.3 and flat tails in Ch 1.1.)
+# approaches `1.000000`) and the gradient norm `||∂L/∂q||` can shrink by many orders of magnitude.
+# This run uses ONE seed (42). Change the seed and the unscaled gradient changes a lot: over 500
+# seeds at `d_k = 512` it was often tiny but sometimes larger than the scaled one. Why does a
+# near-one-hot softmax kill the gradient flowing back into `Q` and `K` for that row? (Hint: connect
+# this to temperature `T → 0` in Ch 2.3 and flat tails in Ch 1.1.) Try a loop over seeds to see the spread.
 
 # %% [markdown]
 # ### 9c · Causal mask applied *after* softmax (zeros instead of `−∞`)

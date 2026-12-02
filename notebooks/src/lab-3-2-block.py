@@ -253,6 +253,9 @@ def measure_stack(depth, use_residual, norm_mode, d_model=64, n_head=4, vocab_si
         TransformerBlock(d_model, n_head, causal=True, use_residual=use_residual, norm_mode=norm_mode)
         for _ in range(depth)
     ])
+    # NOTE: the final LayerNorm (ln_f) exists only for "pre". The two "no LayerNorm" variants
+    # (norm_mode="none") therefore also lose ln_f, not only the per-block LayerNorms. A rerun with
+    # ln_f kept shrinks res_no_ln's layer-1 gradient growth at depth 32 from about 76x to about 3x.
     ln_f = nn.LayerNorm(d_model) if norm_mode == "pre" else nn.Identity()
     head = nn.Linear(d_model, vocab_size, bias=False)
 
@@ -740,8 +743,9 @@ print(f"  Max abs diff at final '.' (causal): {diff_dot_causal:.2e}")
 # %% [markdown]
 # Symptom: without position embeddings, every token in `"dog bites man"` receives the exact same
 # output vector as the matching token in `"man bites dog"` (merely in swapped slots) in an unmasked
-# block — and even with a causal mask on, the final token `"."` receives the **identical** vector
-# for both sentences. Why does every operation inside the block (attention, LayerNorm, MLP, residual
+# block — and even with a causal mask on, a single block gives the final token `"."` the **identical**
+# vector for both sentences. (Stack two or more causal blocks and the outputs differ: later blocks
+# can read some order off the mask. Try it.) Why does every operation inside the block (attention, LayerNorm, MLP, residual
 # add) fail to notice the swap, and what are the two standard ways to fix it?
 
 # %%
