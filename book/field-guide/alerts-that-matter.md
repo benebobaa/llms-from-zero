@@ -2,7 +2,7 @@
 
 ## What and why
 
-An alert should fire on what the user feels, with a second one for what warns you earlier, and the thresholds come from your own measurements. The user-facing signal is **p95** TTFT (the value 95 % of requests stay under). The leading signal is `vllm:num_requests_waiting`: the engine stopped admitting, so a queue is forming. **Prometheus**, a monitoring system, collects the server's `/metrics` text, and a p95 comes from a **histogram** (counts per latency bucket) with `histogram_quantile`. An **SLO** (service-level objective) is the target the alert guards, such as "first token within 1 s for 95 % of requests".
+An alert should fire on what the user feels, with a second one for what warns you earlier, and the thresholds come from your own measurements. The user-facing signal is **p95** TTFT (the value 95 % of requests stay under). The leading signal is `vllm:num_requests_waiting`: the engine stopped admitting, so a queue is forming. It leads on open traffic (Ch 7.1: `0` at 20 requests/s, `62` at 22). A closed-loop test of at most 64 users, like Lab 6.2's, never fills the batch, so it would read `0` throughout. **Prometheus**, a monitoring system, collects the server's `/metrics` text, and a p95 comes from a **histogram** (counts per latency bucket) with `histogram_quantile`. An **SLO** (service-level objective) is the target the alert guards, such as "first token within 1 s for 95 % of requests".
 
 ## Diagram
 
@@ -35,7 +35,7 @@ errors:       share of 5xx responses over 5 min                   > 1 %
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Silent at `32` users while one request in twenty is as slow as the policy allows (`993.4 ms`) | The p95 threshold sits just above the measured value | Add the waiting-queue alert, which was `0` at 20 requests/s and `62` at 22 |
+| Silent at `32` users while one request in twenty is as slow as the policy allows (`993.4 ms`) | The p95 threshold sits just above the measured value | Add the waiting-queue alert for open traffic (`0` at 20 requests/s, `62` at 22). Lab 6.2's closed loop never queues, so there only a tighter latency threshold would have fired earlier |
 | The alert is on all day | "5 × idle" fires from `8` users on: it measures that load exists, not trouble | Tie the threshold to what the user feels, such as p95 above `1 s` |
 | The memory alert never fires: cache at most `17.2 %` | Short prompts never fill the cache in this workload | Keep it for long prompts (`11.62` requests of `16,384` tokens fill the cache) |
 

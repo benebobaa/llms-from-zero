@@ -1,0 +1,31 @@
+        mode       load   mean s    p50 s    p99 s  theory mean  theory p99
+        open       2 /s    0.125    0.087    0.577        0.125       0.576
+        open       5 /s    0.199    0.139    0.912        0.200       0.921
+        open       8 /s    0.498    0.349    2.258        0.500       2.303
+        open       9 /s    1.001    0.713    4.257        1.000       4.605
+        open     9.5 /s    2.021    1.462    8.433        2.000       9.210
+        open      11 /s   75.895   64.276  162.441   (over capacity: no steady state; the last 2,000 requests of 20,000 waited 155.4 s on average; the server finished 10.08 requests/s, at most 10)
+      closed     1 users    0.100    0.069    0.460        0.100   throughput 10.00 requests/s
+      closed     4 users    0.400    0.367    1.005        0.400   throughput 10.00 requests/s
+      closed    16 users    1.599    1.566    2.681        1.600   throughput 10.00 requests/s
+      closed    64 users    6.396    6.359    8.370        6.400   throughput 10.00 requests/s
+saved /Users/bene/Documents/benelabs/.worktrees/llms-fix-g-7/data/lab-7-1-serve/queue-sim.csv (10 rows)
+
+python 3.12.10
+changes against the previously committed queue-sim.csv:
+  open 2: throughput_per_s: '2' -> '2.0'
+  open 2: last_2000_mean_s: None -> ''
+  open 5: throughput_per_s: '5' -> '5.01'
+  open 5: last_2000_mean_s: None -> ''
+  open 8: throughput_per_s: '8' -> '8.02'
+  open 8: last_2000_mean_s: None -> ''
+  open 9: throughput_per_s: '9' -> '9.02'
+  open 9: last_2000_mean_s: None -> ''
+  open 9.5: throughput_per_s: '9.5' -> '9.52'
+  open 9.5: last_2000_mean_s: None -> ''
+  open 11: throughput_per_s: '11' -> '10.08'
+  open 11: last_2000_mean_s: None -> '155.4'
+  closed 1: last_2000_mean_s: None -> ''
+  closed 4: last_2000_mean_s: None -> ''
+  closed 16: last_2000_mean_s: None -> ''
+  closed 64: last_2000_mean_s: None -> ''

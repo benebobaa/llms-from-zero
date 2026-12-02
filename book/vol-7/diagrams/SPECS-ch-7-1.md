@@ -8,13 +8,13 @@ House style as `book/vol-6/diagrams/SPECS-ch-6-2.md`: one `<svg viewBox="0 0 760
 (never typed by hand). Simulation, arithmetic or model values and measured values must be visibly different (dashed vs solid, label "simulation" / "arithmetic" / "measured").
 
 Fixed numbers: KV cache 28,672 B per token; the server planned 190,464 tokens of KV cache (2,976 blocks of 64 tokens, 5.59 GiB available); ready 33.6 s after start (3.97 s loading weights);
-`--max-num-seqs` default 256 (the running count stopped at 256); knee 20 requests/s by the definition "p99 TTFT <= 1,000 ms and p99 ITL <= 150 ms"; throughput ceiling 19.29 requests/s = 2,470 tokens/s at 32 offered.
+`--max-num-seqs` default 256 (the running count stopped at 256); knee 20 requests/s by the definition "p99 TTFT <= 1,000 ms and p99 ITL <= 150 ms"; 30 s throughput plateau 19.29 requests/s = 2,470 tokens/s at 32 offered (a whole-run average, drain included: a lower bound on capacity).
 
 ## ch-7-1-01 · Ch 7.1 at a glance (concept map)
 Point: a service is a client, a front end, a queue, a scheduler and a GPU, watched by the server's own metrics, and its quality is read at the knee of the latency curve.
 Left to right: **Client / load generator** (box; "arrivals on a clock: open loop") -> **HTTP front end** ("validate, tokenize; refusals 404 / 400 here") -> **Waiting queue** (`vllm:num_requests_waiting`) -> **Scheduler** ("admit if running < `--max-num-seqs` and KV blocks are free") -> **Running batch on the GPU** (`vllm:num_requests_running`, "weights read once per step" Ch 6.2) -> back to the client as **SSE stream: one event per token, `data: [DONE]`**.
 Under the scheduler a small grid labelled **KV cache** with `vllm:kv_cache_usage_perc`. Along the bottom, a strip **/metrics (Prometheus text)** feeding three tags: "queue", "KV cache", "TTFT / ITL histograms".
-Three result tags with measured numbers: "knee: 20 requests/s", "ceiling: 19.3 requests/s = 2,470 tokens/s", "idle TTFT 47.3 ms, ITL 11.12 ms (p50 at 2 requests/s)".
+Three result tags with measured numbers: "knee: 20 requests/s", "30 s plateau: 19.3 requests/s = 2,470 tokens/s (whole-run average)", "idle TTFT 47.3 ms, ITL 11.12 ms (p50 at 2 requests/s)".
 Tags "part 1 ... part 9" pointing to the chapter sections. A dashed side box "not run here: tensor parallelism across GPUs" attached to the GPU box.
 
 ## ch-7-1-02 · The lifecycle of a request
@@ -43,7 +43,7 @@ Point: latency is flat, then explodes within a few requests per second; throughp
 Three small multiples sharing the x axis, offered rate (2, 4, 8, 12, 16, 18, 20, 22, 24, 28, 32 requests/s, linear), data `data/lab-7-1-serve/sweep-main.csv`.
 Top: `ttft_ms_p50`, `ttft_ms_p95`, `ttft_ms_p99` (three lines, p50 solid, p95 dashed, p99 thick; log y axis from 10 ms to 20,000 ms: 47.3 to 8,989.7; 52.1 to 15,038.7; 67.2 to 15,476.2) with a horizontal dotted guide at 1,000 ms labelled "target: p99 TTFT <= 1,000 ms".
 Middle: `itl_ms_p50` (11.12 to 100.34) and `itl_ms_p99` (27.00 to 230.94; the 150 ms guide dotted, "target: p99 ITL <= 150 ms"); annotation "p50 flattens at about 100 ms: the batch is full".
-Bottom: `throughput_req_per_s` (1.89 to 19.29) with a dashed diagonal "offered = throughput" and a dotted horizontal "ceiling 19.3 requests/s (2,470 tokens/s)".
+Bottom: `throughput_req_per_s` (1.89 to 19.29) with a dashed diagonal "offered = throughput" and a dotted horizontal "30 s plateau 19.3 requests/s (2,470 tokens/s)".
 A vertical band across all three at 20 to 22 labelled "knee: 20 requests/s (p99 TTFT 349.9 ms) -> 22 requests/s (3,019.6 ms)". Direct labels at the right end of each line (no legend). Caption "open loop, Poisson arrivals, 128 tokens in and out, 30 s per rate (first 5 s dropped); vLLM 0.34.0 on an RTX 3060".
 
 ## ch-7-1-06 · A dashboard sketched from real numbers
@@ -51,7 +51,7 @@ Point: the same three server signals (running, waiting, KV cache) tell a compute
 Two columns of three stacked time-series panels, x = seconds into the run (0 to 50), data `data/lab-7-1-serve/metrics-timeseries.csv`.
 Left column "default cache (190,464 tokens), 32 requests/s": `running` (rises 0 to 256 by about second 8 and stays), `waiting` (0 until about second 8, then up to a peak of about 300 near second 30 and back to 0 near second 45, the queue draining after the arrivals stop at 30 s), `kv_usage` (max 0.322, a flat low line with a dotted 100 % guide above it). Row labels as the metric names. Sub-caption "ITL p50 100.34 ms; TTFT p50 8,989.7 ms".
 Right column "128 MiB cache (4,672 tokens), 12 requests/s" (rows with `server == small-cache`, `rate == 12`): `running` (levels at about 26), `waiting` (climbing to 81), `kv_usage` (pinned at 1.0). Sub-caption "ITL p50 12.57 ms; TTFT p50 4,767.8 ms; preemptions 152".
-Between the columns, a small comparison table drawn as text: "ITL p50: 100.3 ms vs 12.6 ms; KV max: 32.2 % vs 100 %; preemptions: 0 vs 381 (at 32 requests/s)". A banner "same symptom (TTFT explodes), opposite fixes".
+Between the columns, a small comparison table drawn as text: "ITL p50 (32 vs 12 req/s): 100.3 ms vs 12.6 ms; KV max (32 vs 12 req/s): 32.2 % vs 100 %; preemptions (as plotted): 0 vs 152". A banner "same symptom (TTFT explodes), opposite fixes".
 
 ## lab-7-1-01 · What you will build
 Point: a queue by hand, then a real server, a load generator that does not wait, a knee, and three broken measurements.

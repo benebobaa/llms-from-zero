@@ -8,7 +8,7 @@ function niceMax(v) {
   return steps.find((s) => s >= v * 1.02);
 }
 
-export default function Ch7106Dashboard({ left, right, compare, arrivalsStopS }) {
+export default function Ch7106Dashboard({ left, right, arrivalsStopS }) {
   const { edge, grid, accent, cat2, cat3, ink, quiet, bg, surface, border } = C;
   const tMax = 50;
   const cols = [
@@ -26,7 +26,7 @@ export default function Ch7106Dashboard({ left, right, compare, arrivalsStopS })
     <svg
       viewBox="0 0 760 658"
       role="img"
-      aria-label={`A dashboard sketched from real numbers: running requests, waiting requests and KV cache usage against time. Left, the default cache (${left.tokens} tokens) at ${left.rate} requests per second: running rises to ${left.runningMax} within about 8 seconds and stays; waiting peaks at ${left.waitingMax} near second 30 and drains after the arrivals stop; KV usage peaks at ${(left.kvMax * 100).toFixed(1)} percent, far below 100 percent; ITL p50 ${left.itlP50} ms, TTFT p50 ${grp(left.ttftP50, 1)} ms. Right, a 128 MiB cache (${right.tokens} tokens) at ${right.rate} requests per second: running stays near ${right.runningMax}, waiting climbs to ${right.waitingMax}, KV usage is pinned at ${right.kvMax * 100} percent; ITL p50 ${right.itlP50} ms, TTFT p50 ${grp(right.ttftP50, 1)} ms, ${right.preemptions} preemptions. Between them: ITL p50 ${left.itlP50.toFixed(1)} against ${right.itlP50.toFixed(1)} ms, KV maximum ${(left.kvMax * 100).toFixed(1)} against ${right.kvMax * 100} percent, preemptions ${compare.preemptionsMain} against ${compare.preemptionsSmall} at ${compare.rate} requests per second. Same symptom, TTFT explodes, opposite fixes.`}
+      aria-label={`A dashboard sketched from real numbers: running requests, waiting requests and KV cache usage against time. Left, the default cache (${left.tokens} tokens) at ${left.rate} requests per second: running rises to ${left.runningMax} within about 8 seconds and stays; waiting peaks at ${left.waitingMax} near second 30 and drains after the arrivals stop; KV usage peaks at ${(left.kvMax * 100).toFixed(1)} percent, far below 100 percent; ITL p50 ${left.itlP50} ms, TTFT p50 ${grp(left.ttftP50, 1)} ms. Right, a 128 MiB cache (${right.tokens} tokens) at ${right.rate} requests per second: running stays near ${right.runningMax}, waiting climbs to ${right.waitingMax}, KV usage is pinned at ${right.kvMax * 100} percent; ITL p50 ${right.itlP50} ms, TTFT p50 ${grp(right.ttftP50, 1)} ms, ${right.preemptions} preemptions. Between them: ITL p50 ${left.itlP50.toFixed(1)} against ${right.itlP50.toFixed(1)} ms, KV maximum ${(left.kvMax * 100).toFixed(1)} against ${right.kvMax * 100} percent, preemptions ${left.preemptions} against ${right.preemptions}, each at the rate plotted. Same symptom, TTFT explodes, opposite fixes.`}
       fontSize="13"
     >
       <text x="20" y="26" fontSize="15" fontWeight="600" fill={ink}>
@@ -121,9 +121,9 @@ export default function Ch7106Dashboard({ left, right, compare, arrivalsStopS })
         left versus right
       </text>
       {[
-        ['ITL p50', `${left.itlP50.toFixed(1)} ms vs ${right.itlP50.toFixed(1)} ms`],
-        ['KV cache, max', `${(left.kvMax * 100).toFixed(1)} % vs ${right.kvMax * 100} %`],
-        [`preemptions at ${compare.rate} req/s`, `${compare.preemptionsMain} vs ${compare.preemptionsSmall}`],
+        [`ITL p50 (${left.rate} vs ${right.rate} req/s)`, `${left.itlP50.toFixed(1)} ms vs ${right.itlP50.toFixed(1)} ms`],
+        [`KV cache, max (${left.rate} vs ${right.rate} req/s)`, `${(left.kvMax * 100).toFixed(1)} % vs ${right.kvMax * 100} %`],
+        ['preemptions (as plotted)', `${left.preemptions} vs ${right.preemptions}`],
       ].map(([k, v], i) => (
         <g key={k}>
           <text x="394" y={226 + i * 52} textAnchor="middle" fontSize="11.5" fill={quiet}>

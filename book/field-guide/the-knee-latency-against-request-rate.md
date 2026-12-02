@@ -2,11 +2,11 @@
 
 ## What and why
 
-Latency is flat while a server keeps up and explodes past one request rate, and that rate, the knee, is how you describe a service. Write the definition down before you look at the data. The lab's definition: the highest offered rate at which p99 TTFT is at most `1,000 ms` and p99 ITL is at most `150 ms`. A **p99** is the value that 99 % of requests stay under. Throughput flattens at a ceiling, and the extra requests wait in a queue. Past the knee ITL stops rising at about `100 ms` because the batch is full, while TTFT, which is queueing time, has no such limit.
+Latency is flat while a server keeps up and explodes past one request rate, and that rate, the knee, is how you describe a service. Write the definition down before you look at the data. The lab's definition: the highest offered rate at which p99 TTFT is at most `1,000 ms` and p99 ITL is at most `150 ms`. A **p99** is the value that 99 % of requests stay under. Throughput flattens, and the extra requests wait in a queue. The flat value of a 30-second run is a whole-run average with ramp-up and drain in it, so it understates what the server can do. Past the knee ITL stops rising at about `100 ms` because the batch is full, while TTFT, which is queueing time, has no such limit.
 
 ## Diagram
 
-{{diagram ../../vol-7/diagrams/ch-7-1-05.jsx | Measured: TTFT p50, p95 and p99 and ITL p50 and p99 against the offered request rate, with the knee marked and the throughput ceiling shown}}
+{{diagram ../../vol-7/diagrams/ch-7-1-05.jsx | Measured: TTFT p50, p95 and p99 and ITL p50 and p99 against the offered request rate, with the knee marked and the 30-second throughput plateau shown}}
 
 ## Minimal example
 
@@ -26,7 +26,7 @@ knee = max(r["offered"] for r in ok)
 | --- | --- | --- |
 | `20` requests/s | the knee by that definition, with p99 TTFT `349.9 ms` and p99 ITL `133.26 ms` | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `3,019.6 ms` | p99 TTFT at 22 requests/s, `8.6` times larger for 10 % more load | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
-| `19.29` requests/s (`2,470` tokens/s) | throughput ceiling at 32 requests/s offered | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
+| `19.29` requests/s (`2,470` tokens/s) | whole-run throughput of the 30 s run at 32 requests/s offered; a lower bound on capacity (the 60 s run at 24.1 requests/s averaged `20.51`, and the queue first appeared between `20.6` and `23.1` requests/s sent) | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `256` running, `62` / `294` waiting | the cap (`--max-num-seqs`) and the queue at 22 and 32 requests/s | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `0.322` | peak `kv_usage` at 32 requests/s, a fraction (`32.2 %`) | Ch 7.1, `data/lab-7-1-serve/sweep-main.csv` |
 | `8` requests/s | the knee with the KV cache capped at 128 MiB | Ch 7.1, `data/lab-7-1-serve/sweep-small-cache.csv` |

@@ -37,7 +37,7 @@ export default function Ch7306Regression({ bpbDelta, bpbLo, bpbHi, bpbMargin, st
     <svg
       viewBox="0 0 760 648"
       role="img"
-      aria-label={`The regression check: a rule fixed in advance turns an interval into one of three verdicts. A baseline build and a candidate build are compared on the same items, format and decoding, paired by item or by story. The difference candidate minus baseline is drawn in bits per byte, lower is better, with the margin m of ${m} bits per byte as a shaded band from 0 to ${m}. Three illustrative intervals: one inside the band gives pass, a loss larger than m is ruled out; one straddling the band's end is inconclusive, measure more; one beyond the band is a regression, stop. Measured: 4-bit against 16-bit on ${grp(stories)} stories is ${f4(bpbDelta)} with interval ${f4(bpbLo)} to ${f4(bpbHi)}, entirely beyond the margin ${m}, a regression. On the questions, ${differ} of ${items} items differ, so the paired interval has width 0 and is degenerate; the exact 95 percent upper bound on the share of items lost is ${pct1(upperLost)} percent, above the ${bandQ} percent margin, so the verdict is inconclusive`}
+      aria-label={`The regression check: a rule fixed in advance turns an interval into one of three verdicts. A baseline build and a candidate build are compared on the same items, format and decoding, paired by item or by story. The difference candidate minus baseline is drawn in bits per byte, lower is better, with the margin m of ${m} bits per byte as a shaded band from 0 to ${m}. Three illustrative intervals: one inside the band gives pass, a loss larger than m is ruled out; one straddling the band's end is inconclusive, measure more; one beyond the band is a regression, stop. Measured: 4-bit against 16-bit on ${grp(stories)} stories is ${f4(bpbDelta)} with interval ${f4(bpbLo)} to ${f4(bpbHi)}, entirely beyond the margin ${m}, a regression. On the questions, ${differ} of ${items} items differ, so the paired interval has width 0 and is degenerate; the upper end of the exact 95 percent interval for the share of items lost is ${pct1(upperLost)} percent, above the ${bandQ} percent margin, so the verdict is inconclusive`}
       fontSize="13"
     >
       <ArrowDefs />
@@ -108,7 +108,7 @@ export default function Ch7306Regression({ bpbDelta, bpbLo, bpbHi, bpbMargin, st
       <Marker shape="circle" filled cx={X2(0)} cy={qy} r={4.8} stroke={ink} sw={1.5} />
       <line x1={X2(0) + 6} y1={qy} x2={X2(upperLost) - 7} y2={qy} stroke={ink} strokeWidth="1.8" strokeDasharray="5 3.5" />
       <Marker shape="diamond" filled={false} cx={X2(upperLost)} cy={qy} r={4.6} stroke={ink} sw={2} />
-      <text x={X2(upperLost)} y={qy - 16} textAnchor="middle" fontSize="11.5" fontWeight="600" fill={ink}>{`95 % upper bound ${pct1(upperLost)} %`}</text>
+      <text x={X2(upperLost)} y={qy - 16} textAnchor="middle" fontSize="11.5" fontWeight="600" fill={ink}>{`95 % interval end ${pct1(upperLost)} %`}</text>
       <text x={X2(accMargin) + 6} y={qy - 16} fontSize="11.5" fill={ink}>{`margin ${bandQ} %`}</text>
       <text x="590" y={qy - 6} fontSize="12" fontWeight="700" fill={ink}>inconclusive:</text>
       <text x="590" y={qy + 9} fontSize="12" fill={ink}>{`${pct1(upperLost)} % > ${bandQ} % margin`}</text>

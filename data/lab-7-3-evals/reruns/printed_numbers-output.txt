@@ -1,0 +1,29 @@
+bitsandbytes not available: ModuleNotFoundError
+PyTorch 2.15.0 | transformers 5.24.1 | device: cpu  | bitsandbytes none
+serving model: Qwen/Qwen2.5-0.5B-Instruct @ 7ae557604a | dtype: float32
+{'bits_per_byte_gpt': None, 'winner_and_gap': None, 'ci_width_points': None, 'nf4_questions_lost': None, 'longer_option_wins_on_sum': None, 'overlap_8grams': None}
+stories: train 130,263, validation 2,659
+Vol 3 GPT: 3,263,232 weights, vocabulary 19,040, checkpoint step 8,000
+validation tokens 573,450 (Lab 3.3: 573,450) | 2,240 windows | mean loss 2.0649 nats (Lab 3.3, bf16: 2.0653) | perplexity 7.88
+held-out stories of at most 255 GPT-2 tokens: 2,188 of 2,659 validation stories (82 %), 1,622,879 bytes; 2,188 training stories for comparison
+indexed 20,000 training stories in 10 s: 2,720,647 distinct 5-grams, 3,205,886 distinct 8-grams, 3,214,546 distinct 13-grams
+validation_tokens                                       573450
+windows                                                 2240
+mean_loss_nats                                          2.0649
+perplexity                                              7.88
+stories_train                                           130263
+stories_validation                                      2659
+heldout_short_stories                                   2188
+heldout_short_bytes                                     1622879
+indexed_stories                                         20000
+distinct_5grams                                         2720647
+distinct_8grams                                         3205886
+distinct_13grams                                        3214546
+mini_stories                                            2000
+mini_stream_tokens                                      358968
+mini_steps                                              1500
+passes_over_training_stories                            17.12
+items_seen                                              300
+items_unseen                                            300
+mean_8gram_overlap_items_from_training_stories_pct      100.0
+mean_8gram_overlap_items_from_unseen_stories_pct        17.1

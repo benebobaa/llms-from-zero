@@ -45,7 +45,7 @@ export default function Ch7101AtAGlance({ kneeRate, ceilingReqPerS, ceilingTokPe
 
   const results = [
     { title: `knee: ${kneeRate} requests/s`, sub: 'p99 TTFT and ITL within target (part 5)' },
-    { title: `ceiling: ${ceilingReqPerS.toFixed(1)} requests/s`, sub: `= ${grp(ceilingTokPerS)} tokens/s (the sweep's top rate)` },
+    { title: `30 s plateau: ${ceilingReqPerS.toFixed(1)} requests/s`, sub: `= ${grp(ceilingTokPerS)} tokens/s (whole-run average)` },
     { title: `idle TTFT ${idleTtftMs} ms, ITL ${idleItlMs} ms`, sub: `p50 at ${idleRate} requests/s` },
   ];
 
@@ -53,7 +53,7 @@ export default function Ch7101AtAGlance({ kneeRate, ceilingReqPerS, ceilingTokPe
     <svg
       viewBox="0 0 760 462"
       role="img"
-      aria-label={`Ch 7.1 at a glance. A client or load generator sends arrivals on a clock (open loop) to an HTTP front end that validates and tokenizes and refuses with 404 or 400; accepted requests wait in a queue (vllm:num_requests_waiting); the scheduler admits a request when fewer than --max-num-seqs (${maxSeqs} here) are running and KV cache blocks are free; the running batch on the GPU (vllm:num_requests_running) reads the weights once per step; the answer returns to the client as a server-sent-event stream, one event per token, ending with data: [DONE]. The KV cache (${kvTokens} tokens planned) is reported as vllm:kv_cache_usage_perc. The /metrics endpoint in Prometheus text feeds three views: queue, KV cache, TTFT and ITL histograms. Measured on an RTX 3060: the knee is ${kneeRate} requests per second, the ceiling ${ceilingReqPerS.toFixed(1)} requests per second (${grp(ceilingTokPerS)} tokens per second), idle TTFT ${idleTtftMs} ms and ITL ${idleItlMs} ms at ${idleRate} requests per second. Tensor parallelism across GPUs was not run.`}
+      aria-label={`Ch 7.1 at a glance. A client or load generator sends arrivals on a clock (open loop) to an HTTP front end that validates and tokenizes and refuses with 404 or 400; accepted requests wait in a queue (vllm:num_requests_waiting); the scheduler admits a request when fewer than --max-num-seqs (${maxSeqs} here) are running and KV cache blocks are free; the running batch on the GPU (vllm:num_requests_running) reads the weights once per step; the answer returns to the client as a server-sent-event stream, one event per token, ending with data: [DONE]. The KV cache (${kvTokens} tokens planned) is reported as vllm:kv_cache_usage_perc. The /metrics endpoint in Prometheus text feeds three views: queue, KV cache, TTFT and ITL histograms. Measured on an RTX 3060: the knee is ${kneeRate} requests per second, the 30 s throughput plateau ${ceilingReqPerS.toFixed(1)} requests per second (${grp(ceilingTokPerS)} tokens per second, a whole-run average), idle TTFT ${idleTtftMs} ms and ITL ${idleItlMs} ms at ${idleRate} requests per second. Tensor parallelism across GPUs was not run.`}
       fontSize="13"
     >
       <ArrowDefs />

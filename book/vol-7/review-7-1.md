@@ -14,7 +14,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **3. Trace.** A server can do at most 19 requests per second of the lab's workload (128 tokens in, 128 out), and requests arrive at random at 24 per second for 60 seconds. How many requests arrive, how many can the server finish in those 60 seconds, and how large is the backlog when the arrivals stop? How long does it take to empty at the same service rate? Then say why the TTFT of the last request that arrived is much larger than that of the first.
 
-> Hint: arrivals minus finishes, divided by the service rate. Compare with the 60-second run of Failure playground 9c (drain and maximum queue).
+> Hint: arrivals minus finishes, divided by the service rate. Compare with the 60-second run of Failure playground 9c (drain and maximum queue), but expect the two not to match, for two reasons. Arrivals minus finishes counts every request in the system, the running ones (up to 256) as well as the waiting ones, while the lab's maximum queue counts only the waiting ones. And the lab's server did more than the 19 of the question: that run averaged 20.51 requests per second.
 
 **4. Read this diagram.** In the chart of TTFT and ITL percentiles against the offered rate, find the knee by the lab's definition (p99 TTFT at most 1,000 ms and p99 ITL at most 150 ms). Which of the two curves, TTFT or ITL, stops growing above the knee, and what in the server explains that? What do the throughput numbers do above the knee?
 
@@ -34,7 +34,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **8. Design.** You run one replica of this model and a product manager wants "p99 time to first token under one second at 15 requests per second, 128 tokens in and out". Using your own sweep, say whether it is met, how much headroom there is before the knee, what you would change in the test to be sure it also holds for bursts, and what you would measure to prove it holds in production. Then say what you would do to restart the replica without cutting off anybody.
 
-> Hint: compare 15 requests per second with the knee and the throughput ceiling. A Poisson process sometimes sends far more than its mean in one second. Which `--shutdown-timeout` is long enough?
+> Hint: compare 15 requests per second with the knee and with the throughput of the sweep (a 30-second whole-run average, so a lower bound on what the server can do). A Poisson process sometimes sends far more than its mean in one second. Which `--shutdown-timeout` is long enough?
 
 ## Checkable lab outputs
 
@@ -44,4 +44,4 @@ Compare these with your notebook before you move on (the timings depend on your 
 - vLLM 0.34.0 on the RTX 3060 at `--gpu-memory-utilization 0.80 --max-model-len 4096`: a KV cache of `190,464` tokens (`2,976` blocks of 64); the same words cost `5` prompt tokens as a completion and `34` as a chat message; a 16-token completion stream is `34` lines (`16` events and `[DONE]`)
 - the sweep: p99 TTFT about `67` ms at 2 requests per second, about `350` ms at 20, about `3,020` ms at 22; throughput about `19` requests per second (`2,470` tokens per second) at the top; running requests stop at `256`; the KV cache stays under `0.33`
 - the 128 MiB cache holds `4,672` tokens; its throughput stops near `9.6` to `9.9` requests per second with ITL p50 about `12.6` ms
-- `/health` answered 200 in `675` of `675` polls; with the default setting `SIGTERM` cuts the four streams at about `85` of 400 tokens (`finish_reason: abort`), with `--shutdown-timeout 60` they finish
+- `/health` answered 200 in `675` of `675` polls; with the default setting `SIGTERM` cuts the four streams at about `85` of 400 tokens (`finish_reason: abort`; the stop came within `1.0` s, which is as finely as the first version of the test could tell), with `--shutdown-timeout 60` they finish

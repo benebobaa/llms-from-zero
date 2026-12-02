@@ -1,0 +1,22 @@
+{
+  "validation_tokens": 573450,
+  "windows": 2240,
+  "mean_loss_nats": 2.0649,
+  "perplexity": 7.88,
+  "stories_train": 130263,
+  "stories_validation": 2659,
+  "heldout_short_stories": 2188,
+  "heldout_short_bytes": 1622879,
+  "indexed_stories": 20000,
+  "distinct_5grams": 2720647,
+  "distinct_8grams": 3205886,
+  "distinct_13grams": 3214546,
+  "mini_stories": 2000,
+  "mini_stream_tokens": 358968,
+  "mini_steps": 1500,
+  "passes_over_training_stories": 17.12,
+  "items_seen": 300,
+  "items_unseen": 300,
+  "mean_8gram_overlap_items_from_training_stories_pct": 100.0,
+  "mean_8gram_overlap_items_from_unseen_stories_pct": 17.1
+}

@@ -3,7 +3,7 @@
   "_sources": [
     "data/lab-7-3-evals/items.csv",
     "data/lab-7-3-evals/contamination.csv",
-    "book/vol-7/lab-7-3.md (index sizes the notebook printed)"
+    "data/lab-7-3-evals/reruns/printed_numbers.json"
   ],
   "text": "Tom had a red ball. He threw it high into the sky. The ball came down and got stuck in a tree. Tom asked his dad to help him get it back.",
   "groups": [

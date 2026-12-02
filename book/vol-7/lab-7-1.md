@@ -22,7 +22,7 @@ The notebook walks through each step with code you run and change. In outline:
 6. **Measure.**
    - **a.** the sweep over request rates, 30 s each (`sweep-main.csv`, `requests-raw.csv`);
    - **b.** the knee, from a definition you write down first;
-   - **c.** the server's own view: running and waiting requests, KV cache usage, server-side against client-side latency (`metrics-timeseries.csv`);
+   - **c.** the server's own view: running and waiting requests, KV cache usage, server-side against client-side latency over the same requests (`metrics-timeseries.csv`; the notebook adds `ttft_ms_mean_all` and `itl_ms_mean_all` for this);
    - **d.** the same sweep with the KV cache capped at 128 MiB (`sweep-small-cache.csv`);
    - **e.** `/health` during the load (`health-during-load.csv`) and a `SIGTERM` test with and without `--shutdown-timeout` (`graceful-restart.csv`);
    - **f.** tensor parallelism as arithmetic, not run here (`tp-arithmetic.csv`).
@@ -31,7 +31,7 @@ The notebook walks through each step with code you run and change. In outline:
 
 ## Checkpoint
 
-On the RTX 3060 the notebook printed these lines (yours differ in the timings; the shapes must match: flat latency, a knee, a wall; a throughput ceiling; a queue that appears only past the knee):
+On the RTX 3060 the notebook printed these lines (yours differ in the timings; the shapes must match: flat latency, a knee, a wall; a throughput that flattens; a queue that appears only past the knee):
 
 ```text
 ```text
@@ -65,10 +65,12 @@ knee: 20 requests/s | health answered 200 in 675 of 675 polls across the sweep
     60 s: n=1312  TTFT p50    232.8  p99   5565.9  max waiting 125  drain 9.6 s
 ```
 
+**Provenance notes.** The API tour (the 614 metric lines, the usage records, the refusal texts) was printed during the GPU run and not saved; the notebook now saves it to `api-tour.csv` on the next run. The default column of the `SIGTERM` test (`graceful-restart.csv`) says 1.00 s for the last stream and for the process exit, which is the harness's sleep floor (it looked at them only after its +1.0 s probe), so read both as "no later than 1.0 s"; the notebook now watches them in separate tasks. `queue-sim.csv` was re-run on the CPU with the throughput of the 11-requests-per-second row corrected to 10.08 (`data/lab-7-1-serve/reruns/queue_sim.py`). Client means over all requests, next to the server's, are computed from `requests-raw.csv` by `data/lab-7-1-serve/reruns/client_vs_server.py`.
+
 You are done with the build part when:
 
 - the queue simulation agrees with `1 ÷ (μ − λ)`, and you can say why the closed loop's throughput never exceeds 10 per second whatever the number of users;
-- your sweep has a flat region, a knee and a wall, your own definition of the knee gives a number, and the throughput stops at a ceiling while the offered rate keeps rising;
+- your sweep has a flat region, a knee and a wall, your own definition of the knee gives a number, and the throughput flattens while the offered rate keeps rising (the plateau is a 30-second whole-run average, so a lower bound on capacity);
 - you can say from the `/metrics` columns which resource limited the server with the default cache (the running count stopped at a cap, the KV cache stayed under a third full) and which with the small one (KV cache 100 %, preemptions growing, ITL flat);
 - the stream you printed shows one `data:` line per token and a final `data: [DONE]`, and you can compute TTFT and ITL from the timestamps;
 - you know what the server did to the four streams on `SIGTERM` with the default setting, and with `--shutdown-timeout 60`.

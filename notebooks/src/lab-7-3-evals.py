@@ -388,7 +388,7 @@ PER_STORY["Vol 3 GPT"] = (nll_v, ntok_v)
 ppl_rows.append(bpb_row("Vol 3 GPT (3.3 M)", "held-out stories", nll_v, ntok_v, val_bytes))
 ppl_rows.append(bpb_row("Vol 3 GPT (3.3 M)", "its own training stories", nll_t, ntok_t, train_bytes))
 for r in ppl_rows:
-    print(f"{r['model']:20s} {r['text']:26s} {r['stories']:5d} stories {r['tokens']:8,d} tokens {r['bytes_per_token']:5.2f} bytes/token  "
+    print(f"{r['model']:20s} {r['text']:26s} {r['stories']:5d} stories {r['tokens']:8,d} tokens {r['bytes'] / r['tokens']:5.2f} bytes/token  "
           f"ppl {r['ppl_per_token']:7.3f}  bits/byte {r['bits_per_byte']:.4f}  [{r['bpb_ci_lo']:.4f}, {r['bpb_ci_hi']:.4f}]")
 
 # %% [markdown]
@@ -425,7 +425,7 @@ for name, spec, kind in QWEN_PLAN:
     PER_STORY[name] = (nll_v, ntok_v)
     ppl_rows.append(bpb_row(name, "held-out stories", nll_v, ntok_v, val_bytes))
     r = ppl_rows[-1]
-    print(f"{name:28s} {r['stories']:5d} stories {r['tokens']:8,d} tokens {r['bytes_per_token']:5.2f} bytes/token  "
+    print(f"{name:28s} {r['stories']:5d} stories {r['tokens']:8,d} tokens {r['bytes'] / r['tokens']:5.2f} bytes/token  "
           f"ppl {r['ppl_per_token']:7.3f}  bits/byte {r['bits_per_byte']:.4f}  [{r['bpb_ci_lo']:.4f}, {r['bpb_ci_hi']:.4f}]  ({time.time() - t0:.0f} s)")
     del mdl
     free()
@@ -759,14 +759,14 @@ def regression_verdict(delta_stats, margin, higher_is_better=True):
     """delta_stats: bootstrap statistics of (candidate - baseline). margin > 0: the loss you accept."""
     lo, hi = ci95(delta_stats if higher_is_better else -delta_stats)    # now positive = candidate better
     if hi < -margin:
-        return f"REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than {margin} is certain", lo, hi
+        return f"REGRESSION: the whole 95 % interval is beyond the margin; a loss larger than {margin} is indicated at 95 % confidence", lo, hi
     if lo >= -margin:
-        return f"PASS: a loss larger than {margin} is ruled out", lo, hi
+        return f"PASS: the whole 95 % interval is within the margin; a loss larger than {margin} is ruled out at 95 % confidence", lo, hi
     return f"INCONCLUSIVE: the interval reaches beyond -{margin}; more data needed", lo, hi
 
 
 def cp_upper(k, n, alpha=0.025):
-    """Exact (Clopper-Pearson) upper end of the 95 % interval for a share, given k events in n items."""
+    """Exact (Clopper-Pearson) upper end of the 95 % interval for a share, given k events in n items (alpha = 2.5 % per side)."""
     lo, hi = k / n, 1.0
     for _ in range(60):
         mid = (lo + hi) / 2
@@ -775,22 +775,47 @@ def cp_upper(k, n, alpha=0.025):
     return hi
 
 
+def cp_lower(k, n, alpha=0.025):
+    """Exact (Clopper-Pearson) lower end of the 95 % interval for a share, given k events in n items."""
+    if k == 0:
+        return 0.0
+    lo, hi = 0.0, k / n
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        tail = 1 - sum(math.comb(n, i) * mid ** i * (1 - mid) ** (n - i) for i in range(k))   # chance of k or more
+        lo, hi = (lo, mid) if tail > alpha else (mid, hi)
+    return lo
+
+
+def sign_test_p(lost, gained):
+    """One-sided exact sign test: the chance that `lost` or more of the lost + gained items go against the candidate
+    if every item that differs were a fair coin."""
+    m = lost + gained
+    return sum(math.comb(m, i) for i in range(lost, m + 1)) / 2 ** m if m else 1.0
+
+
 def accuracy_verdict(base, cand, margin):
-    """Per-item 0/1 results of baseline and candidate on the same items. The bootstrap of the paired difference is
-    useless when (almost) no item disagrees: every resample then gives the same number and the interval has width 0.
-    So the PASS rule uses the exact upper bound on the share of items the candidate loses."""
+    """Per-item 0/1 results of baseline and candidate on the same items.
+    The paired bootstrap of the difference is useless when few items disagree: with none, every resample gives the same
+    number and the interval has width 0. So the PASS rule does not use it. It uses exact intervals for the two counts:
+    the upper end of the interval for the share of items LOST minus the lower end for the share GAINED is an upper bound
+    on the net share lost (two 2.5 % tails: 95 % together). REGRESSION needs the paired bootstrap interval to lie wholly
+    beyond the margin AND an exact sign test on the items that differ to reject a coin flip, so that a handful of
+    differing items cannot trigger it by the bootstrap's artefacts alone."""
     n = len(base)
     lost, gained = int(((base == 1) & (cand == 0)).sum()), int(((base == 0) & (cand == 1)).sum())
     d = cand - base
     lo, hi = ci95(bootstrap_stats(n, lambda idx: d[idx].mean(1)))
-    bound = cp_upper(lost, n)
-    if lost + gained >= 10 and hi < -margin:
-        v = f"REGRESSION: the whole 95 % paired interval is beyond the margin {margin}"
+    bound = cp_upper(lost, n) - cp_lower(gained, n)
+    m = lost + gained
+    if hi < -margin and sign_test_p(lost, gained) <= 0.025:
+        v = f"REGRESSION: the whole 95 % paired interval is beyond the margin {margin} and the {lost} losses against {gained} gains are not a coin flip"
     elif bound <= margin:
-        v = f"PASS: at most {100 * bound:.1f} % of items lost (95 % upper bound), within the margin {margin}"
+        v = (f"PASS: the upper end of the exact 95 % interval for the net share of items lost is {100 * bound:.1f} % "
+             f"({lost} lost, {gained} gained), within the margin {margin}")
     else:
-        v = (f"INCONCLUSIVE: only {lost + gained} of {n} items disagree; a loss of up to {100 * bound:.1f} % of the items "
-             f"(95 % upper bound) is not ruled out, margin {margin}")
+        v = (f"INCONCLUSIVE: {m} of {n} items disagree; a net loss of up to {100 * bound:.1f} % of the items "
+             f"(upper end of the exact 95 % interval) is not ruled out, margin {margin}")
     return v, lo, hi, lost, gained, bound
 
 
@@ -824,7 +849,7 @@ if BASE in QWEN_NAMES and CAND in QWEN_NAMES:
               f"95 % paired interval [{r['delta_ci_lo']:+.4f}, {r['delta_ci_hi']:+.4f}]  -> {r['verdict']}")
     print(f"items: both right {both_right}, both wrong {both_wrong}, only 16-bit right {only16}, only 4-bit right {only4}")
     disc = (only16 + only4) / len(d)
-    print(f"disagreement rate {100 * disc:.1f} % of items; 95 % upper bound on the share of items lost: {100 * bound:.1f} %")
+    print(f"disagreement rate {100 * disc:.1f} % of items; upper end of the exact 95 % interval for the net share of items lost: {100 * bound:.1f} %")
     for half in (0.02, 0.01):
         if only16 + only4 == 0:      # nothing flipped: how many items must stay flip-free to rule out a loss of `half`?
             print(f"items needed, with no item flipping, to rule out a loss of {half:.2f}: {math.log(0.025) / math.log(1 - half):.0f}")
@@ -837,7 +862,7 @@ else:
 # %% [markdown]
 # Questions: look at the four counts (both right, both wrong, only one right): how many items carry the whole
 # comparison, and what is the width of the paired bootstrap interval when none does? Why does `accuracy_verdict` not
-# trust it, and what does the exact upper bound say instead? What does the same check say on perplexity, where there
+# trust it, and what does the exact interval for the items lost and gained say instead? What does the same check say on perplexity, where there
 # are 2,188 stories instead of 70 questions? Is the multiple-choice set or the perplexity the better regression test
 # for a 4-bit build, and why? And why are the margins (2 points, 0.01 bits per byte) chosen *before* looking?
 
@@ -914,6 +939,13 @@ save_csv("contamination.csv", contam_rows)
 # files hold a load test of the serving model on this card (vLLM 0.34.0, 256 prompt tokens, 256 generated tokens,
 # 1 to 64 concurrent users). We read them and ask which thresholds would have fired where. The thresholds below
 # are **policies you choose, not measurements**; the numbers they are applied to are measured.
+#
+# **Read the load test for what it is: a closed loop** (each user waits for its answer before sending the next
+# request, Ch 7.1). With at most 64 users and the engine's default limit of 256 running requests, nothing has to wait to
+# be admitted, and the cache is never more than 17.2 % full by the arithmetic below. Lab 6.2 did not record
+# `vllm:num_requests_waiting`, but by this arithmetic it would have read 0 throughout, and (Lab 7.1's closed loop of 64
+# workers did read 0) the 1,769.6 ms p95 at 64 users is requests sharing steps in a full batch, not requests queueing. So
+# of the rules printed after the table, the latency rule fires and the two leading ones stay silent on this test.
 
 # %%
 LAB62 = find_dir("lab-6-2-batching")
@@ -1003,11 +1035,12 @@ for r in cmp_rows:
 #
 # ### 10a · Evaluating on training data
 #
-# **Symptom.** A GPT trained for 1,500 steps on 2,000 stories scores far better on those stories than the Vol 3 GPT
-# does on new ones, and also gets more story questions right when the questions are built from them.
-# **Questions.** Is it a better model? Compare it with the same model on *unseen* stories and with the Vol 3 GPT on its
-# training stories (section 3). What does the gap measure? What did the contamination check of section 6 say about
-# such items, and what would you have to know to run it?
+# **Symptom.** A GPT trained for 1,500 steps on 2,000 stories scores far better on those stories than on unseen
+# stories (0.8566 against 1.1336 bits per byte), and gets more story questions right when the questions are built
+# from them (63.0 % against 46.7 %). A colleague reports the first number as the model's quality.
+# **Questions.** Is it a good model? Compare it with the Vol 3 GPT, on its own training stories and on unseen ones
+# (section 3): which gap is small, and why? What does the gap of the 2,000-story GPT measure? What did the
+# contamination check of section 6 say about such items, and what would you have to know to run it?
 
 # %%
 def train_mini(token_stream, steps, batch=16, max_lr=2e-3, warmup=30, seed=0):
@@ -1098,7 +1131,7 @@ free()
 # %% [markdown]
 # ### 10b · A different prompt format between variants
 #
-# **Symptom.** "The 4-bit model is 10 points worse than the 16-bit one." The 16-bit run used the chat template and the
+# **Symptom.** "The 4-bit model is 15 points better than the 16-bit one." The 16-bit run used the chat template and the
 # 4-bit run used `Question: ... Answer:`. **Questions.** Which numbers in the table show that the *prompt*, not the
 # *weights*, made the gap? How big is the gap between formats for the *same* weights? Fix the comparison.
 

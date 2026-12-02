@@ -2404,7 +2404,6 @@ def build_ch_7_1_06() -> Path:
 
     left_row = _l71_at(main, 32.0)
     right_row = _l71_at(small, 12.0)
-    small_32 = _l71_at(small, 32.0)
     left = series("main", "32")
     right = series("small-cache", "12")
     st_small = _l71_startup("small-cache")
@@ -2439,11 +2438,6 @@ def build_ch_7_1_06() -> Path:
             "kvMax": right_row["kv_usage_max"],
             "preemptions": int(right_row["preemptions"]),
             "series": right,
-        },
-        "compare": {
-            "rate": small_32["offered"],
-            "preemptionsMain": int(left_row["preemptions"]),
-            "preemptionsSmall": int(small_32["preemptions"]),
         },
         "arrivalsStopS": left_row["duration_s"],
     })
@@ -4816,6 +4810,7 @@ def build_ch_7_3_06() -> Path:
 
 def build_ch_7_3_07() -> Path:
     it = l73_item("S01")
+    _pn = json.loads((LAB73 / "reruns" / "printed_numbers.json").read_text())   # CPU rerun of the index sizes (Lab 7.3 prints them, never saved them)
     groups = [
         {"label": r["group"], "items": int(r["items"]), "flagged": [int(r["flagged_5gram"]), int(r["flagged_8gram"]), int(r["flagged_13gram"])]}
         for r in l73("contamination.csv")
@@ -4823,10 +4818,10 @@ def build_ch_7_3_07() -> Path:
     out = VOL7_DIAGRAMS / "ch-7-3-07.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
-        "_sources": l73_src("items.csv", "contamination.csv") + ["book/vol-7/lab-7-3.md (index sizes the notebook printed)"],
+        "_sources": l73_src("items.csv", "contamination.csv", "reruns/printed_numbers.json"),
         "text": it["context"] + " " + it["options"][it["answer"]],
         "groups": groups,
-        "stories": L73_PRINTED["indexedStories"], "distinct": [L73_PRINTED["distinct5"], L73_PRINTED["distinct8"], L73_PRINTED["distinct13"]],
+        "stories": _pn["indexed_stories"], "distinct": [_pn["distinct_5grams"], _pn["distinct_8grams"], _pn["distinct_13grams"]],
         "ns": [5, 8, 13],
     })
     return out
