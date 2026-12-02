@@ -19,9 +19,10 @@
 # **Runs on:** a CUDA GPU with 12 GB or more (reference run: the book's RTX 3060 12 GB). A free Colab or
 # Kaggle T4 (16 GB) should also fit everything except possibly the full fine-tuning row, which the code
 # catches if it runs out of memory; the T4 has no bfloat16 compute, so the code switches its compute type to
-# float16 and the fine-tuning loop uses a loss scaler. The weights are still loaded as bfloat16, the DPO loop has
-# no loss scaler, and the bfloat16-weights full fine-tuning row may fail with a scaler (none of this was run on
-# a T4 for this book). There is no CPU variant: a 0.5 B model on a CPU takes far too long.
+# float16 and the fine-tuning loop uses a loss scaler. A loss scaler can only unscale float32 gradients, so on
+# that path the LoRA adapters train in float32 and the bfloat16-weights full fine-tuning row is skipped (it needs
+# bfloat16 compute). This path was tested by forcing it on the RTX 3060 (`LAB54_DTYPE=float16`), not on a T4;
+# the DPO loop has no loss scaler. There is no CPU variant: a 0.5 B model on a CPU takes far too long.
 #
 # **Versions tested:** printed by the last cell.
 
@@ -602,6 +603,10 @@ def eval_loss(model, examples, part="response", bs=16):
     return tot / n
 
 
+class SkipRun(Exception):
+    """A run that cannot work on this card (recorded as skipped, not as an error)."""
+
+
 def finetune(spec=INSTRUCT, method="lora", r=8, alpha=None, lr=2e-4, epochs=3, bs=8, train=None, mask=True,
              seed=0, weight_dtype=torch.bfloat16, per_epoch=False, label=""):
     """One complete fine-tuning run. method: 'lora' (our LoRALinear) or 'full'."""
@@ -619,6 +624,14 @@ def finetune(spec=INSTRUCT, method="lora", r=8, alpha=None, lr=2e-4, epochs=3, b
     else:
         n_train = sum(p.numel() for p in model.parameters())
     params = [p for p in model.parameters() if p.requires_grad]
+    if AMP_DTYPE == torch.float16:
+        # float16 path (a T4): the loss scaler can only unscale float32 gradients
+        if method == "full" and wdtype != torch.float32:
+            model = None
+            free()
+            raise SkipRun("needs bfloat16 compute: with a loss scaler, full fine-tuning needs float32 weights")
+        for p in params:
+            p.data = p.data.float()               # LoRA adapters train in float32; the frozen weights stay 16-bit
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     steps_per_epoch = math.ceil(len(train) / bs)
     total_steps = epochs * steps_per_epoch
@@ -775,6 +788,11 @@ for label, spec, method, r, lr, wd in configs:
     print(f"[{label}] GPU memory free before loading: {torch.cuda.mem_get_info()[0] / 2**20:,.0f} MiB of {torch.cuda.mem_get_info()[1] / 2**20:,.0f}")
     try:
         res = finetune(spec, method, r=r or 8, lr=lr, epochs=EPOCHS, weight_dtype=wd, label=label)
+    except SkipRun as why:
+        print(f"{label:34s} SKIPPED: {why}")
+        measure_rows.append([label, spec[0], method, r or "", "", str(wd).replace("torch.", ""), lr, EPOCHS, 8,
+                             "", "", "", "", "", "skipped", "", "", "", "", "", "", "", "", "", "", ""])
+        continue
     except torch.OutOfMemoryError as err:
         torch.cuda.empty_cache()
         print(f"{label:34s} OUT OF MEMORY: {str(err)[:110]}")

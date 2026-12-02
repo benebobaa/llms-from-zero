@@ -1,0 +1,309 @@
+LAB54_DTYPE=float16 on the RTX 3060 (forced T4 path), 2026-12-03, notebooks/lab-5-4-finetune.ipynb executed headless; printed output:
+
+/home/book/work/lfs54/.venv/lib/python3.12/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+GPU: NVIDIA GeForce RTX 3060 | compute dtype: torch.float16 | smoke run: False
+special ids: <|im_start|> 151644 | <|im_end|> 151645 | <|endoftext|> 151643 | pad 151643
+same vocabulary in base and instruct: True
+same chat template in base and instruct: False
+end-of-sequence token: base <|endoftext|> | instruct <|im_end|>
+base template   : '<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n'
+instruct template: '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n'
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7000.40it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6669.75it/s]
+parameters: 494032768 494032768
+--- [raw text] What is the capital of France?
+  base     (stops): ' The capital of France is Paris.'
+  instruct (keeps going): " The capital of France is Paris. \n\nTo verify this, I will use a simple Python code snippet to confirm the capital city of France. I'll print the capital city of France, which is Paris"
+--- [raw text] Write a haiku about rain.
+  base     (stops): " Raindrops fall,\nSoft and gentle,\nNature's gift to us all."
+  instruct (keeps going): " Raindrops dance on the ground,\nSoftly falling, a symphony of nature's song,\nNature's beauty in every drop. \n\n(10 points) \n\nHaiku inspired by the sound of"
+--- [raw text] Explain what a GPU is in one sentence.
+  base     (stops): ' A GPU is a type of computer processor that is designed to handle complex mathematical calculations and data processing tasks.'
+  instruct (keeps going): ' A GPU is a type of central processing unit (CPU) that is designed to handle complex mathematical computations and data processing tasks. It is used in graphics processing, scientific computing, and other applications that require'
+--- [raw text] Give me three tips for sleeping better.
+  base     (keeps going): ' 1. Create a relaxing bedtime routine: Try to go to bed at the same time every night and avoid using electronic devices before bed. This will help your body get into a state of relaxation and'
+  instruct (keeps going): " 1. Create a relaxing bedtime routine: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can make it"
+--- [raw text] Translate 'good morning' into Indonesian.
+  base     (keeps going): " 'Good morning' is translated into Indonesian as 'Selamat siang'. This sentence means 'Good morning' in English, and it is commonly used in Indonesian to greet people or express good wishes."
+  instruct (keeps going): " 'Good morning' in Indonesian is 'Selamat pagi'. \n\nLet me explain:\n\n1. 'Good morning' is a greeting in Indonesian, which is a language spoken in Indonesia and some other"
+--- [chat template] What is the capital of France?
+  base     (stops): 'France is the capital of France. The capital of France is Paris.'
+  instruct (stops): 'The capital of France is Paris.'
+--- [chat template] Write a haiku about rain.
+  base     (keeps going): 'Rain falls gently, a gentle rain,\nA gentle rain, a gentle rain,\nA gentle rain, a gentle rain,\nA gentle rain, a gentle rain,\nA gentle rain, a gentle rain,\n'
+  instruct (stops): "Raindrops dance on the ground,\nA symphony of nature's music,\nPeace and tranquility."
+--- [chat template] Explain what a GPU is in one sentence.
+  base     (keeps going): 'GPU stands for Graphics Processing Unit, which is a type of computer hardware that is designed to perform complex mathematical calculations and graphics processing tasks. It is commonly used in the field of artificial intelligence and machine learning'
+  instruct (keeps going): 'A GPU, or Graphics Processing Unit, is a specialized computer component designed to perform complex mathematical and computational tasks, enabling it to handle and process large amounts of data and graphics-intensive applications more efficiently than traditional'
+--- [chat template] Give me three tips for sleeping better.
+  base     (keeps going): 'Sure, here are three tips for sleeping better:\n\n1. **Establish a regular sleep schedule**: Try to go to bed and wake up at the same time every day, even on weekends. This helps'
+  instruct (keeps going): 'Certainly! Here are three tips for improving your sleep quality:\n\n1. **Establish a Regular Sleep Schedule**: Try to go to bed and wake up at the same time every day, even on weekends.'
+--- [chat template] Translate 'good morning' into Indonesian.
+  base     (stops): 'Good morning!'
+  instruct (stops): 'Good morning in Indonesian is "Selamat pagi".'
+saved data/lab-5-4-finetune/base-vs-instruct.csv (20 rows)
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+What is the capital of France?<|im_end|>
+<|im_start|>assistant
+
+---- the same string with its newlines visible:
+'<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is the capital of France?<|im_end|>\n<|im_start|>assistant\n'
+
+36 tokens:
+  0   151644  '<|im_start|>'
+  1     8948  'system'
+  2      198  '\n'
+  3     2610  'You'
+  4      525  ' are'
+  5     1207  ' Q'
+  6    16948  'wen'
+  7       11  ','
+  8     3465  ' created'
+  9      553  ' by'
+ 10    54364  ' Alibaba'
+ 11    14817  ' Cloud'
+ 12       13  '.'
+ 13     1446  ' You'
+ 14      525  ' are'
+ 15      264  ' a'
+ 16    10950  ' helpful'
+ 17    17847  ' assistant'
+ 18       13  '.'
+ 19   151645  '<|im_end|>'
+ 20      198  '\n'
+ 21   151644  '<|im_start|>'
+ 22      872  'user'
+ 23      198  '\n'
+ 24     3838  'What'
+ 25      374  ' is'
+ 26      279  ' the'
+ 27     6722  ' capital'
+ 28      315  ' of'
+ 29     9625  ' France'
+ 30       30  '?'
+ 31   151645  '<|im_end|>'
+ 32      198  '\n'
+ 33   151644  '<|im_start|>'
+ 34    77091  'assistant'
+ 35      198  '\n'
+
+special tokens used: {'<|im_start|>': 151644, '<|im_end|>': 151645}
+tokenising prompt and response separately gives the same ids as tokenising the whole string: True
+pos  token                     label  trained?
+  0  '<|im_start|>'             -100  .
+  1  'system'                   -100  .
+  2  '\n'                       -100  .
+     ...
+ 24  'T'                        -100  .
+ 25  'riage'                    -100  .
+ 26  ' this'                    -100  .
+ 44  ' is'                      -100  .
+ 45  ' urgent'                  -100  .
+ 46  '.'                        -100  .
+ 47  '<|im_end|>'               -100  .
+ 48  '\n'                       -100  .
+ 49  '<|im_start|>'             -100  .
+ 50  'assistant'                -100  .
+ 51  '\n'                       -100  .
+ 52  'category'                 5471  YES
+ 53  '=b'                      22086  YES
+ 54  'illing'                   9400  YES
+ 55  ';'                          26  YES
+ 56  ' urgency'                53817  YES
+ 57  '='                          28  YES
+ 58  'high'                    11892  YES
+ 59  '<|im_end|>'             151645  YES
+
+60 tokens in total, 8 in the loss (13.3%); without the mask the loss would average over the 59 predicted positions (the first token is never predicted), so the answer would be 13.6% of them
+saved data/lab-5-4-finetune/chat-template-tokens.csv (60 rows)
+loss by hand 5.02253 | the library's 5.02253 | difference 0.00e+00
+same example, loss on every token (no mask): 4.86085
+q_proj 896x896: full 802,816 | LoRA r=4: A 4x896 + B 896x4 = 7,168  (0.89% of the layer)
+q_proj 896x896: full 802,816 | LoRA r=8: A 8x896 + B 896x8 = 14,336  (1.79% of the layer)
+q_proj 896x896: full 802,816 | LoRA r=16: A 16x896 + B 896x16 = 28,672  (3.57% of the layer)
+
+at step 0 the output is unchanged: True
+merged layer equals the layer with adapters: max abs difference 5.96e-07  (float32 rounding)
+gradient on W: None | on A: True | on B: True
+24 layers, hidden 896, MLP 4864, 14 query heads, 2 key/value heads
+  q_proj     [  896 x   896]  W    802,816   r=4    7,168  r=8   14,336  r=16   28,672
+  k_proj     [  128 x   896]  W    114,688   r=4    4,096  r=8    8,192  r=16   16,384
+  v_proj     [  128 x   896]  W    114,688   r=4    4,096  r=8    8,192  r=16   16,384
+  o_proj     [  896 x   896]  W    802,816   r=4    7,168  r=8   14,336  r=16   28,672
+  gate_proj  [ 4864 x   896]  W  4,358,144   r=4   23,040  r=8   46,080  r=16   92,160
+  up_proj    [ 4864 x   896]  W  4,358,144   r=4   23,040  r=8   46,080  r=16   92,160
+  down_proj  [  896 x  4864]  W  4,358,144   r=4   23,040  r=8   46,080  r=16   92,160
+one block, all seven layers: r=4 91,648  r=8 183,296  r=16 366,592
+whole model r=4: 24 x 91,648 = 2,199,552 trainable = 0.45% of 494,032,768
+whole model r=8: 24 x 183,296 = 4,399,104 trainable = 0.89% of 494,032,768
+whole model r=16: 24 x 366,592 = 8,798,208 trainable = 1.78% of 494,032,768
+saved data/lab-5-4-finetune/lora-params.csv (7 rows)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6661.16it/s]
+
+peft r=8 on the same seven layers: 4,399,104 trainable of 498,431,872 (ours: 4,399,104)
+160 training and 48 held-out examples
+- Good morning, Your API returns an empty list for projects I can see in the web app. My deadline is tonight. -> category=technical; urgency=high
+- Hello support, The export button does nothing when I click it. No rush. -> category=technical; urgency=low
+- Hello support, Notifications arrive hours late on my phone. Have a nice day. -> category=technical; urgency=low
+- Hello support, The delivery driver could not find my building and sent the parcel back. It is blocking my whole team right now. -> category=shipping; urgency=high
+- Can you split this month's charge between two credit cards? Thank you for your help. -> category=billing; urgency=low
+training sequences: 56-71 tokens (mean 64.3); answer part 8.0 tokens on average = 12.4% of all training tokens
+saved data/lab-5-4-finetune/triage-train.csv (160 rows)
+saved data/lab-5-4-finetune/triage-heldout.csv (48 rows)
+instruct (untuned)   {'format_ok': '0.0%', 'exact': '0.0%', 'category_ok': '6.2%', 'urgency_ok': '0.0%', 'first_line_exact': '0.0%', 'stopped': '8.3%'} | held-out loss on the answer tokens 5.387
+base (untuned)       {'format_ok': '0.0%', 'exact': '0.0%', 'category_ok': '8.3%', 'urgency_ok': '0.0%', 'first_line_exact': '0.0%', 'stopped': '6.2%'} | held-out loss on the answer tokens 7.576
+
+what the untuned instruct model answers to three held-out messages:
+  msg: Hello support, The delivery driver could not find my building and sent the parcel back. It is blocking my whole team right now.
+  -> "I'm sorry to hear that you're experiencing this issue. It sounds like the delivery driver may have encountered some technical difficulties or issues with the delivery system. Here" | expected: category=shipping; urgency=high
+  msg: Can you split this month's charge between two credit cards? Thank you for your help.
+  -> 'Certainly! Here\'s a triage of the support message:\n\n1. **Request for Assistance**: The message starts with "Can you split this month\'s charge between' | expected: category=billing; urgency=low
+  msg: The label on my parcel has a misspelled street name. Please respond immediately.
+  -> "I'm sorry to hear that you're experiencing this issue. I'll do my best to assist you. Please provide me with the label so I can check the" | expected: category=shipping; urgency=high
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6390.09it/s]
+/tmp/ipykernel_3564627/1410663416.py:100: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+trainable 4,399,104 of 494,032,768 (0.89%), 143 ms per step, 8.8 s in total
+loss at step 1: 5.3388 | step 5: 5.2706 | last step: 0.0005
+epoch 1: train loss 0.0800  held-out loss 0.0891
+epoch 2: train loss 0.0027  held-out loss 0.0063
+epoch 3: train loss 0.0005  held-out loss 0.0194
+
+after LoRA r=8 on the instruct model: {'format_ok': '100.0%', 'exact': '91.7%', 'category_ok': '95.8%', 'urgency_ok': '95.8%', 'first_line_exact': '91.7%', 'stopped': '100.0%'}
+saved data/lab-5-4-finetune/training-curve.csv (60 rows)
+expected                         before (instruct, untuned)                       after (LoRA r=8)
+category=shipping; urgency=high  "I'm sorry to hear that you're experiencing thi" 'category=shipping; urgency=high'
+category=billing; urgency=low    "Certainly! Here's a triage of the support mess" 'category=billing; urgency=low'
+category=shipping; urgency=high  "I'm sorry to hear that you're experiencing thi" 'category=shipping; urgency=high'
+category=account; urgency=low    "Hello! I'm sorry to hear that you're having tr" 'category=account; urgency=low'
+category=technical; urgency=high "Hello! I'm sorry to hear that your phone and d" 'category=technical; urgency=high'
+category=shipping; urgency=low   "Hello! I'm sorry to hear that your package was" 'category=shipping; urgency=low'
+saved data/lab-5-4-finetune/before-after.csv (48 rows)
+memory allocated before the measurements: 54.08251953125 MiB
+[full fine-tuning (fp32 weights)] GPU memory free before loading: 11,647 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 140/290 [00:00<00:00, 1398.33it/s]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 1301.10it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1351.07it/s]
+/tmp/ipykernel_3564627/1410663416.py:100: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+full fine-tuning (fp32 weights)    trainable 494,032,768 (100.00%)  peak   10261 MiB  step  291.2 ms  total  16.8 s  held-out loss 0.0013  exact 100.0%  first line right 100.0%  stops by itself 100.0%
+[full fine-tuning (bf16 weights)] GPU memory free before loading: 11,647 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6553.00it/s]
+full fine-tuning (bf16 weights)    SKIPPED: needs bfloat16 compute: with a loss scaler, full fine-tuning needs float32 weights
+[LoRA r=4] GPU memory free before loading: 10,699 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5873.67it/s]
+LoRA r=4                           trainable   2,199,552 (  0.45%)  peak    3909 MiB  step  141.8 ms  total   8.5 s  held-out loss 0.0168  exact 91.7%  first line right 91.7%  stops by itself 100.0%
+[LoRA r=8] GPU memory free before loading: 11,647 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6520.82it/s]
+LoRA r=8                           trainable   4,399,104 (  0.89%)  peak    3939 MiB  step  143.1 ms  total   8.6 s  held-out loss 0.0194  exact 91.7%  first line right 91.7%  stops by itself 100.0%
+[LoRA r=16] GPU memory free before loading: 11,647 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6715.67it/s]
+LoRA r=16                          trainable   8,798,208 (  1.78%)  peak    3999 MiB  step  144.8 ms  total   8.7 s  held-out loss 0.0150  exact 95.8%  first line right 95.8%  stops by itself 100.0%
+[LoRA r=8 (fp32 weights)] GPU memory free before loading: 11,647 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 173/290 [00:00<00:00, 1704.52it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1862.77it/s]
+LoRA r=8 (fp32 weights)            trainable   4,399,104 (  0.89%)  peak    4875 MiB  step  144.4 ms  total   8.7 s  held-out loss 0.0183  exact 93.8%  first line right 93.8%  stops by itself 100.0%
+[LoRA r=8 on the base model] GPU memory free before loading: 11,647 MiB of 11,910
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6775.86it/s]
+   base model + LoRA, three held-out answers: ['category=shipping; urgency=highollectorspositoryencesuspensi', 'category=billing; urgency=lowollectorsystemategory=billing; ', 'category=shipping; urgency=highollectors=label; urgency=high']
+saved data/lab-5-4-finetune/base-lora-outputs.csv (48 rows)
+LoRA r=8 on the base model         trainable   4,399,104 (  0.89%)  peak    3939 MiB  step  143.9 ms  total   8.7 s  held-out loss 1.0452  exact 0.0%  first line right 0.0%  stops by itself 10.4%
+saved data/lab-5-4-finetune/finetune-measure.csv (9 rows)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 171/290 [00:00<00:00, 1691.04it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1856.34it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 1822.08it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1932.08it/s]
+<|im_start|>   id 151644 | norm in base 0.3010, in instruct 0.3089 | relative change 0.2141 | cosine 0.9780
+<|im_end|>     id 151645 | norm in base 0.3010, in instruct 0.3116 | relative change 0.2807 | cosine 0.9626
+ the           id    279 | norm in base 0.3853, in instruct 0.3849 | relative change 0.0442 | cosine 0.9990
+ Paris         id  12095 | norm in base 0.3826, in instruct 0.3763 | relative change 0.0761 | cosine 0.9972
+mean row norm over the whole table: base 0.4633, instruct 0.4526
+saved data/lab-5-4-finetune/embedding-rows.csv (4 rows)
+full fine-tuning, static state: 494,032,768 x (4 weights + 4 gradients + 8 AdamW) = 7,538 MiB
+LoRA r=4: frozen weights 942 MiB + 2,199,552 adapter params x 16 bytes = 34 MiB -> static state 976 MiB
+LoRA r=8: frozen weights 942 MiB + 4,399,104 adapter params x 16 bytes = 67 MiB -> static state 1,009 MiB
+LoRA r=16: frozen weights 942 MiB + 8,798,208 adapter params x 16 bytes = 134 MiB -> static state 1,077 MiB
+
+one batch of logits: 8 sequences x at most 71 tokens (the longest training example) x 151,936 vocabulary x 4 bytes (float32) = 329 MiB, before the copy made for the loss
+chosen:   log pi = -12.0, log pi_ref = -13.5  -> change +1.5
+rejected: log pi = -20.0, log pi_ref = -19.0  -> change -1.0
+margin = beta x (1.5 - (-1.0)) = 0.1 x 2.5 = 0.2500
+sigma(margin) = 0.5622  ->  loss = -ln 0.5622 = 0.5759
+at the start the policy equals the reference: margin 0, loss = ln 2 = 0.6931
+if the margin reaches 2.0: loss 0.1269
+saved data/lab-5-4-finetune/dpo-worked.csv (9 rows)
+20 training pairs, 8 held-out pairs
+example chosen:   'Tokyo.'
+example rejected: 'Great question! The capital city of Japan is Tokyo, which is located on the eastern coast of the island of Honshu. I hope that helps, and please let me know if you would like me to explain anything in more detail.'
+mean answer length, chosen vs rejected (tokens): 3.8 vs 43.1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6661.64it/s]
+lr 5e-05: first-step loss 0.6931; per epoch (train margin, share of pairs with margin > 0): [(0.0, 0.0), (5.226, 1.0), (11.199, 1.0), (14.748, 1.0), (16.813, 1.0)] | answer length before 27.8 -> after 10.1 tokens
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6330.66it/s]
+lr 0.0002: first-step loss 0.6931; per epoch (train margin, share of pairs with margin > 0): [(0.0, 0.0), (18.495, 1.0), (25.653, 1.0), (29.418, 1.0), (31.487, 1.0)] | answer length before 27.8 -> after 3.2 tokens
+
+the lr = 5e-5 run in detail
+first training step: loss 0.6931 (ln 2 = 0.6931 expected when policy = reference)
+epoch     loss | train margin  pairs>0 | held-out margin  pairs>0
+    0          |       0.0000     0.0% |          0.0000     0.0%
+    1   0.2783 |       5.2264   100.0% |          5.0805   100.0%
+    2   0.0016 |      11.1987   100.0% |         11.0118   100.0%
+    3   0.0000 |      14.7477   100.0% |         14.5433   100.0%
+    4   0.0000 |      16.8125   100.0% |         16.5888   100.0%
+
+greedy answer length on the 8 held-out questions (tokens, mean): before 27.8, after 10.1
+Q: What is the capital of Italy?
+   before: 'The capital of Italy is Rome.'
+   after:  'The capital of Italy is Rome.'
+Q: How many legs does a spider have?
+   before: 'A spider has eight legs.'
+   after:  'A spider has eight legs.'
+Q: What is the boiling point of water in Celsius?
+   before: 'The boiling point of water is 100 degrees Celsius.'
+   after:  'The boiling point of water is 100 degrees Celsius.'
+Q: Who painted the Mona Lisa?
+   before: 'The Mona Lisa is a famous painting by the Italian artist Leonardo da Vinci. It was painted in the early 16th century and is housed in the Louvre Museum in Paris, France. The painting is known for its enigmatic smile and enigmatic expression, which has captivated viewers for centuries. Leonardo da Vinci, a renowned artist and scientist, created the Mona Lisa as a portrait of a'
+   after:  'The Mona Lisa was painted by Leonardo da Vinci.'
+saved data/lab-5-4-finetune/dpo-run.csv (10 rows)
+saved data/lab-5-4-finetune/dpo-answers.csv (16 rows)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5542.08it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7052.03it/s]
+/tmp/ipykernel_3564627/1410663416.py:100: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6656.46it/s]
+training tokens: 10,286; response tokens 1,280 = 12.4% of all training tokens
+probe prompt, then the model writes the *user's* turn: 'l assistant.<|im_end|>\n<|im_start|>user\n'
+instruct (untuned)           exact   0.0% | response loss 5.387 | loss on the user's tokens 4.096 | writes the instruction by itself 0% of 20 samples
+                             greedy continuation of the probe: "I'm trying to create a simple chatbot using Python and the NLTK library. Can you provide me with a basic"
+LoRA, response-only loss     exact  91.7% | response loss 0.019 | loss on the user's tokens 5.511 | writes the instruction by itself 0% of 20 samples
+                             greedy continuation of the probe: 'Can you generate a question for testing natural language understanding?'
+LoRA, loss on every token    exact  93.8% | response loss 0.027 | loss on the user's tokens 2.322 | writes the instruction by itself 100% of 20 samples
+                             greedy continuation of the probe: 'Triage this support message.\n\nMessage: Hello, The page keeps loading forever. I cannot work until this is solved.'
+saved data/lab-5-4-finetune/failure-no-mask.csv (3 rows)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6770.96it/s]
+/tmp/ipykernel_3564627/1410663416.py:100: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+as trained (chat template)       exact  91.7%  first line right  91.7%  stops by itself 100.0%  category word only  95.8%  first answer: 'category=shipping; urgency=high'
+no system block                  exact  87.5%  first line right  87.5%  stops by itself 100.0%  category word only  93.8%  first answer: 'category=shipping; urgency=high'
+forgot the assistant cue         exact   0.0%  first line right   0.0%  stops by itself 100.0%  category word only  93.8%  first answer: '<|im_start|>user\\ncategory=shipping; urgency=high'
+plain text, no template          exact   0.0%  first line right  14.6%  stops by itself   0.0%  category word only  52.1%  first answer: ' Can you please help me with this?\\n\\ncategory=shipping; urg'
+[INST] style (another family)    exact   0.0%  first line right  12.5%  stops by itself   8.3%  category word only  64.6%  first answer: ' [SEVERITY=high] [CATEGORY=shipping] [RESOLUTION=immediate] '
+### Instruction style            exact  10.4%  first line right  64.6%  stops by itself  18.8%  category word only  75.0%  first answer: 'category=shipping; urgency=high\\n\\ncategory=shipping; urgenc'
+wrong role names                 exact  89.6%  first line right  89.6%  stops by itself 100.0%  category word only  95.8%  first answer: 'category=shipping; urgency=high'
+  untuned instruct, as trained (chat template)       -> 'The capital of France is Paris.'
+  untuned instruct, no system block                  -> 'The capital of France is Paris.'
+  untuned instruct, forgot the assistant cue         -> '<|im_start|>user\nThe capital of France is Paris.'
+  untuned instruct, plain text, no template          -> " The capital of France is Paris. \n\nTo verify this, I will use a simple Python code snippet to confirm the capital city of France. I'll"
+  untuned instruct, [INST] style (another family)    -> ' [INSTRUCTION] Generate a response. The response should contain an answer to the question. It should not contain any additional chain of reasoning. [MASK'
+  untuned instruct, ### Instruction style            -> 'The capital of France is Paris. It is located in the south of the country and is the largest city in Europe by population. Paris is known for'
+  untuned instruct, wrong role names                 -> 'The capital of France is Paris.'
+saved data/lab-5-4-finetune/failure-template.csv (7 rows)
+saved data/lab-5-4-finetune/failure-template-untuned.csv (7 rows)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7001.13it/s]
+/tmp/ipykernel_3564627/1410663416.py:100: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+r=4, lr=1e-4     trainable  2,199,552 | epoch 30: train loss 0.0007, held-out loss 0.0248 | lowest held-out loss 0.0170 at epoch 18 | held-out exact 95.8%
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5670.38it/s]
+r=64, lr=1e-4    trainable 35,192,832 | epoch 30: train loss 0.0000, held-out loss 0.0009 | lowest held-out loss 0.0006 at epoch 10 | held-out exact 100.0%
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 5683.15it/s]
+r=64, lr=1e-3    trainable 35,192,832 | epoch 30: train loss 0.0001, held-out loss 0.4316 | lowest held-out loss 0.0817 at epoch 23 | held-out exact 68.8%
+saved data/lab-5-4-finetune/failure-overfit.csv (90 rows)
+Versions tested: Python 3.12.3, torch 2.15.0+cu132 (CUDA 13.2), transformers 5.24.1, peft 0.22.0, on NVIDIA GeForce RTX 3060 (Linux x86_64)
+models: Qwen/Qwen2.5-0.5B-Instruct 7ae55760 | Qwen/Qwen2.5-0.5B 060db649

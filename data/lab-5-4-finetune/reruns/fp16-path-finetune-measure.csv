@@ -1,0 +1,10 @@
+run,model,method,rank,alpha,weights_dtype,lr,epochs,batch_size,steps,trainable_params,total_params,trainable_pct,weights_mib,peak_mib,median_step_ms,train_s,last_epoch_loss,heldout_loss,format_ok,exact,category_ok,urgency_ok,first_line_exact,stopped,predicted_static_mib
+instruct (untuned),Qwen/Qwen2.5-0.5B-Instruct,none,,,bfloat16,,0,,0,0,494032768,0.000,,,,,,5.3874,0.0000,0.0000,0.0625,0.0000,0.0000,0.0833,
+base (untuned),Qwen/Qwen2.5-0.5B,none,,,bfloat16,,0,,0,0,494032768,0.000,,,,,,7.5763,0.0000,0.0000,0.0833,0.0000,0.0000,0.0625,
+full fine-tuning (fp32 weights),Qwen/Qwen2.5-0.5B-Instruct,full,,,float32,1e-05,3,8,60,494032768,494032768,100.000,1886,10261,291.2,16.8,0.0001,0.0013,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,7538
+full fine-tuning (bf16 weights),Qwen/Qwen2.5-0.5B-Instruct,full,,,bfloat16,1e-05,3,8,,,,,,skipped,,,,,,,,,,,
+LoRA r=4,Qwen/Qwen2.5-0.5B-Instruct,lora,4,8,bfloat16,0.0002,3,8,60,2199552,494032768,0.445,950,3909,141.8,8.5,0.0040,0.0168,1.0000,0.9167,0.9792,0.9375,0.9167,1.0000,976
+LoRA r=8,Qwen/Qwen2.5-0.5B-Instruct,lora,8,16,bfloat16,0.0002,3,8,60,4399104,494032768,0.890,950,3939,143.1,8.6,0.0013,0.0194,1.0000,0.9167,0.9583,0.9583,0.9167,1.0000,1009
+LoRA r=16,Qwen/Qwen2.5-0.5B-Instruct,lora,16,32,bfloat16,0.0002,3,8,60,8798208,494032768,1.781,950,3999,144.8,8.7,0.0009,0.0150,1.0000,0.9583,1.0000,0.9583,0.9583,1.0000,1077
+LoRA r=8 (fp32 weights),Qwen/Qwen2.5-0.5B-Instruct,lora,8,16,float32,0.0002,3,8,60,4399104,494032768,0.890,1886,4875,144.4,8.7,0.0014,0.0183,1.0000,0.9375,0.9583,0.9792,0.9375,1.0000,1952
+LoRA r=8 on the base model,Qwen/Qwen2.5-0.5B,lora,8,16,bfloat16,0.0002,3,8,60,4399104,494032768,0.890,950,3939,143.9,8.7,1.0431,1.0452,0.0000,0.0000,0.8125,0.0000,0.0000,0.1042,1009
