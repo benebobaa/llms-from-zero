@@ -6,7 +6,7 @@
 
 **Versions tested:**
 - reference setting: Python 3.12.3, PyTorch 2.15.0+cu132, tiktoken 0.14.0, matplotlib 3.11.2, NVIDIA GeForce RTX 3060 (cuda, bfloat16 autocast), executed headless on 2026-11-30 (training steps 39.2 minutes in total).
-- quick setting: Python 3.12.3, PyTorch 2.15.0+cu132, tiktoken 0.14.0, matplotlib 3.11.2, executed headless on 2026-11-30 on the CPU of the `ai` VM (10 shared vCPUs; 14.2 minutes of training, while other jobs were running). Not run at full size on an Apple laptop: a smoke test there (8 steps per size) ran at 13,400 to 19,100 tokens per second, which suggests a laptop M1 takes about as long or a little less; that is an estimate, not a run.
+- quick setting: Python 3.12.3, PyTorch 2.15.0+cu132, tiktoken 0.14.0, matplotlib 3.11.2, executed headless on 2026-11-30 on the CPU of the `ai` VM (10 shared vCPUs; 14.2 minutes of training, while other jobs were running). Not run at full size on an Apple laptop. A speed test there (8 steps per size on random tokens, `data/lab-5-2-scaling/reruns/quick_tokens_per_s-output.txt`) ran at 13,778 to 20,952 tokens per second on an Apple M1 CPU, against 6,483 to 9,775 on the VM (`runs-quick.csv`): 1.8 to 2.9 times faster per size. So the quick setting should take well under the VM's 14.2 minutes on that laptop; that is an estimate, not a run.
 
 {{diagram lab-5-2-01.jsx | What you will build}}
 
@@ -18,7 +18,7 @@ The notebook walks through each step with code you run and change. In outline:
 
 1. **Predict first.** Before running anything, write down where the 6 in `6 · N · D` comes from, how many weights a small model has with and without the embedding, the slope that "8 % less loss per doubling" means, whether the points stay on one line, and how far beyond your sweep you would trust a forecast.
 2. **Data and model.** The same TinyStories slice and the same GPT as Lab 3.3, copied in; a size is a pair `(d_model, n_layer)` with 32-wide heads. Count `N` two ways (blocks only, and all weights) and check the count against the formula for all six sizes.
-3. **Count the FLOPs.** PyTorch's `FlopCounterMode` counts one forward and backward pass; compare it per token with `6N`, with `6(N + V·d)` and with `6(N + V·d) + 12·L·d·T`. Save `flop-check.csv`.
+3. **Count the FLOPs.** PyTorch's `FlopCounterMode` counts one forward and backward pass; compare it per token with `6N`, with `6(N + V·d)` and with `6(N + V·d) + 12·L·d·T`. Save `flop-check.csv`. (The counter's exact content is `6(12·L·d² + V·d) + 14·L·d·T`, with the causal mask ignored; see Ch 5.2 part 1 and `reruns/flop_structure-output.txt`.)
 4. **One run as a function.** `train_run(d, n_layer, steps, lr, seed)` trains, evaluates on the whole validation set, and appends a row to a CSV (a run already in the file is skipped). A 40-step check must beat `log V`.
 5. **Learning-rate probe.** Four peak rates on a quarter-length run of every size; the best rate per size is kept. Save `lr-probe.csv`.
 6. **The sweep.** Every size at a quarter, a half and all of the token budget, two seeds at the full budget. The largest size is trained too but kept out of the fit.
@@ -31,7 +31,7 @@ Everything is seeded (`1337` and `1338`). The notebook saves its measurements to
 
 ## Checkpoint
 
-The notebook prints these lines. The last digit may differ across PyTorch versions and hardware; the losses of a rerun should agree to a few hundredths. All blocks are from the reference run on the RTX 3060 unless marked.
+The notebook prints these lines. The last digit may differ across PyTorch versions and hardware; the losses of a rerun should agree to a few hundredths. All blocks are from the reference run on the RTX 3060 unless marked. One reading note: `0.87 passes` is the tokens drawn divided by the number of training tokens. The windows are drawn at random with replacement, so about 42 % of the training tokens are never read and 22 % are read more than once (`reruns/sampling_coverage-output.txt`).
 
 The sizes and the FLOP count:
 
@@ -97,7 +97,7 @@ N (blocks only)        : predicted 3.6929  measured 3.7079  error -0.0150 nats (
 
 You are done with the build part when:
 
-- all six weight counts equal the formula, and the FLOP counter agrees with `6(N + V·d) + 12·L·d·T` to within about 1 %;
+- all six weight counts equal the formula, and the FLOP counter agrees with `6(N + V·d) + 12·L·d·T` to within about 1 % (two small differences that nearly cancel: the counter charges attention `14` instead of `12` and skips the biases and LayerNorm);
 - your losses fall with size, the fitted slope is negative, and the gaps between neighbouring sizes are larger than the gap between seeds;
 - you made your forecast *before* you looked at the held-back loss, and you can say how large the error is next to the seed gap and what sign it has;
 - you can explain why `6 · N · D` with block weights alone under-counts the compute of these small models.
@@ -112,6 +112,6 @@ The notebook's Explore table has seven knobs: a second pass over the data (`frac
 | --- | --- | --- | --- |
 | 9a | small sizes trained on the full budget, large sizes on a quarter of it, then `loss` fitted against `N` | the fitted slope is `+0.0346` instead of `−0.0836` (R² `0.1743`), the forecast for the held-back size is `3.1697` against `2.0727` measured (`+52.9 %`) | a sweep that fits `N` alone must hold `D` (and the recipe) fixed; a second variable that moves with `N` gets absorbed into the slope |
 | 9b | the line `loss = a · N + b` fitted by `np.polyfit` on the raw numbers | it misses its own points (`3.029` fitted as `2.726`), predicts `1.340` for the held-back size (`2.073` measured) and `−64.522` at 100 times the largest fitted size | a power law is straight only in log-log space; in linear space the largest-`N` end sets the slope and the extrapolation leaves the possible range |
-| 9c | the three smallest sizes fitted, then everything larger predicted | errors of `−2.26 %`, `−3.75 %` and `−6.45 %` at `2.8x`, `6.0x` and `12.4x` the largest fitted size, always the same sign; the same line, extended 1,000 times, says `1.286` | a forecast has a range; the error grows with distance and is systematic (the curve bends), so more extrapolation is not more of the same evidence |
+| 9c | the three smallest sizes fitted, then everything larger predicted | errors of `−2.26 %`, `−3.75 %` and `−6.45 %` at `2.8x`, `6.0x` and `12.4x` the largest fitted size, always the same sign; the same line, extended 1,000 times, says `1.286` | a forecast has a range; the error grows with distance and has a fixed sign, so more extrapolation is not more of the same evidence. Two causes are mixed: a real bend, and the `(96, 3)` learning-rate outlier inside a three-point fit (with one rate for every size, first seed: `−0.05 %`, `−1.07 %`, `−3.63 %`; tuned, same seed: `−1.90 %`, `−3.07 %`, `−5.74 %`) |
 
 Diagnose each one in writing before you fix it: the symptom, the cause, the evidence that convinced you, the fix. Review 5.2 has hints.

@@ -47,7 +47,7 @@ export default function Ch5307MeasuredScaling({
   const halo = { stroke: bg, strokeWidth: 3.5, paintOrder: 'stroke' };
 
   const title =
-    'Measured on Apple M1 CPU processes (gloo, not GPUs): with a fixed global batch the all-reduce does not shrink, so its share of the step grows from 0 to 41.8 percent and throughput falls instead of scaling.';
+    'Measured on Apple M1 CPU processes (gloo, not GPUs): with a fixed global batch the all-reduce block (the collective plus packing and copying the gradients) does not shrink, so its share of the step grows from 0 to 41.8 percent; compute and optimizer time grow too, because the processes slow each other down, and throughput falls instead of scaling.';
 
   return (
     <svg

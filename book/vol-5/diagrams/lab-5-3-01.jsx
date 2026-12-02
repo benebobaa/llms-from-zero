@@ -73,7 +73,7 @@ export default function Lab5301WhatYouWillBuild({
   });
 
   const playgrounds = [
-    { x: 34, w: 214, tag: '13a', title: 'different seeds', sub: 'replicas never converge' },
+    { x: 34, w: 214, tag: '13a', title: 'different seeds', sub: 'replica weights never agree' },
     { x: 264, w: 214, tag: '13b', title: 'unsharded data', sub: '32 unique examples, not 128' },
     { x: 494, w: 232, tag: '13c', title: 'collective on some ranks only', sub: 'rank 0 times out; others silent' },
   ];

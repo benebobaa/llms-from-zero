@@ -3520,12 +3520,19 @@ def build_ch_5_3_05() -> Path:
     """Tensor parallelism MLP 2-way split checks (Lab 5.3)."""
     rows = {int(r["ways"]): r for r in read_csv_path(LAB53 / "tensor-parallel-check.csv")}
     r2 = rows[2]
+    # Per-tensor and broken-backward differences: the notebook printed them but its CSV does not keep them; the
+    # CPU rerun (reruns/printed_outputs.py, same workers) saved them.
+    rerun = {
+        (int(r["ways"]), int(r["backward_allreduce"])): r
+        for r in read_csv_path(LAB53 / "reruns" / "printed_outputs-tp.csv")
+    }
+    ok2, broken2 = rerun[(2, 1)], rerun[(2, 0)]
     out = VOL5_DIAGRAMS / "ch-5-3-05.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
         "_sources": [
             "data/lab-5-3-parallel/tensor-parallel-check.csv",
-            "book/vol-5/ch-5-3.md (printed gradient checks not in CSV)",
+            "data/lab-5-3-parallel/reruns/printed_outputs-tp.csv",
         ],
         "ways": 2,
         "paramsPerRank": int(r2["params_per_rank"]),
@@ -3535,9 +3542,9 @@ def build_ch_5_3_05() -> Path:
         "bytesForward": int(r2["bytes_per_forward_allreduce"]),
         "bytesForwardLabel": f"{int(r2['bytes_per_forward_allreduce']):,}",
         "outputDiff": f"{float(r2['worst_max_abs_diff']):.2e}",
-        # Printed by the Lab 5.3 notebook and quoted in book/vol-5/ch-5-3.md (not in CSV)
-        "inputGradDiff": "1.40e-09",
-        "noBackwardAllReduceDiff": "1.89e-03",
+        # From the saved CPU rerun (the notebook printed the same figures but did not save them)
+        "inputGradDiff": f"{float(ok2['input_grad_diff']):.2e}",
+        "noBackwardAllReduceDiff": f"{float(broken2['input_grad_diff']):.2e}",
     })
     return out
 
@@ -4258,6 +4265,38 @@ def build_ch_5_2_06() -> Path:
 
     small_wins = sum(1 for r in matched_rows if r["winner"] == "small, more tokens")
 
+    # Matched pairs are within 20 %, not equal. Where the smaller model has MORE compute, take its loss at the
+    # bigger model's compute by log-log interpolation between its two neighbouring budgets (an interpolation, not a
+    # run); where it has less compute it keeps its measured loss. Same method as
+    # data/lab-5-2-scaling/reruns/csv_arithmetic.py.
+    def _parse_cell(text: str) -> tuple[tuple[int, int], float]:
+        name, frac = text.split(" f=")
+        d_s, l_s = name.strip("()").split(",")
+        return (int(d_s), int(l_s)), float(frac)
+
+    def _interp(size: tuple[int, int], compute: float) -> float:
+        pts = sorted(
+            (float(r["flops_counted"]), float(r["val_loss"]))
+            for r in grid_rows
+            if (int(r["d_model"]), int(r["n_layer"])) == size
+        )
+        for (c0, l0), (c1, l1) in zip(pts, pts[1:]):
+            if c0 <= compute <= c1:
+                return l0 * (compute / c0) ** (math.log(l1 / l0) / math.log(c1 / c0))
+        raise ValueError(f"{size}: compute {compute} outside the measured budgets")
+
+    equal_compute_wins = 0
+    smaller_more_compute = 0
+    for r in matched_rows:
+        small_size, _ = _parse_cell(r["small"])
+        c_small, c_big = float(r["compute_small"]), float(r["compute_big"])
+        if c_small > c_big:
+            smaller_more_compute += 1
+            small_loss = _interp(small_size, c_big)
+        else:
+            small_loss = float(r["loss_small"])
+        equal_compute_wins += small_loss < float(r["loss_big"])
+
     out = VOL5_DIAGRAMS / "ch-5-2-06.props.json"
     write_json(out, {
         "_generated_by": "data/make-props.py",
@@ -4269,6 +4308,8 @@ def build_ch_5_2_06() -> Path:
         "frontier": frontier,
         "matchedTotal": len(matched_rows),
         "matchedSmallWins": small_wins,
+        "equalComputeSmallWins": equal_compute_wins,
+        "smallerHasMoreCompute": smaller_more_compute,
         "pairWin": pack_pair((128, 4, 1.0), (192, 5, 0.5)),
         "pairCounter": pack_pair((64, 2, 1.0), (96, 3, 0.5)),
     })

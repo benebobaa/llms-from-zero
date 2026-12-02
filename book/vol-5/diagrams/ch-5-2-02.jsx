@@ -233,13 +233,13 @@ export default function Ch5202WhereTheSixComesFrom({
 
       {/* Footnote from flop-check.csv */}
       <text x="20" y="388" fontSize="11.5" fill={quiet}>
-        Counted by PyTorch FlopCounterMode in the lab: matches 6(N + V d) + 12 L d T to within {minDiffPct}–{maxDiffPct} %;
+        FlopCounterMode in the lab is within {minDiffPct}–{maxDiffPct} % of 6(N + V d) + 12 L d T, but it counts 14 L d T for attention
       </text>
       <text x="20" y="406" fontSize="11.5" fill={quiet}>
-        for our small models V d, the output layer, is most of the work (counted / 6N = {smallRatio} for the {smallNLabel}-parameter
+        and skips biases, so the match is partly luck. For our small models V d, the output layer, is most of the work
       </text>
       <text x="20" y="424" fontSize="11.5" fill={quiet}>
-        model, {largeRatio} for the {largeNLabel} one; measured, RTX 3060, TinyStories GPT; flop-check.csv).
+        (counted / 6N = {smallRatio} for the {smallNLabel}-parameter model, {largeRatio} for the {largeNLabel} one; measured, RTX 3060; flop-check.csv).
       </text>
     </svg>
   );

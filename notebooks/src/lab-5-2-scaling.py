@@ -293,6 +293,9 @@ def n_nonembedding(d, n_layer):
 # - **Seeds.** The full-budget runs are repeated with a second seed. The gap between the two
 #   seeds is the noise floor of the whole experiment: a difference between sizes smaller than
 #   that tells you nothing.
+# - **Sampling.** A batch is 64 windows that start at random positions, drawn with replacement. The full
+#   budget is 0.87 times the number of training tokens, but it is not a clean pass: about 42 % of the training
+#   tokens are never read and about 22 % are read twice or more (`data/lab-5-2-scaling/reruns/sampling_coverage.py`).
 # - **Evaluation.** The final validation loss is measured on non-overlapping windows covering the
 #   validation set (the same windows for every run), not on a sample.
 
@@ -328,7 +331,11 @@ del m_
 # PyTorch's `FlopCounterMode` counts the operations of every matrix product in one forward and
 # backward pass (`2·m·n·k` for an `m×k` times `k×n` product, attention included). We compare it
 # per token with four candidates: `6 N` (blocks only), `6 (N + V·d)` (add the output matrix, a
-# real matrix product), and the same plus the attention scores `12 · L · d · T`.
+# real matrix product), and the same plus the attention scores `12 · L · d · T`. The counter's own
+# content is `6 (12 L d² + V d) + 14 L d T`: it charges attention 14 (the fused backward recomputes the
+# scores), skips the biases and LayerNorm weights, and ignores the causal mask. So the match with the
+# last column is within about 1 % partly because two small differences cancel
+# (`data/lab-5-2-scaling/reruns/flop_structure.py`).
 
 # %%
 from torch.utils.flop_counter import FlopCounterMode
@@ -636,7 +643,8 @@ save_csv("prediction.csv", list(pred_rows[0]), pred_rows)
 # ### Is it really a power law? The residuals
 #
 # A straight line on log-log axes can hide a bend. Print how far each *fitted* point sits from
-# the line (in percent of the measured loss). A pattern (positive, then negative, then positive)
+# the line (in percent of the fitted line: `(measured - line) / line`; the prediction error above divides by the
+# measured loss instead). A pattern (positive, then negative, then positive)
 # is a bend; random signs of the size of the seed gap are noise.
 
 # %%
@@ -733,7 +741,10 @@ save_csv("best-size-per-budget.csv", list(best_rows[0]), best_rows)
 # is always at least as good: it learns more from each token. Chinchilla's question is about the
 # *same compute*. Find every pair of cells whose counted compute is within 20 % of each other but
 # whose sizes differ, and see whether the larger model on fewer tokens or the smaller model on
-# more tokens has the lower loss.
+# more tokens has the lower loss. Within 20 % is not equal: print the compute ratio of each pair, and note
+# that in most pairs the smaller model has the *larger* compute. Interpolating its loss to the bigger model's
+# compute (log-log, between its neighbouring budgets) changes one verdict
+# (`data/lab-5-2-scaling/reruns/csv_arithmetic.py`).
 
 # %%
 pairs = []
@@ -841,6 +852,8 @@ save_csv("failure-linear-space.csv", ["n_blocks", "val_loss", "linear_line"],
 # away from the sizes you fitted? (2) Is it a *random* error or does it have a sign? What does that
 # say about the shape of the real curve? (3) What would you add to the model of the curve to
 # fix the sign? (4) How far past your largest size would you trust a prediction, given these numbers?
+# (5) One of the three fitted sizes used a different learning rate from the others. Fit the same three
+# sizes on the one-rate losses of `fixed-lr.csv`: how much of the error is still there?
 
 # %%
 ex_rows = []

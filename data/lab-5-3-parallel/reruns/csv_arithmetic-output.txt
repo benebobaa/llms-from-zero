@@ -1,0 +1,40 @@
+1. checkpoint of the 7 B model (GB = 10^9 bytes)
+   16 B/param x 7e9 =  112.0 GB   weights bf16 + gradients bf16 + Adam state = 16 B (what every GPU holds in training)
+   14 B/param x 7e9 =   98.0 GB   weights bf16 + Adam state (fp32 master, momentum, variance), no gradients = 2 + 12 = 14 B
+   12 B/param x 7e9 =   84.0 GB   only the fp32 master weights + momentum + variance = 12 B
+
+2. the all-reduce message and the bus bandwidth
+   2^24 float32 = 67,108,864 bytes = 67.109 MB (10^6 B) = 64 MiB;  256 float32 = 1,024 bytes = 1 KiB
+   2 procs: 20.3296 ms; 2(N-1)/N x 67,108,864 B / time = 3.30 GB/s (csv 3.301); with 64 x 10^6 B it would read 3.15 GB/s (4.9 % lower)
+   4 procs: 54.3391 ms; 2(N-1)/N x 67,108,864 B / time = 1.85 GB/s (csv 1.853); with 64 x 10^6 B it would read 1.77 GB/s (4.9 % lower)
+
+3. N = 4 workers, vector of S bytes: bytes in each direction and link time (time = bytes in one direction / bandwidth, links full duplex)
+   naive, worker 0: receives 3 S, then sends 3 S back (one after the other: the sends wait for the last receive) -> 6 S of link time
+   ring, every worker: sends 1.50 S and receives 1.50 S at the same time -> 1.50 S of link time
+   sent plus received: naive worker 0 6 S, ring worker 3.0 S; link-time ratio 4.0 = N
+
+4. published bandwidths on one per-direction basis (GB/s)
+   NVLink A100 (600 both directions added)           300.0 GB/s per direction
+   NVLink H100 (900 both directions added)           450.0 GB/s per direction
+   PCIe 4.0 x16                                       32.0 GB/s per direction
+   PCIe 5.0 x16                                       64.0 GB/s per direction
+   InfiniBand NDR (400 Gb/s per direction, / 8)       50.0 GB/s per direction
+   per direction: NVLink A100 / PCIe 4 = 9.4, A100 / IB NDR = 6.0, H100 / PCIe 5 = 7.0, H100 / IB NDR = 9.0
+   mixed basis the old table invited: 600 / 32 = 18.8, 900 / 64 = 14.1; IB NDR / PCIe 4 = 1.56, PCIe 5 / IB NDR = 1.28
+   gloo bus bandwidth, 2 procs, is 3.30 GB/s: 91 x below the A100 NVLink per-direction figure
+
+5. strong scaling (global batch 256), fastest of 4 repeats by step time, as in the chapter's table (ms)
+   1 proc: compute 5.7  wait 0.0  all-reduce block 0.0  opt 4.4  step 10.0   compute+opt 10.1
+   2 proc: compute 4.2  wait 3.0  all-reduce block 8.5  opt 8.6  step 24.1   compute+opt 12.8
+   4 proc: compute 10.9  wait 0.6  all-reduce block 19.3  opt 15.1  step 46.2   compute+opt 26.0
+   compute + opt: 1 proc 10.1 -> 2 procs 12.8 -> 4 procs 26.0 ms (the same total work, split over more processes)
+   4 procs: compute + opt alone 26.0 ms = 2.60 x the whole 1-process step (10.0 ms)
+   step 1 -> 4 procs: +36.2 ms = compute +5.2, opt +10.7 (not communication: +15.9), wait +0.6, all-reduce block +19.3
+   2 -> 4 procs: all-reduce block x2.26, compute + opt x2.03
+   load average (1 min) saved with these runs: ['4.0', '4.1', '4.2', '4.3', '4.5', '4.7', '4.9', '5.0']
+
+6. playground 13a
+   diff_seed_manual   spread 1.2482e-01  held-out loss 2.3254 / 2.3114
+   same_seed_manual   spread 0.0000e+00  held-out loss 2.2896 / 2.2896
+   diff_seed_ddp      spread 0.0000e+00  held-out loss 2.2911 / 2.2911
+   ln 10 = 2.3026 (the loss of a guess that gives all 10 classes the same probability)

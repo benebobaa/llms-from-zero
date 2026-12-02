@@ -1,0 +1,6 @@
+PyTorch 2.15.0, 8 logical cores, torch threads 4, load average before: 3.8
+( 32, 2):   20,952 tokens per second  (0.78 s for 8 steps);  the VM trained the same size at 7,308 (full-budget run in runs-quick.csv): this CPU is 2.9x faster
+( 48, 2):   19,389 tokens per second  (0.85 s for 8 steps);  the VM trained the same size at 7,752 (full-budget run in runs-quick.csv): this CPU is 2.5x faster
+( 64, 2):   18,671 tokens per second  (0.88 s for 8 steps);  the VM trained the same size at 9,196 (full-budget run in runs-quick.csv): this CPU is 2.0x faster
+( 96, 2):   17,104 tokens per second  (0.96 s for 8 steps);  the VM trained the same size at 6,642 (full-budget run in runs-quick.csv): this CPU is 2.6x faster
+(128, 3):   13,778 tokens per second  (1.19 s for 8 steps);  the VM trained the same size at 7,509 (full-budget run in runs-quick.csv): this CPU is 1.8x faster

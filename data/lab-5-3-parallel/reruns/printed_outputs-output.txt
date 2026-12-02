@@ -1,0 +1,25 @@
+PyTorch 2.15.0, 8 logical cores, load average (1 min) 2.0
+
+tensor parallelism: worst difference over ranks from the unsplit layer (d = 64, h = 256, input [4, 8, 64])
+  2-way: forward_diff 1.19e-06  input_grad_diff 1.40e-09  A_shard_grad_diff 2.79e-09  B_shard_grad_diff 4.66e-09  bA_shard_grad_diff 1.86e-09  bB_grad_diff 3.26e-09
+  4-way: forward_diff 1.31e-06  input_grad_diff 1.16e-09  A_shard_grad_diff 3.26e-09  B_shard_grad_diff 4.66e-09  bA_shard_grad_diff 1.86e-09  bB_grad_diff 3.73e-09
+  2-way, backward all-reduce removed: forward_diff 1.19e-06  input_grad_diff 1.89e-03  A_shard_grad_diff 2.79e-09  B_shard_grad_diff 4.66e-09  bA_shard_grad_diff 1.86e-09  bB_grad_diff 3.26e-09
+
+playground 13a
+  weight spread between the two replicas before step 0 (seeds 100, 101): 1.2482e-01
+  diff_seed_manual   spread after 50 steps 1.2482e-01  held-out loss per rank [2.3254, 2.3114]
+  same_seed_manual   spread after 50 steps 0.0000e+00  held-out loss per rank [2.2896, 2.2896]
+  diff_seed_ddp      spread after 50 steps 0.0000e+00  held-out loss per rank [2.2911, 2.2911]
+  ln 10 = 2.3026
+
+playground 13c (collective timeout 5 s)
+  rank 0: {'ok': True, 'result': {'error': 'RuntimeError: [/Users/runner/work/pytorch/pytorch/third_party/gloo/gloo/transport/uv/unbound_buffer.cc:65] Timed out waiting 5000ms for recv operation to complete', 'seconds_stuck': 5.0}}
+  rank 1: {'ok': True, 'result': {'skipped_the_collective': True}}
+  fixed: [{'mean_loss': 1.5, 'seconds': 0.0}, {'mean_loss': 1.5, 'seconds': 0.0}]
+
+FSDP, default fully_shard call (2 processes)
+  default: FAILED | default_error: AttributeError: module 'torch.mps' has no attribute 'is_initialized'
+
+64 MiB all-reduce on this machine (median of 10, bus bandwidth = 2(N-1)/N x bytes / time)
+  2 procs: 23.47 ms  ->  2.86 GB/s   (load average now 3.3)
+  4 procs: 61.95 ms  ->  1.62 GB/s   (load average now 3.5)

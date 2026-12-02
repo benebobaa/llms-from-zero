@@ -1,0 +1,28 @@
+load average (1 min) before the runs: min 3.2  max 7.0  (8 logical cores)
+
+A. the notebook's step (orig), fastest of 4 repeats; the block called 'all-reduce' is t3 - t2
+   1 proc: compute 5.7  wait 0.0  allreduce 0.0  opt 4.4  step 10.2
+   2 proc: compute 4.2  wait 2.9  allreduce 8.5  opt 9.0  step 23.6
+   4 proc: compute 9.6  wait 1.4  allreduce 18.5  opt 14.8  step 44.1
+
+B. the same block timed line by line (pack = torch.cat, all_reduce, divide, unpack = copy back), all 4 repeats
+   2 procs repeat 0: pack 1.30  all_reduce 5.51  divide 0.54  unpack 0.76  block 8.23 ms  -> local copy/divide 31.6 % of the block
+   2 procs repeat 1: pack 1.67  all_reduce 6.48  divide 0.79  unpack 1.00  block 10.38 ms  -> local copy/divide 33.3 % of the block
+   2 procs repeat 2: pack 1.70  all_reduce 6.70  divide 0.85  unpack 1.07  block 10.37 ms  -> local copy/divide 34.9 % of the block
+   2 procs repeat 3: pack 1.29  all_reduce 5.53  divide 0.53  unpack 0.78  block 8.45 ms  -> local copy/divide 30.8 % of the block
+   2 procs, fastest repeat 0: all_reduce alone 5.51 ms of a 8.23 ms block (67.0 %); local share over the 4 repeats: 30.8 to 34.9 %
+   4 procs repeat 0: pack 2.10  all_reduce 15.68  divide 1.21  unpack 1.65  block 20.82 ms  -> local copy/divide 23.9 % of the block
+   4 procs repeat 1: pack 2.11  all_reduce 15.81  divide 1.35  unpack 1.81  block 20.98 ms  -> local copy/divide 25.2 % of the block
+   4 procs repeat 2: pack 2.32  all_reduce 16.27  divide 1.35  unpack 2.07  block 22.06 ms  -> local copy/divide 26.1 % of the block
+   4 procs repeat 3: pack 1.87  all_reduce 14.37  divide 1.08  unpack 1.57  block 19.01 ms  -> local copy/divide 23.8 % of the block
+   4 procs, fastest repeat 3: all_reduce alone 14.37 ms of a 19.01 ms block (75.6 %); local share over the 4 repeats: 23.8 to 26.1 %
+
+C. step time (ms), fastest of 4 repeats: notebook manual, one flat buffer (no pack/unpack), real DDP
+   2 procs: manual 23.6   flat buffer 22.7   DDP 21.0      (flat buffer: barrier + all_reduce + divide 5.94 ms)
+   4 procs: manual 44.1   flat buffer 45.8   DDP 39.4      (flat buffer: barrier + all_reduce + divide 16.03 ms)
+   1 proc: manual 10.2   DDP 10.9
+
+D. no communication at all (forward + backward, then optimizer), global batch 256 split over the processes
+   1 proc: per-rank batch 256: compute 5.7  opt 4.4  step 10.1 ms   (all repeats, step: 10.1, 12.8, 15.3, 31.1)
+   2 proc: per-rank batch 128: compute 8.1  opt 5.0  step 13.2 ms   (all repeats, step: 13.2, 20.0, 17.6, 13.2)
+   4 proc: per-rank batch 64: compute 11.4  opt 13.9  step 25.2 ms   (all repeats, step: 33.0, 27.6, 27.6, 25.2)

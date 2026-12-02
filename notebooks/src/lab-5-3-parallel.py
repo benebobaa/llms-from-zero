@@ -545,8 +545,9 @@ print("\nexpected sum per chunk:", expected)
 print("every worker holds it:  ", all(row == expected for row in result))
 print(f"chunks sent per worker: {sent}  = 2(N-1) = {2 * (N - 1)} chunks of size S/N")
 print(f"in units of S: {sent[0] / N:.2f}  vs formula 2(N-1)/N = {2 * (N - 1) / N:.2f}")
-print(f"naive 'send everything to worker 0': worker 0 receives {(N - 1)} vectors and sends back {(N - 1)} -> "
-      f"{2 * (N - 1)} S, versus {2 * (N - 1) / N:.2f} S per worker on the ring")
+print(f"naive 'send everything to worker 0': worker 0 receives {(N - 1)} S, then sends {(N - 1)} S back -> "
+      f"{2 * (N - 1)} S of link time; a ring worker sends {2 * (N - 1) / N:.2f} S and receives {2 * (N - 1) / N:.2f} S at the same time "
+      f"-> {2 * (N - 1) / N:.2f} S of link time")
 
 # %%
 rows = [(n, 2 * (n - 1) / n) for n in (2, 4, 8, 64, 1024)]
@@ -558,13 +559,13 @@ save_csv("ring-cost.csv", ["workers_N", "per_worker_traffic_in_units_of_S"], [(n
 # %% [markdown]
 # ## 4 · What a real all-reduce costs on this machine
 #
-# Now the real thing: `dist.all_reduce` between processes over `gloo`. Time it for messages from 1 KB
-# to 64 MB. Small messages are dominated by a fixed *latency* per call; large ones by *bandwidth*.
+# Now the real thing: `dist.all_reduce` between processes over `gloo`. Time it for messages from 1 KiB
+# to 64 MiB (`2^24` float32 numbers = 67,108,864 bytes = 67.1 MB). Small messages are dominated by a fixed *latency* per call; large ones by *bandwidth*.
 # **The bandwidth here is localhost sockets between CPU processes, not a GPU link.** We report the
 # "bus bandwidth" `2(N-1)/N · bytes / time`, the number NCCL's benchmarks also use.
 
 # %%
-LOG2 = list(range(8, 25, 2))      # 256 floats (1 KB) ... 16 M floats (64 MB)
+LOG2 = list(range(8, 25, 2))      # 256 floats (1 KiB) ... 16 M floats (64 MiB = 67.1 MB)
 rows = []
 for w in (2, 4):
     res = H.ok_results(H.launch("allreduce_sizes", w, (LOG2,)))
@@ -611,8 +612,9 @@ save_csv("ddp-equivalence.csv",
 #   system keeps the step time constant and processes `N` times more data per second.
 #
 # In the *manual* version each step is timed in four parts: forward + backward (**compute**), a
-# `barrier` (**wait** for the slowest process), the all-reduce of all gradients in one flat tensor
-# (**all-reduce**), and the optimizer (**opt**). A third run uses real DDP, which starts all-reduces
+# `barrier` (**wait** for the slowest process), the gradient averaging (**all-reduce**: copy all gradients
+# into one flat tensor, `dist.all_reduce`, divide, copy back, timed as one block, so it includes local
+# copying; `data/lab-5-3-parallel/reruns/step_breakdown.py` times the lines separately), and the optimizer (**opt**). A third run uses real DDP, which starts all-reduces
 # while the backward pass is still running (overlap), and only its total step time is measured.
 
 # %%
@@ -925,8 +927,9 @@ save_csv("failure-seeds.csv", ["mode", "weight_spread_between_ranks", "eval_loss
 
 # %% [markdown]
 # Symptom: the ranks hold different weights at the end and report different held-out losses, although
-# every step averaged the gradients correctly. Why does averaging gradients not bring the replicas
-# together? Why does the third line (real DDP, same different seeds) come out different from the first?
+# every step averaged the gradients correctly. How far apart were the weights before the first step
+# (rebuild the two models and measure)? Why does averaging gradients not bring the replicas
+# together? Compare the losses with the chance loss `ln 10 = 2.3026` before you call any rank good. Why does the third line (real DDP, same different seeds) come out different from the first?
 # (Hint: look at what DDP does when you wrap the model.)
 
 # %% [markdown]

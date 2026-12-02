@@ -26,7 +26,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **6. Debug (lab).** In failure playground 13a the replicas end with different weights although every step averaged the gradients correctly, and the held-out loss differs between ranks. Explain why averaging gradients cannot bring different replicas together. Then explain why the third case (real DDP, the same different seeds) comes out identical, and what that implies for a hand-written training loop.
 
-> Hint: compare the update `w ← w − lr · g` on two ranks that use the same `g` but start at different `w`. What does the difference between the weights do over time? Read what DDP does at the moment you wrap a model.
+> Hint: compare the update `w ← w − lr · g` on two ranks that use the same `g` but start at different `w`. What does the difference between the weights do over time (compare the spread before the first step with the spread after 50)? Read what DDP does at the moment you wrap a model. Compare the held-out losses with the chance loss `ln 10 = 2.3026` before you say who "converged".
 
 **7. Debug (lab).** In 13b four processes ran without an error, yet the model learned less than the sharded run after the same number of steps. Compute how many distinct examples the four processes processed per step, how many they should have, and what "one epoch" means for each rank in the unsharded case. Name the single line of the data loader that must contain the rank.
 
@@ -42,12 +42,12 @@ Compare these with your notebook before you move on (times depend on your machin
 
 - ring all-reduce, 4 workers (`[1,2,3,4]` ... `[13,14,15,16]`): every worker ends with `[28, 32, 36, 40]` and has sent `6` chunks, `1.50 S`
 - DDP against one process on a batch of 64, largest gradient difference: float32 `5.59e-09` (2 processes) and `7.45e-09` (4); float64 `1.04e-17` (both); replica spread `0`; the largest gradient entry is `5.50e-02`
-- step time (CPU processes on an Apple M1, global batch 256, fastest of 4 repeats): 1 process `10.0 ms`; 2 processes `24.1 ms` with the all-reduce `35.5 %` of the step; 4 processes `46.2 ms`, `41.8 %`. Your times will differ with your machine and its load; the *pattern* (all-reduce share rising, no speed-up for this small model) should not
+- step time (CPU processes on an Apple M1, global batch 256, fastest of 4 repeats): 1 process `10.0 ms`; 2 processes `24.1 ms` with the all-reduce block `35.5 %` of the step; 4 processes `46.2 ms`, `41.8 %` (the block includes copying the gradients; the collective alone is about two thirds to three quarters of it). Your times will differ with your machine and its load; the *pattern* (all-reduce share rising, no speed-up for this small model) should not
 - 7 B on 8 GPUs, GB per GPU: plain `112`, ZeRO-1 `38.5`, ZeRO-2 `26.25`, ZeRO-3 `14`; the ZeRO paper's 7.5 B on 64 GPUs example: `120`, `31.41`, `16.64`, `1.88`
 - `ZeroRedundancyOptimizer`: plain Adam state `18.98 MB`; with 4 processes `8.39, 8.39, 2.10, 0.11 MB` per rank; weights equal plain Adam's (difference `0`)
 - FSDP on the CPU: parameters per rank `1,186,309` of `2,372,618` (2 processes); gradient difference `5.59e-09`
 - tensor-parallel MLP, 2-way: output difference `1.19e-06`, input-gradient difference `1.40e-09`, one forward and one backward all-reduce of `8,192` bytes; with the backward all-reduce removed the input gradient is off by `1.89e-03`
 - pipeline bubble: `p = 4`: `m = 4` gives `0.4286` (`3/7`), `m = 16` gives `0.1579` (`3/19`)
-- 13a: weight spread between ranks `1.248e-01` with different seeds and a hand-written loop, `0` with the same seed, `0` with DDP
+- 13a: weight spread between ranks `1.248e-01` with different seeds and a hand-written loop (the same as before step 0), `0` with the same seed, `0` with DDP
 - 13b: distinct examples per step `32` unsharded and `128` sharded; held-out loss after 40 steps `1.9926` and `1.4860`
 - 13c: rank 0 raises `Timed out waiting 5000ms for recv operation to complete` after `5.0` s; with every rank calling the collective the mean loss is `1.5`

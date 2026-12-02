@@ -1,0 +1,11 @@
+seed 1337: windows 96,000  tokens drawn 24,576,000 = 0.8683 passes
+  seen 0 times:  41.89 % of corpus tokens
+  seen 1 times:  36.53 % of corpus tokens
+  seen 2 or more times:  21.58 % = 6,107,713 tokens;  most-seen token 8 times
+  seen at least once:  58.11 %
+seed 1338: windows 96,000  tokens drawn 24,576,000 = 0.8683 passes
+  seen 0 times:  41.82 % of corpus tokens
+  seen 1 times:  36.65 % of corpus tokens
+  seen 2 or more times:  21.53 % = 6,093,476 tokens;  most-seen token 8 times
+  seen at least once:  58.18 %
+Poisson expectation with mean 0.8683 windows per token: 0 times 41.97 %, 2+ times 21.60 %

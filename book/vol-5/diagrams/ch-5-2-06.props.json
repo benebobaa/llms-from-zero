@@ -288,6 +288,8 @@
   ],
   "matchedTotal": 6,
   "matchedSmallWins": 5,
+  "equalComputeSmallWins": 4,
+  "smallerHasMoreCompute": 4,
   "pairWin": {
     "winner": "small, more tokens",
     "small": {

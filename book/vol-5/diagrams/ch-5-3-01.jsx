@@ -66,7 +66,7 @@ export default function Ch5301AtAGlance() {
     <svg
       viewBox="0 0 760 448"
       role="img"
-      aria-label={`Chapter 5.3 at a glance: ${title} One model does not fit or is too slow (memory 16 bytes per parameter times 7 B equals 112 GB; time 6 N D equals 4.2 times 10 to the 22 FLOP for 7 B params and 1 T tokens). Four strategies: data parallelism (part 1-2), ZeRO / FSDP (part 3), tensor parallelism (part 4), pipeline parallelism (part 5), mapped onto the wires (part 6, published, not run here): NVLink inside a server, PCIe, InfiniBand or Ethernet between servers. In production: 3D parallelism equals tensor times pipeline times data, with checkpoint and restart.`}
+      aria-label={`Chapter 5.3 at a glance: ${title} One model does not fit or is too slow (memory 16 bytes per parameter times 7 B equals 112 GB; time 6 N D equals 4.2 times 10 to the 22 FLOP for 7 B params and 1 T tokens). Four strategies: data parallelism (part 1-2), ZeRO / FSDP (part 3), tensor parallelism (part 4), pipeline parallelism (part 5), mapped onto the wires (part 6, published, not run here): NVLink and PCIe inside a server, InfiniBand or Ethernet between servers. In production: 3D parallelism equals tensor times pipeline times data, with checkpoint and restart.`}
       fontSize="13"
     >
       <title>{title}</title>
@@ -253,7 +253,7 @@ export default function Ch5301AtAGlance() {
           part 6
         </text>
         <text x={wireBand.x + 10} y={wireBand.y + 39} fontSize="11.5" fill={quiet}>
-          fastest → slowest
+          closest → farthest
         </text>
 
         {/* Row 1: NVLink */}
