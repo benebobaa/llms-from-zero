@@ -51,7 +51,7 @@
 - 20:47 network outage killed the session and 3 agy workers; nothing lost (resumed/restarted 21:30).
 - GPU re-run Lab 7.2 (cancelled requests at the lower bound, closed-loop TTFT) + Lab 5.4: merged, numbers updated.
 - Gemini reviews g-1 (Vol 0, 1.1), g-2 (2.1-2.3), g-5 (5.2, 5.3), g-7 (7.1, 7.3): 44 findings, verified and fixed by
-  Claude Sonnet (41 confirmed, 4 partly, 1 rejected part); director re-ran every deterministic rerun script (identical)
+  Claude Sonnet (40 confirmed, 4 partly); director re-ran every deterministic rerun script (identical)
   and rendered changed diagrams (fixed ch-5-2-06 callout, ch-1-1-06 band). make-props.py fixed for ch-4-3-04 (31.5).
 - LIVE + pushed 513b5dd.
 - Needs a GPU re-run (text says so honestly meanwhile): Lab 0.1 8a on the RTX 3060; Ch 7.1 SIGTERM exit time,
