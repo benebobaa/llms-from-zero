@@ -28,7 +28,7 @@ export default function Ch1106LossCurves({ coinFlipLoss = Math.LN2, series = [] 
   const styles = {
     'lr-0.05': { stroke: cat2, width: 2.0, dash: '7 3.5', bold: false },
     'lr-0.1':  { stroke: accent, width: 2.4, dash: undefined, bold: true },
-    'lr-0.7':  { stroke: cat3, width: 1.7, dash: undefined, bold: false },
+    'lr-0.7':  { stroke: cat3, width: 1.0, dash: undefined, bold: false, opacity: 0.45 },
   };
 
   // Detect any series that rises above yMax so we annotate clipping dynamically from props
@@ -121,7 +121,8 @@ export default function Ch1106LossCurves({ coinFlipLoss = Math.LN2, series = [] 
 
       {/* Clipped loss curves */}
       <g clipPath="url(#loss-plot-area)">
-        {series.map((s) => {
+        {/* lr 0.7 bounces every step: draw it first and see-through, so the other curves stay visible */}
+        {[...series].sort((a, b) => (b.id === 'lr-0.7') - (a.id === 'lr-0.7')).map((s) => {
           const st = styles[s.id] || { stroke: accent, width: 1.8, dash: undefined };
           const d = s.points
             .map((p, i) => `${i === 0 ? 'M' : 'L'}${toX(p.step).toFixed(1)} ${toY(p.loss).toFixed(1)}`)
@@ -134,6 +135,7 @@ export default function Ch1106LossCurves({ coinFlipLoss = Math.LN2, series = [] 
               stroke={st.stroke}
               strokeWidth={st.width}
               strokeDasharray={st.dash}
+              strokeOpacity={st.opacity}
               strokeLinejoin="round"
             />
           );
