@@ -47,6 +47,11 @@
 - Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
   Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
 
+## 2026-12-03 ~00:40 WIB: Field Guide + glossary matched to the chapters (pushed 3b4544f, NOT deployed)
+- 43 problems in 26 files fixed (Sonnet; agy Gemini quota was out); director spot-checked and merged; Ch 5.2 Llama 3 wording.
+- Deploy blocked: the operator revoked the Cloudflare token (as asked). Live = ae26df0. Next deploy needs a new token.
+- Colab A100 retry 00:20: Service Unavailable again.
+
 ## 2026-12-03 ~00:30 WIB: GPU re-runs, L4 probe, Companion resynced (LIVE ae26df0)
 - RTX 3060 (agy Neon, rerun/gpu-2, merge ae26df0; director checked every median/range and queue count against the CSVs):
   Ch 7.1 restart x3 per setting (default --shutdown-timeout 0 now HANGS open connections in 3/3 repeats: vLLM 0.34.0
