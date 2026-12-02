@@ -10,10 +10,10 @@
   ],
   "thinkS": 60.0,
   "ratioLow": 2.1,
-  "ratioHigh": 3.6,
+  "ratioHigh": 3.5,
   "priceRatio": 5.0,
   "dayUtilPct": 31.5,
-  "prefillTimes": 4.26,
-  "idleW": 20.5,
+  "prefillTimes": 4.28,
+  "idleW": 19.8,
   "quotedDate": "2026-11-30"
 }

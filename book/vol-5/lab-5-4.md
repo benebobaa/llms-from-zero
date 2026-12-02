@@ -8,7 +8,7 @@
 
 **Data:** a narrow task (support-ticket triage into one fixed line) with 160 training and 48 held-out messages that a script builds from sentences **written for this book**; 20 training and 8 held-out preference pairs, also written for this book. No scraped or copyrighted text. They are saved as CSVs in `data/lab-5-4-finetune/`.
 
-**Versions tested:** Python 3.12.3, PyTorch 2.15.0+cu132 (CUDA 13.2), transformers 5.24.1, peft 0.22.0 on an NVIDIA GeForce RTX 3060 12 GB (the `ai` VM, Linux x86_64), compute dtype bfloat16. Executed headless on 2026-11-30.
+**Versions tested:** Python 3.12.3, PyTorch 2.15.0+cu132 (CUDA 13.2), transformers 5.24.1, peft 0.22.0 on an NVIDIA GeForce RTX 3060 12 GB (the `ai` VM, Linux x86_64), compute dtype bfloat16. Executed headless on 2026-12-02.
 
 {{diagram lab-5-4-01.jsx | What you will build}}
 
@@ -63,12 +63,12 @@ after LoRA r=8 on the instruct model: {'format_ok': '100.0%', 'exact': '93.8%', 
 Cost, RTX 3060 12 GB, 160 examples, batch 8, 3 epochs:
 
 ```text
-full fine-tuning (fp32 weights)    trainable 494,032,768 (100.00%)  peak   10258 MiB  step  278.8 ms
-full fine-tuning (bf16 weights)    trainable 494,032,768 (100.00%)  peak    5413 MiB  step  188.2 ms
-LoRA r=4                           trainable   2,199,552 (  0.45%)  peak    2959 MiB  step  131.2 ms
-LoRA r=8                           trainable   4,399,104 (  0.89%)  peak    2989 MiB  step  133.1 ms
-LoRA r=16                          trainable   8,798,208 (  1.78%)  peak    3049 MiB  step  134.1 ms
-LoRA r=8 (fp32 weights)            trainable   4,399,104 (  0.89%)  peak    4875 MiB  step  145.1 ms
+full fine-tuning (fp32 weights)    trainable 494,032,768 (100.00%)  peak   10258 MiB  step  278.0 ms
+full fine-tuning (bf16 weights)    trainable 494,032,768 (100.00%)  peak    5416 MiB  step  188.1 ms
+LoRA r=4                           trainable   2,199,552 (  0.45%)  peak    2959 MiB  step  131.0 ms
+LoRA r=8                           trainable   4,399,104 (  0.89%)  peak    2989 MiB  step  132.7 ms
+LoRA r=16                          trainable   8,798,208 (  1.78%)  peak    3050 MiB  step  133.9 ms
+LoRA r=8 (fp32 weights)            trainable   4,399,104 (  0.89%)  peak    4875 MiB  step  145.0 ms
 full fine-tuning, static state: 494,032,768 x (4 weights + 4 gradients + 8 AdamW) = 7,538 MiB
 ```
 

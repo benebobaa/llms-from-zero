@@ -1,6 +1,6 @@
 quantity,plan_from_128_128,measured_1024_128
-requests per second at saturation,20.66,4.85
-output tokens per second,2533.0,592.4
-joules per request,7.89,34.95
-"GPU milliseconds per request, from the fit of section 5",49.6,182.69
-share of that time spent on the prompt (fit),0.319,0.692
+requests per second at saturation,20.79,4.86
+output tokens per second,2537.7,589.2
+joules per request,7.89,34.89
+"GPU milliseconds per request, from the fit of section 5",49.42,183.17
+share of that time spent on the prompt (fit),0.321,0.693
