@@ -87,7 +87,8 @@ def save_csv(name, rows):
 
 
 def pct(xs, q):
-    """Nearest-rank percentile (q in 0..1) of a list, no interpolation: the value of an actual request."""
+    """Percentile (q in 0..1) of a list, no interpolation: the sorted value at position round(q * (n - 1)),
+    counting from 0, so always the value of an actual request (not the ceil(q * n) "nearest-rank" rule)."""
     xs = sorted(xs)
     return xs[min(len(xs) - 1, int(round(q * (len(xs) - 1))))]
 
