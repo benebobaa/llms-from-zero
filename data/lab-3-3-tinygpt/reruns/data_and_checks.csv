@@ -1,0 +1,23 @@
+quantity,value
+stories,132922
+train stories,130263
+validation stories,2659
+train tokens,28302567
+validation tokens,573450
+vocabulary used V,19040
+slice file bytes,120000000
+file bytes per token,4.1557
+story text bytes (without separators),117920750
+story text bytes per story token (without end-of-story tokens),4.1026
+unigram loss on validation tokens,6.00619
+"step-zero loss, seed 0, one window",9.8897
+"step-zero loss, seed 1337, 256 fixed training windows",9.8723
+"library vs hand-written attention, max abs logit difference (CPU)",7.15e-07
+"learning rate used by the last update (step 7,999)",0.0002000001
+reference samples containing <|endoftext|> (of 12),1
+"hours at the M1 CPU rate (9,898 tokens/s)",3.6784
+"hours at the M1 mps rate (22,149 tokens/s)",1.6438
+speed ratio bf16 b64 / M1 CPU,33.79
+speed ratio bf16 b64 / M1 mps,15.1
+speed ratio fp32 b16 / M1 CPU,16.28
+speed ratio fp32 b16 / M1 mps,7.27

@@ -18,7 +18,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **4. Read this diagram.** In the chart of probe accuracy by layer, read the "inside a quote" accuracy at the embedding and after block 3, and the token-only baseline. What does each number say about where the information comes from? Why is the shuffled-label line the right thing to put in the chart?
 
-> Hint: a probe at the embedding sees a token and its position, nothing more. A baseline that sees only the token tells you how much of the accuracy is "just the token".
+> Hint: a probe at the embedding sees a token and its position, nothing more. A baseline that sees only the token tells you how much of the accuracy is "just the token". The lab's baseline is fitted on a few thousand positions: would a baseline fitted on all training stories be higher or lower, and what would that do to your reading of the embedding?
 
 **5. Debug (lab).** In playground 9a a probe with 100 training examples reaches train accuracy `1.000` on random labels. Explain why a linear map on 128 numbers can do that, and say which column of the table you would quote in a report and why. Then explain why the small network reaches high train accuracy on random labels even with thousands of examples.
 
@@ -26,7 +26,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **6. Debug (lab).** In playground 9c, the head with the flattest attention pattern costs the most when removed, and the head with the largest name score costs little. A colleague concludes that "the model does not use names". Which parts of that conclusion does the table support, which does it not, and what would you measure to find out what the flat head does?
 
-> Hint: a loss rise shows dependence, not content. What does mean-ablation keep that zero-ablation does not? What kinds of input would make the flat head's output differ most from its average?
+> Hint: a loss rise shows dependence, not content. What does mean-ablation keep that zero-ablation does not? The lab's mean is one vector for all positions: what would change if you averaged separately for each position, and what would a small loss rise after that tell you about what the flat head provides? (The chapter reports that rerun.)
 
 **7. Design.** You want to know whether this model tracks who is speaking inside a quotation. Design a probe experiment: the label, how you would produce it automatically, how you split the data, the two baselines, and what result would make you say "the model does not represent this" versus "the model represents it". Say what it still would not prove.
 
@@ -34,7 +34,7 @@ Answer in writing, in your own words. Hints are below each question; answers are
 
 **8. Design (lab).** The induction test on this model shows a small drop with controls. List three different explanations for why the drop is small (for example: the data, the model size, the test), say which measurement in the notebook would separate two of them, and what you would train to test the third.
 
-> Hint: the notebook has natural-text and frequency-weighted versions of the test; what does a difference between them say about the test being out of distribution? For the third, what would you change in Lab 3.3's training run?
+> Hint: the notebook has natural-text and frequency-weighted versions of the test; what does a difference between them say about the test being out of distribution? For the third, what would you change in Lab 3.3's training run? A fourth explanation is the training budget: the model saw `131,072,000` tokens at one checkpoint, and induction heads form during training (Olsson et al.), so a single checkpoint cannot say whether this model is before or after that point.
 
 ## Checkable lab outputs
 
@@ -43,5 +43,5 @@ Compare these with your notebook before you move on:
 - validation loss on the 256 evaluation windows `2.0392`; `L1H2` previous-token score `0.397`
 - repeated uniform random tokens: `12.598` on the first copy, `12.156` on the second; the control with a fresh second half `12.570`, `12.270`
 - the largest single-head rise in loss when zeroed: `L0H2`, `+0.940`
-- probe "inside a quote" after block 3: `0.968`; shuffled labels `0.499`; token-only `0.726`
+- probe "inside a quote" after block 3: `0.968`; shuffled labels `0.499`; token-only `0.726` (the lab's small-sample baseline; `0.754` when fitted on all training stories)
 - logit lens loss after block 1 and block 4: `6.793` and `2.039`

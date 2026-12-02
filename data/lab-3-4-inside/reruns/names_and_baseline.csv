@@ -1,0 +1,3 @@
+property,token-only baseline as in the notebook (small training set),token-only baseline fitted on all training stories,mean number of probe training positions per split,"mean of 5 splits; name tokens: 40 after ' named' >= 3 times, 68 with no-space variants"
+inside a quote,0.7261,0.7535,9777,
+next token is a name,0.7919,0.8202,6824,

@@ -1,0 +1,7 @@
+L0H2 is replaced by,loss rise on the 256 evaluation windows (baseline 2.0392)
+zeros,0.9396
+global mean (the notebook's mean-ablation),1.0142
+per-position mean,0.0646
+(norm of the global mean output),0.18
+(mean over positions of the norm of per-position mean minus global mean),0.79
+(mean spread across windows at one position),0.14

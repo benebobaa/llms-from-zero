@@ -1,0 +1,4 @@
+temperature 0.3, top-k 40: 80 new tokens; identical to the chapter's sample for 323 of 323 characters
+temperature 0.8, top-k 40: 80 new tokens; identical to the chapter's sample for 341 of 341 characters
+temperature 1.5, top-k 40: 80 new tokens; identical to the chapter's sample for 334 of 371 characters (then CPU: " small little bird. She's very" / chapter: " small little bug. She's very ")
+temperature 0.8, top-k 1: 80 new tokens; identical to the chapter's sample for 365 of 365 characters

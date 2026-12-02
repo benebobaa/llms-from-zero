@@ -1,0 +1,6 @@
+quantity,value
+"model loss on the first copy, uniform random tokens",12.598
+model loss on the second copy,12.156
+"unigram predictor (train counts + 1) on tokens drawn uniformly from the 19,039 non-eot ids",13.869
+log V,9.854
+share of the 0.442 uniform-test drop that the fresh-token control (0.301) also shows,0.68

@@ -1,0 +1,58 @@
+== Spearman rank correlation of a pattern score with the damage when the head is zeroed
+   (first number: the notebook's method, tie-free argsort ranks, as printed in the book; in brackets scipy's version, average ranks for ties, with the two-sided p)
+  previous-token score         all 16 heads +0.25 [+0.25, p = 0.36]   without L0H2 (n = 15) +0.51 [+0.51, p = 0.050]
+  name score                   all 16 heads -0.05 [-0.05, p = 0.86]   without L0H2 (n = 15) -0.16 [-0.16, p = 0.567]
+  induction score              all 16 heads -0.22 [-0.23, p = 0.40]   without L0H2 (n = 15) -0.41 [-0.42, p = 0.122]
+  sharpness (-entropy ratio)   all 16 heads +0.32 [+0.32, p = 0.23]   without L0H2 (n = 15) +0.60 [+0.60, p = 0.018]
+  story-start score            all 16 heads -0.24 [-0.24, p = 0.37]   without L0H2 (n = 15) -0.41 [-0.41, p = 0.125]
+
+== heads by damage when zeroed
+   1. L0H2  zero +0.9396  mean +1.0142  prev 0.023  entropy 0.971
+   2. L1H3  zero +0.2015  mean +0.1996  prev 0.257  entropy 0.322
+   3. L1H1  zero +0.1694  mean +0.1692  prev 0.206  entropy 0.475
+   4. L1H2  zero +0.1469  mean +0.1464  prev 0.397  entropy 0.293
+   5. L3H1  zero +0.1306  mean +0.1284  prev 0.101  entropy 0.579
+   6. L2H1  zero +0.1010  mean +0.1012  prev 0.163  entropy 0.398
+   7. L3H0  zero +0.0949  mean +0.0960  prev 0.065  entropy 0.622
+   8. L2H2  zero +0.0800  mean +0.0793  prev 0.105  entropy 0.558
+   9. L3H2  zero +0.0759  mean +0.0785  prev 0.063  entropy 0.613
+  10. L2H3  zero +0.0730  mean +0.0729  prev 0.217  entropy 0.386
+  11. L1H0  zero +0.0661  mean +0.0677  prev 0.031  entropy 0.675
+  12. L0H1  zero +0.0614  mean +0.0635  prev 0.040  entropy 0.851
+  13. L2H0  zero +0.0574  mean +0.0574  prev 0.211  entropy 0.453
+  14. L0H0  zero +0.0554  mean +0.0555  prev 0.133  entropy 0.648
+  15. L3H3  zero +0.0458  mean +0.0446  prev 0.100  entropy 0.564
+  16. L0H3  zero +0.0186  mean +0.0188  prev 0.042  entropy 0.735
+  median head (all 16): +0.0779; median of the other 15: +0.0759
+  L1H2 +0.1469: rank 4 of 16, 1.88 x the median head;  L1H0 +0.0661: rank 11 of 16
+  L0H2 / next largest: 4.66
+  L1H3 zero-ablation rise (4 decimals): 0.2015
+  |zero - mean| for the 15 heads other than L0H2: max 0.0026; L0H2: 0.0746
+
+== ablating L3H0 + L3H1 (induction-ablation.csv)
+  first_copy_loss            12.5978 -> 14.5217  (+1.9239)
+  second_copy_loss           12.1558 -> 13.8944  (+1.7386)
+  natural_first_copy_loss    2.3616 -> 2.6314  (+0.2698)
+  natural_second_copy_loss   2.0623 -> 2.6482  (+0.5859)
+  val_loss                   2.0392 -> 2.3534  (+0.3142)
+  natural text, first minus second copy (the copy gain): 0.299 -> -0.017
+  random tokens, first minus second copy: 0.442 -> 0.627
+  natural second-copy damage / first-copy damage: 2.17
+
+== L1H0 name score over the 256 windows (failure-one-head-per-window.csv)
+  n 256, median 1.488, mean 1.475, min 0.15, max 3.78, 10th percentile 0.475
+  above 1: 186 (72.7 %), below 1: 70 (27.3 %), exactly 1: 0, at least 1.5: 126 (49.2 %)
+
+== chance level of the induction score (an evenly spread head, positions 64..126 of the second copy)
+  mean over t = 64..126 of 1/(t+1): 0.0108  (previous-token score, positions 1..255: 0.0201)
+  best induction scores: random tokens L3H0 0.0169; natural text L3H1 0.0755, L3H0 0.0635
+
+== uniform-token test: how much of the first-to-second drop is not copying
+  uniform|2                                                    first 12.598 second 12.156 drop 0.442
+  uniform (control: 2nd half NOT a copy)|2                     first 12.570 second 12.270 drop 0.301
+  frequency|2                                                  first 10.993 second 10.718 drop 0.276
+  frequency (control: 2nd half NOT a copy)|2                   first 11.033 second 11.057 drop -0.024
+  top200|2                                                     first 11.005 second 10.736 drop 0.269
+  top200 (control: 2nd half NOT a copy)|2                      first 10.954 second 11.036 drop -0.081
+  natural|2                                                    first 2.362 second 2.062 drop 0.299
+  natural (control: 2nd half NOT a copy)|2                     first 2.243 second 2.129 drop 0.113

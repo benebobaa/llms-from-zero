@@ -1,0 +1,5 @@
+autograd on, 1 x 256 tokens: 105 tensors saved, 22.117 MB in total (the notebook's counter; the book's 22.1)
+  of which tensors that are the model's own parameters (same data_ptr): 12.903 MB
+  the rest, activations that exist only because grad mode is on: 9.214 MB
+  all parameters of the model: 13.053 MB (the tied output matrix alone 9.748 MB)
+under no_grad: 0 tensors, 0.000 MB saved

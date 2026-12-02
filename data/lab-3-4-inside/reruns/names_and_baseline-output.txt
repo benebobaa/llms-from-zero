@@ -1,0 +1,7 @@
+tokens that follow ' named' at least 3 times: 40; with their no-space variants: 68   (book: 68)
+probe positions 60,516   (book: 60,516)
+training positions used for the full-data baseline: 24,956,273
+inside a quote         token-only as in the notebook 0.7261   fitted on all training stories 0.7535   (mean of 5 splits)
+                       probe training positions per split (balanced): [9696, 9884, 10166, 9532, 9606], mean 9,777
+next token is a name   token-only as in the notebook 0.7919   fitted on all training stories 0.8202   (mean of 5 splits)
+                       probe training positions per split (balanced): [6832, 6904, 6834, 6690, 6862], mean 6,824
