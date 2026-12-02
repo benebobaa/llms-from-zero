@@ -57,7 +57,6 @@ export default function Ch7201AtAGlance({ thinkS, ratioLow, ratioHigh, priceRati
       {/* row A: the sweep and capacity */}
       {box(20, 56, 150, 90, measured, 'Lab 7.1 sweep', ['p95 TTFT and', 'throughput per', 'offered rate', 'sweep-main.csv'], 'a1', true)}
       {box(200, 56, 220, 90, plain, 'Capacity at a target', ['highest measured rate with', 'p95 TTFT <= target;', 'users = rate x think time'], 'a2')}
-      <rect x="206" y="128" width="194" height="0" fill="none" />
       {part(366, 46, 1)}
       <rect x="450" y="76" width="90" height="50" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
       <text x="495" y="98" textAnchor="middle" fontSize="13.5" fontWeight="700" fill={ink}>
@@ -70,7 +69,6 @@ export default function Ch7201AtAGlance({ thinkS, ratioLow, ratioHigh, priceRati
         <path d="M172 101 H196" markerEnd="url(#arrow)" />
         <path d="M422 101 H446" markerEnd="url(#arrow)" />
       </g>
-      <rect x="206" y="152" width="0" height="0" />
       <rect x="448" y="132" width="94" height="20" rx="10" fill={bg} stroke={edge} strokeWidth="1.3" strokeDasharray="3 2.5" />
       <text x="495" y="146" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={ink}>
         {`think: assumed ${thinkS} s`}
