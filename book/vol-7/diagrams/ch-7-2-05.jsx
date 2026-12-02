@@ -78,13 +78,13 @@ export default function Ch7205Energy({ closed = [], open = [], idleW, limitW, cl
               if (!t) return null;
               const x = X(p.tok);
               const y = Y(p.j);
-              const right = isC ? i === pn.pts.length - 1 : i === pn.pts.length - 1;
+              const right = i === pn.pts.length - 1 || (!isC && i === 0);
               const belowLeft = !isC && i === 8;
               return (
                 <text
                   key={`t${p.label}`}
                   x={right ? x + 8 : belowLeft ? x - 2 : x + 6}
-                  y={right ? y + 4 : belowLeft ? y + 15 : y - 8}
+                  y={right ? y + 2 : belowLeft ? y + 15 : y - 8}
                   textAnchor={belowLeft ? 'end' : 'start'}
                   fontSize="11.5"
                   fontWeight="600"
@@ -100,7 +100,7 @@ export default function Ch7205Energy({ closed = [], open = [], idleW, limitW, cl
             <rect x={pn.x0} y={sTop} width={pn.x1 - pn.x0} height={sBot - sTop} fill="none" stroke={edge} strokeWidth="1.1" />
             <rect x={pn.x0} y={W(idleW)} width={pn.x1 - pn.x0} height={sBot - W(idleW)} fill="url(#idle72)" />
             <line x1={pn.x0} y1={W(limitW)} x2={pn.x1} y2={W(limitW)} stroke={ink} strokeWidth="1.3" strokeDasharray="1.5 4" />
-            <text x={pn.x0 + 4} y={W(limitW) - 3} fontSize="11.5" fontWeight="600" fill={ink} {...halo}>
+            <text x={pn.x0 + 4} y={W(limitW) + 14} fontSize="11.5" fontWeight="600" fill={ink} {...halo}>
               {`limit ${limitW} W`}
             </text>
             <text x={pn.x1 - 4} y={sBot - 12} textAnchor="end" fontSize="11.5" fontWeight="600" fill={ink} {...halo}>
@@ -110,10 +110,10 @@ export default function Ch7205Energy({ closed = [], open = [], idleW, limitW, cl
             {pn.pts.map((p) => (
               <circle key={p.label} cx={X(p.tok)} cy={W(p.w)} r="1.8" fill={cat2} />
             ))}
-            <text x={X(firstP.tok) + (isC ? -6 : 6)} y={W(firstP.w) + (isC ? 4 : 14)} textAnchor={isC ? 'end' : 'start'} fontSize="11.5" fill={ink} {...halo}>
+            <text x={X(firstP.tok) + 6} y={W(firstP.w) + (isC ? 17 : 14)} textAnchor="start" fontSize="11.5" fill={ink} {...halo}>
               {`${firstP.w} W`}
             </text>
-            <text x={X(lastP.tok) + 6} y={W(lastP.w) + 4} fontSize="11.5" fill={ink} {...halo}>
+            <text x={X(lastP.tok) + 6} y={W(lastP.w) + 15} fontSize="11.5" fill={ink} {...halo}>
               {`${lastP.w} W`}
             </text>
             {isC && (

@@ -19,7 +19,7 @@ export default function Ch7202Targets({ sweep = [], repeat = [], targets = [], g
   // one drop per distinct capacity; targets sharing a capacity share the drop
   const caps = [...new Set(targets.map((t) => t.capacity))];
   const drops = caps.map((c) => ({ c, ts: targets.filter((t) => t.capacity === c).map((t) => t.targetMs) }));
-  const dropLabel = (d) => `${d.ts.map(grp).join(' ms and ')} ms: ${d.c}`;
+  const dropLabel = (d) => `${d.ts.map((v) => grp(v)).join(' ms and ')} ms: ${d.c}`;
 
   const ends = [
     { id: 'a', y: Y(last.p95), text: 'Lab 7.1 sweep', bold: true },
@@ -33,7 +33,7 @@ export default function Ch7202Targets({ sweep = [], repeat = [], targets = [], g
 
   return (
     <svg
-      viewBox="0 0 760 470"
+      viewBox="0 0 760 450"
       role="img"
       aria-label={`Measured on an RTX 3060: p95 time to first token against the offered request rate, open loop, ${run.nIn} tokens in and ${run.nOut} out, vLLM 0.34.0, on a log axis. The Lab 7.1 sweep runs from ${sweep[0].p95} ms at ${sweep[0].rate} requests per second to ${grp(last.p95, 1)} ms at ${last.rate}. Dotted lines mark the targets ${targets.map((t) => grp(t.targetMs)).join(', ')} ms; the highest measured rate that meets each is ${targets.map((t) => t.capacity).join(', ')} requests per second. The 500 ms and 1,000 ms targets share the capacity ${targets[2].capacity}. There is no measured rate between ${gap.from} requests per second (${gap.p95From} ms) and ${gap.to} (${grp(gap.p95To, 1)} ms). A dashed second series, the Lab 7.2 repeat, follows the same shape.`}
       fontSize="13"
@@ -47,14 +47,6 @@ export default function Ch7202Targets({ sweep = [], repeat = [], targets = [], g
 
       {/* the unmeasured band */}
       <rect x={X(gap.from)} y={top} width={X(gap.to) - X(gap.from)} height={bot - top} fill={tint} />
-      <path d={`M${X(gap.from) - 2} 100 H${X(gap.from) - 10}`} stroke={ink} strokeWidth="1" fill="none" />
-      <text x={X(gap.from) - 14} y="96" textAnchor="end" fontSize="12" fontWeight="600" fill={ink}>
-        no measured rate here:
-      </text>
-      <text x={X(gap.from) - 14} y="112" textAnchor="end" fontSize="12" fill={ink}>
-        {`${gap.p95From} ms at ${gap.from}, ${grp(gap.p95To, 1)} ms at ${gap.to}`}
-      </text>
-
       {/* grid and frame */}
       {xt.map((r) => (
         <line key={r} x1={X(r)} y1={top} x2={X(r)} y2={bot} stroke={grid} strokeWidth="1" />
@@ -100,6 +92,15 @@ export default function Ch7202Targets({ sweep = [], repeat = [], targets = [], g
         </text>
       ))}
 
+      <path d={`M${X(gap.from) - 8} 104 H${(X(gap.from) + X(gap.to)) / 2}`} stroke={ink} strokeWidth="1" fill="none" />
+      <circle cx={(X(gap.from) + X(gap.to)) / 2} cy="104" r="2" fill={ink} />
+      <text x={X(gap.from) - 14} y="96" textAnchor="end" fontSize="12" fontWeight="600" fill={ink} {...halo}>
+        no measured rate here:
+      </text>
+      <text x={X(gap.from) - 14} y="112" textAnchor="end" fontSize="12" fill={ink} {...halo}>
+        {`${gap.p95From} ms at ${gap.from}, ${grp(gap.p95To, 1)} ms at ${gap.to}`}
+      </text>
+
       {/* x axis: rates, then capacities */}
       {xt.map((r) => (
         <text key={r} x={X(r)} y={bot + 17} textAnchor="middle" fontSize="11.5" fontFamily={mono} fill={quiet}>
@@ -136,10 +137,10 @@ export default function Ch7202Targets({ sweep = [], repeat = [], targets = [], g
         </text>
       ))}
 
-      <text x="20" y="440" fontSize="12" fill={quiet}>
+      <text x="20" y="420" fontSize="12" fill={quiet}>
         {`open loop, Poisson arrivals, ${run.nIn} tokens in and out; vLLM 0.34.0 on an RTX 3060`}
       </text>
-      <text x="20" y="458" fontSize="12" fill={quiet}>
+      <text x="20" y="438" fontSize="12" fill={quiet}>
         The repeat is a lower bound above the knee: a request with no first token counts at the time it had waited.
       </text>
     </svg>

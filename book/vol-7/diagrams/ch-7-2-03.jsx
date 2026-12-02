@@ -18,7 +18,7 @@ export default function Ch7203Capacity({ bars = [], ceiling, thinkS, strip }) {
 
   return (
     <svg
-      viewBox="0 0 760 470"
+      viewBox="0 0 760 440"
       role="img"
       aria-label={`Capacity at four p95 time-to-first-token targets, measured on an RTX 3060: ${bars.map((b) => `${grp(b.targetMs)} ms ${b.capacity} requests per second`).join(', ')}. The highest measured rate that meets each target; the last two are the same rate, ${bars[2].capacity}, an offered rate, while the ceiling of completed throughput is ${ceiling.reqPerS.toFixed(1)} requests per second. At an assumed think time of ${thinkS} seconds per user these are ${bars.map((b) => grp(b.users)).join(', ')} users. The next measured rate after each capacity is ${bars.map((b) => `${b.nextRate} (${grp(b.nextP95, 1)} ms)`).join(', ')}. The same ${strip.rate} requests per second serves ${strip.rows.map((r) => `${grp(r.users)} users at ${r.thinkS} seconds`).join(', ')} (arithmetic).`}
       fontSize="13"
@@ -108,10 +108,10 @@ export default function Ch7203Capacity({ bars = [], ceiling, thinkS, strip }) {
         arithmetic: rate × think time
       </text>
 
-      <text x="20" y="440" fontSize="12" fill={quiet}>
+      <text x="20" y="410" fontSize="12" fill={quiet}>
         The bar is the offered rate that met the target; the ceiling is completed throughput, so a bar can stand above it.
       </text>
-      <text x="20" y="458" fontSize="12" fill={quiet}>
+      <text x="20" y="428" fontSize="12" fill={quiet}>
         {`Users = rate × think time; the ${thinkS} s is an assumption, change it in the calculator.`}
       </text>
     </svg>

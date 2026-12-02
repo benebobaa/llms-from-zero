@@ -31,13 +31,13 @@ export default function Ch7204Formula({
     );
   };
 
-  const ay = 134;
-  const by = ay + 144;
-  const cy = by + 104;
+  const ay = 146;
+  const by = ay + 154;
+  const cy = by + 120;
 
   return (
     <svg
-      viewBox="0 0 760 590"
+      viewBox="0 0 760 600"
       role="img"
       aria-label={`The cost formula taken apart: cost per million tokens equals H divided by 3,600 times T, times 1,000,000, where H is dollars per hour and T is output tokens per second. H comes from a card you own (card price over years times 8,760 hours plus the electricity price times the watts; assumed: ${card} dollars, ${years} years, ${kwh} dollars per kWh; measured: ${watts} W at the capacity at p95 ${targetMs} ms; arithmetic ${money(cardPerHour)} plus ${money(powerPerHour)} equals ${money(ownedPerHour)} dollars per hour), or from a cloud GPU by the hour (quoted, Runpod RTX 3090 24 GB: ${secure.perHour.toFixed(2)} dollars per hour Secure Cloud and ${community.perHour.toFixed(2)} Community Cloud, ${url}, ${quotedDate}, not this card), or from your invoice. T equals utilisation times capacity: capacity ${grp(capacityTokPerS, 1)} output tokens per second at p95 ${targetMs} ms is measured, utilisation is assumed. Results by arithmetic at 100 percent: owned ${money(ownedPerMillion)} dollars per million tokens, cloud stand-in ${money(secure.perMillion)} at ${secure.perHour.toFixed(2)} and ${money(community.perMillion)} at ${community.perHour.toFixed(2)}. Not in H: the host, the network, the building, the person.`}
       fontSize="13"
@@ -80,7 +80,7 @@ export default function Ch7204Formula({
       <text x={lx + 12} y={ay + 116} fontSize="12.5" fontWeight="700" fill={ink}>
         {`${money(cardPerHour)} + ${money(powerPerHour)} = ${money(ownedPerHour)} dollars per hour`}
       </text>
-      <text x={lx + lw / 2} y={by - 5} textAnchor="middle" fontSize="12" fontWeight="700" fill={quiet}>
+      <text x={lx + lw / 2} y={by - 7} textAnchor="middle" fontSize="12" fontWeight="700" fill={quiet}>
         or
       </text>
 
@@ -95,7 +95,7 @@ export default function Ch7204Formula({
       <text x={lx + 12} y={by + 85} fontSize="11.5" fill={quiet}>
         {`${url}. Not this card: its speed is not measured.`}
       </text>
-      <text x={lx + lw / 2} y={cy - 5} textAnchor="middle" fontSize="12" fontWeight="700" fill={quiet}>
+      <text x={lx + lw / 2} y={cy - 7} textAnchor="middle" fontSize="12" fontWeight="700" fill={quiet}>
         or
       </text>
 

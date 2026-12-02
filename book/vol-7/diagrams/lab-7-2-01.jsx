@@ -10,7 +10,7 @@ export default function Lab7201WhatYouWillBuild({ files = [], hourlyPrices = [] 
   const bw = 220;
   const xs = [20, 270, 520];
   const r1 = 44;
-  const h = 150;
+  const h = 160;
   const r2 = 324;
   const prices = hourlyPrices.map((p) => p.toFixed(2)).join(', ');
 

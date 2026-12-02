@@ -69,7 +69,7 @@ export default function Ch7201AtAGlance({ thinkS, ratioLow, ratioHigh, priceRati
         <path d="M172 101 H196" markerEnd="url(#arrow)" />
         <path d="M422 101 H446" markerEnd="url(#arrow)" />
       </g>
-      <rect x="448" y="132" width="94" height="20" rx="10" fill={bg} stroke={edge} strokeWidth="1.3" strokeDasharray="3 2.5" />
+      <rect x="428" y="132" width="134" height="20" rx="10" fill={bg} stroke={edge} strokeWidth="1.3" strokeDasharray="3 2.5" />
       <text x="495" y="146" textAnchor="middle" fontSize="11.5" fontWeight="600" fill={ink}>
         {`think: assumed ${thinkS} s`}
       </text>
@@ -77,22 +77,22 @@ export default function Ch7201AtAGlance({ thinkS, ratioLow, ratioHigh, priceRati
       {/* row B: power, energy, cost */}
       {box(20, 216, 150, 80, measured, 'GPU power meter', ['nvidia-smi power.draw', 'every 200 ms, board only'], 'b1')}
       {part(124, 206, 3)}
-      <text x="25" y="316" fontSize="11.5" fontWeight="700" fill={ink}>
+      <text x="25" y="312" fontSize="11.5" fontWeight="700" fill={ink}>
         measured
       </text>
-      {box(200, 216, 110, 80, plain, 'Energy per token', ['J per token =', 'W / tokens per s'], 'b2')}
-      {box(380, 216, 170, 80, plain, 'Cost per million', ['H / (3600 x T) x 10^6'], 'b3', true)}
-      {part(504, 206, 2)}
+      {box(190, 216, 128, 80, plain, 'Energy per token', ['J per token =', 'W / tokens per s'], 'b2')}
+      {box(360, 216, 200, 80, plain, 'Cost per million tokens', ['H / (3600 x T) x 10^6'], 'b3', true)}
+      {part(514, 206, 2)}
       <g fill="none" stroke={edge} strokeWidth="1.5">
-        <path d="M172 256 H196" markerEnd="url(#arrow)" />
-        <path d="M312 256 H376" markerEnd="url(#arrow-dark)" />
+        <path d="M172 256 H186" markerEnd="url(#arrow)" />
+        <path d="M320 256 H356" markerEnd="url(#arrow-dark)" />
         <path d="M410 148 V212" markerEnd="url(#arrow-dark)" />
         <path d="M465 340 V300" markerEnd="url(#arrow-dark)" />
       </g>
-      <text x="344" y="246" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={ink}>
+      <text x="338" y="246" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={ink}>
         measured
       </text>
-      <text x="344" y="274" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={ink}>
+      <text x="338" y="274" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={ink}>
         watts
       </text>
       <text x="418" y="172" fontSize="11.5" fontWeight="700" fill={ink}>
@@ -116,18 +116,18 @@ export default function Ch7201AtAGlance({ thinkS, ratioLow, ratioHigh, priceRati
       </text>
 
       {/* right: input vs output */}
-      <rect x="570" y="56" width="170" height="290" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
-      <text x="580" y="76" fontSize="13.5" fontWeight="700" fill={ink}>
+      <rect x="574" y="56" width="166" height="262" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
+      <text x="584" y="76" fontSize="13.5" fontWeight="700" fill={ink}>
         Input vs output token
       </text>
       {['prefill: compute-bound', 'decode: memory-bound,', 'shared by the batch'].map((t, i) => (
-        <text key={t} x="580" y={96 + i * 15} fontSize="12" fill={ink}>
+        <text key={t} x="584" y={96 + i * 15} fontSize="12" fill={ink}>
           {t}
         </text>
       ))}
-      {chip(580, 150, 150, 74, measured, ['measured fit', `output token =`, `${ratioLow} to ${ratioHigh} x input`, 'token, busy server'], 'c1')}
-      {chip(580, 236, 150, 66, quoted, [`quoted, ${quotedDate}`, 'provider list:', `output = ${priceRatio} x input`], 'c2')}
-      {part(684, 46, 5)}
+      {chip(584, 150, 146, 74, measured, ['measured fit', `output token =`, `${ratioLow} to ${ratioHigh} x input`, 'token, busy server'], 'c1')}
+      {chip(584, 236, 146, 66, quoted, [`quoted, ${quotedDate}`, 'provider list:', `output = ${priceRatio} x input`], 'c2')}
+      {part(688, 46, 5)}
 
       {/* failures */}
       <text x="20" y="400" fontSize="12.5" fontWeight="700" fill={ink}>

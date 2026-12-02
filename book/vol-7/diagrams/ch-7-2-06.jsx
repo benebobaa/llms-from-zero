@@ -73,7 +73,7 @@ export default function Ch7206Tokens({ coef, shapes = [], times, measuredRps = [
       <text x={bracketX + 10} y={mid0 + 28} fontSize="11.5" fill={quiet}>
         arithmetic, same 128 out
       </text>
-      <rect x={bracketX + 6} y={mid0 + 38} width="190" height="52" rx="8" fill={bg} stroke={ink} strokeWidth="1.9" />
+      <rect x={bracketX + 6} y={mid0 + 38} width="190" height="62" rx="8" fill={bg} stroke={ink} strokeWidth="1.9" />
       <text x={bracketX + 16} y={mid0 + 56} fontSize="12" fontWeight="700" fill={ink}>
         measured:
       </text>
@@ -89,18 +89,18 @@ export default function Ch7206Tokens({ coef, shapes = [], times, measuredRps = [
         the two phases (schematic)
       </text>
       <g>
-        <rect x="20" y="286" width="350" height="64" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
+        <rect x="20" y="286" width="350" height="68" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
         <text x="32" y="304" fontSize="13" fontWeight="700" fill={ink}>
           prefill: one big step
         </text>
         <rect x="32" y="314" width="326" height="8" fill={cat3} />
-        <text x="32" y="338" fontSize="11.5" fill={ink}>
+        <text x="32" y="344" fontSize="11.5" fill={ink}>
           weights read once, thousands of tokens
         </text>
         {Array.from({ length: 24 }, (_, k) => (
           <rect key={k} x={32 + k * 13.6} y="324" width="10" height="5" fill={accent} />
         ))}
-        <rect x="390" y="286" width="350" height="64" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
+        <rect x="390" y="286" width="350" height="68" rx="8" fill={bg} stroke={edge} strokeWidth="1.3" />
         <text x="402" y="304" fontSize="13" fontWeight="700" fill={ink}>
           decode: one step per token
         </text>
@@ -111,7 +111,7 @@ export default function Ch7206Tokens({ coef, shapes = [], times, measuredRps = [
             <rect x={402 + k * 40.5 + 18} y="318" width="5" height="5" fill={accent} />
           </g>
         ))}
-        <text x="402" y="338" fontSize="11.5" fill={ink}>
+        <text x="402" y="344" fontSize="11.5" fill={ink}>
           weights read once, one token per user
         </text>
       </g>
@@ -139,7 +139,7 @@ export default function Ch7206Tokens({ coef, shapes = [], times, measuredRps = [
         </g>
       ))}
       <text x="20" y="464" fontSize="11.5" fill={quiet}>
-        Measured fit of seven saturated runs (arithmetic from the coefficients); one user alone from the 1-user closed loop, 94.5 tokens/s.
+        {`Measured fit of seven saturated runs (arithmetic from the coefficients); one user alone from the 1-user closed loop, ${alone.tokPerS} tokens/s.`}
       </text>
 
       {/* quoted price list */}
