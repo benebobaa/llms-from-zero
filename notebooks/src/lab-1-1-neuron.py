@@ -258,7 +258,7 @@ print("after 2000 steps:", accuracy(*params, data=XOR_LIKE), f"loss {loss(*param
 
 # %% [markdown]
 # Symptom: training runs without errors, yet the loss sits at **0.6931**, exactly a coin flip,
-# and about half the points are right, however long you train. Sketch the 8 points: why can **no** single straight line separate them? Ch 1.3 fixes
+# and only 3 of the 8 points are right (the run prints `(3, 8)`), no better than guessing, however long you train. Sketch the 8 points: why can **no** single straight line separate them? Ch 1.3 fixes
 # this with a hidden layer. Hold on to this picture: it is why networks have layers.
 
 # %%
