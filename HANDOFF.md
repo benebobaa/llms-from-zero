@@ -1,4 +1,7 @@
-# Handoff: LLMs from Zero (paused 2026-11-30 23:20 WIB by the operator)
+# Handoff: LLMs from Zero
+
+**2026-12-02 09:10 WIB: the pause below is over. The whole book is live; see TRACKER.md (top entry) for what is open.**
+
 
 Resume only when the operator says "continue". Read `AGENTS.md`, `TRACKER.md` and this file first.
 

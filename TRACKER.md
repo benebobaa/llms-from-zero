@@ -47,6 +47,14 @@
 - Left: Ch 5.4 + 7.x illustrations, Ch 7.2, Vol 5 + 7 overviews and publish, Field Guide, Instructor
   Companion answers (Review 2.1 onward), syllabus/learn page, deploy + push.
 
+## 2026-12-02 ~09:10 WIB: THE WHOLE BOOK IS LIVE
+- Vol 0-7 (23 chapters, 23 labs, 23 reviews), Field Guide (58 cards, 8 groups), glossary 117 terms,
+  Instructor Companion (private Claude Doc) answer keys for every Review except 7.2.
+- 14 book errors found while writing the answer keys, all fixed (incl. Ch 7.3 regression rule; Lab 7.3 re-run).
+- Running (read-only, agy Gemini): beginner test read of Ch 3.1/5.1/7.1, technical review of Ch 7.2/5.4,
+  laptop (no-GPU) run of every lab. Next: act on their findings; the beginner pass waits for the operator's go.
+- Open: Review 7.2 answer key; Colab probes (T4/L4/A100/G4, one at a time); worktrees to prune.
+
 ## 2026-11-30 23:20 WIB: PAUSED by the operator (resume on "continue"; see HANDOFF.md)
 - Merged and reviewed since the night status: Ch 7.1, Ch 5.4, Ch 7.3 (drafts until illustrated); Ch 5.1/5.2
   illustrations; Vol 5 live (5.1-5.3). Field Guide 47 cards drafted on write/fg-a, write/fg-b (unreviewed).
