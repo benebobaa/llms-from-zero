@@ -50,6 +50,9 @@
 ## 2026-12-03 ~00:40 WIB: Field Guide + glossary matched to the chapters (pushed 3b4544f, NOT deployed)
 - 43 problems in 26 files fixed (Sonnet; agy Gemini quota was out); director spot-checked and merged; Ch 5.2 Llama 3 wording.
 - Deployed 2026-12-03 16:05 WIB with a new operator token: live = a7266c0 (Field Guide pass + Lab 5.4 fix).
+- Minor, deferred by the operator (2026-12-03 16:05, "do not do immediately"): Ch 6.3 1.12 vs 0.95 bpb span caveat in
+  every place; Ch 6.2 "300 MiB" vs log 0.29 GiB; Companion 7.3 Q4 bootstrap interval (save a script or drop it);
+  remove the rerun/gpu-2 worktree. Retry Colab T4 (real Lab 5.4 run) and A100 probe, one at a time.
 - 00:50: Lab 5.4 T4 path (float16 + loss scaler) crashed on bfloat16 gradients; fixed, tested end to end by forcing it on the 3060 (pushed 0b4cc43). Real T4 run still open (Colab).
 - Colab A100 retry 00:20: Service Unavailable again.
 
