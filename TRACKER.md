@@ -49,7 +49,7 @@
 
 ## 2026-12-03 ~00:40 WIB: Field Guide + glossary matched to the chapters (pushed 3b4544f, NOT deployed)
 - 43 problems in 26 files fixed (Sonnet; agy Gemini quota was out); director spot-checked and merged; Ch 5.2 Llama 3 wording.
-- Deploy blocked: the operator revoked the Cloudflare token (as asked). Live = ae26df0. Next deploy needs a new token.
+- Deployed 2026-12-03 16:05 WIB with a new operator token: live = a7266c0 (Field Guide pass + Lab 5.4 fix).
 - 00:50: Lab 5.4 T4 path (float16 + loss scaler) crashed on bfloat16 gradients; fixed, tested end to end by forcing it on the 3060 (pushed 0b4cc43). Real T4 run still open (Colab).
 - Colab A100 retry 00:20: Service Unavailable again.
 
